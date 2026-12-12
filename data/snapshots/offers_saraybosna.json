@@ -1,0 +1,623 @@
+{
+  "_not": "SerpApi, ANK->Saraybosna, 2027-01-11, 4 gece",
+  "offers": [
+    {
+      "id": "F1",
+      "kind": "flight",
+      "title": "AJet ESB→SJJ (1 aktarma)",
+      "price": 150.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "AJet",
+        "depart": "2027-01-11 09:55",
+        "arrive": "2027-01-11 12:50",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDU0pKGh4SCjIwMjctMDEtMTVqBwgBEgNTSkpyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:33.627716",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F2",
+      "kind": "flight",
+      "title": "Pegasus ESB→SJJ (1 aktarma)",
+      "price": 188.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Pegasus",
+        "depart": "2027-01-11 07:30",
+        "arrive": "2027-01-11 12:05",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDU0pKGh4SCjIwMjctMDEtMTVqBwgBEgNTSkpyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:33.627716",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F3",
+      "kind": "flight",
+      "title": "Pegasus ESB→SJJ (1 aktarma)",
+      "price": 215.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Pegasus",
+        "depart": "2027-01-11 11:00",
+        "arrive": "2027-01-11 15:15",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDU0pKGh4SCjIwMjctMDEtMTVqBwgBEgNTSkpyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:33.627716",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F4",
+      "kind": "flight",
+      "title": "Turkish Airlines ESB→SJJ (1 aktarma)",
+      "price": 294.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Turkish Airlines",
+        "depart": "2027-01-11 11:55",
+        "arrive": "2027-01-11 14:40",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDU0pKGh4SCjIwMjctMDEtMTVqBwgBEgNTSkpyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:33.627716",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F5",
+      "kind": "flight",
+      "title": "Turkish Airlines ESB→SJJ (1 aktarma)",
+      "price": 298.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Turkish Airlines",
+        "depart": "2027-01-11 15:55",
+        "arrive": "2027-01-11 20:05",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDU0pKGh4SCjIwMjctMDEtMTVqBwgBEgNTSkpyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:33.627716",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F6",
+      "kind": "flight",
+      "title": "AJet ESB→SJJ (1 aktarma)",
+      "price": 150.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "AJet",
+        "depart": "2027-01-11 20:05",
+        "arrive": "2027-01-12 12:50",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDU0pKGh4SCjIwMjctMDEtMTVqBwgBEgNTSkpyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:33.627716",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F7",
+      "kind": "flight",
+      "title": "Turkish Airlines ESB→SJJ (1 aktarma)",
+      "price": 294.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Turkish Airlines",
+        "depart": "2027-01-11 23:55",
+        "arrive": "2027-01-12 20:05",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDU0pKGh4SCjIwMjctMDEtMTVqBwgBEgNTSkpyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:33.627716",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F8",
+      "kind": "flight",
+      "title": "Turkish Airlines, Air Serbia ESB→SJJ (2 aktarma)",
+      "price": 481.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Turkish Airlines, Air Serbia",
+        "depart": "2027-01-11 23:55",
+        "arrive": "2027-01-12 14:25",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 2,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDU0pKGh4SCjIwMjctMDEtMTVqBwgBEgNTSkpyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:33.627716",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F9",
+      "kind": "flight",
+      "title": "SunExpress, Lufthansa ESB→SJJ (1 aktarma)",
+      "price": 785.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "SunExpress, Lufthansa",
+        "depart": "2027-01-11 07:00",
+        "arrive": "2027-01-11 11:45",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDU0pKGh4SCjIwMjctMDEtMTVqBwgBEgNTSkpyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:33.627716",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H1",
+      "kind": "hotel",
+      "title": "Apartman Amer - One-Bedroom Apartment (4 gece)",
+      "price": 105.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.3,
+        "address": null,
+        "checkin": "11:00 AM",
+        "checkout": "10:00 AM",
+        "lat": 43.8726806640625,
+        "lon": 18.425830841064453
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.freecancellations.com/search/F2cjQQEAG3sHV1BVXlkEEggLD0tpTQEW?lat=43.87268&lng=18.42583&language=en",
+        "fetched_at": "2026-12-12T14:57:35.851848",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H2",
+      "kind": "hotel",
+      "title": "Beautiful View Of Sarajevo Center (4 gece)",
+      "price": 108.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.4,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "12:00 PM",
+        "lat": 43.852149963378906,
+        "lon": 18.410173416137695
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.booking.com/hotel/ba/beautiful-view-of-sarajevo-center.en-gb.html?aid=2068758&utm_source=seogooglelocal&utm_medium=description&utm_term=hotel-1435482&utm_campaign=en-gb&label=seogooglelocal-link-imagesaow-hotel-1435482_grp-2_gendate-20261209",
+        "fetched_at": "2026-12-12T14:57:35.851848",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H3",
+      "kind": "hotel",
+      "title": "SARAJEVO-ADI APARTMENTS - Apartment (4 gece)",
+      "price": 80.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.4934955,
+        "address": null,
+        "checkin": "12:00 PM",
+        "checkout": "10:00 AM",
+        "lat": 43.86552429199219,
+        "lon": 18.422136306762695
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/search?q=Sarajevo+hotels&hl=en&gl=tr",
+        "fetched_at": "2026-12-12T14:57:35.851848",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H4",
+      "kind": "hotel",
+      "title": "COZY City Nook - Walk Everywhere - Parking at Extra Cost (4 gece)",
+      "price": 99.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.6,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "10:00 AM",
+        "lat": 43.860782623291016,
+        "lon": 18.42530632019043
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.booking.com/hotel/ba/stan-u-strogom-centru-sarajeva.en-gb.html?aid=2068758&utm_source=seogooglelocal&utm_medium=description&utm_term=hotel-10559582&utm_campaign=en-gb&label=seogooglelocal-link-imagesaow-hotel-10559582_grp-2_gendate-20261209",
+        "fetched_at": "2026-12-12T14:57:35.851848",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H5",
+      "kind": "hotel",
+      "title": "Marshall (4 gece)",
+      "price": 135.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.65,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 43.86286926269531,
+        "lon": 18.423994064331055
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://199922-001.holidayfuture.com/listings/575493?googleVR=1&utm_source=google&utm_medium=vacation_rentals",
+        "fetched_at": "2026-12-12T14:57:35.851848",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H6",
+      "kind": "hotel",
+      "title": "Residence Inn by Marriott Sarajevo (4 gece)",
+      "price": 311.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.5,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "12:00 PM",
+        "lat": 43.8557546,
+        "lon": 18.421358200000004
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.marriott.com/en-us/hotels/sjjri-residence-inn-sarajevo/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0",
+        "fetched_at": "2026-12-12T14:57:35.851848",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H7",
+      "kind": "hotel",
+      "title": "Hotel Old Sarajevo (4 gece)",
+      "price": 270.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.8,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 43.8589329,
+        "lon": 18.4322895
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "http://hoteloldsarajevo.com/",
+        "fetched_at": "2026-12-12T14:57:35.851848",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H8",
+      "kind": "hotel",
+      "title": "Hotel Boutique 36 (4 gece)",
+      "price": 242.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.5,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 43.862738,
+        "lon": 18.4313587
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "http://www.hb36.ba/",
+        "fetched_at": "2026-12-12T14:57:35.851848",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H9",
+      "kind": "hotel",
+      "title": "Hotel Baškuća Sarajevo (4 gece)",
+      "price": 217.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.5,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 43.8610059,
+        "lon": 18.4338656
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://baskuca.com/",
+        "fetched_at": "2026-12-12T14:57:35.851848",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H10",
+      "kind": "hotel",
+      "title": "Hotel Aziza Sarajevo (4 gece)",
+      "price": 223.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.7,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 43.863189299999995,
+        "lon": 18.4361802
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "http://hotelaziza.ba/",
+        "fetched_at": "2026-12-12T14:57:35.851848",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H11",
+      "kind": "hotel",
+      "title": "Hollywood Hotel (4 gece)",
+      "price": 208.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 3.9,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 43.829417799999995,
+        "lon": 18.3088591
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "http://www.hotel-hollywood.ba/",
+        "fetched_at": "2026-12-12T14:57:35.851848",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H12",
+      "kind": "hotel",
+      "title": "HOSTEL ONE LOVE (4 gece)",
+      "price": 52.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.7,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 43.864444,
+        "lon": 18.423129799999998
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/search?q=Sarajevo+hotels&hl=en&gl=tr",
+        "fetched_at": "2026-12-12T14:57:35.851848",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H13",
+      "kind": "hotel",
+      "title": "Hotel Swissôtel Sarajevo (4 gece)",
+      "price": 794.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.7,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "12:00 PM",
+        "lat": 43.8554008,
+        "lon": 18.4081162
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.swissotel.com/hotels/sarajevo/?goto=fiche_hotel&code_hotel=B1B7&merchantid=seo-maps-BA-B1B7&sourceid=aw-cen&utm_medium=seo+maps&utm_source=google+Maps&utm_campaign=seo+maps&y_source=1_MTIzNjEzODktNzE1LWxvY2F0aW9uLmdvb2dsZV93ZWJzaXRlX292ZXJyaWRl",
+        "fetched_at": "2026-12-12T14:57:35.851848",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H14",
+      "kind": "hotel",
+      "title": "Villa Basamak - Luxury aparthotel (4 gece)",
+      "price": 164.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.6,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 43.8617814,
+        "lon": 18.4258471
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.villabasamak.ba/",
+        "fetched_at": "2026-12-12T14:57:35.851848",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H15",
+      "kind": "hotel",
+      "title": "Hotel Vamos (4 gece)",
+      "price": 206.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.5,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "10:00 AM",
+        "lat": 43.8596496,
+        "lon": 18.4339351
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "http://www.hotelvamos.com/",
+        "fetched_at": "2026-12-12T14:57:35.851848",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H16",
+      "kind": "hotel",
+      "title": "HOSTEL ONE LOVE 2 (4 gece)",
+      "price": 48.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.9,
+        "address": null,
+        "checkin": null,
+        "checkout": "11:00 AM",
+        "lat": 43.8676154,
+        "lon": 18.434133199999998
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/search?q=Sarajevo+hotels&hl=en&gl=tr",
+        "fetched_at": "2026-12-12T14:57:35.851848",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H17",
+      "kind": "hotel",
+      "title": "Hotel Pansion Stari Grad (4 gece)",
+      "price": 206.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.5,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "10:00 AM",
+        "lat": 43.860945199999996,
+        "lon": 18.4310211
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/search?q=Sarajevo+hotels&hl=en&gl=tr",
+        "fetched_at": "2026-12-12T14:57:35.851848",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H18",
+      "kind": "hotel",
+      "title": "Hotel Hecco Deluxe (4 gece)",
+      "price": 242.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.3,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 43.8586733,
+        "lon": 18.4219105
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://hotelheccodeluxe.shop/",
+        "fetched_at": "2026-12-12T14:57:35.851848",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H19",
+      "kind": "hotel",
+      "title": "Heritage Hotel Petrakija (4 gece)",
+      "price": 231.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.4,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 43.860413,
+        "lon": 18.423683
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/search?q=Sarajevo+hotels&hl=en&gl=tr",
+        "fetched_at": "2026-12-12T14:57:35.851848",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H20",
+      "kind": "hotel",
+      "title": "Hotel Sokak (4 gece)",
+      "price": 193.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.4,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 43.8597106,
+        "lon": 18.4268474
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://hotel-sokak.ba/?page_id=53",
+        "fetched_at": "2026-12-12T14:57:35.851848",
+        "mode": "live"
+      }
+    }
+  ]
+}
