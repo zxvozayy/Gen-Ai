@@ -3,5 +3,5 @@ pydantic>=2.12
 pytest
 fastapi
 uvicorn
-python-dotenv
+python-dotenv>=1.0
 httpx
