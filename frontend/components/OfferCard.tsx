@@ -14,7 +14,7 @@ function Leg({ label, from, to }: { label: string; from: string; to?: string | n
       <p className="text-xs text-slate-500">{label}</p>
       <div className="flex items-center justify-between gap-2 font-bold">
         <span>{dateText(from, true)}</span>
-        {to && (<><span className="text-teal">→</span><span>{dateText(to, true)}</span></>)}
+        {to && (<><span className="text-accent-dark">→</span><span>{dateText(to, true)}</span></>)}
       </div>
     </div>
   );
@@ -30,14 +30,14 @@ export default function OfferCard({ offer, totalTry, nights, travelers }: { offe
     <Card>
       <div className="flex h-full flex-col">
         <div className="flex items-center gap-3">
-          <span aria-hidden className="grid h-9 w-9 place-items-center rounded-lg bg-teal/10 text-teal-dark">
+          <span aria-hidden className="grid h-9 w-9 place-items-center rounded-lg bg-accent/10 text-accent-dark">
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor"><path d={ICONS[offer.kind]} /></svg>
           </span>
-          <p className="flex-1 text-xs font-bold uppercase tracking-wide text-teal-dark">
+          <p className="flex-1 text-xs font-bold uppercase tracking-wide text-accent-dark">
             {flight ? "Uçuş · gidiş-dönüş" : `Konaklama · ${nights} gece`}
           </p>
           {source.mode === "mock" && (
-            <span className="rounded-full bg-yellow-200 px-2 py-0.5 text-xs font-bold text-yellow-900">örnek veri</span>
+            <span className="border-b-2 border-[#ffd43b] text-xs font-bold uppercase">örnek veri</span>
           )}
         </div>
         <h3 className="mt-2 break-words text-base font-bold">{offer.title}</h3>

@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import type { Message } from "@/lib/types";
 import Card from "./Card";
 
-const AGENTS: Record<Message["agent"], string> = {
+export const AGENTS: Record<Message["agent"], string> = {
   preference: "Tercih Analisti",
   travel: "Ulaşım & Konaklama",
   activity: "Aktivite & Rota",
@@ -26,7 +26,7 @@ export default function AgentFlow({ messages, running, approved }: { messages: M
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-lg font-bold">Altı ajan, tek plan</h2>
         {approved != null && !running && (
-          <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold text-white ${approved ? "bg-teal" : "bg-rose-500"}`}>
+          <span className={`shrink-0 text-xs font-bold uppercase tracking-wide ${approved ? "text-accent-dark" : "text-rose-600"}`}>
             {approved ? `${rounds}. tur onaylı` : "onaylanmadı"}
           </span>
         )}
@@ -42,7 +42,7 @@ export default function AgentFlow({ messages, running, approved }: { messages: M
           return (
             <li key={index} className="slide relative flex gap-3 pb-3 last:pb-0">
               {!last && <span className="absolute left-[11px] top-6 bottom-0 w-0.5 bg-slate-200" />}
-              <span className={`z-10 grid h-6 w-6 shrink-0 place-items-center rounded-full text-sm font-bold text-white ${objection ? "bg-rose-500 ring-4 ring-rose-100" : complaint ? "bg-amber-500 ring-4 ring-amber-100" : "bg-teal"}`}>
+              <span className={`z-10 grid h-6 w-6 shrink-0 place-items-center rounded-full text-sm font-bold ${objection ? "bg-rose-500 text-white ring-4 ring-rose-100" : complaint ? "bg-amber-500 text-white ring-4 ring-amber-100" : "bg-accent text-white"}`}>
                 {objection || complaint ? "!" : "✓"}
               </span>
               <div className="min-w-0 flex-1">
@@ -57,7 +57,7 @@ export default function AgentFlow({ messages, running, approved }: { messages: M
                     <p className="mt-1">{order.replace(/^(travel|activity): /, "")}</p>
                   </div>
                 ) : (
-                  <p className={`break-words text-sm ${complaint ? "mt-2 rounded-xl border-l-4 border-amber-500 bg-amber-50 p-3" : message.agent === "advisor" && approved ? "mt-2 rounded-xl border-l-4 border-teal bg-teal/10 p-3" : "text-slate-600"}`}>
+                  <p className={`break-words text-sm ${complaint ? "mt-2 rounded-xl border-l-4 border-amber-500 bg-amber-50 p-3" : message.agent === "advisor" && approved ? "mt-2 rounded-xl border-l-2 border-accent pl-3" : "text-slate-600"}`}>
                     {message.text}
                   </p>
                 )}
@@ -66,7 +66,7 @@ export default function AgentFlow({ messages, running, approved }: { messages: M
           );
         })}
       </ol>
-      {running && <p className="mt-2 animate-pulse text-sm text-teal-dark">Ajanlar çalışıyor…</p>}
+      {running && <p className="mt-2 animate-pulse text-sm text-accent-dark">Ajanlar çalışıyor…</p>}
       </div>
     </Card>
   );
