@@ -137,19 +137,15 @@ def _source(raw: dict, url_key: str, fetched_at: datetime, mode: str) -> Source:
     return Source(provider="serpapi", url=url, fetched_at=fetched_at, mode=mode)
 
 
-def _flight_items(raw: dict) -> list[dict]:
-    """Bacakları ve fiyatı olan uçuş kayıtları. Sıra, Offer id'lerinin (F1, F2...) sırasıdır."""
-    return [item for item in raw.get("best_flights", []) + raw.get("other_flights", [])
-            if item.get("flights") and item.get("price") is not None]
-
-
 def parse_flights(raw: dict, fetched_at: datetime, mode: str) -> list[Offer]:
     """best_flights + other_flights -> Offer listesi (id: F1, F2, ...)."""
     source = _source(raw, "google_flights_url", fetched_at, mode)
     offers = []
-    for item in _flight_items(raw):
-        legs = item["flights"]
-        price = item["price"]
+    for item in raw.get("best_flights", []) + raw.get("other_flights", []):
+        legs = item.get("flights") or []
+        price = item.get("price")
+        if not legs or price is None:
+            continue
         airlines = list(dict.fromkeys(leg.get("airline", "?") for leg in legs))
         stops = len(legs) - 1
         first, last = legs[0], legs[-1]
@@ -164,7 +160,7 @@ def parse_flights(raw: dict, fetched_at: datetime, mode: str) -> list[Offer]:
                 "airline": ", ".join(airlines),
                 "depart": first["departure_airport"].get("time"),
                 "arrive": last["arrival_airport"].get("time"),
-                # Dönüş saatleri ilk cevapta yok; seçilen uçuş için fetch_return_legs doldurur.
+                # Dönüş saatleri için departure_token ile ikinci istek gerekir (ek arama hakkı).
                 "return_depart": None,
                 "return_arrive": None,
                 "stops": stops,
@@ -173,37 +169,6 @@ def parse_flights(raw: dict, fetched_at: datetime, mode: str) -> list[Offer]:
             source=source,
         ))
     return offers
-
-
-def fetch_return_legs(request: TripRequest, offer: Offer) -> Offer:
-    """Seçilen uçuşa dönüş saatlerini ekler.
-
-    Google Flights ilk cevapta yalnızca gidiş bacaklarını verir; dönüş için seçilen uçuşun
-    `departure_token`'ı ile 1 ek arama gerekir (önbelleğe alınır). Dönüş cevabındaki fiyat
-    yine gidiş-dönüş toplamıdır; teklifle aynı fiyatlı dönüş seçilir, yoksa ilk seçenek
-    alınır ve fiyat onunla güncellenir. Hata olursa istisna fırlatır.
-    """
-    params = flight_params(request)
-    raw, _, _ = search(params)   # gidiş cevabı önbellekte; arama harcamaz
-    items = _flight_items(raw)
-    index = int(offer.id[1:]) - 1
-    if not 0 <= index < len(items) or \
-            items[index]["flights"][0]["departure_airport"].get("time") != offer.details.get("depart"):
-        raise RuntimeError("Teklif önbellekteki uçuşla eşleşmiyor")
-    token = items[index].get("departure_token")
-    if not token:
-        raise RuntimeError("departure_token yok")
-
-    returned, _, _ = search({**params, "departure_token": token})
-    options = _flight_items(returned)
-    if not options:
-        raise RuntimeError("Dönüş uçuşu bulunamadı")
-    match = next((o for o in options if float(o["price"]) == offer.price), options[0])
-    legs = match["flights"]
-    details = {**offer.details,
-               "return_depart": legs[0]["departure_airport"].get("time"),
-               "return_arrive": legs[-1]["arrival_airport"].get("time")}
-    return offer.model_copy(update={"details": details, "price": float(match["price"])})
 
 
 def _clean(text: str | None) -> str | None:
