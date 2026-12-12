@@ -1,20 +1,20 @@
 # Kişi 1: Orkestratör + Tercih Analisti
 
 Dal: `kisi1-core`
-Dosyalar: `backend/graph.py`, `backend/agents/preference.py`, `backend/llm.py`, `backend/contracts.py`, yeni `backend/api.py`
+Senin dosyaların: `backend/graph.py`, `backend/agents/preference.py`, `backend/llm.py`, `backend/api.py` (yeni), `tests/test_preference.py`, `tests/test_api.py`
 
-## Ajanın: Tercih Analisti
-- **Girdi:** kullanıcının cümlesi. **Çıktı:** `TripRequest`.
-- `llm.ask_json` ile alanları çıkar, sonucu Pydantic ile doğrula; hatalıysa bir kez daha sor.
-- Bütçe, tarih ya da kalkış yeri eksikse uydurma, kullanıcıya soru döndür.
-- Şehir söylenmemişse ilgi alanlarına göre kapsamdaki 6 şehirden birini gerekçesiyle öner.
+**Önce bunu yap:** `backend/api.py` (adım 1). Kişi 4 buna bağlanacak.
 
-## Orkestratör
-- `MODE=mock|live` ayarı ve `.env` okuma.
-- Ajan hata verirse akış çökmesin, `log`'a yazılsın.
-- FastAPI: `POST /plan` isteği alır, `log` satırlarını SSE ile canlı yollar, sonunda planın tamamını verir. Kişi 4 ile JSON şeklini baştan konuşun.
+## Adımlar
+- [ ] 1. `api.py`: FastAPI ile `POST /plan`, `CLAUDE.md`'deki SSE olayları. Mevcut mock akışla çalışsın (`graph.stream`). `fastapi` ve `uvicorn`'u `requirements.txt`'e ekle.
+- [ ] 2. `.env` okuma (`python-dotenv`), API ve demo girişinde.
+- [ ] 3. `llm.ask_json`'u gerçek anahtarla dene; kota hatasında bekleyip bir kez tekrar dene.
+- [ ] 4. Tercih Analisti (`MODE=live`): metinden `TripRequest`. Bugünün tarihini isteme ver, "martta" gibi ifadeler çözülsün. Pydantic hata verirse hatayı LLM'e gösterip bir kez tekrar iste.
+- [ ] 5. Kalkış, tarih, gece sayısı ya da bütçe eksikse `raise NeedsInfo("...")`. Uydurma.
+- [ ] 6. Şehir yoksa ilgi alanlarına göre `CITIES` içinden seç; gerekçeyi `log`'a yaz.
+- [ ] 7. Bir ajan hata verirse `error` olayı dönsün, sunucu çökmesin.
+
+`mock` modda `preference.run` şimdiki sabit sonucu dönmeye devam eder.
 
 ## Bitti sayılır
-- [ ] 10 farklı cümlenin 10'unda doğru `TripRequest` ya da doğru soru
-- [ ] Eksik bilgi ve API hatası akışı çökertmiyor
-- [ ] Arayüz `POST /plan` ile plan alabiliyor
+10 farklı cümlenin her birinde doğru `TripRequest` ya da doğru soru; arayüz `/plan` ile plan alıyor.

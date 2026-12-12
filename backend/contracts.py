@@ -71,3 +71,15 @@ class AgentMessage(BaseModel):
     """Arayüzde canlı akışta görünen satır."""
     agent: AgentName
     text: str
+
+
+ORIGINS = ["ANK", "IST"]
+CITIES = ["Roma", "Barselona", "Belgrad", "Saraybosna", "Budapeşte", "Tiflis"]
+
+
+class NeedsInfo(Exception):
+    """Tercih Analisti eksik bilgi olduğunda kullanıcıya sorulacak soruyla fırlatır."""
+
+    def __init__(self, question: str):
+        super().__init__(question)
+        self.question = question

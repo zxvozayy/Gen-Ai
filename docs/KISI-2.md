@@ -1,21 +1,21 @@
 # Kişi 2: Ulaşım & Konaklama Ajanı
 
 Dal: `kisi2-travel`
-Dosyalar: `backend/agents/travel.py`, yeni `backend/tools/serpapi.py`, `data/snapshots/`
+Senin dosyaların: `backend/agents/travel.py`, `backend/tools/serpapi.py`, `backend/tools/cache.py`, `data/snapshots/offers_*.json`, `tests/test_travel.py`
 
 ## Sözleşme
-`run(request, feedback) -> (offers: list[Offer], selected_ids: list[str])`
-Birer uçuş ve otel seçilir. Fiyat tüm yolcular ve geceler için toplamdır.
+`run(request: TripRequest, feedback: Feedback | None) -> (list[Offer], list[str])`
+Tam olarak bir uçuş ve bir otel `id`'si seçilir. Fiyat, gidiş-dönüş, tüm yolcular ve tüm geceler için **toplam**dır.
 
-## Yapılacaklar
-1. SerpApi hesabı aç, anahtarı `.env`'e koy.
-2. Google Flights ve Google Hotels cevaplarını `Offer`'a çeviren araç yaz.
-3. Her cevabı `data/cache/` altına kaydet; aynı sorgu ikinci kez API'ye gitmesin.
-4. 6 şehir için örnek sorguları `data/snapshots/` altına al (ayda 250 arama sınırını unutma).
-5. Seçimi LLM yapsın: teklifleri ver, yalnızca `id` ve gerekçe iste. `id` listede yoksa en ucuzu al.
-6. `feedback.max_total_try` gelirse uçuş + otel toplamı bunun altında kalmalı; kalamıyorsa en ucuz ikiliyi ver.
+## Adımlar
+- [ ] 1. SerpApi hesabı, `SERPAPI_KEY` `.env`'e. Ayda 250 arama var.
+- [ ] 2. Google Flights ve Google Hotels dokümanını oku; her birinden **bir** cevap al, `data/cache/`'e kaydet, kodu o dosyaya karşı yaz. Gidiş-dönüş fiyatının nasıl döndüğünü ve otel fiyatının gecelik mi toplam mı olduğunu cevapta doğrula.
+- [ ] 3. `cache.py`: aynı sorgu ikinci kez API'ye gitmesin.
+- [ ] 4. Cevabı `Offer`'a çevir (`details` anahtarları `CLAUDE.md`'de), `source` dolu.
+- [ ] 5. Yedek zinciri: canlı → cache → snapshot.
+- [ ] 6. 6 şehir için snapshot al.
+- [ ] 7. LLM seçimi: en fazla 10 uçuş ve 10 otel ver, `{"flight_id","hotel_id","reason"}` iste. Geçersiz `id` ya da LLM hatasında kuralla seç.
+- [ ] 8. `feedback.target == "travel"` ise `feedback.instruction`'a uy ve toplamı `max_total_try` altında tut (kur: `data/daily_costs.json`). Mümkün değilse en ucuz ikiliyi ver.
 
 ## Bitti sayılır
-- [ ] İnternet kapalıyken teklif dönüyor
-- [ ] Her teklifte `source` dolu (sağlayıcı, link, tarih, mod)
-- [ ] Denetçi itiraz edince seçim gerçekten değişiyor
+İnternet kapalıyken teklif dönüyor; her teklifte `source` var; denetçi itiraz edince seçim değişiyor.

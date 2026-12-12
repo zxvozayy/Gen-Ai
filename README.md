@@ -4,6 +4,17 @@
 
 Ajanlar uçuş, otel ve gezilecek yerleri araştırır, birbirini denetler ve **her fiyatın kaynağı görünen** bir plan çıkarır.
 
+## Arkadaşlar, buradan başlayın
+
+```
+git clone https://github.com/zxvozayy/Gen-Ai.git
+cd Gen-Ai
+claude
+```
+
+Claude'a yazın: **"Ben Kişi 2'yim, başlayalım."** (kendi numaranızla)
+Claude `CLAUDE.md` ve görev dosyanızı okuyup ilk adımdan başlar.
+
 ## Ajanlar
 
 | Ajan | Kararı | Araçları | Sahibi |
