@@ -5,6 +5,7 @@ import re
 from pathlib import Path
 
 from backend.contracts import Feedback, Offer, TripRequest
+from backend.tools.route import distance_km
 
 DATA = Path(__file__).resolve().parents[2] / "data"
 SNAPSHOT_DIR = DATA / "snapshots"
@@ -38,7 +39,32 @@ def plan(request: TripRequest, feedback: Feedback | None) -> tuple[list[Offer], 
     """(teklifler, seçilen id'ler, ajan akışına yazılacak notlar) döner. Orkestratör bunu çağırır."""
     notes: list[str] = []
     offers = load_offers(request, notes)
-    return offers, select(request, offers, feedback, notes), notes
+    pool = offers
+    if feedback and feedback.near_lat is not None:   # aktivite ajanı daha merkezi otel istiyor
+        near = hotels_near(offers, feedback.near_lat, feedback.near_lon, feedback.max_total_try)
+        if near:
+            pool = [o for o in offers if o.kind == "flight"] + near
+        else:
+            notes.append("Bütçeye sığan daha merkezi bir otel bulamadım.")
+    return offers, select(request, pool, feedback, notes), notes
+
+
+NEAR_KM = 2.5
+
+
+def hotels_near(offers: list[Offer], lat: float, lon: float, limit: float | None) -> list[Offer]:
+    """Noktaya NEAR_KM içinde ve (sınır verildiyse) en ucuz uçuşla birlikte sınıra sığan oteller."""
+    rates = json.loads(COSTS.read_text(encoding="utf-8"))["rates_to_try"]
+    flight = min((to_try(o, rates) for o in offers if o.kind == "flight"), default=0)
+    found = []
+    for o in offers:
+        if o.kind != "hotel" or o.details.get("lat") is None:
+            continue
+        if distance_km(lat, lon, o.details["lat"], o.details["lon"]) > NEAR_KM:
+            continue
+        if limit is None or flight + to_try(o, rates) <= limit:
+            found.append(o)
+    return found
 
 
 # ---------- Teklif kaynağı: mock | live -> cache -> snapshot ----------

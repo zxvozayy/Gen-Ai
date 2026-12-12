@@ -55,7 +55,21 @@ Boş gün için dinlenme ya da serbest zaman öner.
 Cevabın şu JSON olsun: {"notes": {"1": "...", "2": "..."}}"""
 
 
-def run(request: TripRequest, feedback: Feedback | None) -> tuple[list[Place], list[DayPlan]]:
+FAR_HOTEL_KM = 3.0   # otel gezi merkezine bundan uzaksa ulaşım ajanına itiraz edilir
+
+
+def review_hotel(places: list[Place], lat: float, lon: float) -> tuple[float, route.Point] | None:
+    """Ulaşım ajanının seçtiği otel gezilecek yerlere uzaksa (km, merkez) döner."""
+    sights = [p for p in places if p.category != "food"] or places
+    if not sights:
+        return None
+    center = (sum(p.lat for p in sights) / len(sights), sum(p.lon for p in sights) / len(sights))
+    km = route.distance_km(*center, lat, lon)
+    return (km, center) if km > FAR_HOTEL_KM else None
+
+
+def run(request: TripRequest, feedback: Feedback | None,
+        hotel: route.Point | None = None) -> tuple[list[Place], list[DayPlan]]:
     mode = os.environ.get("MODE", "live")
     use_llm = mode == "live" and bool(os.environ.get("LLM_MODEL"))
     catalog = load_catalog(request.destination, mode)
@@ -85,6 +99,8 @@ def run(request: TripRequest, feedback: Feedback | None) -> tuple[list[Place], l
                                    request.start_date, day_count) or set()
     groups = arrange_for_rain(groups, rainy)
     groups = [_order(group) for group in add_meals(groups, foods)]
+    if hotel:                        # her güne otele yakın uçtan başla
+        groups = [_start_near(group, hotel) for group in groups]
 
     days = [DayPlan(day=i + 1, place_ids=[p["id"] for p in group],
                     walking_minutes=route.walking_minutes(_points(group)) if group else None)
@@ -286,6 +302,13 @@ def add_meals(groups: list[list[dict]], foods: list[dict]) -> list[list[dict]]:
             group = group + [meal]
         result.append(group)
     return result
+
+
+def _start_near(group: list[dict], hotel: route.Point) -> list[dict]:
+    if len(group) < 2:
+        return group
+    first, last = (route.distance_km(*hotel, p["lat"], p["lon"]) for p in (group[0], group[-1]))
+    return group[::-1] if last < first else group
 
 
 def _order(group: list[dict]) -> list[dict]:

@@ -6,6 +6,7 @@ import AgentFlow from "@/components/AgentFlow";
 import BudgetBar from "@/components/BudgetBar";
 import DayProgram from "@/components/DayProgram";
 import OfferCard from "@/components/OfferCard";
+import RecommendationCard from "@/components/RecommendationCard";
 import { streamPlan } from "@/lib/api";
 import { dateText } from "@/lib/format";
 import sample from "@/lib/sample_result.json";
@@ -133,6 +134,7 @@ export default function Home() {
             <p className="text-sm text-slate-600">
               {result.request.destination} · {dateText(result.request.start_date)} · {result.request.nights} gece · {result.request.travelers} kişi
             </p>
+            {result.recommendation && <RecommendationCard value={result.recommendation} />}
             <BudgetBar report={result.report} budget={result.request.budget_try} />
             <div className="grid gap-4 sm:grid-cols-2">
               {selected.map((offer) => <OfferCard key={offer.id} offer={offer} />)}

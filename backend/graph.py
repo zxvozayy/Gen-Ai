@@ -1,4 +1,10 @@
-"""HASAN — Orkestratör: ajanları LangGraph ile bağlar."""
+"""HASAN — Orkestratör: ajanları LangGraph ile bağlar ve aralarındaki mesajları taşır.
+
+preference -> travel -> activity -> budget -> advisor
+                ^          |           |
+                +----------+-----------+   (aktivite "otel uzak", bütçe "pahalı" diye geri gönderebilir)
+"""
+import json
 import operator
 import os
 import sys
@@ -8,9 +14,9 @@ from typing import Annotated, TypedDict
 from dotenv import load_dotenv
 from langgraph.graph import END, START, StateGraph
 
-from backend.agents import activity, budget, preference, travel
+from backend.agents import activity, advisor, budget, preference, travel
 from backend.contracts import (
-    AgentMessage, BudgetReport, DayPlan, Feedback, NeedsInfo, Offer, Place, TripRequest,
+    AgentMessage, BudgetReport, DayPlan, Feedback, NeedsInfo, Offer, Place, Recommendation, TripRequest,
 )
 
 # Proje kökündeki .env; sistemdeki değişkenleri ezmez, böylece testler MODE=mock kalır.
@@ -27,15 +33,17 @@ class State(TypedDict, total=False):
     places: list[Place]
     days: list[DayPlan]
     report: BudgetReport
+    recommendation: Recommendation
     feedback: Feedback | None
     retries: int
     rejected: list[list[str]]                   # denetçinin reddettiği uçuş+otel seçimleri
+    hotel_objection: str                        # aktivite ajanının otel itirazı ("" değilse bir kez yapıldı)
     log: Annotated[list[AgentMessage], operator.add]
-    errors: Annotated[list[str], operator.add]  # paralel ajanlar aynı anda yazabilir
+    errors: Annotated[list[str], operator.add]
 
 
-def _msg(agent: str, text: str) -> list[AgentMessage]:
-    return [AgentMessage(agent=agent, text=text)]
+def _msg(agent: str, text: str, to: str | None = None) -> list[AgentMessage]:
+    return [AgentMessage(agent=agent, text=text, to=to)]
 
 
 def _mock_warning(agent: str, items) -> list[AgentMessage]:
@@ -50,6 +58,17 @@ def _failed(agent: str, error: Exception) -> dict:
     return {"errors": [f"{agent}: {text}"], "log": _msg(agent, text)}
 
 
+def _hotel(state: State) -> Offer | None:
+    chosen = state.get("selected_ids") or []
+    return next((o for o in state.get("offers") or [] if o.id in chosen and o.kind == "hotel"), None)
+
+
+def _location(offer: Offer | None) -> tuple[float, float] | None:
+    if not offer or offer.details.get("lat") is None:
+        return None
+    return offer.details["lat"], offer.details["lon"]
+
+
 def preference_node(state: State):
     try:
         request, notes = preference.run(state["text"])
@@ -57,32 +76,67 @@ def preference_node(state: State):
         raise  # kullanıcıya soru; API bunu `question` olayına çevirir
     except Exception as error:
         return _failed("preference", error)
-    summary = f"{request.destination}, {request.nights} gece, {request.budget_try:,.0f} TL"
-    return {"request": request, "retries": 0, "feedback": None, "rejected": [],
-            "log": _msg("preference", summary) + [AgentMessage(agent="preference", text=n) for n in notes]}
+    interests = ", ".join(request.interests) or "belirtilmedi"
+    summary = (f"{request.destination}, {request.nights} gece, {request.travelers} kişi, "
+               f"{request.budget_try:,.0f} TL. İlgi: {interests}.")
+    log = _msg("preference", summary, "travel")
+    for note in notes:
+        log += _msg("preference", note)
+    return {"request": request, "retries": 0, "feedback": None, "rejected": [], "hotel_objection": "",
+            "log": log}
 
 
 def travel_node(state: State):
+    feedback = state.get("feedback")
+    before = state.get("selected_ids")
     try:
-        offers, selected, notes = travel.plan(state["request"], state.get("feedback"))
+        offers, selected, notes = travel.plan(state["request"], feedback)
     except Exception as error:
         return _failed("travel", error)
     titles = {o.id: o.title for o in offers}
     chosen = " + ".join(titles.get(i, i) for i in selected)
-    log = _msg("travel", f"{len(offers)} teklif arasından seçildi: {chosen}") + _mock_warning("travel", offers)
+
+    if feedback is None:
+        log = _msg("travel", f"{len(offers)} teklif arasından seçtim: {chosen}. Günleri otele göre planla.",
+                   "activity")
+    else:
+        asker = "activity" if feedback.near_lat is not None else "budget"
+        answer = (f"Seçimi değiştirdim: {chosen}." if selected != before
+                  else f"Daha uygununu bulamadım, seçim aynı kalıyor: {chosen}.")
+        log = _msg("travel", answer, asker)
+    log += _mock_warning("travel", offers)
     seen = {m.text for m in state.get("log", []) if m.agent == "travel"}   # aynı not her turda tekrarlanmasın
-    return {"offers": offers, "selected_ids": selected,
-            "log": log + [AgentMessage(agent="travel", text=n) for n in notes if n not in seen]}
+    for note in notes:
+        if note not in seen:
+            log += _msg("travel", note)
+    return {"offers": offers, "selected_ids": selected, "log": log}
 
 
 def activity_node(state: State):
+    hotel = _hotel(state)
+    location = _location(hotel)
     try:
-        places, days = activity.run(state["request"], state.get("feedback"))
+        places, days = activity.run(state["request"], state.get("feedback"), hotel=location)
+        far = activity.review_hotel(places, *location) if location else None
     except Exception as error:
         return _failed("activity", error)
-    log = _msg("activity", f"{len(places)} mekan, {len(days)} günlük program")
-    log += _mock_warning("activity", places)
-    return {"places": places, "days": days, "log": log}
+    log = _mock_warning("activity", places)
+
+    if far and not state.get("hotel_objection"):
+        km, center = far
+        text = (f"{hotel.title} gezilecek yerlerin merkezine yaklaşık {km:.1f} km uzak. "
+                "Daha merkezi bir otel bul.")
+        guide = travel.flight_hotel_budget(state["request"], json.loads(travel.COSTS.read_text(encoding="utf-8")))
+        feedback = Feedback(target="travel", instruction=text, max_total_try=guide,
+                            near_lat=center[0], near_lon=center[1])
+        return {"places": places, "days": days, "feedback": feedback, "hotel_objection": text,
+                "log": log + _msg("activity", text, "travel")}
+
+    text = f"Program hazır: {len(days)} gün, {len(places)} mekan."
+    if hotel and location:
+        text += " Günler otele yakın uçtan başlıyor."
+    return {"places": places, "days": days, "feedback": None,
+            "log": log + _msg("activity", text, "budget")}
 
 
 def budget_node(state: State):
@@ -107,15 +161,36 @@ def budget_node(state: State):
         retries += 1
         rejected = rejected + [state["selected_ids"]]
     return {"report": report, "feedback": feedback, "retries": retries, "rejected": rejected,
-            "log": _msg("budget", text)}
+            "log": _msg("budget", text, feedback.target if feedback else "advisor")}
+
+
+def advisor_node(state: State):
+    hotel = _hotel(state)
+    location = _location(hotel)
+    issues = []
+    if location and activity.review_hotel(state["places"], *location):
+        issues.append("Otel gezilecek yerlere uzak; bütçeye uyan daha merkezi bir seçenek çıkmadı.")
+    try:
+        result = advisor.run(state["request"], state["offers"], state["selected_ids"], state["places"],
+                             state["days"], state["report"], state.get("log", []), issues)
+    except Exception as error:
+        return _failed("advisor", error)
+    return {"recommendation": result, "log": _msg("advisor", result.headline)}
 
 
 def after_preference(state: State):
-    return END if state.get("errors") else ["travel", "activity"]  # paralel
+    return END if state.get("errors") else "travel"
+
+
+def after_activity(state: State):
+    feedback = state.get("feedback")
+    return "travel" if feedback and feedback.near_lat is not None else "budget"
 
 
 def after_budget(state: State):
-    return state["feedback"].target if state.get("feedback") else END
+    if state.get("errors"):
+        return END
+    return state["feedback"].target if state.get("feedback") else "advisor"
 
 
 def build_graph():
@@ -124,11 +199,13 @@ def build_graph():
     graph.add_node("travel", travel_node)
     graph.add_node("activity", activity_node)
     graph.add_node("budget", budget_node)
+    graph.add_node("advisor", advisor_node)
     graph.add_edge(START, "preference")
-    graph.add_conditional_edges("preference", after_preference, ["travel", "activity", END])
-    graph.add_edge("travel", "budget")
-    graph.add_edge("activity", "budget")
-    graph.add_conditional_edges("budget", after_budget, ["travel", "activity", END])
+    graph.add_conditional_edges("preference", after_preference, ["travel", END])
+    graph.add_edge("travel", "activity")          # aktivite, seçilen oteli bilmeli
+    graph.add_conditional_edges("activity", after_activity, ["travel", "budget"])
+    graph.add_conditional_edges("budget", after_budget, ["travel", "activity", "advisor", END])
+    graph.add_edge("advisor", END)
     return graph.compile()
 
 
@@ -141,4 +218,10 @@ if __name__ == "__main__":
         print(f"[soru] {question.question}")
         sys.exit(0)
     for message in result["log"]:
-        print(f"[{message.agent}] {message.text}")
+        print(f"[{message.agent}{' -> ' + message.to if message.to else ''}] {message.text}")
+    if recommendation := result.get("recommendation"):
+        print("\nÖNERİ:", recommendation.headline)
+        for reason in recommendation.reasons:
+            print("  +", reason)
+        for caution in recommendation.cautions:
+            print("  !", caution)

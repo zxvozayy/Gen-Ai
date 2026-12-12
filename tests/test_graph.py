@@ -7,7 +7,7 @@ from backend.graph import build_graph
 
 
 def test_agent_crash_is_logged_not_raised(monkeypatch):
-    def broken(request, feedback):
+    def broken(request, feedback, hotel=None):
         raise ValueError("Overpass 502")
     monkeypatch.setattr(activity, "run", broken)
     result = build_graph().invoke({"text": "test", "log": []})
@@ -52,7 +52,7 @@ def test_loop_stops_when_travel_repeats_rejected_choice(monkeypatch):
     result = build_graph().invoke({"text": "test", "log": []})
     assert len(calls) == 2                      # ilk tur + tek itiraz; aynı seçim gelince durdu
     assert result["retries"] == 1 and not result["report"].within_budget
-    assert "Daha ucuz uçuş ve otel bulunamadı" in result["log"][-1].text
+    assert any("Daha ucuz uçuş ve otel bulunamadı" in m.text for m in result["log"] if m.agent == "budget")
 
 
 def test_travel_notes_and_titles_go_to_log(monkeypatch):
@@ -89,7 +89,7 @@ def test_mock_data_in_live_mode_is_flagged(monkeypatch):
     monkeypatch.setenv("MODE", "mock")
     mocked = activity.run(request, None)                    # example.json
     monkeypatch.setenv("MODE", "live")
-    monkeypatch.setattr(activity, "run", lambda req, fb: mocked)
+    monkeypatch.setattr(activity, "run", lambda req, fb, hotel=None: mocked)
     result = build_graph().invoke({"text": "test", "log": []})
     warned = {m.agent for m in result["log"] if m.text.startswith("Uyarı: bu ajan henüz gerçek veri")}
     assert warned == {"activity", "travel"}                 # ikisi de example.json'dan (mode=mock)
@@ -98,3 +98,50 @@ def test_mock_data_in_live_mode_is_flagged(monkeypatch):
 def test_no_mock_warning_in_mock_mode():
     result = build_graph().invoke({"text": "test", "log": []})
     assert not any(m.text.startswith("Uyarı") for m in result["log"])
+
+
+# ---------- ajanlar arası iletişim ----------
+
+def _offers_with_hotels():
+    """example.json + koordinatlı iki otel: biri Roma merkezinde, biri çok uzakta."""
+    from backend.agents import travel
+    offers = travel._read_offers(travel.EXAMPLE)
+    spots = {"H1": (41.75, 12.60), "H2": (41.9000, 12.4800)}      # H1 uzak, H2 merkez
+    return [o.model_copy(update={"details": {**o.details, "lat": spots[o.id][0], "lon": spots[o.id][1]}})
+            if o.id in spots else o for o in offers]
+
+
+def test_agents_talk_to_each_other_in_order():
+    result = build_graph().invoke({"text": "test", "log": []})
+    route = [(m.agent, m.to) for m in result["log"]]
+    for step in [("preference", "travel"), ("travel", "activity"), ("activity", "budget"),
+                 ("budget", "travel"), ("travel", "budget"), ("budget", "advisor"), ("advisor", None)]:
+        assert step in route
+    assert result["log"][-1].agent == "advisor" and result["recommendation"].within_budget
+
+
+def test_activity_objects_to_far_hotel_and_travel_moves_it(monkeypatch):
+    from backend.agents import travel
+    request, _ = preference.run("test")
+    monkeypatch.setattr(preference, "run", lambda text: (request.model_copy(update={"budget_try": 100_000}), []))
+    offers = _offers_with_hotels()
+    monkeypatch.setattr(travel, "load_offers", lambda req, notes=None: offers)
+    result = build_graph().invoke({"text": "test", "log": []})
+    log = result["log"]
+    complaint = next(m for m in log if (m.agent, m.to) == ("activity", "travel"))
+    assert "uzak" in complaint.text
+    assert any((m.agent, m.to) == ("travel", "activity") and "değiştirdim" in m.text for m in log)
+    assert "H2" in result["selected_ids"] and "H1" not in result["selected_ids"]
+    assert not any("Otel gezilecek yerlere uzak" in c for c in result["recommendation"].cautions)
+
+
+def test_unsolved_objection_reaches_recommendation(monkeypatch):
+    from backend.agents import travel
+    request, _ = preference.run("test")
+    monkeypatch.setattr(preference, "run", lambda text: (request.model_copy(update={"budget_try": 100_000}), []))
+    far_only = [o for o in _offers_with_hotels() if o.id != "H2"]
+    monkeypatch.setattr(travel, "load_offers", lambda req, notes=None: far_only)
+    result = build_graph().invoke({"text": "test", "log": []})
+    assert sum((m.agent, m.to) == ("activity", "travel") for m in result["log"]) == 1   # bir kez itiraz
+    assert any("daha merkezi" in m.text.lower() for m in result["log"] if m.agent == "travel")
+    assert any("Otel gezilecek yerlere uzak" in c for c in result["recommendation"].cautions)

@@ -4,7 +4,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-AgentName = Literal["preference", "travel", "activity", "budget"]
+AgentName = Literal["preference", "travel", "activity", "budget", "advisor"]
 
 
 class TripRequest(BaseModel):
@@ -65,12 +65,25 @@ class Feedback(BaseModel):
     target: Literal["travel", "activity"]
     instruction: str
     max_total_try: float | None = None   # hedef ajanın toplamı için üst sınır
+    near_lat: float | None = None        # aktivite ajanı: "otel bu noktaya yakın olsun"
+    near_lon: float | None = None
 
 
 class AgentMessage(BaseModel):
-    """Arayüzde canlı akışta görünen satır."""
+    """Ajanlar arası mesaj; arayüzde canlı akışta görünür."""
     agent: AgentName
     text: str
+    to: AgentName | None = None          # mesajın gittiği ajan (None: herkese)
+
+
+class Recommendation(BaseModel):
+    """Öneri ajanının bütün ajanları dinledikten sonra verdiği son karar."""
+    headline: str
+    reasons: list[str]
+    cautions: list[str]
+    within_budget: bool
+    total_try: float
+    remaining_try: float                 # negatifse bütçe aşımı
 
 
 ORIGINS = ["ANK", "IST"]
