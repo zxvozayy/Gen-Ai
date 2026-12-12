@@ -1,0 +1,55 @@
+"""Bütçe Denetçisi testleri (mock: internet ve LLM yok)."""
+import json
+from datetime import date, datetime
+
+import pytest
+
+from backend.agents import budget
+from backend.contracts import CITIES, Offer, Source, TripRequest
+
+CONFIG = json.loads(budget.COSTS.read_text(encoding="utf-8"))
+
+
+def _request(city="Roma", budget_try=100_000):
+    return TripRequest(origin="ANK", destination=city, start_date=date(2027, 3, 1),
+                       nights=4, budget_try=budget_try, interests=[])
+
+
+def _offer(offer_id, kind, price):
+    source = Source(provider="mock", fetched_at=datetime(2026, 12, 12), mode="mock")
+    return Offer(id=offer_id, kind=kind, title=offer_id, price=price, currency="EUR", source=source)
+
+
+OFFERS = [_offer("F1", "flight", 200), _offer("H1", "hotel", 400)]
+
+
+@pytest.mark.parametrize("city", CITIES)
+def test_every_city_has_sourced_daily_cost(city):
+    entry = CONFIG["cities"][city]
+    items = entry["items"]
+    total = (items["cheap_meal"] + items["dinner_for_two"] / 2 + items["coffee"]
+             + 2 * items["water"] + 2 * items["ticket"])
+    assert abs(entry["per_person_per_day"] - total) <= 0.51   # tam euroya yuvarlama
+    assert entry["source"].startswith("https://") and date.fromisoformat(entry["date"])
+    report, _ = budget.run(_request(city), OFFERS, ["F1", "H1"])
+    assert report.daily_try > 0 and report.within_budget
+
+
+def test_over_budget_is_caught():
+    report, feedback = budget.run(_request(budget_try=1000), OFFERS, ["F1", "H1"])
+    assert not report.within_budget
+    assert feedback.target == "travel"
+    assert feedback.max_total_try == round(1000 - report.daily_try, 2)
+
+
+def test_invented_id_is_caught():
+    report, feedback = budget.run(_request(), OFFERS, ["F1", "H1", "F999"])
+    assert "Bilinmeyen teklif: F999" in report.problems
+    assert not report.within_budget and feedback is not None
+
+
+@pytest.mark.parametrize("selected, missing", [(["F1"], "hotel"), (["H1"], "flight")])
+def test_missing_offer_is_caught(selected, missing):
+    report, feedback = budget.run(_request(), OFFERS, selected)
+    assert f"Seçilmiş {missing} yok" in report.problems
+    assert not report.within_budget and feedback is not None

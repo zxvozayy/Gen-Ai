@@ -7,7 +7,7 @@ Senin dosyaların: `backend/agents/budget.py`, `data/daily_costs.json`, `fronten
 `run(request, offers, selected_ids) -> (BudgetReport, Feedback | None)`
 
 ## Adımlar: ajan
-- [ ] 1. `daily_costs.json`: 6 şehrin hepsi, kaynak linki ve tarihiyle. Şu an yalnızca Roma var ve değer örnek; başka şehirde kod hata verir.
+- [x] 1. `daily_costs.json`: 6 şehrin hepsi, kaynak linki ve tarihiyle. Şu an yalnızca Roma var ve değer örnek; başka şehirde kod hata verir.
 - [ ] 2. `MODE=live` ise kur Frankfurter'dan, hata olursa dosyadaki kur.
 - [ ] 3. LLM itiraz talimatını yazsın (hesap ve `max_total_try` kodda kalır). Aktivite ücretleri hesaba girmediği için şimdilik hedef `travel`.
 

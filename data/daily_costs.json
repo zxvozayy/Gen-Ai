@@ -1,5 +1,5 @@
 {
-  "_uyari": "Günlük harcama ÖRNEK değerdir, kaynaklı veriyle değiştirilecek. EUR kuru: Frankfurter, 2026-12-11.",
+  "_uyari": "Kişi başı günlük harcama = 1 ucuz restoran öğünü + orta restoran (2 kişilik menü)/2 + 1 kapuçino + 2 küçük su + 2 tek yön toplu taşıma bileti; tam euroya yuvarlandı. Fiyatlar Numbeo'dan (kullanıcı katkılı). Konaklama, uçuş ve aktivite ücreti dahil değil. EUR kuru: Frankfurter, 2026-12-11.",
   "rates_to_try": {
     "TRY": 1.0,
     "EUR": 55.41
@@ -7,7 +7,46 @@
   "cities": {
     "Roma": {
       "per_person_per_day": 60,
-      "currency": "EUR"
+      "currency": "EUR",
+      "items": {"cheap_meal": 18.00, "dinner_for_two": 70.00, "coffee": 1.74, "water": 1.33, "ticket": 1.50},
+      "source": "https://www.numbeo.com/cost-of-living/in/Rome",
+      "date": "2026-12-12"
+    },
+    "Barselona": {
+      "per_person_per_day": 58,
+      "currency": "EUR",
+      "items": {"cheap_meal": 16.00, "dinner_for_two": 60.00, "coffee": 2.92, "water": 1.77, "ticket": 2.90},
+      "source": "https://www.numbeo.com/cost-of-living/in/Barcelona",
+      "date": "2026-12-12"
+    },
+    "Belgrad": {
+      "per_person_per_day": 43,
+      "currency": "EUR",
+      "items": {"cheap_meal": 10.18, "dinner_for_two": 50.91, "coffee": 2.72, "water": 2.11, "ticket": 0.00},
+      "source": "https://www.numbeo.com/cost-of-living/in/Belgrade?displayCurrency=EUR",
+      "date": "2026-12-12",
+      "note": "Toplu taşıma 0: şehir içi ulaşım 2025'ten beri ücretsiz; turistler için kapsamı resmi kaynaktan doğrulanmadı."
+    },
+    "Saraybosna": {
+      "per_person_per_day": 33,
+      "currency": "EUR",
+      "items": {"cheap_meal": 7.70, "dinner_for_two": 35.94, "coffee": 2.06, "water": 1.33, "ticket": 1.13},
+      "source": "https://www.numbeo.com/cost-of-living/in/Sarajevo?displayCurrency=EUR",
+      "date": "2026-12-12"
+    },
+    "Budapeşte": {
+      "per_person_per_day": 49,
+      "currency": "EUR",
+      "items": {"cheap_meal": 12.23, "dinner_for_two": 54.36, "coffee": 2.97, "water": 1.70, "ticket": 1.36},
+      "source": "https://www.numbeo.com/cost-of-living/in/Budapest?displayCurrency=EUR",
+      "date": "2026-12-12"
+    },
+    "Tiflis": {
+      "per_person_per_day": 36,
+      "currency": "EUR",
+      "items": {"cheap_meal": 10.70, "dinner_for_two": 39.23, "coffee": 3.45, "water": 0.72, "ticket": 0.36},
+      "source": "https://www.numbeo.com/cost-of-living/in/Tbilisi?displayCurrency=EUR",
+      "date": "2026-12-12"
     }
   }
 }
