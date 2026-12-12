@@ -1,4 +1,4 @@
-"""Tercih Analisti'ni gerçek LLM ile 10 cümlede dener (pytest çalıştırmaz, kota harcar).
+"""Tercih Analisti'ni gerçek LLM ile 11 cümlede dener (pytest çalıştırmaz, kota harcar).
 
     python -m tests.live_preference                       # .env'deki model
     python -m tests.live_preference gemini-3.5-flash ...  # modelleri karşılaştır
@@ -22,6 +22,8 @@ CASES = [
      {"origin": "IST", "destination": "Barselona", "start_date": date(2027, 2, 20), "nights": 3,
       "travelers": 2, "budget_try": 60000, "interests": "food"}),
     ("Bir yere gitmek istiyorum", "soru:bütçen"),
+    ("Ankara'dan 11 Ocak'ta 3 gece Budapeşte, 45 bin TL, tarih ve yemek",
+     {"origin": "ANK", "destination": "Budapeşte", "nights": 3, "interests": "history"}),
     ("Ankara çıkışlı, 15 Nisan, 5 gece, 30 bin lira, doğa ve tarih seviyorum, şehir fark etmez",
      {"origin": "ANK", "destination": "*", "start_date": date(2027, 4, 15), "nights": 5, "budget_try": 30000}),
     ("İzmir'den Roma'ya 10 Mart 4 gece 40.000 TL", "soru:Ankara ya da İstanbul"),

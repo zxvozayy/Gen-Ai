@@ -29,7 +29,7 @@ Alanlar:
 - travelers: tam sayı; söylenmemişse 1
 - budget_try: bütçe Türk lirasıysa sayı ("40 bin", "40.000", "40k" = 40000), değilse ya da yoksa null
 - budget_currency: "TRY" ya da kullanıcının yazdığı başka para birimi
-- interests: {INTERESTS} içinden
+- interests: {INTERESTS} içinden. Mesajdaki TÜM ilgileri yaz. "tarih ve yemek", "tarih severim" gibi ifadelerde "tarih" ilgi alanıdır (history), takvim tarihi değil
 - pace: "relaxed", "normal" ya da "busy"
 - evidence: {CHECKED_FIELDS} alanlarının her biri için mesajdan BİREBİR kopyalanmış kısa alıntı ya da null
 - assumptions: yaptığın varsayımlar, kısa Türkçe cümleler
