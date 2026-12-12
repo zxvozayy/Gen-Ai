@@ -12,9 +12,9 @@ export default function BudgetBar({ report, budget }: { report: Report; budget: 
   }, []);
   const scale = Math.max(budget, report.total_try);
   const parts = [
-    { label: "Uçuş", value: report.flights_try, color: "bg-teal" },
+    { label: "Uçuş", value: report.flights_try, color: "bg-accent" },
     { label: "Otel", value: report.hotel_try, color: "bg-navy" },
-    { label: "Günlük harcama (tahmini)", value: report.daily_try, color: "bg-[#5b8def]" },
+    { label: "Günlük harcama (tahmini)", value: report.daily_try, color: "bg-sage" },
   ];
   return (
     <Card label="Bütçe">
@@ -23,11 +23,11 @@ export default function BudgetBar({ report, budget }: { report: Report; budget: 
           <span className="text-3xl font-extrabold"><CountUp value={report.total_try} /></span>
           <span className="text-slate-600"> / {money(budget)}</span>
         </p>
-        <span className={`rounded-full px-4 py-1.5 text-sm font-bold text-white ${report.within_budget ? "bg-teal" : "bg-rose-500"}`}>
+        <span className={`text-sm font-bold uppercase tracking-wide ${report.within_budget ? "text-accent-dark" : "text-rose-600"}`}>
           {report.within_budget ? "Bütçeye uygun" : "Bütçeye uygun değil"}
         </span>
       </div>
-      <div className="relative mt-2 flex h-3 overflow-hidden rounded-full bg-slate-200">
+      <div className="relative mt-2 flex h-2 overflow-hidden bg-slate-200">
         {parts.map((part) => (
           <div key={part.label} className={`grow ${part.color}`} style={{ width: ready ? `${(part.value / scale) * 100}%` : 0 }} />
         ))}
