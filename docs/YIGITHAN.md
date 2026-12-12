@@ -1,13 +1,20 @@
-# Yiğithan: Ulaşım & Konaklama Ajanı
+# Yiğithan: Ulaşım & Konaklama Ajanı + API
 
 Dal: `yigithan-travel`
-Senin dosyaların: `backend/agents/travel.py`, `backend/tools/serpapi.py`, `backend/tools/cache.py`, `data/snapshots/offers_*.json`, `tests/test_travel.py`
+Senin dosyaların: `backend/agents/travel.py`, `backend/tools/serpapi.py`, `backend/tools/cache.py`, `data/snapshots/offers_*.json`, `tests/test_travel.py`, `backend/api.py` (yeni), `tests/test_api.py`
 
-## Sözleşme
+**Önce API'yi yaz:** Fatmanur'un arayüzü ona bağlanacak.
+
+## API
+- [ ] A1. `backend/api.py`: FastAPI ile `POST /plan`, `CLAUDE.md`'deki SSE olayları. Mevcut mock akışla çalışsın (`build_graph().stream`). `graph.py` Hasan'ın dosyası; yalnızca import et.
+- [ ] A2. `NeedsInfo` -> `question` olayı, diğer hatalar -> `error` olayı; sunucu çökmesin. CORS açık, `.env` okunsun.
+- [ ] A3. `fastapi`, `uvicorn`, `python-dotenv`'i `requirements.txt`'e ekle; `tests/test_api.py` yaz.
+
+## Ajan sözleşmesi
 `run(request: TripRequest, feedback: Feedback | None) -> (list[Offer], list[str])`
 Tam olarak bir uçuş ve bir otel `id`'si seçilir. Fiyat, gidiş-dönüş, tüm yolcular ve tüm geceler için **toplam**dır.
 
-## Adımlar
+## Ajan adımları
 - [ ] 1. SerpApi hesabı, `SERPAPI_KEY` `.env`'e. Ayda 250 arama var.
 - [ ] 2. Google Flights ve Google Hotels dokümanını oku; her birinden **bir** cevap al, `data/cache/`'e kaydet, kodu o dosyaya karşı yaz. Gidiş-dönüş fiyatının nasıl döndüğünü ve otel fiyatının gecelik mi toplam mı olduğunu cevapta doğrula.
 - [ ] 3. `cache.py`: aynı sorgu ikinci kez API'ye gitmesin.
@@ -18,4 +25,4 @@ Tam olarak bir uçuş ve bir otel `id`'si seçilir. Fiyat, gidiş-dönüş, tüm
 - [ ] 8. `feedback.target == "travel"` ise `feedback.instruction`'a uy ve toplamı `max_total_try` altında tut (kur: `data/daily_costs.json`). Mümkün değilse en ucuz ikiliyi ver.
 
 ## Bitti sayılır
-İnternet kapalıyken teklif dönüyor; her teklifte `source` var; denetçi itiraz edince seçim değişiyor.
+İnternet kapalıyken teklif dönüyor; her teklifte `source` var; denetçi itiraz edince seçim değişiyor; arayüz `/plan` ile plan alıyor.

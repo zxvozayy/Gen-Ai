@@ -57,7 +57,7 @@ preference -> (travel || activity) -> budget -> [itiraz varsa travel/activity] -
   - uçuş: `airline, depart, arrive, return_depart, return_arrive, stops, rating`
   - otel: `rating, address, checkin, checkout, lat, lon`
 
-## API sözleşmesi (Hasan yazar, Fatmanur kullanır)
+## API sözleşmesi (Yiğithan yazar, Fatmanur kullanır)
 
 `POST http://localhost:8000/plan`, gövde `{"text": "..."}`, cevap `text/event-stream`. CORS: `http://localhost:3000`.
 

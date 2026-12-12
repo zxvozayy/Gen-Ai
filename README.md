@@ -20,7 +20,7 @@ Claude sizi GitHub hesabınızdan tanır, görev dosyanızı açıp ilk adımdan
 | Ajan | Kararı | Araçları | Sahibi |
 |---|---|---|---|
 | Tercih Analisti | Metinden ne isteniyor, eksik ne, hangi şehir | LLM | [Hasan](docs/HASAN.md) |
-| Ulaşım & Konaklama | Hangi uçuş ve otel | SerpApi, önbellek | [Yiğithan](docs/YIGITHAN.md) |
+| Ulaşım & Konaklama | Hangi uçuş ve otel | SerpApi, önbellek | [Yiğithan](docs/YIGITHAN.md) (+ API) |
 | Aktivite & Rota | Hangi mekan, hangi gün, hangi sırayla | OpenStreetMap, Wikivoyage, rota, hava | [Mehmet Akif](docs/MEHMETAKIF.md) |
 | Bütçe Denetçisi | Plan kabul mü, kime ne için geri dönecek | Hesap kodu, kur | [Fatmanur](docs/FATMANUR.md) |
 

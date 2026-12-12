@@ -15,7 +15,7 @@ Senin dosyaların: `backend/agents/budget.py`, `data/daily_costs.json`, `fronten
 - [ ] 4. `data/sample_result.json` ile ekranlar: istek kutusu, ajan akışı, bütçe çubuğu, uçuş ve otel kartı (kaynak + tarih), günlük program.
 - [ ] 5. Harita: Leaflet + OpenStreetMap.
 - [ ] 6. `source.mode == "mock"` ise görünür "örnek veri" etiketi.
-- [ ] 7. Hasan'ın `/plan` API'sine bağlan; `question` olayında soruyu göster.
+- [ ] 7. Yiğithan'ın `/plan` API'sine bağlan; `question` olayında soruyu göster.
 - [ ] 8. Denetçinin itiraz satırı akışta dikkat çeksin (demonun en iyi anı).
 
 ## Bitti sayılır
