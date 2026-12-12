@@ -7,16 +7,16 @@ Senin dosyaların: `backend/agents/budget.py`, `data/daily_costs.json`, `fronten
 `run(request, offers, selected_ids) -> (BudgetReport, Feedback | None)`
 
 ## Adımlar: ajan
-- [ ] 1. `daily_costs.json`: 6 şehrin hepsi, kaynak linki ve tarihiyle. Şu an yalnızca Roma var ve değer örnek; başka şehirde kod hata verir.
-- [ ] 2. `MODE=live` ise kur Frankfurter'dan, hata olursa dosyadaki kur.
-- [ ] 3. LLM itiraz talimatını yazsın (hesap ve `max_total_try` kodda kalır). Aktivite ücretleri hesaba girmediği için şimdilik hedef `travel`.
+- [x] 1. `daily_costs.json`: 6 şehrin hepsi, kaynak linki ve tarihiyle. Şu an yalnızca Roma var ve değer örnek; başka şehirde kod hata verir.
+- [x] 2. `MODE=live` ise kur Frankfurter'dan, hata olursa dosyadaki kur.
+- [x] 3. LLM itiraz talimatını yazsın (hesap ve `max_total_try` kodda kalır). Aktivite ücretleri hesaba girmediği için şimdilik hedef `travel`.
 
 ## Adımlar: arayüz (Next.js + Tailwind, `frontend/`)
-- [ ] 4. `data/sample_result.json` ile ekranlar: istek kutusu, ajan akışı, bütçe çubuğu, uçuş ve otel kartı (kaynak + tarih), günlük program.
-- [ ] 5. Harita: Leaflet + OpenStreetMap.
-- [ ] 6. `source.mode == "mock"` ise görünür "örnek veri" etiketi.
-- [ ] 7. Yiğithan'ın `/plan` API'sine bağlan; `question` olayında soruyu göster.
-- [ ] 8. Denetçinin itiraz satırı akışta dikkat çeksin (demonun en iyi anı).
+- [x] 4. `data/sample_result.json` ile ekranlar: istek kutusu, ajan akışı, bütçe çubuğu, uçuş ve otel kartı (kaynak + tarih), günlük program.
+- [x] 5. Harita: Leaflet + OpenStreetMap.
+- [x] 6. `source.mode == "mock"` ise görünür "örnek veri" etiketi.
+- [x] 7. Yiğithan'ın `/plan` API'sine bağlan; `question` olayında soruyu göster.
+- [x] 8. Denetçinin itiraz satırı akışta dikkat çeksin (demonun en iyi anı).
 
 ## Bitti sayılır
 Aşım, uydurma `id` ve eksik teklif yakalanıyor; telefon ekranında düzgün; gerçek veriye geçince ekran kodu değişmiyor.

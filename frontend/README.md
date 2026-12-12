@@ -1,0 +1,16 @@
+# BütçeRota arayüzü
+
+İki terminal gerekir.
+
+```
+python -m backend.api        # proje kökünde, API: http://localhost:8000
+```
+
+```
+cd frontend
+npm install
+npm run dev                  # arayüz: http://localhost:3000
+```
+
+API kapalıyken "Örnek planı göster" düğmesi `lib/sample_result.json` (`data/sample_result.json` kopyası) ile ekranları açar.
+API adresi farklıysa `NEXT_PUBLIC_API_URL` ile değiştirilir.

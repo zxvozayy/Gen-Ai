@@ -1,17 +1,70 @@
 """FATMANUR — Bütçe Denetçisi: hesabı kod yapar, aşım varsa ilgili ajana itiraz eder."""
 import json
+import os
+import urllib.request
 from pathlib import Path
 
 from backend.contracts import BudgetReport, Feedback, Offer, TripRequest
+from backend.llm import ask_json
 
-COSTS = Path(__file__).resolve().parents[2] / "data" / "daily_costs.json"
+DATA = Path(__file__).resolve().parents[2] / "data"
+COSTS = DATA / "daily_costs.json"
+RATE_CACHE = DATA / "cache" / "eur_try.json"
+RATE_URL = "https://api.frankfurter.dev/v2/rate/EUR/TRY"
+
+
+def _eur_try(fallback: float) -> float:
+    """live modda güncel kur; hata olursa son kaydedilen, o da yoksa dosyadaki kur."""
+    if os.environ.get("MODE", "mock") != "live":
+        return fallback
+    try:
+        request = urllib.request.Request(RATE_URL, headers={"User-Agent": "butcerota/0.1"})
+        with urllib.request.urlopen(request, timeout=10) as response:
+            rate = float(json.load(response)["rate"])
+        RATE_CACHE.parent.mkdir(parents=True, exist_ok=True)
+        RATE_CACHE.write_text(json.dumps({"rate": rate}), encoding="utf-8")
+        return rate
+    except (OSError, ValueError, KeyError, TypeError):
+        try:
+            return float(json.loads(RATE_CACHE.read_text(encoding="utf-8"))["rate"])
+        except (OSError, ValueError, KeyError, TypeError):
+            return fallback
+
+
+DEFAULT_INSTRUCTION = "Daha ucuz uçuş ve otel seç"
+
+SYSTEM_PROMPT = """Sen bir seyahat planının bütçe denetçisisin. Plan reddedildi.
+Ulaşım ve konaklama ajanına ne yapması gerektiğini tek, kısa bir Türkçe cümleyle yaz.
+Rakam, fiyat ya da tutar yazma.
+Cevabın şu JSON olsun: {"instruction": "..."}"""
+
+
+def _instruction(request: TripRequest, offers: list[Offer], selected_ids: list[str],
+                 problems: list[str]) -> str:
+    """live modda itiraz cümlesini LLM yazar; hata ya da geçersiz cevapta sabit cümle."""
+    if os.environ.get("MODE", "mock") != "live" or not os.environ.get("LLM_MODEL"):
+        return DEFAULT_INSTRUCTION
+    user = {
+        "destination": request.destination,
+        "interests": request.interests,
+        "problems": problems,
+        "selected": [o.title for o in offers if o.id in selected_ids],
+    }
+    try:
+        text = ask_json(SYSTEM_PROMPT, json.dumps(user, ensure_ascii=False))["instruction"].strip()
+    except Exception:
+        return DEFAULT_INSTRUCTION
+    if not text or len(text) > 200 or any(c.isdigit() for c in text):  # LLM sayı üretmez
+        return DEFAULT_INSTRUCTION
+    return text
 
 
 def run(
     request: TripRequest, offers: list[Offer], selected_ids: list[str]
 ) -> tuple[BudgetReport, Feedback | None]:
     config = json.loads(COSTS.read_text(encoding="utf-8"))
-    rates = config["rates_to_try"]
+    rates = dict(config["rates_to_try"])
+    rates["EUR"] = _eur_try(rates["EUR"])
     by_id = {o.id: o for o in offers}
 
     totals = {"flight": 0.0, "hotel": 0.0}
@@ -43,12 +96,12 @@ def run(
         within_budget=not problems,
         problems=problems,
     )
-    # TODO(Fatmanur): hedef ajanı ve talimatı LLM seçsin (hesap yine kodda kalsın).
+    # Hedef ve üst sınır kodda; aktivite ücretleri hesaba girmediği için hedef travel.
     feedback = None
     if problems:
         feedback = Feedback(
             target="travel",
-            instruction="Daha ucuz uçuş ve otel seç",
+            instruction=_instruction(request, offers, selected_ids, problems),
             max_total_try=round(request.budget_try - daily, 2),
         )
     return report, feedback
