@@ -1,4 +1,4 @@
-"""KİŞİ 1 — Orkestratör: ajanları LangGraph ile bağlar."""
+"""HASAN — Orkestratör: ajanları LangGraph ile bağlar."""
 import operator
 import sys
 from typing import Annotated, TypedDict

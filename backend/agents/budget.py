@@ -1,4 +1,4 @@
-"""KİŞİ 4 — Bütçe Denetçisi: hesabı kod yapar, aşım varsa ilgili ajana itiraz eder."""
+"""FATMANUR — Bütçe Denetçisi: hesabı kod yapar, aşım varsa ilgili ajana itiraz eder."""
 import json
 from pathlib import Path
 
@@ -43,7 +43,7 @@ def run(
         within_budget=not problems,
         problems=problems,
     )
-    # TODO(Kişi 4): hedef ajanı ve talimatı LLM seçsin (hesap yine kodda kalsın).
+    # TODO(Fatmanur): hedef ajanı ve talimatı LLM seçsin (hesap yine kodda kalsın).
     feedback = None
     if problems:
         feedback = Feedback(

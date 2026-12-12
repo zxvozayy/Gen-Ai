@@ -1,9 +1,9 @@
-# Kişi 1: Orkestratör + Tercih Analisti
+# Hasan: Orkestratör + Tercih Analisti
 
-Dal: `kisi1-core`
+Dal: `hasan-core`
 Senin dosyaların: `backend/graph.py`, `backend/agents/preference.py`, `backend/llm.py`, `backend/api.py` (yeni), `tests/test_preference.py`, `tests/test_api.py`
 
-**Önce bunu yap:** `backend/api.py` (adım 1). Kişi 4 buna bağlanacak.
+**Önce bunu yap:** `backend/api.py` (adım 1). Fatmanur buna bağlanacak.
 
 ## Adımlar
 - [ ] 1. `api.py`: FastAPI ile `POST /plan`, `CLAUDE.md`'deki SSE olayları. Mevcut mock akışla çalışsın (`graph.stream`). `fastapi` ve `uvicorn`'u `requirements.txt`'e ekle.

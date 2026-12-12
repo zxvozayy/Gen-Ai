@@ -12,19 +12,19 @@ cd Gen-Ai
 claude
 ```
 
-Claude'a yazın: **"Ben Kişi 2'yim, başlayalım."** (kendi numaranızla)
-Claude `CLAUDE.md` ve görev dosyanızı okuyup ilk adımdan başlar.
+Claude'a yazın: **"Başlayalım."**
+Claude sizi GitHub hesabınızdan tanır, görev dosyanızı açıp ilk adımdan başlar.
 
 ## Ajanlar
 
 | Ajan | Kararı | Araçları | Sahibi |
 |---|---|---|---|
-| Tercih Analisti | Metinden ne isteniyor, eksik ne, hangi şehir | LLM | [Kişi 1](docs/KISI-1.md) |
-| Ulaşım & Konaklama | Hangi uçuş ve otel | SerpApi, önbellek | [Kişi 2](docs/KISI-2.md) |
-| Aktivite & Rota | Hangi mekan, hangi gün, hangi sırayla | OpenStreetMap, Wikivoyage, rota, hava | [Kişi 3](docs/KISI-3.md) |
-| Bütçe Denetçisi | Plan kabul mü, kime ne için geri dönecek | Hesap kodu, kur | [Kişi 4](docs/KISI-4.md) |
+| Tercih Analisti | Metinden ne isteniyor, eksik ne, hangi şehir | LLM | [Hasan](docs/HASAN.md) |
+| Ulaşım & Konaklama | Hangi uçuş ve otel | SerpApi, önbellek | [Yiğithan](docs/YIGITHAN.md) |
+| Aktivite & Rota | Hangi mekan, hangi gün, hangi sırayla | OpenStreetMap, Wikivoyage, rota, hava | [Mehmet Akif](docs/MEHMETAKIF.md) |
+| Bütçe Denetçisi | Plan kabul mü, kime ne için geri dönecek | Hesap kodu, kur | [Fatmanur](docs/FATMANUR.md) |
 
-Bunları **orkestratör** (`backend/graph.py`, Kişi 1) yönetir:
+Bunları **orkestratör** (`backend/graph.py`, Hasan) yönetir:
 
 ```
 Tercih Analisti
@@ -48,7 +48,7 @@ python -m pytest            # testler
 
 İskelet **sahte veriyle** çalışır ve LLM çağırmaz. Herkes kendi dosyasındaki `TODO` kısmını gerçeğiyle değiştirir.
 
-LLM ve API için `.env.example` dosyasını `.env` olarak kopyalayın. Kod `.env` dosyasını henüz kendisi okumuyor (Kişi 1 ekleyecek); o zamana kadar değişkenleri terminalde tanımlayın.
+LLM ve API için `.env.example` dosyasını `.env` olarak kopyalayın. Kod `.env` dosyasını henüz kendisi okumuyor (Hasan ekleyecek); o zamana kadar değişkenleri terminalde tanımlayın.
 
 ## Kapsam (ilk sürüm)
 
@@ -71,7 +71,7 @@ Amadeus Self-Service kapandı, Duffel test modu gerçekçi fiyat vermiyor; ikisi
 
 ## Birlikte çalışma kuralları
 
-1. Herkes kendi dalında: `kisi1-core`, `kisi2-travel`, `kisi3-activity`, `kisi4-budget-ui`.
+1. Herkes kendi dalında: `hasan-core`, `yigithan-travel`, `mehmetakif-activity`, `fatmanur-budget-ui`.
 2. `main`'e yalnızca pull request ile; önce `python -m pytest` geçmeli.
 3. `backend/contracts.py` ortak sözleşmedir; değişiklik ekibe sorulur.
 4. Başkasının dosyasını değiştirme, sahibine söyle.
@@ -80,7 +80,7 @@ Amadeus Self-Service kapandı, Duffel test modu gerçekçi fiyat vermiyor; ikisi
 
 ## Sıra
 
-1. Kişi 1 iskeleti `main`'e koyar, herkes çeker.
+1. Hasan iskeleti `main`'e koyar, herkes çeker.
 2. Herkes kendi parçasını paralel yazar.
 3. İlk birleşme: her şey `MODE=mock` ile çalışır.
 4. `MODE=live`: canlı API -> hata olursa önbellek -> o da yoksa snapshot.

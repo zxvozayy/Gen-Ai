@@ -1,4 +1,4 @@
-"""KİŞİ 3 — Aktivite & Rota: mekan bulur, günlere dağıtır."""
+"""MEHMET AKİF — Aktivite & Rota: mekan bulur, günlere dağıtır."""
 import json
 from pathlib import Path
 
@@ -8,7 +8,7 @@ SNAPSHOT = Path(__file__).resolve().parents[2] / "data" / "snapshots" / "example
 
 
 def run(request: TripRequest, feedback: Feedback | None) -> tuple[list[Place], list[DayPlan]]:
-    # TODO(Kişi 3): Overpass snapshot + Wikivoyage + rota + hava; sıralamayı LLM yapsın.
+    # TODO(Mehmet Akif): Overpass snapshot + Wikivoyage + rota + hava; sıralamayı LLM yapsın.
     raw = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
     places = [Place(**item) for item in raw["places"]]
 

@@ -1,6 +1,6 @@
-# Kişi 2: Ulaşım & Konaklama Ajanı
+# Yiğithan: Ulaşım & Konaklama Ajanı
 
-Dal: `kisi2-travel`
+Dal: `yigithan-travel`
 Senin dosyaların: `backend/agents/travel.py`, `backend/tools/serpapi.py`, `backend/tools/cache.py`, `data/snapshots/offers_*.json`, `tests/test_travel.py`
 
 ## Sözleşme

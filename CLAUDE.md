@@ -4,8 +4,16 @@ Multi-agent seyahat araştırma asistanı. 4 kişilik üniversite ders projesi. 
 
 ## Oturumun başında
 
-1. Kullanıcıya kaçıncı kişi olduğunu sor (1-4). Söylediyse sorma.
-2. `docs/KISI-<n>.md` dosyasını oku. Yalnızca o görevi yap.
+1. Kullanıcıyı tanı: `gh api user --jq .login` çalıştır. `gh` yoksa ya da hesap tabloda değilse adını sor.
+
+   | GitHub | İsim | Görev dosyası | Dal |
+   |---|---|---|---|
+   | `zxvozayy` | Hasan Özay Yılmaz | `docs/HASAN.md` | `hasan-core` |
+   | `DeFultt` | Yiğithan Erdoğan | `docs/YIGITHAN.md` | `yigithan-travel` |
+   | `MehmetAkif1712` | Mehmet Akif | `docs/MEHMETAKIF.md` | `mehmetakif-activity` |
+   | `fatmanurdurak` | Fatmanur Durak | `docs/FATMANUR.md` | `fatmanur-budget-ui` |
+
+2. Kendi görev dosyasını oku. Yalnızca o görevi yap.
 3. Kurulumu doğrula:
    ```
    git switch main && git pull
@@ -49,7 +57,7 @@ preference -> (travel || activity) -> budget -> [itiraz varsa travel/activity] -
   - uçuş: `airline, depart, arrive, return_depart, return_arrive, stops, rating`
   - otel: `rating, address, checkin, checkout, lat, lon`
 
-## API sözleşmesi (Kişi 1 yazar, Kişi 4 kullanır)
+## API sözleşmesi (Hasan yazar, Fatmanur kullanır)
 
 `POST http://localhost:8000/plan`, gövde `{"text": "..."}`, cevap `text/event-stream`. CORS: `http://localhost:3000`.
 

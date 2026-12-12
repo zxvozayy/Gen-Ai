@@ -1,6 +1,6 @@
-# Kişi 3: Aktivite & Rota Ajanı + Ölçüm
+# Mehmet Akif: Aktivite & Rota Ajanı + Ölçüm
 
-Dal: `kisi3-activity`
+Dal: `mehmetakif-activity`
 Senin dosyaların: `backend/agents/activity.py`, `backend/tools/osm.py`, `wikivoyage.py`, `route.py`, `weather.py`, `data/snapshots/places_*.json`, `eval/`, `tests/test_activity.py`
 
 ## Sözleşme
