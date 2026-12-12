@@ -23,7 +23,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-RESULT_KEYS = ["request", "offers", "selected_ids", "places", "days", "report"]
+RESULT_KEYS = ["request", "offers", "selected_ids", "places", "days", "report", "recommendation"]
 
 
 class PlanRequest(BaseModel):

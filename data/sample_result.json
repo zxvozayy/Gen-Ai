@@ -704,14 +704,14 @@
   ],
   "places": [
     {
-      "id": "osm-8748353",
-      "name": "MAXXI Müzesi",
-      "category": "museum",
-      "lat": 41.9288353,
-      "lon": 12.4656869,
+      "id": "osm-1997317558",
+      "name": "Terre e Domus",
+      "category": "food",
+      "lat": 41.8959791,
+      "lon": 12.4839572,
       "source": {
         "provider": "osm",
-        "url": "https://www.openstreetmap.org/relation/8748353",
+        "url": "https://www.openstreetmap.org/node/1997317558",
         "fetched_at": "2026-12-12T15:02:39",
         "mode": "snapshot"
       }
@@ -730,27 +730,27 @@
       }
     },
     {
-      "id": "osm-1997317558",
-      "name": "Terre e Domus",
-      "category": "food",
-      "lat": 41.8959791,
-      "lon": 12.4839572,
+      "id": "osm-8748353",
+      "name": "MAXXI Müzesi",
+      "category": "museum",
+      "lat": 41.9288353,
+      "lon": 12.4656869,
       "source": {
         "provider": "osm",
-        "url": "https://www.openstreetmap.org/node/1997317558",
+        "url": "https://www.openstreetmap.org/relation/8748353",
         "fetched_at": "2026-12-12T15:02:39",
         "mode": "snapshot"
       }
     },
     {
-      "id": "osm-255959482",
-      "name": "Vatikan Müzeleri",
-      "category": "museum",
-      "lat": 41.9049275,
-      "lon": 12.4546217,
+      "id": "osm-2138753806",
+      "name": "Cencio la Parolaccia",
+      "category": "food",
+      "lat": 41.8904532,
+      "lon": 12.4688935,
       "source": {
         "provider": "osm",
-        "url": "https://www.openstreetmap.org/way/255959482",
+        "url": "https://www.openstreetmap.org/node/2138753806",
         "fetched_at": "2026-12-12T15:02:39",
         "mode": "snapshot"
       }
@@ -769,14 +769,14 @@
       }
     },
     {
-      "id": "osm-2138753806",
-      "name": "Cencio la Parolaccia",
-      "category": "food",
-      "lat": 41.8904532,
-      "lon": 12.4688935,
+      "id": "osm-255959482",
+      "name": "Vatikan Müzeleri",
+      "category": "museum",
+      "lat": 41.9049275,
+      "lon": 12.4546217,
       "source": {
         "provider": "osm",
-        "url": "https://www.openstreetmap.org/node/2138753806",
+        "url": "https://www.openstreetmap.org/way/255959482",
         "fetched_at": "2026-12-12T15:02:39",
         "mode": "snapshot"
       }
@@ -903,22 +903,22 @@
     {
       "day": 1,
       "place_ids": [
-        "osm-8748353",
+        "osm-1997317558",
         "osm-1440405490",
-        "osm-1997317558"
+        "osm-8748353"
       ],
       "walking_minutes": 84,
-      "note": "Bugünkü sanat dolu rotamızda önce MAXXI Müzesi ve ardından Borghese Galerisi var; mesafeler uzun olduğu için toplu taşıma kullanmanı öneririm. Günün sonunda Terre e Domus adresinde harika bir akşam yemeği seni bekliyor."
+      "note": "Bugünkü sanat dolu rotamızda önce Terre e Domus ile lezzetli bir başlangıç yapıp, ardından Borghese Galerisi ve MAXXI Müzesi'ni keşfedeceğiz; mesafeler biraz uzun olduğu için toplu taşıma kullanmanızı öneririm."
     },
     {
       "day": 2,
       "place_ids": [
-        "osm-255959482",
+        "osm-2138753806",
         "osm-244159210",
-        "osm-2138753806"
+        "osm-255959482"
       ],
       "walking_minutes": 37,
-      "note": "Bugün muhteşem Vatikan Müzeleri ile başlayıp hemen ardından San Pietro Bazilikası'nı ziyaret edeceğiz. Günün yorgunluğunu Cencio la Parolaccia atmosferinde atabilirsin."
+      "note": "Güne eğlenceli bir yemek için Cencio la Parolaccia ile başlayıp, ardından ihtişamlı San Pietro Bazilikası ve Vatikan Müzeleri ile Roma'nın manevi kalbini gezeceğiz."
     },
     {
       "day": 3,
@@ -928,7 +928,7 @@
         "osm-9909127"
       ],
       "walking_minutes": 17,
-      "note": "Tarih kokan adımlarımız önce görkemli Kolezyum ile başlıyor, ardından Le Terme del Colosseo ve Capitol Müzesi ile devam ediyor. Roma'nın büyüleyici havasını birlikte hissedelim."
+      "note": "Tarihe yolculuk günümüzde sırasıyla Kolezyum'u ziyaret edip, hemen ardından Le Terme del Colosseo'da soluklanarak Capitol Müzesi'ne geçeceğiz."
     },
     {
       "day": 4,
@@ -938,7 +938,7 @@
         "osm-4664809889"
       ],
       "walking_minutes": 21,
-      "note": "Sanat dolu bir gün için önce Roma Antik Sanat Galerisi'ni gezip ardından ünlü Trevi Çeşmesi'ne uğrayacağız. Akşam ise keyifli bir mola için Madre Rome seni bekliyor."
+      "note": "Şehrin büyüleyici atmosferinde önce Roma Antik Sanat Galerisi'ni gezip, ardından ikonik Trevi Çeşmesi'ni görecek ve günü Madre Rome ile tamamlayacağız."
     },
     {
       "day": 5,
@@ -948,7 +948,7 @@
         "osm-4362475089"
       ],
       "walking_minutes": 17,
-      "note": "Son günümüzde nefis Doria Pamphilj Galerisi ve etkileyici Panteon keşiflerimizi tamamlıyoruz. Kapanışı Beppe e i suoi formaggi lezzetleriyle tatlı bir şekilde yapıyoruz."
+      "note": "Roma'daki son günümüzde Doria Pamphilj Galerisi'ni gezdikten sonra Panteon'un hayranlık uyandıran kubbesinin altında yürüyüp Beppe e i suoi formaggi'da lezzetli bir mola vereceğiz."
     }
   ],
   "report": {
@@ -959,30 +959,55 @@
     "within_budget": true,
     "problems": []
   },
+  "recommendation": {
+    "headline": "Bütçenize tam uygun ve müzelerle lezzet duraklarıyla dolu Roma seyahati başarıyla planlanmıştır, bu programı gönül rahatlığıyla öneriyoruz.",
+    "reasons": [
+      "Uçuş ve otel seçiminiz bütçenizi aşmamakla birlikte merkezi konumu sayesinde şehri rahatça keşfetmenizi sağlar.",
+      "Program ilgi alanlarınız olan zengin müze rotaları ve yöresel yemek mekanlarıyla uyumlu şekilde hazırlanmıştır.",
+      "Normal tempo tercihiniz göz önüne alınarak otelinize yakın noktalardan başlayan dengeli bir akış oluşturulmuştur."
+    ],
+    "cautions": [
+      "Bazı günlerde mekanlar arası uzak; toplu taşıma kullan."
+    ],
+    "within_budget": true,
+    "total_try": 36030.9,
+    "remaining_try": 23969.1
+  },
   "log": [
     {
       "agent": "preference",
-      "text": "Roma, 4 gece, 60,000 TL"
+      "text": "Roma, 4 gece, 1 kişi, 60,000 TL. İlgi: museum, food.",
+      "to": "travel"
     },
     {
       "agent": "preference",
-      "text": "Başlangıç yılı bugünün tarihine göre 2027 olarak alındı."
+      "text": "11 Ocak 2027 tarihi sonraki aya denk geldiği için yıl 2027 olarak alındı.",
+      "to": null
+    },
+    {
+      "agent": "travel",
+      "text": "32 teklif arasından seçtim: AJet ESB→FCO (1 aktarma) + Hotel Mosaic Rome (4 gece). Günleri otele göre planla.",
+      "to": "activity"
+    },
+    {
+      "agent": "travel",
+      "text": "Gerekçe: Bütçe sınırları dahilinde kalırken Roma'daki müzelere ve yemek mekanlarına kolay erişim sağlayan merkezi konumu ve uygun maliyeti nedeniyle tercih edilmiştir.",
+      "to": null
     },
     {
       "agent": "activity",
-      "text": "15 mekan, 5 günlük program"
-    },
-    {
-      "agent": "travel",
-      "text": "32 teklif arasından seçildi: AJet ESB→FCO (1 aktarma) + Hotel Mosaic Rome (4 gece)"
-    },
-    {
-      "agent": "travel",
-      "text": "Gerekçe: Bütçe sınırları içerisinde kalınarak müzelere ve yeme-içme noktalarına uygun konumda bir otel ve ekonomik bir uçuş tercih edilmiştir."
+      "text": "Program hazır: 5 gün, 15 mekan. Günler otele yakın uçtan başlıyor.",
+      "to": "budget"
     },
     {
       "agent": "budget",
-      "text": "Toplam 36,031 TL. Bütçeye uygun."
+      "text": "Toplam 36,031 TL. Bütçeye uygun.",
+      "to": "advisor"
+    },
+    {
+      "agent": "advisor",
+      "text": "Bütçenize tam uygun ve müzelerle lezzet duraklarıyla dolu Roma seyahati başarıyla planlanmıştır, bu programı gönül rahatlığıyla öneriyoruz.",
+      "to": null
     }
   ]
 }

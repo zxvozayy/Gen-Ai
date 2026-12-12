@@ -24,17 +24,15 @@ Claude sizi GitHub hesabınızdan tanır, görev dosyanızı açıp ilk adımdan
 | Aktivite & Rota | Hangi mekan, hangi gün, hangi sırayla | OpenStreetMap, Wikivoyage, rota, hava | [Mehmet Akif](docs/MEHMETAKIF.md) |
 | Bütçe Denetçisi | Plan kabul mü, kime ne için geri dönecek | Hesap kodu, kur | [Fatmanur](docs/FATMANUR.md) |
 
-Bunları **orkestratör** (`backend/graph.py`, Hasan) yönetir:
+Sonuncu ajan **Öneri Ajanı**: diğerlerinin sonuçlarını ve konuşmalarını okuyup son öneriyi verir.
 
 ```
-Tercih Analisti
-   |--> Ulaşım & Konaklama --|
-   |--> Aktivite & Rota -----|--> Bütçe Denetçisi --> Plan
-              ^                         |
-              +------- itiraz ----------+   (en fazla 2 tur)
+Tercih -> Ulaşım -> Aktivite -> Bütçe -> Öneri
+            ^          |          |
+            +----------+----------+   "otel uzak" / "bu pahalı" itirazları
 ```
 
-**Neden multi-agent:** her ajanın kendi görevi, aracı ve kararı var; ikisi paralel çalışıyor; denetçi sonucu reddedip geri gönderebiliyor.
+**Neden multi-agent:** her ajanın kendi görevi, verisi ve kararı var; birbirine adresli mesaj gönderiyor, başka ajanın kararına itiraz edebiliyor ve son karar hepsinin çıktısından kuruluyor. Orkestratör: `backend/graph.py`.
 
 **Temel kural:** LLM fiyat, saat ve adres yazmaz. Araç çıktısındaki kaydın `id` değerini seçer; sayıları kod kopyalar.
 

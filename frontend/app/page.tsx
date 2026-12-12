@@ -7,6 +7,7 @@ import BudgetBar from "@/components/BudgetBar";
 import DayProgram from "@/components/DayProgram";
 import FlightPath from "@/components/FlightPath";
 import OfferCard from "@/components/OfferCard";
+import RecommendationCard from "@/components/RecommendationCard";
 import { streamPlan } from "@/lib/api";
 import { dateText } from "@/lib/format";
 import sample from "@/lib/sample_result.json";
@@ -23,7 +24,7 @@ export default function Home() {
   const [error, setError] = useState("");
   const [running, setRunning] = useState(false);
   const [count, setCount] = useState(0); // ekranda açılmış mesaj sayısı
-  const [tab, setTab] = useState<"offers" | "trip">("offers");
+  const [tab, setTab] = useState<"advice" | "offers" | "trip">("advice");
   const [activeDay, setActiveDay] = useState<number | null>(null);
   const controller = useRef<AbortController | null>(null);
 
@@ -36,7 +37,7 @@ export default function Home() {
     setError("");
     setRunning(false);
     setCount(0);
-    setTab("offers");
+    setTab("advice");
     setActiveDay(null);
   }
 
@@ -86,7 +87,8 @@ export default function Home() {
   // Açılış ekranı: her şey ortada, tek bir grup halinde
   const empty = messages.length === 0 && !running && !question && !error;
 
-  const tabs = [["offers", "Uçuş ve otel"], ["trip", "Harita ve program"]] as const;
+  const tabs = [["advice", "Öneri"], ["offers", "Uçuş ve otel"], ["trip", "Harita ve program"]] as const;
+  const slide = { advice: "", offers: "translate-x-full", trip: "translate-x-[200%]" }[tab];
 
   return (
     <main className={`mx-auto flex flex-col p-3 ${empty ? "min-h-dvh max-w-4xl justify-center gap-6" : "max-w-7xl gap-3 lg:h-dvh lg:min-h-[640px]"}`}>
@@ -168,11 +170,11 @@ export default function Home() {
             <div className="flex min-h-0 min-w-0 flex-col gap-3">
               <div className="shrink-0"><BudgetBar report={ready.report} budget={ready.request.budget_try} /></div>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div role="tablist" className="relative grid grid-cols-2 rounded-full bg-white p-1 shadow-sm">
-                  <span className={`absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-navy transition-transform duration-300 ${tab === "trip" ? "translate-x-full" : ""}`} />
+                <div role="tablist" className="relative grid grid-cols-3 rounded-full bg-white p-1 shadow-sm">
+                  <span className={`absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-full bg-navy transition-transform duration-300 ${slide}`} />
                   {tabs.map(([id, label]) => (
                     <button key={id} role="tab" aria-selected={tab === id} type="button" onClick={() => setTab(id)}
-                      className={`relative px-5 py-1.5 text-sm font-bold transition-colors ${tab === id ? "text-white" : "text-navy"}`}>
+                      className={`relative px-3 py-1.5 text-sm font-bold sm:px-5 transition-colors ${tab === id ? "text-white" : "text-navy"}`}>
                       {label}
                     </button>
                   ))}
@@ -182,7 +184,11 @@ export default function Home() {
                 </p>
               </div>
 
-              {tab === "offers" ? (
+              {tab === "advice" ? (
+                <div key="advice" className="rise min-h-0 flex-1 overflow-y-auto">
+                  {ready.recommendation && <RecommendationCard value={ready.recommendation} />}
+                </div>
+              ) : tab === "offers" ? (
                 <div key="offers" className="grid min-h-0 flex-1 gap-3 overflow-y-auto md:grid-cols-2">
                   {selected.map((offer, index) => (
                     <div key={offer.id} className="rise" style={{ animationDelay: `${index * 140}ms` }}>

@@ -25,15 +25,26 @@ Multi-agent seyahat araştırma asistanı. 4 kişilik üniversite ders projesi. 
    Demo ya da test başlamadan önce kırıksa kullanıcıya söyle, üstüne kod yazma.
 4. Görev dosyasındaki ilk bitmemiş adımdan başla. Her adımdan sonra çalıştırıp göster.
 
-## Mimari
+## Mimari: ajanlar birbiriyle konuşur
 
 ```
-preference -> (travel || activity) -> budget -> [itiraz varsa travel/activity] -> budget -> son
+preference -> travel -> activity -> budget -> advisor -> son
+                 ^          |          |
+                 +----------+----------+   aktivite "otel uzak", bütçe "pahalı" diye geri gönderir
 ```
 
-- Orkestratör `backend/graph.py` (LangGraph). `travel` için `plan()` (sonuç + akış notları), `activity` için `run()` çağırır. State alanları: `text, request, offers, selected_ids, places, days, report, feedback, retries, log`.
-- Ajanlar birbirini doğrudan import etmez; yalnızca state ve `backend/contracts.py` tipleriyle konuşur.
-- Denetçi en fazla 2 kez geri gönderir. Sonunda hâlâ aşım varsa rapor bunu açıkça söyler.
+| Ajan | Kimden ne alır | Kime ne söyler |
+|---|---|---|
+| preference | kullanıcının cümlesi | travel: istek özeti |
+| travel | istek; activity/budget itirazı (`Feedback`) | activity: seçtiğim otel; itiraz edene: değiştirdim / bulamadım |
+| activity | istek + seçilen otelin konumu | travel: otel gezilecek yerlere uzak (bir kez); budget: program hazır |
+| budget | teklifler + seçim | travel: daha ucuz seç; advisor: denetim sonucu |
+| advisor | hepsinin sonucu ve konuşması | kullanıcı: son öneri (`Recommendation`) |
+
+- Orkestratör `backend/graph.py` (LangGraph). State: `text, request, offers, selected_ids, places, days, report, recommendation, feedback, retries, rejected, hotel_objection, log, errors`.
+- Her mesaj `AgentMessage(agent, text, to)`; arayüz `to` alanını "Ajan → Ajan" diye gösterir.
+- Ajanlar birbirini doğrudan çağırmaz; state, `Feedback` ve mesajlarla haberleşir (yalnızca yan etkisiz yardımcı fonksiyonlar ortak kullanılır).
+- Bütçe en fazla 2 kez geri gönderir; aktivite en fazla 1 kez. Çözülemeyen sorun son öneride uyarı olarak görünür.
 
 ## Değişmez kurallar
 
@@ -63,9 +74,9 @@ preference -> (travel || activity) -> budget -> [itiraz varsa travel/activity] -
 
 | `event` | `data` (JSON) |
 |---|---|
-| `message` | `AgentMessage`: `{"agent","text"}` |
+| `message` | `AgentMessage`: `{"agent","text","to"}` |
 | `question` | `{"question"}` — eksik bilgi; akış biter |
-| `result` | `{"request","offers","selected_ids","places","days","report"}` |
+| `result` | `{"request","offers","selected_ids","places","days","report","recommendation"}` |
 | `error` | `{"message"}` |
 
 `result` örneği: `data/sample_result.json`.

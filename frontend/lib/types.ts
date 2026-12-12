@@ -41,7 +41,17 @@ export type Report = {
   problems: string[];
 };
 
-export type Message = { agent: "preference" | "travel" | "activity" | "budget"; text: string };
+export type AgentName = "preference" | "travel" | "activity" | "budget" | "advisor";
+export type Message = { agent: AgentName; text: string; to?: AgentName | null };
+
+export type Recommendation = {
+  headline: string;
+  reasons: string[];
+  cautions: string[];
+  within_budget: boolean;
+  total_try: number;
+  remaining_try: number;
+};
 
 export type Result = {
   request: { origin: string; destination: string; nights: number; travelers: number; budget_try: number; start_date: string };
@@ -50,4 +60,5 @@ export type Result = {
   places: Place[];
   days: DayPlan[];
   report: Report;
+  recommendation?: Recommendation | null;
 };
