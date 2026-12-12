@@ -2,10 +2,10 @@
   "request": {
     "origin": "ANK",
     "destination": "Roma",
-    "start_date": "2027-03-12",
+    "start_date": "2027-01-11",
     "nights": 4,
     "travelers": 1,
-    "budget_try": 40000.0,
+    "budget_try": 60000.0,
     "interests": [
       "museum",
       "food"
@@ -16,136 +16,886 @@
     {
       "id": "F1",
       "kind": "flight",
-      "title": "Örnek direkt uçuş",
-      "price": 220.0,
+      "title": "AJet ESB→FCO (1 aktarma)",
+      "price": 301.0,
       "currency": "EUR",
       "details": {
-        "rating": 4.6
+        "airline": "AJet",
+        "depart": "2027-01-11 07:45",
+        "arrive": "2027-01-11 12:10",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
       },
       "source": {
-        "provider": "mock",
-        "url": null,
-        "fetched_at": "2026-12-12T00:00:00",
-        "mode": "mock"
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhonEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDRkNPcgcIARIDQ0lBGicSCjIwMjctMDEtMTVqBwgBEgNGQ09qBwgBEgNDSUFyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T16:02:58.889217",
+        "mode": "cache"
       }
     },
     {
       "id": "F2",
       "kind": "flight",
-      "title": "Örnek aktarmalı uçuş",
-      "price": 140.0,
+      "title": "Pegasus ESB→FCO (1 aktarma)",
+      "price": 317.0,
       "currency": "EUR",
       "details": {
-        "rating": 3.9
+        "airline": "Pegasus",
+        "depart": "2027-01-11 05:45",
+        "arrive": "2027-01-11 10:20",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
       },
       "source": {
-        "provider": "mock",
-        "url": null,
-        "fetched_at": "2026-12-12T00:00:00",
-        "mode": "mock"
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhonEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDRkNPcgcIARIDQ0lBGicSCjIwMjctMDEtMTVqBwgBEgNGQ09qBwgBEgNDSUFyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T16:02:58.889217",
+        "mode": "cache"
+      }
+    },
+    {
+      "id": "F3",
+      "kind": "flight",
+      "title": "Pegasus ESB→FCO (1 aktarma)",
+      "price": 344.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Pegasus",
+        "depart": "2027-01-11 11:00",
+        "arrive": "2027-01-11 14:40",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhonEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDRkNPcgcIARIDQ0lBGicSCjIwMjctMDEtMTVqBwgBEgNGQ09qBwgBEgNDSUFyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T16:02:58.889217",
+        "mode": "cache"
+      }
+    },
+    {
+      "id": "F4",
+      "kind": "flight",
+      "title": "AJet ESB→FCO (1 aktarma)",
+      "price": 258.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "AJet",
+        "depart": "2027-01-11 20:05",
+        "arrive": "2027-01-12 12:10",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhonEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDRkNPcgcIARIDQ0lBGicSCjIwMjctMDEtMTVqBwgBEgNGQ09qBwgBEgNDSUFyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T16:02:58.889217",
+        "mode": "cache"
+      }
+    },
+    {
+      "id": "F5",
+      "kind": "flight",
+      "title": "Pegasus ESB→FCO (1 aktarma)",
+      "price": 285.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Pegasus",
+        "depart": "2027-01-11 22:35",
+        "arrive": "2027-01-12 10:20",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhonEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDRkNPcgcIARIDQ0lBGicSCjIwMjctMDEtMTVqBwgBEgNGQ09qBwgBEgNDSUFyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T16:02:58.889217",
+        "mode": "cache"
+      }
+    },
+    {
+      "id": "F6",
+      "kind": "flight",
+      "title": "Pegasus ESB→FCO (1 aktarma)",
+      "price": 317.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Pegasus",
+        "depart": "2027-01-11 07:30",
+        "arrive": "2027-01-11 14:40",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhonEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDRkNPcgcIARIDQ0lBGicSCjIwMjctMDEtMTVqBwgBEgNGQ09qBwgBEgNDSUFyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T16:02:58.889217",
+        "mode": "cache"
+      }
+    },
+    {
+      "id": "F7",
+      "kind": "flight",
+      "title": "Pegasus ESB→FCO (1 aktarma)",
+      "price": 344.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Pegasus",
+        "depart": "2027-01-11 10:30",
+        "arrive": "2027-01-11 14:40",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhonEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDRkNPcgcIARIDQ0lBGicSCjIwMjctMDEtMTVqBwgBEgNGQ09qBwgBEgNDSUFyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T16:02:58.889217",
+        "mode": "cache"
+      }
+    },
+    {
+      "id": "F8",
+      "kind": "flight",
+      "title": "Turkish Airlines ESB→FCO (1 aktarma)",
+      "price": 423.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Turkish Airlines",
+        "depart": "2027-01-11 23:55",
+        "arrive": "2027-01-12 21:55",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhonEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDRkNPcgcIARIDQ0lBGicSCjIwMjctMDEtMTVqBwgBEgNGQ09qBwgBEgNDSUFyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T16:02:58.889217",
+        "mode": "cache"
+      }
+    },
+    {
+      "id": "F9",
+      "kind": "flight",
+      "title": "Turkish Airlines ESB→FCO (1 aktarma)",
+      "price": 560.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Turkish Airlines",
+        "depart": "2027-01-11 10:40",
+        "arrive": "2027-01-11 13:50",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhonEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDRkNPcgcIARIDQ0lBGicSCjIwMjctMDEtMTVqBwgBEgNGQ09qBwgBEgNDSUFyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T16:02:58.889217",
+        "mode": "cache"
+      }
+    },
+    {
+      "id": "F10",
+      "kind": "flight",
+      "title": "Turkish Airlines ESB→FCO (1 aktarma)",
+      "price": 560.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Turkish Airlines",
+        "depart": "2027-01-11 14:55",
+        "arrive": "2027-01-11 18:15",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhonEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDRkNPcgcIARIDQ0lBGicSCjIwMjctMDEtMTVqBwgBEgNGQ09qBwgBEgNDSUFyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T16:02:58.889217",
+        "mode": "cache"
+      }
+    },
+    {
+      "id": "F11",
+      "kind": "flight",
+      "title": "Turkish Airlines, Air Serbia ESB→FCO (2 aktarma)",
+      "price": 597.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Turkish Airlines, Air Serbia",
+        "depart": "2027-01-11 23:55",
+        "arrive": "2027-01-12 08:15",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 2,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhonEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDRkNPcgcIARIDQ0lBGicSCjIwMjctMDEtMTVqBwgBEgNGQ09qBwgBEgNDSUFyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T16:02:58.889217",
+        "mode": "cache"
+      }
+    },
+    {
+      "id": "F12",
+      "kind": "flight",
+      "title": "SunExpress, Lufthansa ESB→FCO (1 aktarma)",
+      "price": 902.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "SunExpress, Lufthansa",
+        "depart": "2027-01-11 08:40",
+        "arrive": "2027-01-11 13:15",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhonEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDRkNPcgcIARIDQ0lBGicSCjIwMjctMDEtMTVqBwgBEgNGQ09qBwgBEgNDSUFyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T16:02:58.889217",
+        "mode": "cache"
       }
     },
     {
       "id": "H1",
       "kind": "hotel",
-      "title": "Örnek merkez otel (4 gece)",
-      "price": 480.0,
+      "title": "Green House, a short walk from the Vatican Museums (4 gece)",
+      "price": 251.0,
       "currency": "EUR",
       "details": {
-        "rating": 4.7
+        "rating": null,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "10:00 AM",
+        "lat": 41.911338806152344,
+        "lon": 12.4537935256958
       },
       "source": {
-        "provider": "mock",
-        "url": null,
-        "fetched_at": "2026-12-12T00:00:00",
-        "mode": "mock"
+        "provider": "serpapi",
+        "url": "https://book.krossbooking.com/forward/?hid=propromanager_3",
+        "fetched_at": "2026-12-12T16:03:02.959136",
+        "mode": "cache"
       }
     },
     {
       "id": "H2",
       "kind": "hotel",
-      "title": "Örnek hostel (4 gece)",
-      "price": 260.0,
+      "title": "Magnific Pincherle with external private bathroom (4 gece)",
+      "price": 180.0,
       "currency": "EUR",
       "details": {
-        "rating": 4.1
+        "rating": null,
+        "address": null,
+        "checkin": null,
+        "checkout": "10:00 AM",
+        "lat": 41.852481842041016,
+        "lon": 12.469245910644531
       },
       "source": {
-        "provider": "mock",
-        "url": null,
-        "fetched_at": "2026-12-12T00:00:00",
-        "mode": "mock"
+        "provider": "serpapi",
+        "url": "https://book.krossbooking.com/forward/?hid=guesthousemrbrown_7",
+        "fetched_at": "2026-12-12T16:03:02.959136",
+        "mode": "cache"
+      }
+    },
+    {
+      "id": "H3",
+      "kind": "hotel",
+      "title": "Rome Piazza di Spagna Guesthouse - Deluxe Family Suite (4 gece)",
+      "price": 269.0,
+      "currency": "EUR",
+      "details": {
+        "rating": null,
+        "address": null,
+        "checkin": null,
+        "checkout": null,
+        "lat": 41.90821838378906,
+        "lon": 12.479390144348145
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.bluepillow.com/search/6ae2c5775f58e6d9a6327f54?dest=bkng&cat=House&p_id=589df9597c00cb10c8da9663&language=en",
+        "fetched_at": "2026-12-12T16:03:02.959136",
+        "mode": "cache"
+      }
+    },
+    {
+      "id": "H4",
+      "kind": "hotel",
+      "title": "Vatican Museums Rooms 1 Min Metro Cipro - Deluxe King Room (4 gece)",
+      "price": 276.0,
+      "currency": "EUR",
+      "details": {
+        "rating": null,
+        "address": null,
+        "checkin": null,
+        "checkout": null,
+        "lat": 41.90589904785156,
+        "lon": 12.447199821472168
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.bluepillow.com/search/69f97b7aa8387c9ba63c7d6e/1570581903?dest=bkng&cat=House&p_id=589df9597c00cb10c8da9663&language=en",
+        "fetched_at": "2026-12-12T16:03:02.959136",
+        "mode": "cache"
+      }
+    },
+    {
+      "id": "H5",
+      "kind": "hotel",
+      "title": "Colosseum Imperial Guest House - Deluxe Room (4 gece)",
+      "price": 246.0,
+      "currency": "EUR",
+      "details": {
+        "rating": null,
+        "address": null,
+        "checkin": null,
+        "checkout": null,
+        "lat": 41.88949966430664,
+        "lon": 12.500699996948242
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.bluepillow.com/search/681241925250632c59554412/1396951902?dest=bkng&cat=House&p_id=589df9597c00cb10c8da9663&language=en",
+        "fetched_at": "2026-12-12T16:03:02.959136",
+        "mode": "cache"
+      }
+    },
+    {
+      "id": "H6",
+      "kind": "hotel",
+      "title": "The Hive Hotel (4 gece)",
+      "price": 327.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.3,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 41.8996539,
+        "lon": 12.4967215
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.thehiverome.com/?utm_source=gbp&utm_medium=organic",
+        "fetched_at": "2026-12-12T16:03:02.959136",
+        "mode": "cache"
+      }
+    },
+    {
+      "id": "H7",
+      "kind": "hotel",
+      "title": "Hotel Elide (4 gece)",
+      "price": 253.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 3.8,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 41.902386,
+        "lon": 12.4940441
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "http://www.hotelelide.com/",
+        "fetched_at": "2026-12-12T16:03:02.959136",
+        "mode": "cache"
+      }
+    },
+    {
+      "id": "H8",
+      "kind": "hotel",
+      "title": "ibis Roma Fiera (4 gece)",
+      "price": 211.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.2,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "12:00 PM",
+        "lat": 41.8222136,
+        "lon": 12.3939019
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://all.accor.com/lien_externe.svlt?goto=fiche_hotel&code_hotel=5562&merchantid=seo-maps-IT-5562&sourceid=aw-cen&utm_medium=seo%20maps&utm_source=google%20Maps&utm_campaign=seo%20maps",
+        "fetched_at": "2026-12-12T16:03:02.959136",
+        "mode": "cache"
+      }
+    },
+    {
+      "id": "H9",
+      "kind": "hotel",
+      "title": "Everest Inn Rome (4 gece)",
+      "price": 208.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 41.901446500000006,
+        "lon": 12.4941009
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "http://www.everestinnrome.it/",
+        "fetched_at": "2026-12-12T16:03:02.959136",
+        "mode": "cache"
+      }
+    },
+    {
+      "id": "H10",
+      "kind": "hotel",
+      "title": "Hotel Mosaic Rome (4 gece)",
+      "price": 93.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 3.8,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 41.906520799999996,
+        "lon": 12.5004625
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "http://www.hotelmosaicrome.com/",
+        "fetched_at": "2026-12-12T16:03:02.959136",
+        "mode": "cache"
+      }
+    },
+    {
+      "id": "H11",
+      "kind": "hotel",
+      "title": "Operà Suites Roma (4 gece)",
+      "price": 286.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.6,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 41.906918999999995,
+        "lon": 12.486195400000001
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.operasuitesrome.com/",
+        "fetched_at": "2026-12-12T16:03:02.959136",
+        "mode": "cache"
+      }
+    },
+    {
+      "id": "H12",
+      "kind": "hotel",
+      "title": "Hotel Villa Rosa (4 gece)",
+      "price": 231.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 3.6,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "12:00 PM",
+        "lat": 41.8730328,
+        "lon": 12.4626956
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "http://www.hotelvillarosaroma.eu/",
+        "fetched_at": "2026-12-12T16:03:02.959136",
+        "mode": "cache"
+      }
+    },
+    {
+      "id": "H13",
+      "kind": "hotel",
+      "title": "B&B Domus Prati (4 gece)",
+      "price": 236.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.2,
+        "address": null,
+        "checkin": "12:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 41.9131388,
+        "lon": 12.4667798
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "http://www.domusprati.it/",
+        "fetched_at": "2026-12-12T16:03:02.959136",
+        "mode": "cache"
+      }
+    },
+    {
+      "id": "H14",
+      "kind": "hotel",
+      "title": "Camplus Hotel Roma Centro (4 gece)",
+      "price": 382.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.4,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "12:00 PM",
+        "lat": 41.904598899999996,
+        "lon": 12.4990142
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.camplusguest.it/romacentro/",
+        "fetched_at": "2026-12-12T16:03:02.959136",
+        "mode": "cache"
+      }
+    },
+    {
+      "id": "H15",
+      "kind": "hotel",
+      "title": "Hotel Roma Tor Vergata (4 gece)",
+      "price": 200.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 3.7,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "10:00 AM",
+        "lat": 41.8662019,
+        "lon": 12.6301635
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.hotelromatorvergata.it/en/?utm_source=google&utm_medium=organic&utm_campaign=Knowledge_Graph",
+        "fetched_at": "2026-12-12T16:03:02.959136",
+        "mode": "cache"
+      }
+    },
+    {
+      "id": "H16",
+      "kind": "hotel",
+      "title": "YellowSquare Rome (4 gece)",
+      "price": 152.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.3,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "10:00 AM",
+        "lat": 41.9047275,
+        "lon": 12.5043299
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://yellowsquare.com/rome/",
+        "fetched_at": "2026-12-12T16:03:02.959136",
+        "mode": "cache"
+      }
+    },
+    {
+      "id": "H17",
+      "kind": "hotel",
+      "title": "Rome Bed and Breakfast A Due Passi Dal Centro (4 gece)",
+      "price": 214.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.6,
+        "address": null,
+        "checkin": null,
+        "checkout": null,
+        "lat": 41.8822742,
+        "lon": 12.5079392
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "http://www.aduepassidalcentro.com/",
+        "fetched_at": "2026-12-12T16:03:02.959136",
+        "mode": "cache"
+      }
+    },
+    {
+      "id": "H18",
+      "kind": "hotel",
+      "title": "Relais Giulia (4 gece)",
+      "price": 376.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.5,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 41.8988833,
+        "lon": 12.4658994
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.relaisgiuliahotel.it/?utm_source=google_maps&utm_medium=organic&utm_campaign=mybusiness",
+        "fetched_at": "2026-12-12T16:03:02.959136",
+        "mode": "cache"
+      }
+    },
+    {
+      "id": "H19",
+      "kind": "hotel",
+      "title": "La Residenza Dell'Angelo (4 gece)",
+      "price": 297.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.2,
+        "address": null,
+        "checkin": "1:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 41.9006051,
+        "lon": 12.465947
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.residenzadellangelo.com/",
+        "fetched_at": "2026-12-12T16:03:02.959136",
+        "mode": "cache"
+      }
+    },
+    {
+      "id": "H20",
+      "kind": "hotel",
+      "title": "Hotel Center 3 (4 gece)",
+      "price": 227.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 3,
+        "address": null,
+        "checkin": "2:30 PM",
+        "checkout": "11:00 AM",
+        "lat": 41.8925583,
+        "lon": 12.5128082
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/search?q=Rome+hotels&hl=en&gl=tr",
+        "fetched_at": "2026-12-12T16:03:02.959136",
+        "mode": "cache"
       }
     }
   ],
   "selected_ids": [
-    "F2",
-    "H2"
+    "F4",
+    "H10"
   ],
   "places": [
     {
-      "id": "P1",
-      "name": "Colosseum",
-      "category": "history",
-      "lat": 41.8902,
-      "lon": 12.4922,
+      "id": "osm-8748353",
+      "name": "MAXXI Müzesi",
+      "category": "museum",
+      "lat": 41.9288353,
+      "lon": 12.4656869,
       "source": {
-        "provider": "mock",
-        "url": null,
-        "fetched_at": "2026-12-12T00:00:00",
-        "mode": "mock"
+        "provider": "osm",
+        "url": "https://www.openstreetmap.org/relation/8748353",
+        "fetched_at": "2026-12-12T15:02:39",
+        "mode": "snapshot"
       }
     },
     {
-      "id": "P2",
-      "name": "Pantheon",
-      "category": "history",
-      "lat": 41.8986,
-      "lon": 12.4769,
+      "id": "osm-1440405490",
+      "name": "Borghese Galerisi",
+      "category": "museum",
+      "lat": 41.9141133,
+      "lon": 12.4921053,
       "source": {
-        "provider": "mock",
-        "url": null,
-        "fetched_at": "2026-12-12T00:00:00",
-        "mode": "mock"
+        "provider": "osm",
+        "url": "https://www.openstreetmap.org/node/1440405490",
+        "fetched_at": "2026-12-12T15:02:39",
+        "mode": "snapshot"
       }
     },
     {
-      "id": "P3",
-      "name": "Fontana di Trevi",
+      "id": "osm-1997317558",
+      "name": "Terre e Domus",
+      "category": "food",
+      "lat": 41.8959791,
+      "lon": 12.4839572,
+      "source": {
+        "provider": "osm",
+        "url": "https://www.openstreetmap.org/node/1997317558",
+        "fetched_at": "2026-12-12T15:02:39",
+        "mode": "snapshot"
+      }
+    },
+    {
+      "id": "osm-255959482",
+      "name": "Vatikan Müzeleri",
+      "category": "museum",
+      "lat": 41.9049275,
+      "lon": 12.4546217,
+      "source": {
+        "provider": "osm",
+        "url": "https://www.openstreetmap.org/way/255959482",
+        "fetched_at": "2026-12-12T15:02:39",
+        "mode": "snapshot"
+      }
+    },
+    {
+      "id": "osm-244159210",
+      "name": "San Pietro Bazilikası",
+      "category": "history",
+      "lat": 41.9021616,
+      "lon": 12.4537132,
+      "source": {
+        "provider": "osm",
+        "url": "https://www.openstreetmap.org/way/244159210",
+        "fetched_at": "2026-12-12T15:02:39",
+        "mode": "snapshot"
+      }
+    },
+    {
+      "id": "osm-2138753806",
+      "name": "Cencio la Parolaccia",
+      "category": "food",
+      "lat": 41.8904532,
+      "lon": 12.4688935,
+      "source": {
+        "provider": "osm",
+        "url": "https://www.openstreetmap.org/node/2138753806",
+        "fetched_at": "2026-12-12T15:02:39",
+        "mode": "snapshot"
+      }
+    },
+    {
+      "id": "osm-1834818",
+      "name": "Kolezyum",
+      "category": "history",
+      "lat": 41.8902602,
+      "lon": 12.4923737,
+      "source": {
+        "provider": "osm",
+        "url": "https://www.openstreetmap.org/relation/1834818",
+        "fetched_at": "2026-12-12T15:02:39",
+        "mode": "snapshot"
+      }
+    },
+    {
+      "id": "osm-5506371673",
+      "name": "Le Terme del Colosseo",
+      "category": "food",
+      "lat": 41.8931283,
+      "lon": 12.4899958,
+      "source": {
+        "provider": "osm",
+        "url": "https://www.openstreetmap.org/node/5506371673",
+        "fetched_at": "2026-12-12T15:02:39",
+        "mode": "snapshot"
+      }
+    },
+    {
+      "id": "osm-9909127",
+      "name": "Capitol Müzesi",
+      "category": "museum",
+      "lat": 41.892888,
+      "lon": 12.4827602,
+      "source": {
+        "provider": "osm",
+        "url": "https://www.openstreetmap.org/relation/9909127",
+        "fetched_at": "2026-12-12T15:02:39",
+        "mode": "snapshot"
+      }
+    },
+    {
+      "id": "osm-2122709063",
+      "name": "Roma Antik Sanat Galerisi",
+      "category": "museum",
+      "lat": 41.9033252,
+      "lon": 12.4898746,
+      "source": {
+        "provider": "osm",
+        "url": "https://www.openstreetmap.org/node/2122709063",
+        "fetched_at": "2026-12-12T15:02:39",
+        "mode": "snapshot"
+      }
+    },
+    {
+      "id": "osm-13448560",
+      "name": "Trevi Çeşmesi",
       "category": "sight",
-      "lat": 41.9009,
-      "lon": 12.4833,
+      "lat": 41.9009648,
+      "lon": 12.4832817,
       "source": {
-        "provider": "mock",
-        "url": null,
-        "fetched_at": "2026-12-12T00:00:00",
-        "mode": "mock"
+        "provider": "osm",
+        "url": "https://www.openstreetmap.org/relation/13448560",
+        "fetched_at": "2026-12-12T15:02:39",
+        "mode": "snapshot"
       }
     },
     {
-      "id": "P4",
-      "name": "Musei Vaticani",
-      "category": "museum",
-      "lat": 41.9065,
-      "lon": 12.4536,
+      "id": "osm-4664809889",
+      "name": "Madre Rome",
+      "category": "food",
+      "lat": 41.8962112,
+      "lon": 12.4872412,
       "source": {
-        "provider": "mock",
-        "url": null,
-        "fetched_at": "2026-12-12T00:00:00",
-        "mode": "mock"
+        "provider": "osm",
+        "url": "https://www.openstreetmap.org/node/4664809889",
+        "fetched_at": "2026-12-12T15:02:39",
+        "mode": "snapshot"
       }
     },
     {
-      "id": "P5",
-      "name": "Galleria Borghese",
+      "id": "osm-706793341",
+      "name": "Doria Pamphilj Galerisi",
       "category": "museum",
-      "lat": 41.9142,
-      "lon": 12.4921,
+      "lat": 41.8978235,
+      "lon": 12.4815609,
       "source": {
-        "provider": "mock",
-        "url": null,
-        "fetched_at": "2026-12-12T00:00:00",
-        "mode": "mock"
+        "provider": "osm",
+        "url": "https://www.openstreetmap.org/node/706793341",
+        "fetched_at": "2026-12-12T15:02:39",
+        "mode": "snapshot"
+      }
+    },
+    {
+      "id": "osm-3374342",
+      "name": "Panteon",
+      "category": "history",
+      "lat": 41.8986261,
+      "lon": 12.4768335,
+      "source": {
+        "provider": "osm",
+        "url": "https://www.openstreetmap.org/relation/3374342",
+        "fetched_at": "2026-12-12T15:02:39",
+        "mode": "snapshot"
+      }
+    },
+    {
+      "id": "osm-4362475089",
+      "name": "Beppe e i suoi formaggi",
+      "category": "food",
+      "lat": 41.893322,
+      "lon": 12.476432,
+      "source": {
+        "provider": "osm",
+        "url": "https://www.openstreetmap.org/node/4362475089",
+        "fetched_at": "2026-12-12T15:02:39",
+        "mode": "snapshot"
       }
     }
   ],
@@ -153,76 +903,86 @@
     {
       "day": 1,
       "place_ids": [
-        "P1"
+        "osm-8748353",
+        "osm-1440405490",
+        "osm-1997317558"
       ],
-      "walking_minutes": null,
-      "note": ""
+      "walking_minutes": 84,
+      "note": "Bugünkü sanat dolu rotamızda önce MAXXI Müzesi ve ardından Borghese Galerisi var; mesafeler uzun olduğu için toplu taşıma kullanmanı öneririm. Günün sonunda Terre e Domus adresinde harika bir akşam yemeği seni bekliyor."
     },
     {
       "day": 2,
       "place_ids": [
-        "P2"
+        "osm-255959482",
+        "osm-244159210",
+        "osm-2138753806"
       ],
-      "walking_minutes": null,
-      "note": ""
+      "walking_minutes": 37,
+      "note": "Bugün muhteşem Vatikan Müzeleri ile başlayıp hemen ardından San Pietro Bazilikası'nı ziyaret edeceğiz. Günün yorgunluğunu Cencio la Parolaccia atmosferinde atabilirsin."
     },
     {
       "day": 3,
       "place_ids": [
-        "P3"
+        "osm-1834818",
+        "osm-5506371673",
+        "osm-9909127"
       ],
-      "walking_minutes": null,
-      "note": ""
+      "walking_minutes": 17,
+      "note": "Tarih kokan adımlarımız önce görkemli Kolezyum ile başlıyor, ardından Le Terme del Colosseo ve Capitol Müzesi ile devam ediyor. Roma'nın büyüleyici havasını birlikte hissedelim."
     },
     {
       "day": 4,
       "place_ids": [
-        "P4"
+        "osm-2122709063",
+        "osm-13448560",
+        "osm-4664809889"
       ],
-      "walking_minutes": null,
-      "note": ""
+      "walking_minutes": 21,
+      "note": "Sanat dolu bir gün için önce Roma Antik Sanat Galerisi'ni gezip ardından ünlü Trevi Çeşmesi'ne uğrayacağız. Akşam ise keyifli bir mola için Madre Rome seni bekliyor."
     },
     {
       "day": 5,
       "place_ids": [
-        "P5"
+        "osm-706793341",
+        "osm-3374342",
+        "osm-4362475089"
       ],
-      "walking_minutes": null,
-      "note": ""
+      "walking_minutes": 17,
+      "note": "Son günümüzde nefis Doria Pamphilj Galerisi ve etkileyici Panteon keşiflerimizi tamamlıyoruz. Kapanışı Beppe e i suoi formaggi lezzetleriyle tatlı bir şekilde yapıyoruz."
     }
   ],
   "report": {
-    "flights_try": 7757.4,
-    "hotel_try": 14406.6,
-    "daily_try": 16623.0,
-    "total_try": 38787.0,
+    "flights_try": 14279.53,
+    "hotel_try": 5147.27,
+    "daily_try": 16604.1,
+    "total_try": 36030.9,
     "within_budget": true,
     "problems": []
   },
   "log": [
     {
       "agent": "preference",
-      "text": "Roma, 4 gece, 40,000 TL"
+      "text": "Roma, 4 gece, 60,000 TL"
+    },
+    {
+      "agent": "preference",
+      "text": "Başlangıç yılı bugünün tarihine göre 2027 olarak alındı."
     },
     {
       "agent": "activity",
-      "text": "5 mekan, 5 günlük program"
+      "text": "15 mekan, 5 günlük program"
     },
     {
       "agent": "travel",
-      "text": "4 teklif, seçilen: F1, H1"
-    },
-    {
-      "agent": "budget",
-      "text": "Toplam 55,410 TL. Bütçe 15,410 TL aşıldı -> travel: Daha ucuz uçuş ve otel seç"
+      "text": "32 teklif arasından seçildi: AJet ESB→FCO (1 aktarma) + Hotel Mosaic Rome (4 gece)"
     },
     {
       "agent": "travel",
-      "text": "4 teklif, seçilen: F2, H2"
+      "text": "Gerekçe: Bütçe sınırları içerisinde kalınarak müzelere ve yeme-içme noktalarına uygun konumda bir otel ve ekonomik bir uçuş tercih edilmiştir."
     },
     {
       "agent": "budget",
-      "text": "Toplam 38,787 TL. Bütçeye uygun."
+      "text": "Toplam 36,031 TL. Bütçeye uygun."
     }
   ]
 }

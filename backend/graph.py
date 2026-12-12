@@ -1,5 +1,6 @@
 """HASAN — Orkestratör: ajanları LangGraph ile bağlar."""
 import operator
+import os
 import sys
 from pathlib import Path
 from typing import Annotated, TypedDict
@@ -37,6 +38,13 @@ def _msg(agent: str, text: str) -> list[AgentMessage]:
     return [AgentMessage(agent=agent, text=text)]
 
 
+def _mock_warning(agent: str, items) -> list[AgentMessage]:
+    """Gerçek modda bir ajan örnek veri döndürürse bunu akışta saklama."""
+    if os.environ.get("MODE", "live") == "mock" or not any(i.source.mode == "mock" for i in items):
+        return []
+    return _msg(agent, "Uyarı: bu ajan henüz gerçek veri kullanmıyor; sonuçları örnek veridir.")
+
+
 def _failed(agent: str, error: Exception) -> dict:
     text = f"Hata: {type(error).__name__}: {error}"
     return {"errors": [f"{agent}: {text}"], "log": _msg(agent, text)}
@@ -61,7 +69,7 @@ def travel_node(state: State):
         return _failed("travel", error)
     titles = {o.id: o.title for o in offers}
     chosen = " + ".join(titles.get(i, i) for i in selected)
-    log = _msg("travel", f"{len(offers)} teklif arasından seçildi: {chosen}")
+    log = _msg("travel", f"{len(offers)} teklif arasından seçildi: {chosen}") + _mock_warning("travel", offers)
     seen = {m.text for m in state.get("log", []) if m.agent == "travel"}   # aynı not her turda tekrarlanmasın
     return {"offers": offers, "selected_ids": selected,
             "log": log + [AgentMessage(agent="travel", text=n) for n in notes if n not in seen]}
@@ -72,8 +80,9 @@ def activity_node(state: State):
         places, days = activity.run(state["request"], state.get("feedback"))
     except Exception as error:
         return _failed("activity", error)
-    return {"places": places, "days": days,
-            "log": _msg("activity", f"{len(places)} mekan, {len(days)} günlük program")}
+    log = _msg("activity", f"{len(places)} mekan, {len(days)} günlük program")
+    log += _mock_warning("activity", places)
+    return {"places": places, "days": days, "log": log}
 
 
 def budget_node(state: State):

@@ -89,7 +89,7 @@ export default function Home() {
             {running ? "Planlanıyor…" : "Planla"}
           </button>
           <button type="button" onClick={showSample} className="rounded-lg border border-slate-300 px-4 py-2">
-            Örnek planı göster
+            Kayıtlı planı göster
           </button>
         </div>
       </form>

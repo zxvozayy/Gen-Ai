@@ -56,7 +56,7 @@ Cevabın şu JSON olsun: {"notes": {"1": "...", "2": "..."}}"""
 
 
 def run(request: TripRequest, feedback: Feedback | None) -> tuple[list[Place], list[DayPlan]]:
-    mode = os.environ.get("MODE", "mock")
+    mode = os.environ.get("MODE", "live")
     use_llm = mode == "live" and bool(os.environ.get("LLM_MODEL"))
     catalog = load_catalog(request.destination, mode)
 
