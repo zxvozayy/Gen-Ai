@@ -1,4 +1,5 @@
 """Bütçe Denetçisi testleri (mock: internet ve LLM yok)."""
+import io
 import json
 from datetime import date, datetime
 
@@ -53,3 +54,33 @@ def test_missing_offer_is_caught(selected, missing):
     report, feedback = budget.run(_request(), OFFERS, selected)
     assert f"Seçilmiş {missing} yok" in report.problems
     assert not report.within_budget and feedback is not None
+
+
+@pytest.fixture
+def live(monkeypatch, tmp_path):
+    monkeypatch.setenv("MODE", "live")
+    monkeypatch.setattr(budget, "RATE_CACHE", tmp_path / "eur_try.json")
+
+    def respond(body=None, error=None):
+        def fake(*args, **kwargs):
+            if error:
+                raise error
+            return io.BytesIO(body)
+        monkeypatch.setattr(budget.urllib.request, "urlopen", fake)
+    return respond
+
+
+def _flight_try():
+    return budget.run(_request(), OFFERS, ["F1", "H1"])[0].flights_try
+
+
+def test_live_rate_is_used_and_cached(live):
+    live(b'{"date": "2026-12-12", "base": "EUR", "quote": "TRY", "rate": 50.0}')
+    assert _flight_try() == 200 * 50.0
+    live(error=OSError("internet yok"))
+    assert _flight_try() == 200 * 50.0   # kaydedilen kur
+
+
+def test_live_rate_falls_back_to_file(live):
+    live(error=OSError("internet yok"))
+    assert _flight_try() == pytest.approx(200 * CONFIG["rates_to_try"]["EUR"])
