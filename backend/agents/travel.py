@@ -45,7 +45,7 @@ def plan(request: TripRequest, feedback: Feedback | None) -> tuple[list[Offer], 
 
 def load_offers(request: TripRequest, notes: list[str] | None = None) -> list[Offer]:
     notes = [] if notes is None else notes
-    if os.environ.get("MODE", "mock") != "live":
+    if os.environ.get("MODE", "live") != "live":
         return _read_offers(EXAMPLE)
     try:
         from backend.tools import serpapi
@@ -113,7 +113,7 @@ def select(request: TripRequest, offers: list[Offer], feedback: Feedback | None,
     rates = config["rates_to_try"]
     limit = feedback.max_total_try if feedback else None
 
-    if os.environ.get("MODE", "mock") == "live" and os.environ.get("LLM_MODEL"):
+    if os.environ.get("MODE", "live") == "live" and os.environ.get("LLM_MODEL"):
         guide = None if feedback else flight_hotel_budget(request, config)
         chosen, reason, problem = _llm_select(request, flights, hotels, feedback, rates, limit, guide)
         if chosen:

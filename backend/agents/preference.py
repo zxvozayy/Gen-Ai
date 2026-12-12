@@ -107,7 +107,7 @@ def _mock() -> TripRequest:
 
 def run(text: str, today: date | None = None) -> tuple[TripRequest, list[str]]:
     """(istek, log'a yazılacak notlar) döner. Bilgi eksikse NeedsInfo fırlatır."""
-    if os.environ.get("MODE", "mock") == "mock":
+    if os.environ.get("MODE", "live") == "mock":
         return _mock(), []
 
     today = today or date.today()

@@ -9,7 +9,7 @@ from backend.graph import build_graph
 def test_agent_crash_is_logged_not_raised(monkeypatch):
     def broken(request, feedback):
         raise ValueError("Overpass 502")
-    monkeypatch.setattr(activity, "run", broken)
+    monkeypatch.setattr(activity, "plan", broken)
     result = build_graph().invoke({"text": "test", "log": []})
     assert result["errors"] == ["activity: Hata: ValueError: Overpass 502"]
     assert "report" not in result                     # yarım plan denetlenmedi
@@ -75,3 +75,24 @@ def test_repeated_travel_note_is_logged_once(monkeypatch):
     monkeypatch.setattr(travel, "plan", lambda req, fb: (offers, next(picks), ["Kayıtlı veri kullanıldı."]))
     result = build_graph().invoke({"text": "test", "log": []})
     assert [m.text for m in result["log"]].count("Kayıtlı veri kullanıldı.") == 1
+
+
+def test_mock_data_in_live_mode_is_flagged(monkeypatch):
+    request, _ = preference.run("test")                     # conftest: MODE=mock
+    monkeypatch.setattr(preference, "run", lambda text: (request, []))
+    monkeypatch.setenv("MODE", "live")
+    monkeypatch.delenv("LLM_MODEL", raising=False)
+    from backend.agents import budget, travel
+    monkeypatch.setattr(budget, "_eur_try", lambda fallback: fallback)
+    offers = travel._read_offers(travel.EXAMPLE)
+    monkeypatch.setattr(travel, "plan", lambda req, fb: (offers, ["F2", "H2"], []))
+    mocked = activity._mock(request)
+    monkeypatch.setattr(activity, "plan", lambda req, fb: mocked)
+    result = build_graph().invoke({"text": "test", "log": []})
+    warned = {m.agent for m in result["log"] if m.text.startswith("Uyarı: bu ajan henüz gerçek veri")}
+    assert warned == {"activity", "travel"}                 # ikisi de example.json'dan (mode=mock)
+
+
+def test_no_mock_warning_in_mock_mode():
+    result = build_graph().invoke({"text": "test", "log": []})
+    assert not any(m.text.startswith("Uyarı") for m in result["log"])
