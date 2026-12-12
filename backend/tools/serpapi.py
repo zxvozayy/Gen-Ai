@@ -1,12 +1,14 @@
 """YİĞİTHAN — SerpApi istemcisi (Google Flights, Google Hotels) ve Offer dönüştürücüleri.
 
 Doküman: https://serpapi.com/google-flights-api , https://serpapi.com/google-hotels-api
-Dokümanda AÇIK OLMAYAN noktalar (adım 2'de gerçek cevapla doğrulanacak):
-  - Uçuş: gidiş-dönüş aramasında ilk cevaptaki `price` toplam gidiş-dönüş fiyatı mı?
-    (Doküman: dönüş uçuşları için `departure_token` ile ikinci istek gerekir.)
-  - Uçuş: `price` tüm yolcular için mi, kişi başı mı?
-  - Otel: `total_rate` tüm geceler için mi? (Doküman örneği bunu düşündürüyor.)
-  - Otel: `address` alanı `properties[]` içinde var mı?
+Gerçek cevapla doğrulandı (ESB->Roma, 15-19 Ocak 2027, 12 Aralık 2026):
+  - Uçuş `price` GİDİŞ-DÖNÜŞ toplamıdır (`type: "Round trip"`; departure_token ile alınan
+    dönüş cevabında da aynı fiyat çıkıyor).
+  - Uçuş `price` TÜM YOLCULAR içindir (1 yolcu 233 EUR, 2 yolcu 465 EUR).
+  - İlk cevapta yalnızca gidiş bacakları var; dönüş saatleri için ek arama gerekir.
+  - Otel `total_rate` TÜM GECELER içindir (gecelik 75 x 4 gece ~ toplam 302).
+  - Otel `properties[]` içinde `address` yok; `gps_coordinates` ve `link` var.
+    Kiralık evlerde (`type: "vacation rental"`) check_in_time ve overall_rating boş olabilir.
 """
 import json
 import os
@@ -117,7 +119,7 @@ def parse_flights(raw: dict, fetched_at: datetime, mode: str) -> list[Offer]:
             id=f"F{len(offers) + 1}",
             kind="flight",
             title=f"{', '.join(airlines)} {route} ({'direkt' if stops == 0 else f'{stops} aktarma'})",
-            price=float(price),   # TODO(adım 2): gidiş-dönüş toplamı ve tüm yolcular mı, doğrula
+            price=float(price),   # gidiş-dönüş, tüm yolcular (doğrulandı)
             currency=CURRENCY,
             details={
                 "airline": ", ".join(airlines),
@@ -132,6 +134,11 @@ def parse_flights(raw: dict, fetched_at: datetime, mode: str) -> list[Offer]:
             source=source,
         ))
     return offers
+
+
+def _clean(text: str | None) -> str | None:
+    """"3:00\u202fPM" gibi saatlerdeki özel boşluğu normal boşluğa çevirir."""
+    return text.replace("\u202f", " ") if text else text
 
 
 def parse_hotels(raw: dict, nights: int, fetched_at: datetime, mode: str) -> list[Offer]:
@@ -150,13 +157,13 @@ def parse_hotels(raw: dict, nights: int, fetched_at: datetime, mode: str) -> lis
             id=f"H{len(offers) + 1}",
             kind="hotel",
             title=f"{item.get('name', 'Otel')} ({nights} gece)",
-            price=float(total),   # TODO(adım 2): total_rate tüm geceler için mi, doğrula
+            price=float(total),   # tüm geceler (doğrulandı)
             currency=CURRENCY,
             details={
                 "rating": item.get("overall_rating"),
-                "address": item.get("address"),   # dokümanda yok; gerçek cevapta kontrol et
-                "checkin": item.get("check_in_time"),
-                "checkout": item.get("check_out_time"),
+                "address": item.get("address"),   # SerpApi şu an vermiyor -> None
+                "checkin": _clean(item.get("check_in_time")),
+                "checkout": _clean(item.get("check_out_time")),
                 "lat": gps.get("latitude"),
                 "lon": gps.get("longitude"),
             },

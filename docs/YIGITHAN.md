@@ -15,10 +15,10 @@ Senin dosyaların: `backend/agents/travel.py`, `backend/tools/serpapi.py`, `back
 Tam olarak bir uçuş ve bir otel `id`'si seçilir. Fiyat, gidiş-dönüş, tüm yolcular ve tüm geceler için **toplam**dır.
 
 ## Ajan adımları
-- [ ] 1. SerpApi hesabı, `SERPAPI_KEY` `.env`'e. Ayda 250 arama var.
-- [ ] 2. Google Flights ve Google Hotels dokümanını oku; her birinden **bir** cevap al, `data/cache/`'e kaydet, kodu o dosyaya karşı yaz. Gidiş-dönüş fiyatının nasıl döndüğünü ve otel fiyatının gecelik mi toplam mı olduğunu cevapta doğrula.
+- [x] 1. SerpApi hesabı, `SERPAPI_KEY` `.env`'e. Ayda 250 arama var.
+- [x] 2. Google Flights ve Google Hotels dokümanını oku; her birinden **bir** cevap al, `data/cache/`'e kaydet, kodu o dosyaya karşı yaz. Gidiş-dönüş fiyatının nasıl döndüğünü ve otel fiyatının gecelik mi toplam mı olduğunu cevapta doğrula.
 - [x] 3. `cache.py`: aynı sorgu ikinci kez API'ye gitmesin.
-- [ ] 4. Cevabı `Offer`'a çevir (`details` anahtarları `CLAUDE.md`'de), `source` dolu. _(Kod yazıldı: `serpapi.parse_*`; gerçek cevapla doğrulanınca işaretle.)_
+- [x] 4. Cevabı `Offer`'a çevir (`details` anahtarları `CLAUDE.md`'de), `source` dolu.
 - [x] 5. Yedek zinciri: canlı → cache → snapshot.
 - [ ] 6. 6 şehir için snapshot al. _(Hazır: `python -m backend.agents.travel`, 12 arama harcar.)_
 - [x] 7. LLM seçimi: en fazla 10 uçuş ve 10 otel ver, `{"flight_id","hotel_id","reason"}` iste. Geçersiz `id` ya da LLM hatasında kuralla seç.
