@@ -1,45 +1,72 @@
+import { useEffect, useRef } from "react";
 import type { Message } from "@/lib/types";
+import Card from "./Card";
 
-const AGENTS: Record<Message["agent"], { name: string; dot: string }> = {
-  preference: { name: "Tercih Analisti", dot: "bg-violet-500" },
-  travel: { name: "Ulaşım & Konaklama", dot: "bg-sky-500" },
-  activity: { name: "Aktivite & Rota", dot: "bg-emerald-500" },
-  budget: { name: "Bütçe Denetçisi", dot: "bg-amber-500" },
-  advisor: { name: "Öneri Ajanı", dot: "bg-rose-500" },
+const AGENTS: Record<Message["agent"], string> = {
+  preference: "Tercih Analisti",
+  travel: "Ulaşım & Konaklama",
+  activity: "Aktivite & Rota",
+  budget: "Bütçe Denetçisi",
+  advisor: "Öneri Ajanı",
 };
 
 // Denetçinin geri gönderdiği satır "-> hedef: talimat" içerir
-const isObjection = (m: Message) => m.agent === "budget" && m.text.includes(" -> ");
+export const isObjection = (m: Message) => m.agent === "budget" && m.text.includes(" -> ");
 
-export default function AgentFlow({ messages, running }: { messages: Message[]; running: boolean }) {
+export default function AgentFlow({ messages, running, approved }: { messages: Message[]; running: boolean; approved?: boolean }) {
+  const rounds = messages.filter(isObjection).length + 1;
+  const list = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    list.current?.scrollTo({ top: list.current.scrollHeight, behavior: "smooth" });
+  }, [messages.length]);
   return (
-    <ol className="space-y-2">
-      {messages.map((message, index) => {
-        const agent = AGENTS[message.agent];
-        if (isObjection(message)) {
+    <Card label="Ajan akışı">
+      <div className="flex h-[calc(100%-1rem)] flex-col">
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="text-lg font-bold">Beş ajan, tek plan</h2>
+        {approved != null && !running && (
+          <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold text-white ${approved ? "bg-teal" : "bg-rose-500"}`}>
+            {approved ? `${rounds}. tur onaylı` : "onaylanmadı"}
+          </span>
+        )}
+      </div>
+      <ol ref={list} className="mt-3 min-h-0 flex-1 overflow-y-auto pr-1">
+        {messages.map((message, index) => {
+          const objection = isObjection(message);
           const [problem, order] = message.text.split(" -> ");
+          const retry = index > 0 && isObjection(messages[index - 1]);
+          const last = index === messages.length - 1;
+          // Aktivite ajanının "otel uzak" itirazı da dikkat çeksin
+          const complaint = message.agent === "activity" && message.to === "travel";
           return (
-            <li key={index} className="rounded-xl border-2 border-rose-500 bg-rose-50 p-3 shadow-md">
-              <p className="text-sm font-bold uppercase tracking-wide text-rose-700">⚠ Denetçi planı reddetti</p>
-              <p className="mt-1 text-sm">{problem}</p>
-              <p className="mt-1 font-semibold text-rose-900">↩ {order.replace(/^(travel|activity): /, "")}</p>
+            <li key={index} className="slide relative flex gap-3 pb-3 last:pb-0">
+              {!last && <span className="absolute left-[11px] top-6 bottom-0 w-0.5 bg-slate-200" />}
+              <span className={`z-10 grid h-6 w-6 shrink-0 place-items-center rounded-full text-sm font-bold text-white ${objection ? "bg-rose-500 ring-4 ring-rose-100" : complaint ? "bg-amber-500 ring-4 ring-amber-100" : "bg-teal"}`}>
+                {objection || complaint ? "!" : "✓"}
+              </span>
+              <div className="min-w-0 flex-1">
+                {retry && <p className="mb-1 text-xs font-bold text-slate-500">Yeniden deneme</p>}
+                <p className="text-sm font-bold">
+                  {AGENTS[message.agent]}
+                  {message.to && <span className="font-normal text-slate-400"> → {AGENTS[message.to]}</span>}
+                </p>
+                {objection ? (
+                  <div className="mt-2 rounded-xl border border-l-4 border-rose-300 border-l-rose-500 bg-rose-50 p-3 text-sm shadow-md shadow-rose-100">
+                    <p className="font-bold text-rose-700">Denetçi planı reddetti: {problem}</p>
+                    <p className="mt-1">{order.replace(/^(travel|activity): /, "")}</p>
+                  </div>
+                ) : (
+                  <p className={`break-words text-sm ${complaint ? "mt-2 rounded-xl border-l-4 border-amber-500 bg-amber-50 p-3" : message.agent === "advisor" && approved ? "mt-2 rounded-xl border-l-4 border-teal bg-teal/10 p-3" : "text-slate-600"}`}>
+                    {message.text}
+                  </p>
+                )}
+              </div>
             </li>
           );
-        }
-        return (
-          <li key={index} className="flex gap-3 rounded-lg bg-white p-3 text-sm shadow-sm">
-            <span className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${agent.dot}`} />
-            <div className="min-w-0">
-              <p className="font-semibold">
-                {agent.name}
-                {message.to && <span className="font-normal text-slate-400"> → {AGENTS[message.to].name}</span>}
-              </p>
-              <p className="break-words text-slate-600">{message.text}</p>
-            </div>
-          </li>
-        );
-      })}
-      {running && <li className="animate-pulse p-3 text-sm text-slate-500">Ajanlar çalışıyor…</li>}
-    </ol>
+        })}
+      </ol>
+      {running && <p className="mt-2 animate-pulse text-sm text-teal-dark">Ajanlar çalışıyor…</p>}
+      </div>
+    </Card>
   );
 }

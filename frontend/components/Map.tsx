@@ -1,11 +1,19 @@
 "use client";
 // Leaflet yalnızca tarayıcıda çalışır; page.tsx bunu ssr: false ile yükler.
+import { divIcon } from "leaflet";
 import { useMemo } from "react";
-import { CircleMarker, MapContainer, Polyline, TileLayer, Tooltip } from "react-leaflet";
+import { MapContainer, Marker, Polyline, TileLayer, Tooltip } from "react-leaflet";
+import { dayColor } from "@/lib/format";
 import type { DayPlan, Offer, Place } from "@/lib/types";
-import { DAY_COLORS } from "./DayProgram";
 
-export default function Map({ days, places, hotel }: { days: DayPlan[]; places: Place[]; hotel?: Offer }) {
+const pin = (label: string | number, color: string) =>
+  divIcon({
+    className: "",
+    iconSize: [30, 30],
+    html: `<span style="display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:${color};border:3px solid #fff;color:#fff;font-weight:700;box-shadow:0 2px 6px #0004">${label}</span>`,
+  });
+
+export default function Map({ days, places, hotel, active }: { days: DayPlan[]; places: Place[]; hotel?: Offer; active: number | null }) {
   const byId = new globalThis.Map(places.map((place) => [place.id, place]));
   const lat = hotel?.details.lat;
   const lon = hotel?.details.lon;
@@ -22,30 +30,30 @@ export default function Map({ days, places, hotel }: { days: DayPlan[]; places: 
       bounds={points}
       boundsOptions={{ padding: [30, 30], maxZoom: 15 }}
       scrollWheelZoom={false}
-      className="isolate h-80 w-full rounded-xl"
+      className="isolate h-full min-h-72 w-full rounded-2xl"
     >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
-      {days.map((day) => {
+      {days.filter((day) => active == null || day.day === active).map((day) => {
         const stops = day.place_ids.map((id) => byId.get(id)).filter((p): p is Place => Boolean(p));
-        const color = DAY_COLORS[(day.day - 1) % DAY_COLORS.length];
+        const color = dayColor(day.day);
         return (
           <span key={day.day}>
-            {stops.length > 1 && <Polyline positions={stops.map((p) => [p.lat, p.lon])} pathOptions={{ color }} />}
+            {stops.length > 1 && <Polyline positions={stops.map((p) => [p.lat, p.lon])} pathOptions={{ color, className: "route-line" }} />}
             {stops.map((p) => (
-              <CircleMarker key={p.id} center={[p.lat, p.lon]} radius={8} pathOptions={{ color, fillOpacity: 0.8 }}>
+              <Marker key={p.id} position={[p.lat, p.lon]} icon={pin(day.day, color)}>
                 <Tooltip>{day.day}. gün: {p.name}</Tooltip>
-              </CircleMarker>
+              </Marker>
             ))}
           </span>
         );
       })}
       {hotel && lat != null && lon != null && (
-        <CircleMarker center={[lat, lon]} radius={10} pathOptions={{ color: "#0f172a", fillOpacity: 1 }}>
+        <Marker position={[lat, lon]} icon={pin("🛏", "#0f172a")}>
           <Tooltip>Otel: {hotel.title}</Tooltip>
-        </CircleMarker>
+        </Marker>
       )}
     </MapContainer>
   );

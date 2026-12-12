@@ -1,24 +1,24 @@
 import { money } from "@/lib/format";
 import type { Recommendation } from "@/lib/types";
+import Card from "./Card";
 
-// Öneri ajanının son kararı: sonucun en üstünde durur
+// Öneri ajanının bütün ajanları dinledikten sonraki son kararı
 export default function RecommendationCard({ value }: { value: Recommendation }) {
   const ok = value.within_budget;
   return (
-    <section className={`rounded-xl border-2 p-4 ${ok ? "border-emerald-500 bg-emerald-50" : "border-rose-500 bg-rose-50"}`}>
-      <p className="text-sm font-bold uppercase tracking-wide text-slate-600">Ajanların önerisi</p>
-      <h2 className="mt-1 text-lg font-bold">{value.headline}</h2>
-      <p className="text-sm text-slate-600">
+    <Card label="Ajanların ortak önerisi">
+      <h2 className={`mt-1 border-l-4 pl-3 text-lg font-bold ${ok ? "border-teal" : "border-rose-500"}`}>{value.headline}</h2>
+      <p className={`mt-2 text-sm font-bold ${ok ? "text-teal-dark" : "text-rose-700"}`}>
         {money(value.total_try)} · {ok ? `${money(value.remaining_try)} artıyor` : `${money(-value.remaining_try)} aşım`}
       </p>
-      <ul className="mt-2 list-disc pl-5 text-sm">
+      <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700">
         {value.reasons.map((reason) => <li key={reason}>{reason}</li>)}
       </ul>
       {value.cautions.length > 0 && (
-        <ul className="mt-2 space-y-1 text-sm text-amber-800">
+        <ul className="mt-3 space-y-1 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">
           {value.cautions.map((caution) => <li key={caution}>⚠ {caution}</li>)}
         </ul>
       )}
-    </section>
+    </Card>
   );
 }

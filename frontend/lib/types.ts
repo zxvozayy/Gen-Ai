@@ -54,7 +54,7 @@ export type Recommendation = {
 };
 
 export type Result = {
-  request: { destination: string; nights: number; travelers: number; budget_try: number; start_date: string };
+  request: { origin: string; destination: string; nights: number; travelers: number; budget_try: number; start_date: string };
   offers: Offer[];
   selected_ids: string[];
   places: Place[];
