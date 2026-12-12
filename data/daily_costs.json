@@ -1,0 +1,13 @@
+{
+  "_uyari": "Günlük harcama ÖRNEK değerdir, kaynaklı veriyle değiştirilecek. EUR kuru: Frankfurter, 2026-12-11.",
+  "rates_to_try": {
+    "TRY": 1.0,
+    "EUR": 55.41
+  },
+  "cities": {
+    "Roma": {
+      "per_person_per_day": 60,
+      "currency": "EUR"
+    }
+  }
+}

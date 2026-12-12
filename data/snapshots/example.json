@@ -1,0 +1,136 @@
+{
+  "_uyari": "SAHTE VERİ. Fiyatlar uydurma, yalnızca geliştirme için.",
+  "offers": [
+    {
+      "id": "F1",
+      "kind": "flight",
+      "title": "Örnek direkt uçuş",
+      "price": 220,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.6
+      },
+      "source": {
+        "provider": "mock",
+        "url": null,
+        "fetched_at": "2026-12-12T00:00:00",
+        "mode": "mock"
+      }
+    },
+    {
+      "id": "F2",
+      "kind": "flight",
+      "title": "Örnek aktarmalı uçuş",
+      "price": 140,
+      "currency": "EUR",
+      "details": {
+        "rating": 3.9
+      },
+      "source": {
+        "provider": "mock",
+        "url": null,
+        "fetched_at": "2026-12-12T00:00:00",
+        "mode": "mock"
+      }
+    },
+    {
+      "id": "H1",
+      "kind": "hotel",
+      "title": "Örnek merkez otel (4 gece)",
+      "price": 480,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.7
+      },
+      "source": {
+        "provider": "mock",
+        "url": null,
+        "fetched_at": "2026-12-12T00:00:00",
+        "mode": "mock"
+      }
+    },
+    {
+      "id": "H2",
+      "kind": "hotel",
+      "title": "Örnek hostel (4 gece)",
+      "price": 260,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.1
+      },
+      "source": {
+        "provider": "mock",
+        "url": null,
+        "fetched_at": "2026-12-12T00:00:00",
+        "mode": "mock"
+      }
+    }
+  ],
+  "places": [
+    {
+      "id": "P1",
+      "name": "Colosseum",
+      "category": "history",
+      "lat": 41.8902,
+      "lon": 12.4922,
+      "source": {
+        "provider": "mock",
+        "url": null,
+        "fetched_at": "2026-12-12T00:00:00",
+        "mode": "mock"
+      }
+    },
+    {
+      "id": "P2",
+      "name": "Pantheon",
+      "category": "history",
+      "lat": 41.8986,
+      "lon": 12.4769,
+      "source": {
+        "provider": "mock",
+        "url": null,
+        "fetched_at": "2026-12-12T00:00:00",
+        "mode": "mock"
+      }
+    },
+    {
+      "id": "P3",
+      "name": "Fontana di Trevi",
+      "category": "sight",
+      "lat": 41.9009,
+      "lon": 12.4833,
+      "source": {
+        "provider": "mock",
+        "url": null,
+        "fetched_at": "2026-12-12T00:00:00",
+        "mode": "mock"
+      }
+    },
+    {
+      "id": "P4",
+      "name": "Musei Vaticani",
+      "category": "museum",
+      "lat": 41.9065,
+      "lon": 12.4536,
+      "source": {
+        "provider": "mock",
+        "url": null,
+        "fetched_at": "2026-12-12T00:00:00",
+        "mode": "mock"
+      }
+    },
+    {
+      "id": "P5",
+      "name": "Galleria Borghese",
+      "category": "museum",
+      "lat": 41.9142,
+      "lon": 12.4921,
+      "source": {
+        "provider": "mock",
+        "url": null,
+        "fetched_at": "2026-12-12T00:00:00",
+        "mode": "mock"
+      }
+    }
+  ]
+}
