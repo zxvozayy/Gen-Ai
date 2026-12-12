@@ -121,7 +121,7 @@ export default function Home() {
           {busy ? "Planlanıyor…" : "Planla"}
         </button>
         <button type="button" onClick={showSample} className="rounded-xl border border-white/40 px-4 py-2.5 font-bold text-white transition hover:bg-white/10">
-          Örnek planı göster
+          Kayıtlı planı göster
         </button>
       </form>
 

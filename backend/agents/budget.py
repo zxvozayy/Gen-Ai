@@ -15,7 +15,7 @@ RATE_URL = "https://api.frankfurter.dev/v2/rate/EUR/TRY"
 
 def _eur_try(fallback: float) -> float:
     """live modda güncel kur; hata olursa son kaydedilen, o da yoksa dosyadaki kur."""
-    if os.environ.get("MODE", "mock") != "live":
+    if os.environ.get("MODE", "live") != "live":
         return fallback
     try:
         request = urllib.request.Request(RATE_URL, headers={"User-Agent": "butcerota/0.1"})
@@ -42,7 +42,7 @@ Cevabın şu JSON olsun: {"instruction": "..."}"""
 def _instruction(request: TripRequest, offers: list[Offer], selected_ids: list[str],
                  problems: list[str]) -> str:
     """live modda itiraz cümlesini LLM yazar; hata ya da geçersiz cevapta sabit cümle."""
-    if os.environ.get("MODE", "mock") != "live" or not os.environ.get("LLM_MODEL"):
+    if os.environ.get("MODE", "live") != "live" or not os.environ.get("LLM_MODEL"):
         return DEFAULT_INSTRUCTION
     user = {
         "destination": request.destination,

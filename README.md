@@ -41,14 +41,24 @@ Tercih Analisti
 ## Kurulum
 
 ```
+git pull
 python -m pip install -r requirements.txt
-python -m backend.graph     # sahte veriyle uçtan uca demo
-python -m pytest            # testler
 ```
 
-İskelet **sahte veriyle** çalışır ve LLM çağırmaz. Herkes kendi dosyasındaki `TODO` kısmını gerçeğiyle değiştirir.
+`.env.example` dosyasını `.env` olarak kopyalayın ve anahtarları yazın (`.env` git'e girmez):
 
-LLM ve API için `.env.example` dosyasını `.env` olarak kopyalayın. Kod `.env` dosyasını henüz kendisi okumuyor (Hasan ekleyecek); o zamana kadar değişkenleri terminalde tanımlayın.
+| Değişken | Nereden | Olmazsa ne olur |
+|---|---|---|
+| `LLM_API_KEY` | aistudio.google.com → Get API key (ücretsiz) | Ajanlar metni anlayamaz |
+| `SERPAPI_KEY` | serpapi.com (ücretsiz, ayda 250 arama) | Uçuş/otel için kayıtlı veri kullanılır, akışta yazar |
+
+```
+frontend\baslat.bat          # API + arayüz (çift tıkla), http://localhost:3000
+python -m backend.graph "Ankara'dan 11 Ocak'ta 4 gece Roma, 60 bin TL, müze ve yemek"
+python -m pytest             # testler: internete ve LLM'e çıkmaz
+```
+
+Her yeni seyahat sorgusu 2 SerpApi araması harcar; aynı sorgu `data/cache/`'ten okunur.
 
 ## Kapsam (ilk sürüm)
 
@@ -56,18 +66,16 @@ LLM ve API için `.env.example` dosyasını `.env` olarak kopyalayın. Kod `.env
 - Varış: Roma, Barselona, Belgrad, Saraybosna, Budapeşte, Tiflis
 - 2-7 gece, ekonomi uçuş, rezervasyon yok
 
-## Veri kaynakları (kontrol: 12 Aralık 2026)
+## Veri kaynakları
 
-| Veri | Kaynak | Durum |
-|---|---|---|
-| Uçuş, otel | SerpApi | Ücretsiz planda ayda 250 arama; her cevabı kaydet |
-| Hava | Open-Meteo | Denendi, anahtarsız. Tahmin yalnızca yakın günler için |
-| Kur | Frankfurter | Denendi |
-| Şehir rehberi | Wikivoyage | Denendi |
-| Mekanlar | OpenStreetMap Overpass | Denemede 502 verdi; önceden indir |
-| Rota | OSRM demo (araba), OpenRouteService (yürüme) | OSRM denendi; ORS anahtar ister, denenmedi |
-
-Amadeus Self-Service kapandı, Duffel test modu gerçekçi fiyat vermiyor; ikisini de kullanmıyoruz.
+| Veri | Kaynak |
+|---|---|
+| Uçuş, otel | SerpApi (Google Flights / Hotels); yedek: `data/snapshots/offers_*.json` |
+| Mekanlar | OpenStreetMap (ODbL), Wikidata, Wikivoyage; `data/snapshots/places_*.json` |
+| Hava | Open-Meteo (yalnızca 16 gün içindeki tarihler) |
+| Döviz | Frankfurter |
+| Günlük harcama | Numbeo, `data/daily_costs.json` (kaynak ve tarih dosyada) |
+| Yürüme süresi | `backend/tools/route.py` |
 
 ## Birlikte çalışma kuralları
 
@@ -76,12 +84,9 @@ Amadeus Self-Service kapandı, Duffel test modu gerçekçi fiyat vermiyor; ikisi
 3. `backend/contracts.py` ortak sözleşmedir; değişiklik ekibe sorulur.
 4. Başkasının dosyasını değiştirme, sahibine söyle.
 5. `.env` asla git'e girmez.
-6. Testler sahte veriye bağlı. Ajanın gerçek API'ye geçince testte `MODE=mock` yolu çalışmaya devam etmeli.
+6. Testler `mock` modda çalışır; uygulama `live` modda gerçek veriyle çalışır.
 
-## Sıra
+## Kalan işler
 
-1. Hasan iskeleti `main`'e koyar, herkes çeker.
-2. Herkes kendi parçasını paralel yazar.
-3. İlk birleşme: her şey `MODE=mock` ile çalışır.
-4. `MODE=live`: canlı API -> hata olursa önbellek -> o da yoksa snapshot.
-5. Ölçüm, sunum.
+- Ölçüm deneyinin sonuçları: `eval/run.py` (Mehmet Akif)
+- Uçuşlarda dönüş saatleri (Yiğithan)

@@ -53,7 +53,10 @@ def plan_events(text: str):
             for message in log[sent:]:
                 yield _event("message", _dump(message))
             sent = len(log)
-        yield _event("result", {key: _dump(state.get(key)) for key in RESULT_KEYS})
+        if state.get("errors"):   # ajan hataları fırlatılmaz, state'te toplanır
+            yield _event("error", {"message": "; ".join(state["errors"])})
+        else:
+            yield _event("result", {key: _dump(state.get(key)) for key in RESULT_KEYS})
     except NeedsInfo as exc:
         yield _event("question", {"question": exc.question})
     except Exception as exc:   # sunucu çökmesin, arayüz hatayı görsün

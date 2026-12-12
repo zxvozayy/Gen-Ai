@@ -31,16 +31,16 @@ Multi-agent seyahat araştırma asistanı. 4 kişilik üniversite ders projesi. 
 preference -> (travel || activity) -> budget -> [itiraz varsa travel/activity] -> budget -> son
 ```
 
-- Orkestratör `backend/graph.py` (LangGraph). State alanları: `text, request, offers, selected_ids, places, days, report, feedback, retries, log`.
+- Orkestratör `backend/graph.py` (LangGraph). `travel` için `plan()` (sonuç + akış notları), `activity` için `run()` çağırır. State alanları: `text, request, offers, selected_ids, places, days, report, feedback, retries, log`.
 - Ajanlar birbirini doğrudan import etmez; yalnızca state ve `backend/contracts.py` tipleriyle konuşur.
 - Denetçi en fazla 2 kez geri gönderir. Sonunda hâlâ aşım varsa rapor bunu açıkça söyler.
 
 ## Değişmez kurallar
 
 1. **LLM sayı üretmez.** Fiyat, saat, adres, koordinat yalnızca araç çıktısından kopyalanır. LLM `id` seçer ve açıklama yazar. Listede olmayan `id` reddedilir.
-2. **`MODE` ortam değişkeni:** `os.environ.get("MODE", "mock")`, fonksiyonun içinde oku.
-   - `mock`: internet ve LLM yok; `data/` içindeki sabit dosyalar. Testler hep bu modda.
-   - `live`: canlı API; hata olursa `data/cache/`, o da yoksa `data/snapshots/`. `Source.mode` hangisi kullanıldıysa onu yazar.
+2. **Uygulama gerçek veriyle çalışır.** `MODE` varsayılanı `live` (`os.environ.get("MODE", "live")`, fonksiyonun içinde oku).
+   - `live`: canlı API ya da önbelleği; hata olursa `data/snapshots/` (gerçek kayıtlı veri). `Source.mode` hangisi kullanıldıysa onu yazar.
+   - `mock`: **yalnızca testler** (`tests/conftest.py`). İnternet ve LLM yok; `data/snapshots/example.json`.
 3. **Yalnızca kendi dosyalarını değiştir.** Başka dosyada hata görürsen düzeltme; kullanıcıya, sahibine iletilecek kısa bir not ver.
 4. `backend/contracts.py` ortak sözleşmedir. Değişiklik gerekiyorsa önce kullanıcıya söyle, ekip onaylasın, ayrı ve küçük bir PR olsun.
 5. `data/snapshots/example.json` testlerin dayanağıdır, değiştirme. Yeni veriyi ayrı dosyaya koy (`offers_roma.json`, `places_roma.json`).
@@ -70,10 +70,13 @@ preference -> (travel || activity) -> budget -> [itiraz varsa travel/activity] -
 
 `result` örneği: `data/sample_result.json`.
 
+- `question`: `build_graph()` çağrısı `NeedsInfo` fırlatır, soru `.question` alanında. Kullanıcı cevaplayınca arayüz önceki metinle cevabı birleştirip yeni bir `/plan` isteği atar.
+- `error`: ajan hataları fırlatılmaz; son state'te `errors` listesi doluysa `result` yerine `error` gönderilir. Hata satırları zaten `log` içinde `message` olarak akar.
+
 ## LLM kullanımı
 
 `from backend.llm import ask_json` → `ask_json(system, user) -> dict`. Ortam: `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`.
-Gemini ve Groq OpenAI uyumlu adres verir; adresi ve güncel model adını sağlayıcının dokümanından al.
+Ekip modeli: **Gemini ücretsiz katmanı, `gemini-3.5-flash-lite`** (12 Aralık 2026 denemesi: 10 cümlede 10/10, ~1 sn). `gemini-3.5-flash` bu denemede ~10 kat yavaştı ve zaman aşımına düştü; `gemini-2.5-flash` yeni kullanıcılara kapalı. Anahtar: aistudio.google.com → Get API key (faturalandırma bağlama).
 Cevabı her zaman Pydantic ya da `id` listesiyle doğrula. LLM hata verirse kurala dayalı bir yedek seçim yap.
 
 ## Git

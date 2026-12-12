@@ -40,7 +40,7 @@ NOW = datetime(2026, 12, 12)
 
 
 def request():
-    return preference.run("test")   # mock: Ankara -> Roma, 4 gece
+    return preference._mock()   # Ankara -> Roma, 4 gece (MODE'dan bağımsız)
 
 
 def test_mock_offers_have_source_and_one_of_each():
@@ -135,7 +135,7 @@ def test_live_without_snapshot_fails_clearly(tmp_path, monkeypatch):
 def test_llm_selection_is_validated(monkeypatch, answer, expected):
     monkeypatch.setenv("MODE", "live")
     monkeypatch.setenv("LLM_MODEL", "test")
-    monkeypatch.setattr(travel, "load_offers", lambda req: travel._read_offers(travel.EXAMPLE))
+    monkeypatch.setattr(travel, "load_offers", lambda req, notes=None: travel._read_offers(travel.EXAMPLE))
     import backend.llm
     monkeypatch.setattr(backend.llm, "ask_json", lambda system, user: answer)
     _, selected = travel.run(request(), None)
@@ -145,10 +145,78 @@ def test_llm_selection_is_validated(monkeypatch, answer, expected):
 def test_llm_choice_over_limit_is_rejected(monkeypatch):
     monkeypatch.setenv("MODE", "live")
     monkeypatch.setenv("LLM_MODEL", "test")
-    monkeypatch.setattr(travel, "load_offers", lambda req: travel._read_offers(travel.EXAMPLE))
+    monkeypatch.setattr(travel, "load_offers", lambda req, notes=None: travel._read_offers(travel.EXAMPLE))
     import backend.llm
     monkeypatch.setattr(backend.llm, "ask_json",
                         lambda s, u: {"flight_id": "F1", "hotel_id": "H1"})
     _, selected = travel.run(request(), Feedback(target="travel", instruction="ucuz",
                                                  max_total_try=23_000))
     assert selected == ["F2", "H2"]
+
+
+# ---------- Hasan: kayıtlı veri ölçekleme, notlar, gerekçe ----------
+
+def _snapshot_with_meta(tmp_path, monkeypatch):
+    raw = json.loads(travel.EXAMPLE.read_text(encoding="utf-8"))
+    raw["_meta"] = {"origin": "ANK", "start_date": "2027-01-11", "nights": 4, "travelers": 1}
+    (tmp_path / "offers_roma.json").write_text(json.dumps(raw), encoding="utf-8")
+    monkeypatch.setattr(travel, "SNAPSHOT_DIR", tmp_path)
+    monkeypatch.setenv("MODE", "live")
+    monkeypatch.delenv("LLM_MODEL", raising=False)
+    def offline(req):
+        raise OSError("internet yok")
+    monkeypatch.setattr(serpapi, "fetch_offers", offline)
+
+
+def test_snapshot_is_scaled_and_mismatch_is_noted(tmp_path, monkeypatch):
+    _snapshot_with_meta(tmp_path, monkeypatch)
+    req = request().model_copy(update={"origin": "IST", "nights": 2, "travelers": 2})
+    offers, _, notes = travel.plan(req, None)
+    by_id = {o.id: o for o in offers}
+    assert by_id["H1"].price == 240 and by_id["H1"].title.endswith("(2 gece)")   # 480 € / 4 gece × 2
+    assert by_id["F1"].price == 440                                                # 220 € × 2 kişi
+    text = " ".join(notes)
+    assert "OSError: internet yok" in text and "ölçeklendi" in text
+    assert "Ankara çıkışlı; İstanbul için canlı veri gerekir" in text
+    assert "tarihleri kayıtlı veriye aittir" in text
+
+
+def _live_llm(monkeypatch, answer):
+    monkeypatch.setenv("MODE", "live")
+    monkeypatch.setenv("LLM_MODEL", "test")
+    monkeypatch.setattr(travel, "load_offers", lambda req, notes=None: travel._read_offers(travel.EXAMPLE))
+    sent = []
+    import backend.llm
+    def ask(system, user):
+        sent.append(json.loads(user))
+        return answer
+    monkeypatch.setattr(backend.llm, "ask_json", ask)
+    return sent
+
+
+def test_llm_reason_is_noted_and_budget_guide_is_sent(monkeypatch):
+    sent = _live_llm(monkeypatch, {"flight_id": "F2", "hotel_id": "H2", "reason": "Merkezi ve uygun."})
+    _, selected, notes = travel.plan(request(), None)
+    assert selected == ["F2", "H2"] and notes == ["Gerekçe: Merkezi ve uygun."]
+    assert sent[0]["flight_plus_hotel_budget_try"] > 0          # bütçe − günlük harcama
+
+
+@pytest.mark.parametrize("reason", ["Toplam 300 euro.", "", None])
+def test_reason_with_numbers_or_empty_is_hidden(monkeypatch, reason):
+    _live_llm(monkeypatch, {"flight_id": "F2", "hotel_id": "H2", "reason": reason})
+    _, _, notes = travel.plan(request(), None)
+    assert notes == []
+
+
+def test_rule_fallback_is_noted(monkeypatch):
+    _live_llm(monkeypatch, {"flight_id": "F9", "hotel_id": "H1"})
+    _, _, notes = travel.plan(request(), None)
+    assert notes == ["LLM seçimi kullanılamadı (listede olmayan ya da yanlış türde id); kurala göre seçildi."]
+
+
+def test_reason_hidden_when_choice_exceeds_budget_guide(monkeypatch):
+    _live_llm(monkeypatch, {"flight_id": "F1", "hotel_id": "H1", "reason": "Bütçeye uygun."})
+    tight = request().model_copy(update={"budget_try": 20_000})   # günlük ~16.6k düşünce ~3.4k kalır
+    _, selected, notes = travel.plan(tight, None)
+    assert selected == ["F1", "H1"]                                 # ilk tur: denetçi karar verir
+    assert notes == ["Seçilen uçuş ve otel, bütçeden günlük harcamalar düşülünce kalan tutarı aşıyor."]
