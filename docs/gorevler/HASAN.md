@@ -11,7 +11,7 @@ Senin dosyaların: `backend/graph.py`, `backend/agents/preference.py`, `backend/
 - [x] 5. Şehir yoksa ilgi alanlarına göre `CITIES` içinden seç; gerekçeyi `log`'a yaz.
 - [x] 6. Bir ajan hata verirse akış çökmesin, hata `log`'a yazılsın.
 
-Gerçek LLM denemesi: `python -m tests.live_preference` (10 cümle, 12 Aralık 2026: 10/10). Birim testleri sahte LLM ile: `tests/test_preference.py`, `tests/test_graph.py`.
+Gerçek LLM denemesi: `python -m eval.user_agent turkce` (10 cümle, 12 Aralık 2026: 10/10). Birim testleri sahte LLM ile: `tests/test_preference.py`, `tests/test_graph.py`.
 
 `mock` modda `preference.run` şimdiki sabit sonucu dönmeye devam eder.
 

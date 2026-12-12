@@ -1,7 +1,7 @@
 """Kullanıcı ajanı: sistemi gerçek bir kullanıcı gibi dener ve denetler (canlı; LLM ve SerpApi kotası harcar).
 
     python -m eval.user_agent            # bütün bölümler
-    python -m eval.user_agent butce ilgi # yalnızca seçilenler
+    python -m eval.user_agent butce ilgi # yalnızca seçilenler (butce ilgi tercih takip uc turkce)
 
 Bir temel cümle sorar, sonra tek bir şeyi değiştirip cevabın da değişip değişmediğine bakar;
 önceki planın üstüne "bütçe 200 bin olsun" gibi takip cümleleri yazar; konu dışı ve eksik
@@ -11,7 +11,7 @@ import re
 import sys
 import time
 
-from backend.agents import travel
+from backend.agents import preference, travel
 from backend.contracts import NeedsInfo
 from backend.graph import build_graph
 
@@ -201,7 +201,34 @@ def uc() -> None:
             fail("uç", f"«{text}» için beklenen cevap gelmedi: {answer[:150]}")
 
 
-SECTIONS = {"butce": butce, "ilgi": ilgi, "tercih": tercih, "takip": takip, "uc": uc}
+def turkce() -> None:
+    """Türkçe karaktersiz, büyük harfli ve hatalı yazımlar doğru anlaşılıyor mu?"""
+    cases = [
+        ("ankaradan 11 ocakta 4 gece roma 60 bin tl muze ve yemek", ("ANK", "Roma", 4, 60_000, ["museum", "food"])),
+        ("ISTANBUL'DAN 20 SUBAT 3 GECE BUDAPESTE 70 BIN TL TARIH", ("IST", "Budapeşte", 3, 70_000, ["history"])),
+        ("İSTANBUL'DAN 20 ŞUBAT'TA 3 GECE BARSELONA'YA, 70 BİN LİRA, ALIŞVERİŞ",
+         ("IST", "Barselona", 3, 70_000, ["shopping"])),
+        ("ankara cikisli saraybosnaya martin 5inde 5 gece butcem 40k doga seviyom",
+         ("ANK", "Saraybosna", 5, 40_000, ["nature"])),
+        ("Ankaradan Tifilis'e 15 Ocakta üç gece gidicem, otuz bin liram var, gece hayati",
+         ("ANK", "Tiflis", 3, 30_000, ["nightlife"])),
+    ]
+    for text, (origin, city, nights, budget, interests) in cases:
+        time.sleep(PAUSE)
+        cache[(text, "")] = {}
+        try:
+            r, _ = preference.run(text)
+        except NeedsInfo as question:
+            fail("türkçe", f"«{text}» anlaşılmadı: {question.question}")
+            continue
+        got = (r.origin, r.destination, r.nights, r.budget_try, r.interests)
+        ok = got == (origin, city, nights, budget, interests)
+        print(f"  [türkçe] «{text}» -> {got}")
+        if not ok:
+            fail("türkçe", f"«{text}» yanlış anlaşıldı: {got}")
+
+
+SECTIONS = {"butce": butce, "ilgi": ilgi, "tercih": tercih, "takip": takip, "uc": uc, "turkce": turkce}
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")

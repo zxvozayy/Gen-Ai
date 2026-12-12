@@ -10,7 +10,7 @@ import pytest
 import backend.llm
 from backend.agents import activity
 from backend.contracts import Feedback, TripRequest
-from backend.tools import osm, route, weather
+from backend.tools import osm, places_filter, route, weather
 
 CITY = "İstanbul"
 
@@ -228,7 +228,7 @@ def test_build_places_keeps_only_real_named_places():
                         "Q5": {"popularity": 5, "description": None, "is_place": True},
                         "Q6": {"popularity": 80, "description": None, "is_place": True,
                                "lat": 45.1, "lon": 19.6}}}
-    places = osm.build_places(raw, "live")
+    places = places_filter.build_places(raw, "live")
     assert [(p["id"], p["category"]) for p in places] == [("osm-1", "museum"), ("osm-7", "food")]
     assert places[0]["source"]["url"] == "https://www.openstreetmap.org/node/1"
     assert places[0]["source"]["mode"] == "live"
@@ -243,7 +243,7 @@ def test_near_duplicates_are_dropped():
         place("MAAT - A Fábrica da Eletricidade", 38.6960, -9.1940, 20),    # ~80 m, "maat" ortak
         place("Museu Nacional de Arte Antiga", 38.7046, -9.1617, 30),      # "nacional" ortak ama uzak
     ]
-    kept = [p["name"] for p in osm._drop_near_duplicates(places)]
+    kept = [p["name"] for p in places_filter._drop_near_duplicates(places)]
     assert kept == ["Museu de Arte, Arquitetura e Tecnologia (MAAT)", "Museu Nacional do Azulejo",
                     "Museu Nacional de Arte Antiga"]
 
@@ -287,14 +287,14 @@ def test_route_order_and_minutes():
 # ---------- dünya geneli ----------
 
 def test_names_work_in_any_script():
-    assert osm._norm_name("თბილისის სამება") == "თბილისის სამება"       # Gürcüce boş kalmaz
-    assert osm._norm_name("Ακρόπολη") != osm._norm_name("Παρθενώνας")
+    assert places_filter._norm_name("თბილისის სამება") == "თბილისის სამება"       # Gürcüce boş kalmaz
+    assert places_filter._norm_name("Ακρόπολη") != places_filter._norm_name("Παρθενώνας")
     assert osm.slug("東京").startswith("city-") and osm.slug("東京") != osm.slug("大阪")
-    assert osm.display_name({"name": "Ακρόπολη"}, {"label_tr": "Akropolis"}) == "Akropolis"
-    assert osm.display_name({"name": "Colosseo", "name:tr": "Kolezyum"}, {}) == "Kolezyum"
-    assert osm.display_name({"name": "ბარათაშვილის ხიდი", "name:en": "Baratashvili Bridge"},
+    assert places_filter.display_name({"name": "Ακρόπολη"}, {"label_tr": "Akropolis"}) == "Akropolis"
+    assert places_filter.display_name({"name": "Colosseo", "name:tr": "Kolezyum"}, {}) == "Kolezyum"
+    assert places_filter.display_name({"name": "ბარათაშვილის ხიდი", "name:en": "Baratashvili Bridge"},
                             {}) == "Baratashvili Bridge"
-    assert osm.display_name({"name": "Pantheon"}, {}) == "Pantheon"
+    assert places_filter.display_name({"name": "Pantheon"}, {}) == "Pantheon"
 
 
 def _write_snapshot(folder, file_name, city, qid, aliases):
@@ -361,4 +361,4 @@ def test_interest_changes_the_plan(monkeypatch, interest, category):
     request = preference._mock().model_copy(update={"interests": [interest]})
     places, days = activity.run(request, None)
     assert sum(p.category == category for p in places) >= 3
-    assert f"mekan koydum" in activity.interest_report(places, [interest])
+    assert "mekan koydum" in activity.interest_report(places, [interest])

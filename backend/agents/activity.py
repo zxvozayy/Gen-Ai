@@ -14,7 +14,7 @@ from pathlib import Path
 from backend.contracts import DayPlan, Feedback, Place, TripRequest
 from backend.tools import osm, route, weather, wikivoyage
 
-SNAPSHOT = Path(__file__).resolve().parents[2] / "data" / "snapshots" / "example.json"
+SNAPSHOT = Path(__file__).resolve().parents[2] / "data" / "test_data" / "example.json"  # MODE=mock
 
 PER_DAY = {"relaxed": 2, "normal": 3, "busy": 4}       # günde kaç mekan (restoran dahil)
 SLOWER = {"busy": "normal", "normal": "relaxed", "relaxed": "relaxed"}

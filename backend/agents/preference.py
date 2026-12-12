@@ -12,6 +12,7 @@ from typing import Literal
 from pydantic import BaseModel, ValidationError
 
 from backend import llm
+from backend.text import fold
 from backend.contracts import CITIES, ORIGINS, NeedsInfo, TripRequest
 
 INTERESTS = ["museum", "history", "art", "food", "nightlife", "nature", "shopping"]
@@ -38,6 +39,9 @@ Alanlar:
 - suggested_destination: destination null ise ilgi alanlarına en uygun {CITIES} şehri, değilse null
 - suggestion_reason: bu önerinin tek cümlelik Türkçe gerekçesi
 
+Kullanıcı Türkçe karakter kullanmayabilir ("muze", "Istanbul", "butce"), hepsini büyük harfle yazabilir ya da
+yazım hatası yapabilir ("Tifilis", "direk ucus"); anlamı çıkar. evidence alıntılarını mesajdaki yazımıyla kopyala.
+Sayılar yazıyla da olabilir ("elli beş bin" = 55000).
 Aynı bilgi birden fazla kez farklı yazılmışsa EN SON yazılanı al.
 Mesajda olmayan bilgiyi uydurma; null bırak."""
 
@@ -66,11 +70,6 @@ class Extraction(BaseModel):
     suggestion_reason: str | None = None
 
 
-def _normalize(text: str) -> str:
-    text = text.replace("İ", "i").replace("I", "ı").lower()
-    return " ".join(re.sub(r"[^\w\s]", " ", text).split())
-
-
 def _extract(text: str, today: date, previous: TripRequest | None = None) -> Extraction:
     user = f"Bugünün tarihi: {today.isoformat()}\nMesaj: {text}"
     if previous:
@@ -85,11 +84,11 @@ def _extract(text: str, today: date, previous: TripRequest | None = None) -> Ext
 
 def _drop_unsupported(data: Extraction, text: str) -> list[str]:
     """Mesajda alıntısı bulunmayan alanları siler; silinenleri döner."""
-    message = _normalize(text)
+    message = fold(text)
     dropped = []
     for field in CHECKED_FIELDS:
         quote = data.evidence.get(field)
-        if getattr(data, field) is not None and not (quote and _normalize(quote) in message):
+        if getattr(data, field) is not None and not (quote and fold(quote) in message):
             setattr(data, field, None)
             dropped.append(field)
     return dropped
@@ -99,12 +98,19 @@ def _origin_code(origin: str | None) -> str | None:
     """Model bazen "ANK" yerine "Ankara" yazar; kodlara çevirir. Diğer şehirleri olduğu gibi bırakır."""
     if origin is None:
         return None
-    name = _normalize(origin)
+    name = fold(origin)
     if name in ("ank", "esb") or name.startswith("ankara"):
         return "ANK"
     if name in ("ist", "saw") or name.startswith("istanbul"):
         return "IST"
     return origin
+
+
+def _city_name(city: str | None) -> str | None:
+    """Model "Budapeste" ya da "TIFLIS" yazsa da listedeki yazıma çevirir."""
+    if city is None:
+        return None
+    return next((known for known in CITIES if fold(known) == fold(city)), city)
 
 
 def _mock() -> TripRequest:
@@ -149,6 +155,7 @@ def run(text: str, today: date | None = None,
         raise NeedsInfo("Ben yalnızca seyahat planlayabiliyorum. Nereden, ne zaman, kaç gece ve hangi "
                         "bütçeyle gitmek istediğini yazar mısın?")
     data.origin = _origin_code(data.origin)
+    data.destination = _city_name(data.destination)
     notes = [f"Alıntısı bulunmadığı için yok sayıldı: {field}" for field in _drop_unsupported(data, text)]
     if previous:
         _inherit(data, previous, notes)

@@ -7,11 +7,12 @@ from pathlib import Path
 from statistics import median
 
 from backend.contracts import Feedback, Offer, TripRequest
+from backend.text import fold
 from backend.tools.route import distance_km
 
 DATA = Path(__file__).resolve().parents[2] / "data"
-SNAPSHOT_DIR = DATA / "snapshots"
-EXAMPLE = SNAPSHOT_DIR / "example.json"
+SNAPSHOT_DIR = DATA / "offers"                 # kayıtlı uçuş/otel (canlı arama olmazsa)
+EXAMPLE = DATA / "test_data" / "example.json"  # yalnızca MODE=mock (testler)
 COSTS = DATA / "daily_costs.json"
 MAX_OPTIONS = 10   # LLM'e her türden en fazla bu kadar teklif gösterilir
 EXTRA_MINUTES = 300   # en kısa uçuştan bu kadardan fazla uzun aktarmalar elenir
@@ -58,7 +59,7 @@ def plan(request: TripRequest, feedback: Feedback | None) -> tuple[list[Offer], 
             pool = [o for o in offers if o.kind == "flight"] + near
         else:
             notes.append("Bütçeye sığan daha merkezi bir otel bulamadım.")
-    wishes_direct = "direkt" in request.wishes.lower() or "aktarmasız" in request.wishes.lower()
+    wishes_direct = any(word in fold(request.wishes) for word in ("direk", "aktarmasiz"))
     if wishes_direct and not any(o.kind == "flight" and o.details.get("stops") == 0 for o in pool):
         notes.append("Bu tarih ve rotada direkt uçuş bulamadım; en kısa aktarmalıyı seçtim.")
     selected = select(request, sensible(pool, notes), feedback, notes)
@@ -275,11 +276,11 @@ def candidates(offers: list[Offer], money: float | None, rates: dict) -> tuple[l
 def spending_style(request: TripRequest, flights: list[Offer], hotels: list[Offer],
                    money: float | None, rates: dict) -> str:
     """LLM'e nasıl harcayacağını söyler; aynı şehirde farklı bütçe farklı plan vermeli."""
-    wishes = request.wishes.lower()
+    wishes = fold(request.wishes)
     if money is None:
         return "Bütçe dar: en uygun fiyatlı seçenekleri tercih et."
     cheapest = to_try(min(flights, key=lambda o: o.price), rates) + to_try(min(hotels, key=lambda o: o.price), rates)
-    if any(w in wishes for w in ("lüks", "luks", "luxury", "konforlu", "yıldız")) or money >= 2.5 * cheapest:
+    if any(w in wishes for w in ("luks", "luxury", "konforlu", "yildiz")) or money >= 2.5 * cheapest:
         return ("Bütçe bol: en ucuzu SEÇME. Para yettiği sürece en yüksek puanlı, merkezi ve kaliteli (daha pahalı) "
                 "oteli ve direkt ya da en kısa uçuşu seç.")
     if money >= 1.4 * cheapest:
@@ -344,7 +345,7 @@ def _llm_select(request, flights, hotels, feedback, rates, limit, guide=None, st
     try:
         from backend.llm import ask_json
         answer = ask_json(SYSTEM_PROMPT, json.dumps(user, ensure_ascii=False))
-    except Exception as error:
+    except Exception:
         return None, None, "yapay zekâ servisi cevap vermedi"
     by_id = {o.id: o for o in flights + hotels}
     f, h = by_id.get(answer.get("flight_id")), by_id.get(answer.get("hotel_id"))
@@ -357,31 +358,3 @@ def _llm_select(request, flights, hotels, feedback, rates, limit, guide=None, st
             or any(c.isdigit() for c in reason):   # LLM sayı üretmez
         reason = None
     return [f.id, h.id], reason and reason.strip(), None
-
-
-# ---------- Adım 6: 6 şehir için snapshot al (SERPAPI_KEY gerekir, 12 arama harcar) ----------
-
-def save_snapshots(origin: str = "ANK", days_ahead: int = 30, nights: int = 4) -> None:
-    from datetime import date, timedelta
-
-    from backend.tools import serpapi
-    for city, slug in CITY_SLUG.items():
-        request = TripRequest(origin=origin, destination=city, nights=nights,
-                              start_date=date.today() + timedelta(days=days_ahead),
-                              budget_try=0, interests=[])
-        offers = serpapi.fetch_offers(request)
-        path = SNAPSHOT_DIR / f"offers_{slug}.json"
-        path.write_text(json.dumps(
-            {"_not": f"SerpApi, {origin}->{city}, {request.start_date}, {nights} gece",
-             "_meta": {"origin": origin, "start_date": request.start_date.isoformat(),
-                       "nights": nights, "travelers": request.travelers},
-             "offers": [o.model_dump(mode="json") for o in offers]},
-            ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"{city}: {len(offers)} teklif -> {path.name}")
-
-
-if __name__ == "__main__":
-    # Kullanım: python -m backend.agents.travel   (.env içinde SERPAPI_KEY olmalı)
-    from dotenv import load_dotenv
-    load_dotenv()
-    save_snapshots()
