@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import AgentFlow, { isObjection } from "@/components/AgentFlow";
 import BudgetBar from "@/components/BudgetBar";
+import Conversation from "@/components/Conversation";
 import DayProgram from "@/components/DayProgram";
 import FlightPath from "@/components/FlightPath";
 import OfferCard from "@/components/OfferCard";
@@ -26,9 +27,12 @@ export default function Home() {
   const [count, setCount] = useState(0); // ekranda açılmış mesaj sayısı
   const [tab, setTab] = useState<"advice" | "offers" | "trip">("advice");
   const [activeDay, setActiveDay] = useState<number | null>(null);
+  const [seen, setSeen] = useState(false); // konuşma ekranı geçildi mi
+  const [panel, setPanel] = useState(true); // soldaki ajan akışı açık mı
   const controller = useRef<AbortController | null>(null);
   const previous = useRef<Result["request"] | null>(null); // son plan: "bütçe 80 bin olsun" diyebilmek için
   const [remembered, setRemembered] = useState(false);
+  const run = useRef(0); // geçmişteki kayıtlar hangi plana ait
 
   function reset() {
     controller.current?.abort();
@@ -41,16 +45,58 @@ export default function Home() {
     setCount(0);
     setTab("advice");
     setActiveDay(null);
+    setSeen(false);
   }
 
-  function showSample() {
+  // Tarayıcının geri tuşu: sonuçlar -> konuşma -> ana ekran
+  function remember(view: "talk" | "results") {
+    window.history.pushState({ view, run: run.current }, "");
+  }
+
+  function startRun() {
     reset();
+    run.current += 1;
+    remember("talk");
+  }
+
+  function forget() {
+    previous.current = null;
+    setRemembered(false);
+  }
+
+  function goHome() {
+    reset();
+    forget(); // ana ekrandan yazılan cümle eski planla karışmasın
+    run.current += 1;
+  }
+
+  function showResults() {
+    setSeen(true);
+    remember("results");
+  }
+
+  useEffect(() => {
+    function onBack(event: PopStateEvent) {
+      const view = event.state?.view;
+      if (!view) {
+        reset();
+        forget();
+      }
+      else if (event.state.run !== run.current) window.history.back(); // eski planın kaydını atla
+      else setSeen(view === "results");
+    }
+    window.addEventListener("popstate", onBack);
+    return () => window.removeEventListener("popstate", onBack);
+  }, []);
+
+  function showSample() {
+    startRun();
     setMessages(sample.log as Message[]);
     setResult(sample as unknown as Result);
   }
 
   async function plan(request: string) {
-    reset();
+    startRun();
     const current = new AbortController();
     controller.current = current;
     setRunning(true);
@@ -82,7 +128,8 @@ export default function Home() {
   }, [count, messages]);
 
   const busy = running || count < messages.length;
-  const ready = result && !busy ? result : null;
+  const ready = result && !busy && seen ? result : null;
+  const finished = Boolean(result) && !busy;
 
   const selected = result?.offers.filter((o) => result.selected_ids.includes(o.id)) ?? [];
   const mockPrices = result?.offers.some((x) => x.source.mode === "mock");
@@ -91,16 +138,20 @@ export default function Home() {
   // Açılış ekranı: her şey ortada, tek bir grup halinde
   const empty = messages.length === 0 && !running && !question && !error;
 
+  const talking = !empty && !question && !error && !seen;
+
   const tabs = [["advice", "Öneri"], ["offers", "Uçuş ve otel"], ["trip", "Harita ve program"]] as const;
   const slide = { advice: "", offers: "translate-x-full", trip: "translate-x-[200%]" }[tab];
 
   return (
     <main className={`mx-auto flex flex-col p-3 ${empty ? "min-h-dvh max-w-4xl justify-center gap-6" : "max-w-7xl gap-3 lg:h-dvh lg:min-h-[640px]"}`}>
       <header className={`flex flex-wrap items-center gap-3 ${empty ? "rise flex-col text-center" : ""}`}>
-        <h1 className={`font-extrabold ${empty ? "text-4xl md:text-5xl" : "text-xl"}`}>BütçeRota</h1>
+        <h1 className={`font-extrabold ${empty ? "text-4xl md:text-5xl" : "text-xl"}`}>
+          <button type="button" onClick={goHome} title="Ana ekrana dön">BütçeRota</button>
+        </h1>
         <p className={`text-slate-600 ${empty ? "" : "hidden text-sm md:block"}`}>Ajanlar araştırır, birbirini denetler; her fiyatın kaynağı görünür.</p>
         {ready && (mockPrices || mockPlaces) && (
-          <p className="rise ml-auto rounded-full bg-[#ffd43b] px-4 py-1 text-sm font-bold">
+          <p className="rise ml-auto border-b-4 border-[#ffd43b] text-sm font-bold">
             {mockPrices ? "Örnek veri, fiyatlar gerçek değil" : "Gezilecek yerler örnek veridir"}
           </p>
         )}
@@ -123,7 +174,7 @@ export default function Home() {
           placeholder="Nasıl bir seyahat istiyorsun?"
           className="min-w-0 flex-1 rounded-xl bg-white px-4 py-2.5"
         />
-        <button disabled={busy || !text.trim()} className="rounded-xl bg-teal px-8 py-2.5 font-bold text-white transition hover:brightness-110 active:scale-95 disabled:opacity-50">
+        <button disabled={busy || !text.trim()} className="rounded-xl bg-accent px-8 py-2.5 font-bold text-white transition hover:brightness-110 active:scale-95 disabled:opacity-50">
           {busy ? "Planlanıyor…" : "Planla"}
         </button>
         <button type="button" onClick={showSample} className="rounded-xl border border-white/40 px-4 py-2.5 font-bold text-white transition hover:bg-white/10">
@@ -134,8 +185,8 @@ export default function Home() {
       {remembered && !busy && (
         <p className="flex flex-wrap items-center justify-between gap-2 px-1 text-sm text-slate-600">
           <span>Bu planı değiştirebilirsin: “bütçe 80 bin olsun”, “müze yerine doğa”, “direkt uçuş istiyorum”.</span>
-          <button type="button" className="font-bold text-teal-dark underline"
-            onClick={() => { previous.current = null; setRemembered(false); reset(); setText(""); }}>
+          <button type="button" className="font-bold text-accent-dark underline"
+            onClick={() => { goHome(); setText(""); }}>
             Sıfırdan yeni plan
           </button>
         </p>
@@ -143,7 +194,7 @@ export default function Home() {
 
       {question && (
         <form
-          className="rise rounded-2xl border-2 border-teal bg-white p-4"
+          className="rise rounded-2xl border-2 border-accent bg-white p-4"
           onSubmit={(e) => {
             e.preventDefault();
             if (!answer.trim()) return;
@@ -155,7 +206,7 @@ export default function Home() {
           <label htmlFor="answer" className="font-bold">{question}</label>
           <div className="mt-2 flex gap-2">
             <input id="answer" value={answer} onChange={(e) => setAnswer(e.target.value)} className="min-w-0 flex-1 rounded-xl border border-slate-300 px-4 py-2" />
-            <button className="rounded-xl bg-teal px-6 font-bold text-white">Gönder</button>
+            <button className="rounded-xl bg-accent px-6 font-bold text-white">Gönder</button>
           </div>
         </form>
       )}
@@ -168,27 +219,32 @@ export default function Home() {
         </div>
       )}
 
-      {(messages.length > 0 || running) && (
-        <div className="grid min-h-0 flex-1 gap-3 lg:grid-cols-[300px_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)]">
-          <aside className="min-h-0">
-            <AgentFlow messages={messages.slice(0, count)} running={busy} approved={result?.report.within_budget} />
-          </aside>
+      {talking && (
+        <Conversation messages={messages.slice(0, count)} typing={busy} ready={finished} onContinue={showResults} />
+      )}
 
-          {!ready && (
-            <div className="grid place-items-center rounded-2xl border-2 border-dashed border-slate-300 p-8 text-slate-500">
-              <p className="animate-pulse font-semibold">Plan hazırlanıyor…</p>
+      {!talking && messages.length > 0 && (
+        <div className={`grid min-h-0 flex-1 transition-[grid-template-columns] duration-500 lg:grid-rows-[minmax(0,1fr)] ${panel ? "gap-3 lg:grid-cols-[300px_20px_minmax(0,1fr)]" : "gap-3 lg:grid-cols-[0px_20px_minmax(0,1fr)] lg:gap-x-1.5"}`}>
+          <aside className={`min-h-0 min-w-0 overflow-hidden ${panel ? "" : "hidden lg:invisible lg:block"}`}>
+            <div className="h-full lg:w-[300px]">
+              <AgentFlow messages={messages.slice(0, count)} running={busy} approved={result?.report.within_budget} />
             </div>
-          )}
+          </aside>
+          <button type="button" onClick={() => setPanel((open) => !open)} aria-expanded={panel}
+            aria-label={panel ? "Ajan akışını gizle" : "Ajan akışını göster"} title={panel ? "Ajan akışını gizle" : "Ajan akışını göster"}
+            className="rounded-lg bg-white py-1 text-lg font-bold text-accent-dark shadow-sm transition-colors hover:bg-navy hover:text-white">
+            {panel ? "‹" : "›"}
+          </button>
 
           {ready && (
             <div className="flex min-h-0 min-w-0 flex-col gap-3">
               <div className="shrink-0"><BudgetBar report={ready.report} budget={ready.request.budget_try} /></div>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div role="tablist" className="relative grid grid-cols-3 rounded-full bg-white p-1 shadow-sm">
-                  <span className={`absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-full bg-navy transition-transform duration-300 ${slide}`} />
+                <div role="tablist" className="relative grid grid-cols-3 border-b border-navy/20">
+                  <span className={`absolute -bottom-px left-0 h-0.5 w-1/3 bg-navy transition-transform duration-300 ${slide}`} />
                   {tabs.map(([id, label]) => (
                     <button key={id} role="tab" aria-selected={tab === id} type="button" onClick={() => setTab(id)}
-                      className={`relative px-3 py-1.5 text-sm font-bold sm:px-5 transition-colors ${tab === id ? "text-white" : "text-navy"}`}>
+                      className={`relative px-3 py-1.5 text-sm font-bold sm:px-5 transition-colors ${tab === id ? "text-navy" : "text-slate-500 hover:text-navy"}`}>
                       {label}
                     </button>
                   ))}

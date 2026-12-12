@@ -18,7 +18,7 @@ export const MODE_LABEL: Record<Source["mode"], string> = {
   mock: "örnek veri",
 };
 
-export const DAY_COLORS = ["#0d9488", "#7c3aed", "#2563eb", "#ea580c", "#db2777", "#e11d48", "#65a30d", "#0891b2"];
+export const DAY_COLORS = ["#021f42", "#8f7e4f", "#4a93ad", "#524632", "#6b7a4b", "#5b7394", "#8a5a44", "#9a8f7a"];
 export const dayColor = (day: number) => DAY_COLORS[(day - 1) % DAY_COLORS.length];
 
 // Seyahatin n. gününün tarihi: "15 Mar · Salı"

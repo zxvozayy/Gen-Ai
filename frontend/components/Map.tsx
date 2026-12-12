@@ -1,8 +1,8 @@
 "use client";
 // Leaflet yalnızca tarayıcıda çalışır; page.tsx bunu ssr: false ile yükler.
 import { divIcon } from "leaflet";
-import { useMemo } from "react";
-import { MapContainer, Marker, Polyline, TileLayer, Tooltip } from "react-leaflet";
+import { useEffect, useMemo } from "react";
+import { MapContainer, Marker, Polyline, TileLayer, Tooltip, useMap } from "react-leaflet";
 import { dayColor } from "@/lib/format";
 import type { DayPlan, Offer, Place } from "@/lib/types";
 
@@ -12,6 +12,17 @@ const pin = (label: string | number, color: string) =>
     iconSize: [30, 30],
     html: `<span style="display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:${color};border:3px solid #fff;color:#fff;font-weight:700;box-shadow:0 2px 6px #0004">${label}</span>`,
   });
+
+// Sol panel açılıp kapanınca harita yeni genişliğe uysun
+function FollowSize() {
+  const map = useMap();
+  useEffect(() => {
+    const observer = new ResizeObserver(() => map.invalidateSize());
+    observer.observe(map.getContainer());
+    return () => observer.disconnect();
+  }, [map]);
+  return null;
+}
 
 export default function Map({ days, places, hotel, active }: { days: DayPlan[]; places: Place[]; hotel?: Offer; active: number | null }) {
   const byId = new globalThis.Map(places.map((place) => [place.id, place]));
@@ -32,6 +43,7 @@ export default function Map({ days, places, hotel, active }: { days: DayPlan[]; 
       scrollWheelZoom={false}
       className="isolate h-full min-h-72 w-full rounded-2xl"
     >
+      <FollowSize />
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -51,7 +63,7 @@ export default function Map({ days, places, hotel, active }: { days: DayPlan[]; 
         );
       })}
       {hotel && lat != null && lon != null && (
-        <Marker position={[lat, lon]} icon={pin("🛏", "#0f172a")}>
+        <Marker position={[lat, lon]} icon={pin("🛏", "#021f42")}>
           <Tooltip>Otel: {hotel.title}</Tooltip>
         </Marker>
       )}

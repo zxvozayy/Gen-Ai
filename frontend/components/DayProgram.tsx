@@ -36,7 +36,7 @@ export default function DayProgram({ days, places, start, active, onSelect }: Pr
                 <p className="font-bold">{stops.map((p) => p.name).join(" → ") || "Serbest gün"}</p>
                 {day.note && <p className="text-sm text-slate-500">{day.note}</p>}
               </div>
-              {categories[0] && <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold">{categories[0]}</span>}
+              {categories[0] && <span className="text-xs font-bold uppercase tracking-wide text-accent-dark">{categories[0]}</span>}
               </button>
             </li>
           );
