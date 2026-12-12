@@ -343,3 +343,8 @@ def test_geocode_prefers_city_centre_and_rejects_shops(monkeypatch):
     with pytest.raises(LookupError):
         osm.geocode("Kapadokya")
     assert osm.geocode("X", fallback=(1.0, 2.0))["lat"] == 1.0     # başkent: Wikidata koordinatı
+
+
+def test_meal_is_never_first_in_the_day():
+    group = [{"category": "food"}, {"category": "museum"}, {"category": "history"}]
+    assert [p["category"] for p in activity._meal_in_middle(group)] == ["museum", "food", "history"]

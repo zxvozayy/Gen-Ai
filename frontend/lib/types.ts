@@ -41,7 +41,7 @@ export type Report = {
   problems: string[];
 };
 
-export type AgentName = "preference" | "travel" | "activity" | "budget" | "advisor";
+export type AgentName = "preference" | "travel" | "activity" | "budget" | "verifier" | "advisor";
 export type Message = { agent: AgentName; text: string; to?: AgentName | null };
 
 export type Recommendation = {
@@ -51,6 +51,8 @@ export type Recommendation = {
   within_budget: boolean;
   total_try: number;
   remaining_try: number;
+  price_check?: string;
+  links?: { label: string; url: string }[];
 };
 
 export type Result = {

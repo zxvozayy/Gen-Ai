@@ -50,6 +50,7 @@ NOTES_PROMPT = """Sen bir seyahat planlayıcısısın. Her gün için kısa (en 
 samimi bir Türkçe not yaz: o günün temasını ve mekanları anlat.
 Mekanlar ziyaret sırasıyla verildi; bu sırayı koru ve adları aynen yaz.
 Yalnızca verilen mekan adlarını kullan. Hiç rakam, saat, fiyat ya da tarih yazma.
+Sana verilmeyen tarihî bilgi ya da üstünlük iddiası ("en eski", "en büyük", "en ünlü") yazma.
 Yağmur bekleniyorsa bunu söyle; mekanlar uzaksa (long_distances_use_transit) toplu taşıma öner.
 Boş gün için dinlenme ya da serbest zaman öner.
 Cevabın şu JSON olsun: {"notes": {"1": "...", "2": "..."}}"""
@@ -101,6 +102,7 @@ def run(request: TripRequest, feedback: Feedback | None,
     groups = [_order(group) for group in add_meals(groups, foods)]
     if hotel:                        # her güne otele yakın uçtan başla
         groups = [_start_near(group, hotel) for group in groups]
+    groups = [_meal_in_middle(group) for group in groups]     # gün restoranla başlamasın
 
     days = [DayPlan(day=i + 1, place_ids=[p["id"] for p in group],
                     walking_minutes=route.walking_minutes(_points(group)) if group else None)
@@ -309,6 +311,13 @@ def _start_near(group: list[dict], hotel: route.Point) -> list[dict]:
         return group
     first, last = (route.distance_km(*hotel, p["lat"], p["lon"]) for p in (group[0], group[-1]))
     return group[::-1] if last < first else group
+
+
+def _meal_in_middle(group: list[dict]) -> list[dict]:
+    meals = [p for p in group if p["category"] == "food"]
+    others = [p for p in group if p["category"] != "food"]
+    middle = (len(others) + 1) // 2
+    return others[:middle] + meals + others[middle:]
 
 
 def _order(group: list[dict]) -> list[dict]:

@@ -72,7 +72,7 @@ def test_parse_flights_and_hotels():
     assert flights[0].details["airline"] == "AJet, Turkish"
     assert flights[0].details["arrive"] == "2027-03-12 12:00"
     assert set(flights[0].details) == {"airline", "depart", "arrive", "return_depart",
-                                       "return_arrive", "stops", "rating"}
+                                       "return_arrive", "stops", "rating", "duration_min"}
     hotels = serpapi.parse_hotels(FAKE_HOTELS, 4, NOW, "cache")
     assert [h.price for h in hotels] == [400, 200]
     assert hotels[0].details["lat"] == 41.9
@@ -220,3 +220,48 @@ def test_reason_hidden_when_choice_exceeds_budget_guide(monkeypatch):
     _, selected, notes = travel.plan(tight, None)
     assert selected == ["F1", "H1"]                                 # ilk tur: denetçi karar verir
     assert notes == ["Seçilen uçuş ve otel, bütçeden günlük harcamalar düşülünce kalan tutarı aşıyor."]
+
+
+# ---------- Mantıksız tekliflerin elenmesi ve dönüş uçuşu ----------
+
+def _offer(offer_id, kind, price, **details):
+    base = travel._read_offers(travel.EXAMPLE)[0]
+    return base.model_copy(update={"id": offer_id, "kind": kind, "price": price, "details": details})
+
+
+def test_very_long_layover_and_fake_cheap_hotel_are_dropped():
+    offers = [_offer("F1", "flight", 250, duration_min=1085), _offer("F2", "flight", 300, duration_min=385)]
+    offers += [_offer(f"H{i}", "hotel", price) for i, price in enumerate([45, 300, 320, 340, 360], start=1)]
+    notes = []
+    ids = {o.id for o in travel.sensible(offers, notes)}
+    assert "F1" not in ids and "F2" in ids and "H1" not in ids and "H2" in ids
+    assert len(notes) == 2
+
+
+def test_flat_that_is_too_small_is_skipped():
+    raw = {"search_parameters": {"adults": "4"}, "properties": [
+        {"name": "Küçük daire", "essential_info": ["Sleeps 2"], "total_rate": {"extracted_lowest": 100}},
+        {"name": "Büyük daire", "essential_info": ["Sleeps 5"], "total_rate": {"extracted_lowest": 200}}]}
+    assert [o.title for o in serpapi.parse_hotels(raw, 3, NOW, "live")] == ["Büyük daire (3 gece)"]
+
+
+def test_return_flight_is_added_with_its_price(monkeypatch):
+    out = {"best_flights": [{"departure_token": "T", "price": 180, "flights": [
+        {"departure_airport": {"id": "ESB", "time": "2027-03-12 07:00"}, "arrival_airport": {"id": "FCO"}}]}]}
+    back = {"best_flights": [
+        {"price": 180, "total_duration": 1200, "flights": [
+            {"departure_airport": {"time": "2027-03-16 05:00"}, "arrival_airport": {"time": "2027-03-17 01:00"}}]},
+        {"price": 200, "total_duration": 300, "flights": [
+            {"departure_airport": {"time": "2027-03-16 14:00"}, "arrival_airport": {"time": "2027-03-16 19:00"}}]}]}
+    monkeypatch.setattr(serpapi, "search", lambda params: (back if "departure_token" in params else out, NOW, "live"))
+    offer = _offer("F1", "flight", 180.0, depart="2027-03-12 07:00")
+    full = serpapi.with_return(request(), offer)
+    assert full.details["return_depart"] == "2027-03-16 14:00" and full.price == 200
+
+
+def test_old_cache_is_not_used(tmp_path, monkeypatch):
+    monkeypatch.setattr(cache, "CACHE_DIR", tmp_path)
+    cache.put("serpapi", {"q": 1}, {"ok": True})
+    assert cache.get("serpapi", {"q": 1})
+    monkeypatch.setattr(cache, "MAX_AGE", -cache.MAX_AGE)
+    assert cache.get("serpapi", {"q": 1}) is None

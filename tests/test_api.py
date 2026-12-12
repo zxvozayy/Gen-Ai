@@ -27,7 +27,7 @@ def test_plan_streams_messages_then_result():
     assert names[-1] == "result" and names.count("result") == 1
     assert "message" in names
     agents = {data["agent"] for name, data in events if name == "message"}
-    assert agents == {"preference", "travel", "activity", "budget", "advisor"}
+    assert agents == {"preference", "travel", "activity", "budget", "verifier", "advisor"}
     result = events[-1][1]
     assert set(result) == set(RESULT_KEYS)
     assert result["selected_ids"] == ["F2", "H2"]

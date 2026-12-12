@@ -22,6 +22,7 @@ CHECKED_FIELDS = ["origin", "destination", "start_date", "nights", "budget_try"]
 SYSTEM = f"""Sen bir seyahat asistanının tercih analistisin. Kullanıcının mesajından seyahat isteğini çıkar ve yalnızca JSON döndür.
 
 Alanlar:
+- is_travel_request: mesaj bir seyahatle ilgiliyse true; tarif, sohbet, ödev gibi konu dışıysa false
 - origin: "ANK" (Ankara), "IST" (İstanbul), başka bir şehir adı ya da null
 - destination: {CITIES} içinden biri (bu yazımla), listede olmayan bir şehir adı ya da null
 - start_date: "YYYY-MM-DD" ya da null. Bugünün tarihine göre çöz. Yalnızca ay verilmişse o ayın ilk cumasını al ve assumptions'a yaz.
@@ -40,6 +41,7 @@ Mesajda olmayan bilgiyi uydurma; null bırak."""
 
 
 class Extraction(BaseModel):
+    is_travel_request: bool = True
     origin: str | None = None
     destination: str | None = None
     start_date: date | None = None
@@ -112,6 +114,9 @@ def run(text: str, today: date | None = None) -> tuple[TripRequest, list[str]]:
 
     today = today or date.today()
     data = _extract(text, today)
+    if not data.is_travel_request and not any((data.destination, data.start_date, data.nights, data.budget_try)):
+        raise NeedsInfo("Ben yalnızca seyahat planlayabiliyorum. Nereden, ne zaman, kaç gece ve hangi "
+                        "bütçeyle gitmek istediğini yazar mısın?")
     data.origin = _origin_code(data.origin)
     notes =[f"Alıntısı bulunmadığı için yok sayıldı: {field}" for field in _drop_unsupported(data, text)]
 

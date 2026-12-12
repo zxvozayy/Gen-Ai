@@ -28,7 +28,7 @@ Multi-agent seyahat araştırma asistanı. 4 kişilik üniversite ders projesi. 
 ## Mimari: ajanlar birbiriyle konuşur
 
 ```
-preference -> travel -> activity -> budget -> advisor -> son
+preference -> travel -> activity -> budget -> verifier -> advisor -> son
                  ^          |          |
                  +----------+----------+   aktivite "otel uzak", bütçe "pahalı" diye geri gönderir
 ```
@@ -38,7 +38,8 @@ preference -> travel -> activity -> budget -> advisor -> son
 | preference | kullanıcının cümlesi | travel: istek özeti |
 | travel | istek; activity/budget itirazı (`Feedback`) | activity: seçtiğim otel; itiraz edene: değiştirdim / bulamadım |
 | activity | istek + seçilen otelin konumu | travel: otel gezilecek yerlere uzak (bir kez); budget: program hazır |
-| budget | teklifler + seçim | travel: daha ucuz seç; advisor: denetim sonucu |
+| budget | teklifler + seçim | travel: daha ucuz seç; verifier: denetim sonucu |
+| verifier | seçilen teklifler | advisor: fiyat satıcıda da aynı mı; kullanıcıya kontrol linkleri |
 | advisor | hepsinin sonucu ve konuşması | kullanıcı: son öneri (`Recommendation`) |
 
 - Orkestratör `backend/graph.py` (LangGraph). State: `text, request, offers, selected_ids, places, days, report, recommendation, feedback, retries, rejected, hotel_objection, log, errors`.
@@ -57,7 +58,8 @@ preference -> travel -> activity -> budget -> advisor -> son
 5. `data/snapshots/example.json` testlerin dayanağıdır, değiştirme. Yeni veriyi ayrı dosyaya koy (`offers_roma.json`, `places_roma.json`).
 6. Anahtarlar yalnızca `.env` dosyasında. Kullanıcıdan anahtarı sohbete yazmasını isteme; dosyaya kendisi koysun. Koda, loga, commit'e yazma.
 7. API ayrıntısını hafızadan varsayma; resmi dokümana bak ve gerçek cevabı bir kez görüp ona göre kodla.
-8. Basit tut. İstenmeyen özellik, katman ya da kütüphane ekleme. Yeni paket gerekiyorsa `requirements.txt` sonuna ekle.
+8. Skyscanner, Booking gibi siteleri otomatik tarama (kullanım koşulları, bot koruması). Kontrol için link ver.
+9. Basit tut. İstenmeyen özellik, katman ya da kütüphane ekleme. Yeni paket gerekiyorsa `requirements.txt` sonuna ekle.
 
 ## Sabit değerler
 
@@ -65,7 +67,7 @@ preference -> travel -> activity -> budget -> advisor -> son
 - `Offer.currency`: yalnızca `EUR` ya da `TRY`.
 - `Offer.id`: uçuş `F...`, otel `H...`, benzersiz. `Place.id`: `osm-<osm id>` (örnek veride `P...`).
 - `Offer.details` anahtarları (arayüz bunları okur, bilinmeyeni koyma):
-  - uçuş: `airline, depart, arrive, return_depart, return_arrive, stops, rating`
+  - uçuş: `airline, depart, arrive, return_depart, return_arrive, stops, rating, duration_min`
   - otel: `rating, address, checkin, checkout, lat, lon`
 
 ## API sözleşmesi (Yiğithan yazar, Fatmanur kullanır)

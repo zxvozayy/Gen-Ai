@@ -23,10 +23,11 @@
         "airline": "AJet",
         "depart": "2027-01-11 07:45",
         "arrive": "2027-01-11 12:10",
-        "return_depart": null,
-        "return_arrive": null,
+        "return_depart": "2027-01-15 13:10",
+        "return_arrive": "2027-01-15 22:20",
         "stops": 1,
-        "rating": null
+        "rating": null,
+        "duration_min": 385
       },
       "source": {
         "provider": "serpapi",
@@ -48,7 +49,8 @@
         "return_depart": null,
         "return_arrive": null,
         "stops": 1,
-        "rating": null
+        "rating": null,
+        "duration_min": 395
       },
       "source": {
         "provider": "serpapi",
@@ -70,7 +72,8 @@
         "return_depart": null,
         "return_arrive": null,
         "stops": 1,
-        "rating": null
+        "rating": null,
+        "duration_min": 340
       },
       "source": {
         "provider": "serpapi",
@@ -92,7 +95,8 @@
         "return_depart": null,
         "return_arrive": null,
         "stops": 1,
-        "rating": null
+        "rating": null,
+        "duration_min": 1085
       },
       "source": {
         "provider": "serpapi",
@@ -114,7 +118,8 @@
         "return_depart": null,
         "return_arrive": null,
         "stops": 1,
-        "rating": null
+        "rating": null,
+        "duration_min": 825
       },
       "source": {
         "provider": "serpapi",
@@ -136,7 +141,8 @@
         "return_depart": null,
         "return_arrive": null,
         "stops": 1,
-        "rating": null
+        "rating": null,
+        "duration_min": 550
       },
       "source": {
         "provider": "serpapi",
@@ -158,7 +164,8 @@
         "return_depart": null,
         "return_arrive": null,
         "stops": 1,
-        "rating": null
+        "rating": null,
+        "duration_min": 370
       },
       "source": {
         "provider": "serpapi",
@@ -180,7 +187,8 @@
         "return_depart": null,
         "return_arrive": null,
         "stops": 1,
-        "rating": null
+        "rating": null,
+        "duration_min": 1440
       },
       "source": {
         "provider": "serpapi",
@@ -202,7 +210,8 @@
         "return_depart": null,
         "return_arrive": null,
         "stops": 1,
-        "rating": null
+        "rating": null,
+        "duration_min": 310
       },
       "source": {
         "provider": "serpapi",
@@ -224,7 +233,8 @@
         "return_depart": null,
         "return_arrive": null,
         "stops": 1,
-        "rating": null
+        "rating": null,
+        "duration_min": 320
       },
       "source": {
         "provider": "serpapi",
@@ -246,7 +256,8 @@
         "return_depart": null,
         "return_arrive": null,
         "stops": 2,
-        "rating": null
+        "rating": null,
+        "duration_min": 620
       },
       "source": {
         "provider": "serpapi",
@@ -268,7 +279,8 @@
         "return_depart": null,
         "return_arrive": null,
         "stops": 1,
-        "rating": null
+        "rating": null,
+        "duration_min": 395
       },
       "source": {
         "provider": "serpapi",
@@ -699,23 +711,10 @@
     }
   ],
   "selected_ids": [
-    "F4",
-    "H10"
+    "F1",
+    "H9"
   ],
   "places": [
-    {
-      "id": "osm-1997317558",
-      "name": "Terre e Domus",
-      "category": "food",
-      "lat": 41.8959791,
-      "lon": 12.4839572,
-      "source": {
-        "provider": "osm",
-        "url": "https://www.openstreetmap.org/node/1997317558",
-        "fetched_at": "2026-12-12T15:02:39",
-        "mode": "snapshot"
-      }
-    },
     {
       "id": "osm-1440405490",
       "name": "Borghese Galerisi",
@@ -725,6 +724,19 @@
       "source": {
         "provider": "osm",
         "url": "https://www.openstreetmap.org/node/1440405490",
+        "fetched_at": "2026-12-12T15:02:39",
+        "mode": "snapshot"
+      }
+    },
+    {
+      "id": "osm-1997317558",
+      "name": "Terre e Domus",
+      "category": "food",
+      "lat": 41.8959791,
+      "lon": 12.4839572,
+      "source": {
+        "provider": "osm",
+        "url": "https://www.openstreetmap.org/node/1997317558",
         "fetched_at": "2026-12-12T15:02:39",
         "mode": "snapshot"
       }
@@ -743,19 +755,6 @@
       }
     },
     {
-      "id": "osm-2138753806",
-      "name": "Cencio la Parolaccia",
-      "category": "food",
-      "lat": 41.8904532,
-      "lon": 12.4688935,
-      "source": {
-        "provider": "osm",
-        "url": "https://www.openstreetmap.org/node/2138753806",
-        "fetched_at": "2026-12-12T15:02:39",
-        "mode": "snapshot"
-      }
-    },
-    {
       "id": "osm-244159210",
       "name": "San Pietro Bazilikası",
       "category": "history",
@@ -764,6 +763,19 @@
       "source": {
         "provider": "osm",
         "url": "https://www.openstreetmap.org/way/244159210",
+        "fetched_at": "2026-12-12T15:02:39",
+        "mode": "snapshot"
+      }
+    },
+    {
+      "id": "osm-2138753806",
+      "name": "Cencio la Parolaccia",
+      "category": "food",
+      "lat": 41.8904532,
+      "lon": 12.4688935,
+      "source": {
+        "provider": "osm",
+        "url": "https://www.openstreetmap.org/node/2138753806",
         "fetched_at": "2026-12-12T15:02:39",
         "mode": "snapshot"
       }
@@ -834,19 +846,6 @@
       }
     },
     {
-      "id": "osm-13448560",
-      "name": "Trevi Çeşmesi",
-      "category": "sight",
-      "lat": 41.9009648,
-      "lon": 12.4832817,
-      "source": {
-        "provider": "osm",
-        "url": "https://www.openstreetmap.org/relation/13448560",
-        "fetched_at": "2026-12-12T15:02:39",
-        "mode": "snapshot"
-      }
-    },
-    {
       "id": "osm-4664809889",
       "name": "Madre Rome",
       "category": "food",
@@ -855,6 +854,19 @@
       "source": {
         "provider": "osm",
         "url": "https://www.openstreetmap.org/node/4664809889",
+        "fetched_at": "2026-12-12T15:02:39",
+        "mode": "snapshot"
+      }
+    },
+    {
+      "id": "osm-13448560",
+      "name": "Trevi Çeşmesi",
+      "category": "sight",
+      "lat": 41.9009648,
+      "lon": 12.4832817,
+      "source": {
+        "provider": "osm",
+        "url": "https://www.openstreetmap.org/relation/13448560",
         "fetched_at": "2026-12-12T15:02:39",
         "mode": "snapshot"
       }
@@ -873,19 +885,6 @@
       }
     },
     {
-      "id": "osm-3374342",
-      "name": "Panteon",
-      "category": "history",
-      "lat": 41.8986261,
-      "lon": 12.4768335,
-      "source": {
-        "provider": "osm",
-        "url": "https://www.openstreetmap.org/relation/3374342",
-        "fetched_at": "2026-12-12T15:02:39",
-        "mode": "snapshot"
-      }
-    },
-    {
       "id": "osm-4362475089",
       "name": "Beppe e i suoi formaggi",
       "category": "food",
@@ -897,28 +896,41 @@
         "fetched_at": "2026-12-12T15:02:39",
         "mode": "snapshot"
       }
+    },
+    {
+      "id": "osm-3374342",
+      "name": "Panteon",
+      "category": "history",
+      "lat": 41.8986261,
+      "lon": 12.4768335,
+      "source": {
+        "provider": "osm",
+        "url": "https://www.openstreetmap.org/relation/3374342",
+        "fetched_at": "2026-12-12T15:02:39",
+        "mode": "snapshot"
+      }
     }
   ],
   "days": [
     {
       "day": 1,
       "place_ids": [
-        "osm-1997317558",
         "osm-1440405490",
+        "osm-1997317558",
         "osm-8748353"
       ],
-      "walking_minutes": 84,
-      "note": "Bugünkü sanat dolu rotamızda önce Terre e Domus ile lezzetli bir başlangıç yapıp, ardından Borghese Galerisi ve MAXXI Müzesi'ni keşfedeceğiz; mesafeler biraz uzun olduğu için toplu taşıma kullanmanızı öneririm."
+      "walking_minutes": 105,
+      "note": "Sanat ve lezzet dolu bu günde, uzak mesafeler için toplu taşıma kullanarak önce Borghese Galerisi'ni, ardından Terre e Domus'u ve MAXXI Müzesi'ni keşfedeceğiz."
     },
     {
       "day": 2,
       "place_ids": [
-        "osm-2138753806",
         "osm-244159210",
+        "osm-2138753806",
         "osm-255959482"
       ],
-      "walking_minutes": 37,
-      "note": "Güne eğlenceli bir yemek için Cencio la Parolaccia ile başlayıp, ardından ihtişamlı San Pietro Bazilikası ve Vatikan Müzeleri ile Roma'nın manevi kalbini gezeceğiz."
+      "walking_minutes": 66,
+      "note": "Kutsal mekanlar ve keyifli bir yemek için toplu taşıma ile San Pietro Bazilikası'na, Cencio la Parolaccia'ya ve Vatikan Müzeleri'ne gidiyoruz."
     },
     {
       "day": 3,
@@ -928,50 +940,65 @@
         "osm-9909127"
       ],
       "walking_minutes": 17,
-      "note": "Tarihe yolculuk günümüzde sırasıyla Kolezyum'u ziyaret edip, hemen ardından Le Terme del Colosseo'da soluklanarak Capitol Müzesi'ne geçeceğiz."
+      "note": "Tarih kokan sokaklarda yürüyerek Kolezyum, Le Terme del Colosseo ve Capitol Müzesi'ni ziyaret edeceğiz."
     },
     {
       "day": 4,
       "place_ids": [
         "osm-2122709063",
-        "osm-13448560",
-        "osm-4664809889"
+        "osm-4664809889",
+        "osm-13448560"
       ],
-      "walking_minutes": 21,
-      "note": "Şehrin büyüleyici atmosferinde önce Roma Antik Sanat Galerisi'ni gezip, ardından ikonik Trevi Çeşmesi'ni görecek ve günü Madre Rome ile tamamlayacağız."
+      "walking_minutes": 25,
+      "note": "Yürüyerek Roma Antik Sanat Galerisi'ne uğrayıp, Madre Rome'da soluklandıktan sonra Trevi Çeşmesi'ne gideceğiz."
     },
     {
       "day": 5,
       "place_ids": [
         "osm-706793341",
-        "osm-3374342",
-        "osm-4362475089"
+        "osm-4362475089",
+        "osm-3374342"
       ],
-      "walking_minutes": 17,
-      "note": "Roma'daki son günümüzde Doria Pamphilj Galerisi'ni gezdikten sonra Panteon'un hayranlık uyandıran kubbesinin altında yürüyüp Beppe e i suoi formaggi'da lezzetli bir mola vereceğiz."
+      "walking_minutes": 22,
+      "note": "Yürüyüş rotamızda Doria Pamphilj Galerisi, Beppe e i suoi formaggi ve Panteon var."
     }
   ],
   "report": {
-    "flights_try": 14279.53,
-    "hotel_try": 5147.27,
+    "flights_try": 16659.45,
+    "hotel_try": 11512.18,
     "daily_try": 16604.1,
-    "total_try": 36030.9,
+    "total_try": 44775.72,
     "within_budget": true,
     "problems": []
   },
   "recommendation": {
-    "headline": "Bütçenize tam uygun ve müzelerle lezzet duraklarıyla dolu Roma seyahati başarıyla planlanmıştır, bu programı gönül rahatlığıyla öneriyoruz.",
+    "headline": "Roma seyahatiniz bütçenize uygun olduğu, merkezi oteliniz ve zengin müze ile yemek programınız nedeniyle güvenle önerilir.",
     "reasons": [
-      "Uçuş ve otel seçiminiz bütçenizi aşmamakla birlikte merkezi konumu sayesinde şehri rahatça keşfetmenizi sağlar.",
-      "Program ilgi alanlarınız olan zengin müze rotaları ve yöresel yemek mekanlarıyla uyumlu şekilde hazırlanmıştır.",
-      "Normal tempo tercihiniz göz önüne alınarak otelinize yakın noktalardan başlayan dengeli bir akış oluşturulmuştur."
+      "Otelinizin konumu merkeze çok yakın olup şehri keşfetmenizi kolaylaştırır.",
+      "Planlanan program ilgi alanlarınız olan müze gezileri ve yemek deneyimleri ile tam uyumludur.",
+      "Seçilen ulaşım ve konaklama bütçe sınırları dahilindedir."
     ],
     "cautions": [
       "Bazı günlerde mekanlar arası uzak; toplu taşıma kullan."
     ],
     "within_budget": true,
-    "total_try": 36030.9,
-    "remaining_try": 23969.1
+    "total_try": 44775.72,
+    "remaining_try": 15224.28,
+    "price_check": "Uçuş fiyatı doğrulandı: AJet sitesinde 301 EUR. Bu rota için normal bir fiyat.",
+    "links": [
+      {
+        "label": "Google Flights'ta aç",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhppEgoyMDI3LTAxLTExIiAKA0VTQhIKMjAyNy0wMS0xMRoDU0FXKgJWRjIEMzAwMSIeCgNTQVcSCjIwMjctMDEtMTEaA0ZDTyoCVkYyAjczagcIARIDRVNCcgcIARIDRkNPcgcIARIDQ0lBGmkSCjIwMjctMDEtMTUiHgoDRkNPEgoyMDI3LTAxLTE1GgNTQVcqAlZGMgI3NCIgCgNTQVcSCjIwMjctMDEtMTUaA0VTQioCVkYyBDMwMDhqBwgBEgNGQ09qBwgBEgNDSUFyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ"
+      },
+      {
+        "label": "Skyscanner'da kontrol et",
+        "url": "https://www.skyscanner.com.tr/transport/flights/esb/fco/270111/270115/?adults=1"
+      },
+      {
+        "label": "Otel sayfası",
+        "url": "http://www.everestinnrome.it/"
+      }
+    ]
   },
   "log": [
     {
@@ -981,17 +1008,27 @@
     },
     {
       "agent": "preference",
-      "text": "11 Ocak 2027 tarihi sonraki aya denk geldiği için yıl 2027 olarak alındı.",
+      "text": "11 Ocak tarihi sonraki aya ait olduğu için 2027 yılı olarak ele alınmıştır.",
       "to": null
     },
     {
       "agent": "travel",
-      "text": "32 teklif arasından seçtim: AJet ESB→FCO (1 aktarma) + Hotel Mosaic Rome (4 gece). Günleri otele göre planla.",
+      "text": "32 teklif arasından seçtim: AJet ESB→FCO (1 aktarma) + Everest Inn Rome (4 gece). Günleri otele göre planla.",
       "to": "activity"
     },
     {
       "agent": "travel",
-      "text": "Gerekçe: Bütçe sınırları dahilinde kalırken Roma'daki müzelere ve yemek mekanlarına kolay erişim sağlayan merkezi konumu ve uygun maliyeti nedeniyle tercih edilmiştir.",
+      "text": "Çok uzun aktarmalı uçuşları eledim.",
+      "to": null
+    },
+    {
+      "agent": "travel",
+      "text": "Gerekçe: Bütçeye uygun olarak, merkezi konumdaki otel ve makul süreli uçuş tercih edilmiştir.",
+      "to": null
+    },
+    {
+      "agent": "travel",
+      "text": "Dönüş uçuşu: 15.01 13:10 kalkış.",
       "to": null
     },
     {
@@ -1001,12 +1038,17 @@
     },
     {
       "agent": "budget",
-      "text": "Toplam 36,031 TL. Bütçeye uygun.",
+      "text": "Toplam 44,776 TL. Bütçeye uygun.",
+      "to": "verifier"
+    },
+    {
+      "agent": "verifier",
+      "text": "Uçuş fiyatı doğrulandı: AJet sitesinde 301 EUR. Bu rota için normal bir fiyat.",
       "to": "advisor"
     },
     {
       "agent": "advisor",
-      "text": "Bütçenize tam uygun ve müzelerle lezzet duraklarıyla dolu Roma seyahati başarıyla planlanmıştır, bu programı gönül rahatlığıyla öneriyoruz.",
+      "text": "Roma seyahatiniz bütçenize uygun olduğu, merkezi oteliniz ve zengin müze ile yemek programınız nedeniyle güvenle önerilir.",
       "to": null
     }
   ]

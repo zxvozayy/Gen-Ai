@@ -1,6 +1,6 @@
 """HASAN — Orkestratör: ajanları LangGraph ile bağlar ve aralarındaki mesajları taşır.
 
-preference -> travel -> activity -> budget -> advisor
+preference -> travel -> activity -> budget -> verifier -> advisor
                 ^          |           |
                 +----------+-----------+   (aktivite "otel uzak", bütçe "pahalı" diye geri gönderebilir)
 """
@@ -14,9 +14,10 @@ from typing import Annotated, TypedDict
 from dotenv import load_dotenv
 from langgraph.graph import END, START, StateGraph
 
-from backend.agents import activity, advisor, budget, preference, travel
+from backend.agents import activity, advisor, budget, preference, travel, verifier
 from backend.contracts import (
     AgentMessage, BudgetReport, DayPlan, Feedback, NeedsInfo, Offer, Place, Recommendation, TripRequest,
+    Verification,
 )
 
 # Proje kökündeki .env; sistemdeki değişkenleri ezmez, böylece testler MODE=mock kalır.
@@ -34,6 +35,7 @@ class State(TypedDict, total=False):
     days: list[DayPlan]
     report: BudgetReport
     recommendation: Recommendation
+    check: Verification
     feedback: Feedback | None
     retries: int
     rejected: list[list[str]]                   # denetçinin reddettiği uçuş+otel seçimleri
@@ -161,7 +163,15 @@ def budget_node(state: State):
         retries += 1
         rejected = rejected + [state["selected_ids"]]
     return {"report": report, "feedback": feedback, "retries": retries, "rejected": rejected,
-            "log": _msg("budget", text, feedback.target if feedback else "advisor")}
+            "log": _msg("budget", text, feedback.target if feedback else "verifier")}
+
+
+def verifier_node(state: State):
+    try:
+        check = verifier.run(state["request"], state["offers"], state["selected_ids"])
+    except Exception as error:   # doğrulama yapılamaması planı bozmaz
+        check = Verification(status="unchecked", text=f"Fiyat doğrulanamadı ({type(error).__name__}).")
+    return {"check": check, "log": _msg("verifier", check.text, "advisor")}
 
 
 def advisor_node(state: State):
@@ -172,7 +182,7 @@ def advisor_node(state: State):
         issues.append("Otel gezilecek yerlere uzak; bütçeye uyan daha merkezi bir seçenek çıkmadı.")
     try:
         result = advisor.run(state["request"], state["offers"], state["selected_ids"], state["places"],
-                             state["days"], state["report"], state.get("log", []), issues)
+                             state["days"], state["report"], state.get("log", []), issues, state.get("check"))
     except Exception as error:
         return _failed("advisor", error)
     return {"recommendation": result, "log": _msg("advisor", result.headline)}
@@ -190,7 +200,7 @@ def after_activity(state: State):
 def after_budget(state: State):
     if state.get("errors"):
         return END
-    return state["feedback"].target if state.get("feedback") else "advisor"
+    return state["feedback"].target if state.get("feedback") else "verifier"
 
 
 def build_graph():
@@ -199,12 +209,14 @@ def build_graph():
     graph.add_node("travel", travel_node)
     graph.add_node("activity", activity_node)
     graph.add_node("budget", budget_node)
+    graph.add_node("verifier", verifier_node)
     graph.add_node("advisor", advisor_node)
     graph.add_edge(START, "preference")
     graph.add_conditional_edges("preference", after_preference, ["travel", END])
     graph.add_edge("travel", "activity")          # aktivite, seçilen oteli bilmeli
     graph.add_conditional_edges("activity", after_activity, ["travel", "budget"])
-    graph.add_conditional_edges("budget", after_budget, ["travel", "activity", "advisor", END])
+    graph.add_conditional_edges("budget", after_budget, ["travel", "activity", "verifier", END])
+    graph.add_edge("verifier", "advisor")
     graph.add_edge("advisor", END)
     return graph.compile()
 
