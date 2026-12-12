@@ -1,34 +1,45 @@
+import { useEffect, useState } from "react";
 import { money } from "@/lib/format";
 import type { Report } from "@/lib/types";
+import Card from "./Card";
+import CountUp from "./CountUp";
 
 export default function BudgetBar({ report, budget }: { report: Report; budget: number }) {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setReady(true), 150); // çubuklar 0'dan dolsun
+    return () => clearTimeout(timer);
+  }, []);
   const scale = Math.max(budget, report.total_try);
   const parts = [
-    { label: "Uçuş", value: report.flights_try, color: "bg-sky-500" },
-    { label: "Otel", value: report.hotel_try, color: "bg-violet-500" },
-    { label: "Günlük harcama (tahmini)", value: report.daily_try, color: "bg-emerald-500" },
+    { label: "Uçuş", value: report.flights_try, color: "bg-teal" },
+    { label: "Otel", value: report.hotel_try, color: "bg-navy" },
+    { label: "Günlük harcama (tahmini)", value: report.daily_try, color: "bg-[#5b8def]" },
   ];
   return (
-    <section className="rounded-xl bg-white p-4 shadow-sm">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="font-semibold">Bütçe</h2>
-        <p className={`text-sm font-semibold ${report.within_budget ? "text-emerald-700" : "text-rose-700"}`}>
-          {money(report.total_try)} / {money(budget)} — {report.within_budget ? "bütçeye uygun" : "uygun değil"}
+    <Card label="Bütçe">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p>
+          <span className="text-3xl font-extrabold"><CountUp value={report.total_try} /></span>
+          <span className="text-slate-600"> / {money(budget)}</span>
         </p>
+        <span className={`rounded-full px-4 py-1.5 text-sm font-bold text-white ${report.within_budget ? "bg-teal" : "bg-rose-500"}`}>
+          {report.within_budget ? "Bütçeye uygun" : "Bütçeye uygun değil"}
+        </span>
       </div>
-      <div className="relative mt-3 flex h-4 overflow-hidden rounded-full bg-slate-200">
+      <div className="relative mt-2 flex h-3 overflow-hidden rounded-full bg-slate-200">
         {parts.map((part) => (
-          <div key={part.label} className={part.color} style={{ width: `${(part.value / scale) * 100}%` }} />
+          <div key={part.label} className={`grow ${part.color}`} style={{ width: ready ? `${(part.value / scale) * 100}%` : 0 }} />
         ))}
         {report.total_try > budget && (
           <div className="absolute inset-y-0 w-1 bg-rose-600" style={{ left: `${(budget / scale) * 100}%` }} />
         )}
       </div>
-      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+      <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-sm">
         {parts.map((part) => (
           <li key={part.label} className="flex items-center gap-2">
-            <span className={`h-2.5 w-2.5 rounded-full ${part.color}`} />
-            {part.label}: {money(part.value)}
+            <span className={`h-3 w-3 rounded-sm ${part.color}`} />
+            {part.label} <strong>{money(part.value)}</strong>
           </li>
         ))}
       </ul>
@@ -37,6 +48,6 @@ export default function BudgetBar({ report, budget }: { report: Report; budget: 
           {report.problems.map((problem) => <li key={problem}>{problem}</li>)}
         </ul>
       )}
-    </section>
+    </Card>
   );
 }

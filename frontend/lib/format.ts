@@ -17,3 +17,14 @@ export const MODE_LABEL: Record<Source["mode"], string> = {
   snapshot: "kayıtlı veri",
   mock: "örnek veri",
 };
+
+export const DAY_COLORS = ["#0d9488", "#7c3aed", "#2563eb", "#ea580c", "#db2777", "#e11d48", "#65a30d", "#0891b2"];
+export const dayColor = (day: number) => DAY_COLORS[(day - 1) % DAY_COLORS.length];
+
+// Seyahatin n. gününün tarihi: "15 Mar · Salı"
+export function tripDay(start: string, day: number) {
+  const date = new Date(`${start}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + day - 1);
+  const part = (options: Intl.DateTimeFormatOptions) => date.toLocaleDateString("tr-TR", { ...options, timeZone: "UTC" });
+  return `${part({ day: "numeric", month: "short" })} · ${part({ weekday: "long" })}`;
+}
