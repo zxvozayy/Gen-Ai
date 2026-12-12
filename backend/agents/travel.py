@@ -1,6 +1,7 @@
 """YİĞİTHAN — Ulaşım & Konaklama: teklif arar, birer uçuş ve otel seçer."""
 import json
 import os
+import re
 from pathlib import Path
 
 from backend.contracts import Feedback, Offer, TripRequest
@@ -16,22 +17,34 @@ CITY_SLUG = {
     "Roma": "roma", "Barselona": "barselona", "Belgrad": "belgrad",
     "Saraybosna": "saraybosna", "Budapeşte": "budapeste", "Tiflis": "tiflis",
 }
+ORIGIN_NAMES = {"ANK": "Ankara", "IST": "İstanbul"}
 
 SYSTEM_PROMPT = """Sen bir seyahat ajanının ulaşım ve konaklama seçicisisin.
-Sana uçuş ve otel teklifleri listesi verilecek. Tam olarak bir uçuş ve bir otel seç.
-YALNIZCA listedeki id'leri kullan. Fiyat ya da başka bir sayı yazma.
+Sana gezi bilgisi ve uçuş/otel teklifleri verilecek. Tam olarak bir uçuş ve bir otel seç.
+- YALNIZCA listedeki id'leri kullan.
+- Uçuş + otel toplamı (total_try) "flight_plus_hotel_budget_try" ya da "max_flight_plus_hotel_try" verildiyse onun altında kalsın; sığan seçenekler arasında puanı yüksek, aktarması az ve ilgi alanlarına uygun konumda olanı tercih et.
+- "auditor_instruction" varsa bütçe denetçisinin talimatıdır, ona uy.
+- Gerekçede fiyat, tutar ya da başka bir sayı yazma.
 Cevabın şu JSON olsun: {"flight_id": "...", "hotel_id": "...", "reason": "kısa Türkçe gerekçe"}"""
 
 
 def run(request: TripRequest, feedback: Feedback | None) -> tuple[list[Offer], list[str]]:
     """(bulunan teklifler, seçilen id'ler) döner."""
-    offers = load_offers(request)
-    return offers, select(request, offers, feedback)
+    offers, selected, _ = plan(request, feedback)
+    return offers, selected
+
+
+def plan(request: TripRequest, feedback: Feedback | None) -> tuple[list[Offer], list[str], list[str]]:
+    """(teklifler, seçilen id'ler, ajan akışına yazılacak notlar) döner. Orkestratör bunu çağırır."""
+    notes: list[str] = []
+    offers = load_offers(request, notes)
+    return offers, select(request, offers, feedback, notes), notes
 
 
 # ---------- Teklif kaynağı: mock | live -> cache -> snapshot ----------
 
-def load_offers(request: TripRequest) -> list[Offer]:
+def load_offers(request: TripRequest, notes: list[str] | None = None) -> list[Offer]:
+    notes = [] if notes is None else notes
     if os.environ.get("MODE", "mock") != "live":
         return _read_offers(EXAMPLE)
     try:
@@ -39,18 +52,47 @@ def load_offers(request: TripRequest) -> list[Offer]:
         offers = serpapi.fetch_offers(request)   # önce önbellek, yoksa canlı API
         if {o.kind for o in offers} == {"flight", "hotel"}:
             return offers
-    except Exception:
-        pass   # yedek: snapshot
-    return load_snapshot(request.destination)
+        notes.append("Canlı aramada uçuş ya da otel bulunamadı; kayıtlı veri kullanıldı.")
+    except Exception as error:   # sebebi sessizce yutma: akışta görünsün
+        notes.append(f"Canlı fiyat alınamadı ({type(error).__name__}: {str(error)[:120]}); "
+                     "kayıtlı veri kullanıldı.")
+    return load_snapshot(request, notes)
 
 
-def load_snapshot(city: str) -> list[Offer]:
+def load_snapshot(request: TripRequest, notes: list[str] | None = None) -> list[Offer]:
+    """Kayıtlı teklifler. Fiyatlar istenen gece/kişi sayısına ölçeklenir; uyuşmazlıklar nota yazılır."""
+    city = request.destination
     path = SNAPSHOT_DIR / f"offers_{CITY_SLUG.get(city, city)}.json"
     if not path.exists():
         raise RuntimeError(f"{city} için canlı veri alınamadı ve snapshot yok ({path.name})")
-    offers = _read_offers(path)
-    return [o.model_copy(update={"source": o.source.model_copy(update={"mode": "snapshot"})})
-            for o in offers]
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    meta = raw.get("_meta") or {}
+    nights_factor = request.nights / meta["nights"] if meta.get("nights") else 1
+    travelers_factor = request.travelers / meta["travelers"] if meta.get("travelers") else 1
+
+    offers = []
+    for offer in (Offer(**item) for item in raw["offers"]):
+        update = {"source": offer.source.model_copy(update={"mode": "snapshot"})}
+        if offer.kind == "hotel" and nights_factor != 1:   # otel fiyatı tüm geceler için toplam
+            update["price"] = round(offer.price * nights_factor, 2)
+            update["title"] = re.sub(r"\(\d+ gece\)", f"({request.nights} gece)", offer.title)
+        if offer.kind == "flight" and travelers_factor != 1:   # uçuş fiyatı tüm yolcular için toplam
+            update["price"] = round(offer.price * travelers_factor, 2)
+        offers.append(offer.model_copy(update=update))
+
+    if meta and notes is not None:
+        origin = meta.get("origin")
+        text = (f"Kayıtlı veri: {ORIGIN_NAMES.get(origin, origin)} çıkışlı, {meta.get('start_date')}, "
+                f"{meta.get('nights')} gece, {meta.get('travelers')} kişi.")
+        if nights_factor != 1 or travelers_factor != 1:
+            text += " Fiyatlar istenen gece ve kişi sayısına göre ölçeklendi, tahminidir."
+        if origin and origin != request.origin:
+            text += (f" Uçuşlar {ORIGIN_NAMES.get(origin, origin)} çıkışlı; "
+                     f"{ORIGIN_NAMES.get(request.origin, request.origin)} için canlı veri gerekir.")
+        if meta.get("start_date") and meta["start_date"] != request.start_date.isoformat():
+            text += " Uçuş tarihleri kayıtlı veriye aittir."
+        notes.append(text)
+    return offers
 
 
 def _read_offers(path: Path) -> list[Offer]:
@@ -60,19 +102,43 @@ def _read_offers(path: Path) -> list[Offer]:
 
 # ---------- Seçim: LLM (yalnızca id) -> geçersizse kural ----------
 
-def select(request: TripRequest, offers: list[Offer], feedback: Feedback | None) -> list[str]:
+def select(request: TripRequest, offers: list[Offer], feedback: Feedback | None,
+           notes: list[str] | None = None) -> list[str]:
+    notes = [] if notes is None else notes
     flights = sorted((o for o in offers if o.kind == "flight"), key=lambda o: o.price)[:MAX_OPTIONS]
     hotels = sorted((o for o in offers if o.kind == "hotel"), key=lambda o: o.price)[:MAX_OPTIONS]
     if not flights or not hotels:
         raise RuntimeError("Uçuş ya da otel teklifi yok")
-    rates = json.loads(COSTS.read_text(encoding="utf-8"))["rates_to_try"]
+    config = json.loads(COSTS.read_text(encoding="utf-8"))
+    rates = config["rates_to_try"]
     limit = feedback.max_total_try if feedback else None
 
     if os.environ.get("MODE", "mock") == "live" and os.environ.get("LLM_MODEL"):
-        chosen = _llm_select(request, flights, hotels, feedback, rates, limit)
+        guide = None if feedback else flight_hotel_budget(request, config)
+        chosen, reason, problem = _llm_select(request, flights, hotels, feedback, rates, limit, guide)
         if chosen:
+            total = sum(to_try(o, rates) for o in offers if o.id in chosen)
+            if guide is not None and total > guide:
+                # LLM'in "bütçeye uygun" gibi gerekçesi yanlış olur; doğrusunu kod yazar.
+                notes.append("Seçilen uçuş ve otel, bütçeden günlük harcamalar düşülünce kalan tutarı aşıyor.")
+            elif reason:
+                notes.append(f"Gerekçe: {reason}")
             return chosen
+        notes.append(f"LLM seçimi kullanılamadı ({problem}); kurala göre seçildi.")
     return rule_select(flights, hotels, feedback, rates, limit)
+
+
+def flight_hotel_budget(request: TripRequest, config: dict) -> float | None:
+    """Bütçeden günlük harcama düşülünce uçuş + otele kalan yaklaşık tutar (LLM'e yol göstermek için).
+
+    Kesin hesap Bütçe Denetçisi'nde; burada dosyadaki kurla kaba bir tahmin yeterli.
+    """
+    city = config.get("cities", {}).get(request.destination)
+    if not city:
+        return None
+    daily = city["per_person_per_day"] * config["rates_to_try"][city["currency"]]
+    left = request.budget_try - daily * (request.nights + 1) * request.travelers
+    return round(left, 2) if left > 0 else None
 
 
 def to_try(offer: Offer, rates: dict) -> float:
@@ -104,9 +170,8 @@ def rule_select(flights, hotels, feedback, rates, limit) -> list[str]:
         f, h = min(pairs, key=lambda p: to_try(p[0], rates) + to_try(p[1], rates))
     return [f.id, h.id]
 
-
-def _llm_select(request, flights, hotels, feedback, rates, limit) -> list[str] | None:
-    """LLM'den id seçimi ister; geçersiz id, limit aşımı ya da hata -> None."""
+def _llm_select(request, flights, hotels, feedback, rates, limit, guide=None):
+    """LLM'den id seçimi ister. (id'ler, gerekçe, sorun) döner; geçersizse id'ler None."""
     def brief(o: Offer) -> dict:
         return {"id": o.id, "title": o.title, "total_try": round(to_try(o, rates)),
                 **{k: v for k, v in o.details.items() if v is not None}}
@@ -118,6 +183,8 @@ def _llm_select(request, flights, hotels, feedback, rates, limit) -> list[str] |
         "flights": [brief(o) for o in flights],
         "hotels": [brief(o) for o in hotels],
     }
+    if guide is not None:
+        user["flight_plus_hotel_budget_try"] = guide
     if feedback:
         user["auditor_instruction"] = feedback.instruction
         if limit is not None:
@@ -125,15 +192,19 @@ def _llm_select(request, flights, hotels, feedback, rates, limit) -> list[str] |
     try:
         from backend.llm import ask_json
         answer = ask_json(SYSTEM_PROMPT, json.dumps(user, ensure_ascii=False))
-        by_id = {o.id: o for o in flights + hotels}
-        f, h = by_id.get(answer.get("flight_id")), by_id.get(answer.get("hotel_id"))
-        if not f or not h or f.kind != "flight" or h.kind != "hotel":
-            return None   # uydurma ya da yanlış türde id
-        if limit is not None and to_try(f, rates) + to_try(h, rates) > limit:
-            return None   # denetçinin sınırına uymadı
-        return [f.id, h.id]
-    except Exception:
-        return None
+    except Exception as error:
+        return None, None, f"LLM hatası: {type(error).__name__}"
+    by_id = {o.id: o for o in flights + hotels}
+    f, h = by_id.get(answer.get("flight_id")), by_id.get(answer.get("hotel_id"))
+    if not f or not h or f.kind != "flight" or h.kind != "hotel":
+        return None, None, "listede olmayan ya da yanlış türde id"
+    if limit is not None and to_try(f, rates) + to_try(h, rates) > limit:
+        return None, None, "denetçinin sınırını aştı"
+    reason = answer.get("reason")
+    if not isinstance(reason, str) or not reason.strip() or len(reason) > 200 \
+            or any(c.isdigit() for c in reason):   # LLM sayı üretmez
+        reason = None
+    return [f.id, h.id], reason and reason.strip(), None
 
 
 # ---------- Adım 6: 6 şehir için snapshot al (SERPAPI_KEY gerekir, 12 arama harcar) ----------
@@ -150,6 +221,8 @@ def save_snapshots(origin: str = "ANK", days_ahead: int = 30, nights: int = 4) -
         path = SNAPSHOT_DIR / f"offers_{slug}.json"
         path.write_text(json.dumps(
             {"_not": f"SerpApi, {origin}->{city}, {request.start_date}, {nights} gece",
+             "_meta": {"origin": origin, "start_date": request.start_date.isoformat(),
+                       "nights": nights, "travelers": request.travelers},
              "offers": [o.model_dump(mode="json") for o in offers]},
             ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"{city}: {len(offers)} teklif -> {path.name}")

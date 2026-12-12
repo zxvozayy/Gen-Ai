@@ -28,6 +28,7 @@ class State(TypedDict, total=False):
     report: BudgetReport
     feedback: Feedback | None
     retries: int
+    rejected: list[list[str]]                   # denetçinin reddettiği uçuş+otel seçimleri
     log: Annotated[list[AgentMessage], operator.add]
     errors: Annotated[list[str], operator.add]  # paralel ajanlar aynı anda yazabilir
 
@@ -49,17 +50,21 @@ def preference_node(state: State):
     except Exception as error:
         return _failed("preference", error)
     summary = f"{request.destination}, {request.nights} gece, {request.budget_try:,.0f} TL"
-    return {"request": request, "retries": 0, "feedback": None,
+    return {"request": request, "retries": 0, "feedback": None, "rejected": [],
             "log": _msg("preference", summary) + [AgentMessage(agent="preference", text=n) for n in notes]}
 
 
 def travel_node(state: State):
     try:
-        offers, selected = travel.run(state["request"], state.get("feedback"))
+        offers, selected, notes = travel.plan(state["request"], state.get("feedback"))
     except Exception as error:
         return _failed("travel", error)
+    titles = {o.id: o.title for o in offers}
+    chosen = " + ".join(titles.get(i, i) for i in selected)
+    log = _msg("travel", f"{len(offers)} teklif arasından seçildi: {chosen}")
+    seen = {m.text for m in state.get("log", []) if m.agent == "travel"}   # aynı not her turda tekrarlanmasın
     return {"offers": offers, "selected_ids": selected,
-            "log": _msg("travel", f"{len(offers)} teklif, seçilen: {', '.join(selected)}")}
+            "log": log + [AgentMessage(agent="travel", text=n) for n in notes if n not in seen]}
 
 
 def activity_node(state: State):
@@ -79,14 +84,20 @@ def budget_node(state: State):
     except Exception as error:
         return {"feedback": None, **_failed("budget", error)}
     retries = state["retries"]
-    if feedback and retries >= MAX_RETRIES:
-        feedback = None  # pes et, aşımı dürüstçe raporla
+    rejected = state.get("rejected", [])
     text = f"Toplam {report.total_try:,.0f} TL. "
     text += "Bütçeye uygun." if report.within_budget else "; ".join(report.problems)
+    if feedback and state["selected_ids"] in rejected:
+        feedback = None  # ulaşım ajanı reddedilen seçimi tekrar getirdi: daha ucuzu yok
+        text += (". Daha ucuz uçuş ve otel bulunamadı; bütçeyi artırmak, geceyi kısaltmak"
+                 " ya da başka bir şehir seçmek gerekiyor.")
+    elif feedback and retries >= MAX_RETRIES:
+        feedback = None  # pes et, aşımı dürüstçe raporla
     if feedback:
         text += f" -> {feedback.target}: {feedback.instruction}"
         retries += 1
-    return {"report": report, "feedback": feedback, "retries": retries,
+        rejected = rejected + [state["selected_ids"]]
+    return {"report": report, "feedback": feedback, "retries": retries, "rejected": rejected,
             "log": _msg("budget", text)}
 
 

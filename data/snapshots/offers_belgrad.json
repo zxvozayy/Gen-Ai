@@ -1,5 +1,11 @@
 {
   "_not": "SerpApi, ANK->Belgrad, 2027-01-11, 4 gece",
+  "_meta": {
+    "origin": "ANK",
+    "start_date": "2027-01-11",
+    "nights": 4,
+    "travelers": 1
+  },
   "offers": [
     {
       "id": "F1",

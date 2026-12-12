@@ -12,7 +12,8 @@ Senin dosyaların: `backend/agents/travel.py`, `backend/tools/serpapi.py`, `back
 
 ## Ajan sözleşmesi
 `run(request: TripRequest, feedback: Feedback | None) -> (list[Offer], list[str])`
-Tam olarak bir uçuş ve bir otel `id`'si seçilir. Fiyat, gidiş-dönüş, tüm yolcular ve tüm geceler için **toplam**dır.
+Tam olarak bir uçuş ve bir otel `id`'si seçilir.
+Orkestratör `plan(request, feedback) -> (offers, selected_ids, notes)` çağırır; `notes` ajan akışına yazılır (gerekçe, kayıtlı veri uyarısı, kural yedeği). `run` aynı sonucu notsuz döner. Fiyat, gidiş-dönüş, tüm yolcular ve tüm geceler için **toplam**dır.
 
 ## Ajan adımları
 - [x] 1. SerpApi hesabı, `SERPAPI_KEY` `.env`'e. Ayda 250 arama var.
