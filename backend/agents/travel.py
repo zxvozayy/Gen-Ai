@@ -2,7 +2,9 @@
 import json
 import os
 import re
+from datetime import datetime
 from pathlib import Path
+from statistics import median
 
 from backend.contracts import Feedback, Offer, TripRequest
 from backend.tools.route import distance_km
@@ -12,17 +14,26 @@ SNAPSHOT_DIR = DATA / "snapshots"
 EXAMPLE = SNAPSHOT_DIR / "example.json"
 COSTS = DATA / "daily_costs.json"
 MAX_OPTIONS = 10   # LLM'e her türden en fazla bu kadar teklif gösterilir
+EXTRA_MINUTES = 300   # en kısa uçuştan bu kadardan fazla uzun aktarmalar elenir
+CHEAP_OUTLIER = 0.3   # ortanca otel fiyatının bu oranından ucuzu büyük olasılıkla hatalı ilan
 
 # Şehir -> snapshot dosya adı (offers_<slug>.json)
 CITY_SLUG = {
     "Roma": "roma", "Barselona": "barselona", "Belgrad": "belgrad",
     "Saraybosna": "saraybosna", "Budapeşte": "budapeste", "Tiflis": "tiflis",
 }
+# Şehir merkezi (enlem, boylam): otelin merkeze uzaklığı için
+CITY_CENTER = {
+    "Roma": (41.8986, 12.4769), "Barselona": (41.3870, 2.1700), "Belgrad": (44.8170, 20.4570),
+    "Saraybosna": (43.8590, 18.4300), "Budapeşte": (47.4980, 19.0500), "Tiflis": (41.6940, 44.8010),
+}
 ORIGIN_NAMES = {"ANK": "Ankara", "IST": "İstanbul"}
 
 SYSTEM_PROMPT = """Sen bir seyahat ajanının ulaşım ve konaklama seçicisisin.
 Sana gezi bilgisi ve uçuş/otel teklifleri verilecek. Tam olarak bir uçuş ve bir otel seç.
 - YALNIZCA listedeki id'leri kullan.
+- Gerekçede yalnızca verilen bilgiye dayan: "direkt" demek için stops 0, "merkezi" demek için km_to_center 2 ya da daha az olmalı.
+- Fiyat yakınsa daha kısa süren ve gece yarısı varmayan uçuşu seç.
 - Uçuş + otel toplamı (total_try) "flight_plus_hotel_budget_try" ya da "max_flight_plus_hotel_try" verildiyse onun altında kalsın; sığan seçenekler arasında puanı yüksek, aktarması az ve ilgi alanlarına uygun konumda olanı tercih et.
 - "auditor_instruction" varsa bütçe denetçisinin talimatıdır, ona uy.
 - Gerekçede fiyat, tutar ya da başka bir sayı yazma.
@@ -46,7 +57,57 @@ def plan(request: TripRequest, feedback: Feedback | None) -> tuple[list[Offer], 
             pool = [o for o in offers if o.kind == "flight"] + near
         else:
             notes.append("Bütçeye sığan daha merkezi bir otel bulamadım.")
-    return offers, select(request, pool, feedback, notes), notes
+    selected = select(request, sensible(pool, notes), feedback, notes)
+    return add_return(request, offers, selected, notes), selected, notes
+
+
+def flight_minutes(offer: Offer) -> float | None:
+    if offer.details.get("duration_min"):
+        return offer.details["duration_min"]
+    try:   # kayıtlı veride süre yok: kalkış-varış farkı (yerel saatler, yaklaşık)
+        start, end = (datetime.fromisoformat(offer.details[k]) for k in ("depart", "arrive"))
+    except (KeyError, TypeError, ValueError):
+        return None
+    return (end - start).total_seconds() / 60
+
+
+def sensible(offers: list[Offer], notes: list[str]) -> list[Offer]:
+    """Ucuz ama mantıksız seçenekleri eler: çok uzun aktarma, gerçek olamayacak kadar ucuz otel."""
+    flights = [o for o in offers if o.kind == "flight"]
+    hotels = [o for o in offers if o.kind == "hotel"]
+    times = {o.id: flight_minutes(o) for o in flights}
+    known = [m for m in times.values() if m]
+    if known:
+        good = [o for o in flights if not times[o.id] or times[o.id] <= min(known) + EXTRA_MINUTES]
+        if len(good) < len(flights):
+            notes.append("Çok uzun aktarmalı uçuşları eledim.")
+        flights = good
+    if len(hotels) >= 5:
+        floor = median(o.price for o in hotels) * CHEAP_OUTLIER
+        good = [o for o in hotels if o.price >= floor]
+        if len(good) < len(hotels):
+            notes.append("Fiyatı gerçek olamayacak kadar düşük görünen konaklamaları eledim.")
+        hotels = good
+    return flights + hotels
+
+
+def add_return(request: TripRequest, offers: list[Offer], selected: list[str], notes: list[str]) -> list[Offer]:
+    """Seçilen uçuşa dönüş saatlerini ekler (yalnızca canlı/önbellek verisinde)."""
+    chosen = next((o for o in offers if o.id in selected and o.kind == "flight"), None)
+    if os.environ.get("MODE", "live") != "live" or not chosen or chosen.source.mode not in ("live", "cache"):
+        return offers
+    try:
+        from backend.tools import serpapi
+        full = serpapi.with_return(request, chosen)
+    except Exception as error:
+        notes.append(f"Dönüş uçuşu alınamadı ({type(error).__name__}); gidiş-dönüş fiyatı geçerli.")
+        return offers
+    back = full.details.get("return_depart")
+    if back:
+        notes.append(f"Dönüş uçuşu: {back[8:10]}.{back[5:7]} {back[11:16]} kalkış.")
+    else:
+        notes.append("Dönüş uçuşunun saati kaynakta bulunamadı.")
+    return [full if o.id == chosen.id else o for o in offers]
 
 
 NEAR_KM = 2.5
@@ -154,6 +215,14 @@ def select(request: TripRequest, offers: list[Offer], feedback: Feedback | None,
     return rule_select(flights, hotels, feedback, rates, limit)
 
 
+def center_km(city: str, offer: Offer) -> float | None:
+    """Otelin şehir merkezine kuş uçuşu uzaklığı."""
+    if offer.kind != "hotel" or offer.details.get("lat") is None or city not in CITY_CENTER:
+        return None
+    lat, lon = CITY_CENTER[city]
+    return round(distance_km(lat, lon, offer.details["lat"], offer.details["lon"]), 1)
+
+
 def flight_hotel_budget(request: TripRequest, config: dict) -> float | None:
     """Bütçeden günlük harcama düşülünce uçuş + otele kalan yaklaşık tutar (LLM'e yol göstermek için).
 
@@ -199,8 +268,12 @@ def rule_select(flights, hotels, feedback, rates, limit) -> list[str]:
 def _llm_select(request, flights, hotels, feedback, rates, limit, guide=None):
     """LLM'den id seçimi ister. (id'ler, gerekçe, sorun) döner; geçersizse id'ler None."""
     def brief(o: Offer) -> dict:
-        return {"id": o.id, "title": o.title, "total_try": round(to_try(o, rates)),
+        data = {"id": o.id, "title": o.title, "total_try": round(to_try(o, rates)),
                 **{k: v for k, v in o.details.items() if v is not None}}
+        km = center_km(request.destination, o)
+        if km is not None:
+            data["km_to_center"] = km
+        return data
 
     user = {
         "trip": {"origin": request.origin, "destination": request.destination,

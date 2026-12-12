@@ -24,10 +24,11 @@ Claude sizi GitHub hesabınızdan tanır, görev dosyanızı açıp ilk adımdan
 | Aktivite & Rota | Hangi mekan, hangi gün, hangi sırayla | OpenStreetMap, Wikivoyage, rota, hava | [Mehmet Akif](docs/MEHMETAKIF.md) |
 | Bütçe Denetçisi | Plan kabul mü, kime ne için geri dönecek | Hesap kodu, kur | [Fatmanur](docs/FATMANUR.md) |
 
+**Doğrulama Ajanı** seçilen uçuşun satıcıdaki fiyatını kontrol eder, Skyscanner ve Google Flights linki verir.
 Sonuncu ajan **Öneri Ajanı**: diğerlerinin sonuçlarını ve konuşmalarını okuyup son öneriyi verir.
 
 ```
-Tercih -> Ulaşım -> Aktivite -> Bütçe -> Öneri
+Tercih -> Ulaşım -> Aktivite -> Bütçe -> Doğrulama -> Öneri
             ^          |          |
             +----------+----------+   "otel uzak" / "bu pahalı" itirazları
 ```

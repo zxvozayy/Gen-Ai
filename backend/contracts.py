@@ -4,7 +4,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-AgentName = Literal["preference", "travel", "activity", "budget", "advisor"]
+AgentName = Literal["preference", "travel", "activity", "budget", "verifier", "advisor"]
 
 
 class TripRequest(BaseModel):
@@ -76,6 +76,18 @@ class AgentMessage(BaseModel):
     to: AgentName | None = None          # mesajın gittiği ajan (None: herkese)
 
 
+class Link(BaseModel):
+    label: str
+    url: str
+
+
+class Verification(BaseModel):
+    """Doğrulama ajanının sonucu: seçilen fiyat satıcılarda da aynı mı?"""
+    status: Literal["ok", "differs", "unchecked"]
+    text: str
+    links: list[Link] = []               # kullanıcının tek tıkla kontrol edeceği sayfalar
+
+
 class Recommendation(BaseModel):
     """Öneri ajanının bütün ajanları dinledikten sonra verdiği son karar."""
     headline: str
@@ -84,6 +96,8 @@ class Recommendation(BaseModel):
     within_budget: bool
     total_try: float
     remaining_try: float                 # negatifse bütçe aşımı
+    price_check: str = ""                # doğrulama ajanının cümlesi
+    links: list[Link] = []
 
 
 ORIGINS = ["ANK", "IST"]

@@ -1,10 +1,11 @@
 """YİĞİTHAN — Basit dosya önbelleği: aynı sorgu ikinci kez API'ye gitmesin."""
 import hashlib
 import json
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 CACHE_DIR = Path(__file__).resolve().parents[2] / "data" / "cache"
+MAX_AGE = timedelta(hours=24)   # fiyatlar değişir: eski cevap yeniden sorgulanır
 
 # Anahtara asla girmeyecek parametreler (gizli bilgi).
 _SECRET_KEYS = {"api_key"}
@@ -23,7 +24,10 @@ def get(provider: str, params: dict) -> tuple[dict, datetime] | None:
     if not path.exists():
         return None
     stored = json.loads(path.read_text(encoding="utf-8"))
-    return stored["response"], datetime.fromisoformat(stored["fetched_at"])
+    fetched_at = datetime.fromisoformat(stored["fetched_at"])
+    if datetime.now() - fetched_at > MAX_AGE:
+        return None
+    return stored["response"], fetched_at
 
 
 def put(provider: str, params: dict, response: dict) -> datetime:

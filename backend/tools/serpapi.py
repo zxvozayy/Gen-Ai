@@ -130,6 +130,7 @@ def parse_flights(raw: dict, fetched_at: datetime, mode: str) -> list[Offer]:
                 "return_arrive": None,
                 "stops": stops,
                 "rating": None,   # Google Flights uçuş puanı vermiyor
+                "duration_min": item.get("total_duration"),
             },
             source=source,
         ))
@@ -145,7 +146,12 @@ def parse_hotels(raw: dict, nights: int, fetched_at: datetime, mode: str) -> lis
     """properties[] -> Offer listesi (id: H1, H2, ...). Fiyat tüm konaklama için toplam."""
     source = _source(raw, "google_hotels_url", fetched_at, mode)
     offers = []
+    adults = int((raw.get("search_parameters") or {}).get("adults") or 1)
     for item in raw.get("properties", []):
+        sleeps = next((int(i.split()[1]) for i in item.get("essential_info") or []
+                       if i.startswith("Sleeps ") and i.split()[1].isdigit()), None)
+        if sleeps is not None and sleeps < adults:   # bu daireye yolcular sığmıyor
+            continue
         total = (item.get("total_rate") or {}).get("extracted_lowest")
         if total is None:
             nightly = (item.get("rate_per_night") or {}).get("extracted_lowest")
@@ -170,6 +176,58 @@ def parse_hotels(raw: dict, nights: int, fetched_at: datetime, mode: str) -> lis
             source=Source(**{**source.model_dump(), "url": item.get("link") or source.url}),
         ))
     return offers
+
+
+def with_return(request: TripRequest, offer: Offer) -> Offer:
+    """Seçilen gidiş uçuşunun dönüşünü getirir (1 arama). Fiyat, seçilen gidiş + dönüş toplamıdır."""
+    params = flight_params(request)
+    raw, _, _ = search(params)
+    token = next((item.get("departure_token")
+                  for item in raw.get("best_flights", []) + raw.get("other_flights", [])
+                  if item.get("flights") and item.get("price") == offer.price
+                  and item["flights"][0]["departure_airport"].get("time") == offer.details.get("depart")), None)
+    if not token:
+        return offer
+    back, _, _ = search({**params, "departure_token": token})
+    options = [i for i in back.get("best_flights", []) + back.get("other_flights", [])
+               if i.get("flights") and i.get("price") is not None]
+    if not options:
+        return offer
+    shortest = min(i.get("total_duration") or 0 for i in options)
+    best = min((i for i in options if (i.get("total_duration") or 0) <= shortest + 300),
+               key=lambda i: (i["price"], i.get("total_duration") or 0))
+    legs = best["flights"]
+    details = {**offer.details,
+               "return_depart": legs[0]["departure_airport"].get("time"),
+               "return_arrive": legs[-1]["arrival_airport"].get("time")}
+    return offer.model_copy(update={"price": float(best["price"]), "details": details})
+
+
+def seller_prices(request: TripRequest, offer: Offer) -> dict | None:
+    """Seçilen gidiş-dönüş uçuşunu satan firmaların fiyatları (en fazla 1 yeni arama; gidiş/dönüş önbellekten).
+
+    {"sellers": [(ad, fiyat)], "typical": (alt, üst) | None, "url": Google Flights linki}
+    """
+    params = flight_params(request)
+    raw, _, _ = search(params)
+    token = next((i.get("departure_token") for i in raw.get("best_flights", []) + raw.get("other_flights", [])
+                  if i.get("flights") and i["flights"][0]["departure_airport"].get("time") == offer.details.get("depart")),
+                 None)
+    if not token:
+        return None
+    back, _, _ = search({**params, "departure_token": token})
+    booking = next((i.get("booking_token") for i in back.get("best_flights", []) + back.get("other_flights", [])
+                    if i.get("flights") and i.get("price") == offer.price
+                    and i["flights"][0]["departure_airport"].get("time") == offer.details.get("return_depart")), None)
+    if not booking:
+        return None
+    result, _, _ = search({**params, "booking_token": booking})
+    sellers = [(o["together"].get("book_with"), float(o["together"]["price"]))
+               for o in result.get("booking_options", [])
+               if o.get("together", {}).get("price") is not None]
+    typical = result.get("price_insights", {}).get("typical_price_range")
+    return {"sellers": sellers, "typical": tuple(typical) if typical else None,
+            "url": result.get("search_metadata", {}).get("google_flights_url")}
 
 
 def fetch_offers(request: TripRequest) -> list[Offer]:

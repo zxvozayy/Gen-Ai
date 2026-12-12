@@ -7,6 +7,7 @@ const AGENTS: Record<Message["agent"], string> = {
   travel: "Ulaşım & Konaklama",
   activity: "Aktivite & Rota",
   budget: "Bütçe Denetçisi",
+  verifier: "Doğrulama Ajanı",
   advisor: "Öneri Ajanı",
 };
 
@@ -23,7 +24,7 @@ export default function AgentFlow({ messages, running, approved }: { messages: M
     <Card label="Ajan akışı">
       <div className="flex h-[calc(100%-1rem)] flex-col">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-lg font-bold">Beş ajan, tek plan</h2>
+        <h2 className="text-lg font-bold">Altı ajan, tek plan</h2>
         {approved != null && !running && (
           <span className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold text-white ${approved ? "bg-teal" : "bg-rose-500"}`}>
             {approved ? `${rounds}. tur onaylı` : "onaylanmadı"}

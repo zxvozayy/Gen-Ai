@@ -6,8 +6,9 @@ import json
 import os
 
 from backend import llm
+from backend.agents import travel
 from backend.contracts import (
-    AgentMessage, BudgetReport, DayPlan, Offer, Place, Recommendation, TripRequest,
+    AgentMessage, BudgetReport, DayPlan, Offer, Place, Recommendation, TripRequest, Verification,
 )
 
 LONG_WALK_MINUTES = 60
@@ -18,6 +19,7 @@ ve aralarında konuştu. Konuşmalarını ve sonuçlarını okuyup kullanıcıya
 - reasons: en fazla üç kısa gerekçe; uçuş/otel, program ve ilgi alanlarıyla ilişkilendir.
 - Bütçe aşılıyorsa planı olduğu gibi önerme, bunu açıkça söyle.
 - Yalnızca verilen bilgileri kullan. Hiç rakam, fiyat, tarih ya da saat yazma.
+- Uçuş için "direkt" demek yalnızca flight_stops sıfırsa, otel için "merkezi" demek yalnızca hotel_km_to_center iki ya da daha azsa doğrudur.
 Cevabın şu JSON olsun: {"headline": "...", "reasons": ["..."]}"""
 
 
@@ -45,7 +47,7 @@ def cautions_for(offers: list[Offer], selected_ids: list[str], places: list[Plac
 
 def run(request: TripRequest, offers: list[Offer], selected_ids: list[str], places: list[Place],
         days: list[DayPlan], report: BudgetReport, log: list[AgentMessage],
-        open_issues: list[str] | None = None) -> Recommendation:
+        open_issues: list[str] | None = None, check: Verification | None = None) -> Recommendation:
     chosen = [o for o in offers if o.id in selected_ids]
     if report.within_budget:
         headline = f"{request.destination} planı bütçene uyuyor, bu haliyle öneriyorum."
@@ -59,6 +61,9 @@ def run(request: TripRequest, offers: list[Offer], selected_ids: list[str], plac
             "within_budget": report.within_budget,
             "problems": report.problems,
             "selected": [o.title for o in chosen],
+            "flight_stops": next((o.details.get("stops") for o in chosen if o.kind == "flight"), None),
+            "hotel_km_to_center": next((travel.center_km(request.destination, o)
+                                        for o in chosen if o.kind == "hotel"), None),
             "places": [p.name for p in places],
             "conversation": [f"{m.agent} -> {m.to or 'herkes'}: {m.text}" for m in log],
         }
@@ -70,10 +75,15 @@ def run(request: TripRequest, offers: list[Offer], selected_ids: list[str], plac
         except Exception:
             pass   # kurala dayalı metin kalır
 
+    issues = list(open_issues or [])
+    if check and check.status == "differs":
+        issues.append(check.text)
     return Recommendation(
         headline=headline,
         reasons=reasons,
-        cautions=cautions_for(offers, selected_ids, places, days, report, open_issues or []),
+        cautions=cautions_for(offers, selected_ids, places, days, report, issues),
+        price_check=check.text if check else "",
+        links=check.links if check else [],
         within_budget=report.within_budget,
         total_try=report.total_try,
         remaining_try=round(request.budget_try - report.total_try, 2),

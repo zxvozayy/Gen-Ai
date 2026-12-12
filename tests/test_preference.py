@@ -129,3 +129,9 @@ def test_written_past_year_is_not_moved(monkeypatch):
     fake_llm(monkeypatch, written)
     with pytest.raises(NeedsInfo, match="tarih"):
         preference.run(TEXT.replace("martta", "15 Nisan 2026"), TODAY)
+
+
+def test_off_topic_message_is_refused_clearly(monkeypatch):
+    fake_llm(monkeypatch, {"is_travel_request": False, "evidence": {}})
+    with pytest.raises(NeedsInfo, match="yalnızca seyahat"):
+        preference.run("bana menemen tarifi ver", TODAY)

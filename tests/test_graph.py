@@ -115,7 +115,7 @@ def test_agents_talk_to_each_other_in_order():
     result = build_graph().invoke({"text": "test", "log": []})
     route = [(m.agent, m.to) for m in result["log"]]
     for step in [("preference", "travel"), ("travel", "activity"), ("activity", "budget"),
-                 ("budget", "travel"), ("travel", "budget"), ("budget", "advisor"), ("advisor", None)]:
+                 ("budget", "travel"), ("travel", "budget"), ("budget", "verifier"), ("verifier", "advisor"), ("advisor", None)]:
         assert step in route
     assert result["log"][-1].agent == "advisor" and result["recommendation"].within_budget
 
