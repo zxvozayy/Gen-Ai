@@ -46,7 +46,30 @@ def plan(request: TripRequest, feedback: Feedback | None) -> tuple[list[Offer], 
             pool = [o for o in offers if o.kind == "flight"] + near
         else:
             notes.append("Bütçeye sığan daha merkezi bir otel bulamadım.")
-    return offers, select(request, pool, feedback, notes), notes
+    selected = select(request, pool, feedback, notes)
+    return with_return_legs(request, offers, selected, notes), selected, notes
+
+
+def with_return_legs(request: TripRequest, offers: list[Offer], selected: list[str],
+                     notes: list[str]) -> list[Offer]:
+    """Seçilen uçuşun dönüş saatlerini SerpApi'den ekler (yalnızca live/cache verisinde).
+
+    Kayıtlı (snapshot) veride dönüş saatleri dosyada ne varsa odur.
+    """
+    flight = next((o for o in offers if o.id in selected and o.kind == "flight"), None)
+    if (os.environ.get("MODE", "live") != "live" or flight is None
+            or flight.source.provider != "serpapi" or flight.source.mode not in ("live", "cache")
+            or flight.details.get("return_depart")):
+        return offers
+    try:
+        from backend.tools import serpapi
+        filled = serpapi.fetch_return_legs(request, flight)
+    except Exception as error:
+        notes.append(f"Dönüş uçuşu saatleri alınamadı ({type(error).__name__}).")
+        return offers
+    if filled.price != flight.price:
+        notes.append("Dönüş uçuşuyla birlikte uçuş fiyatı güncellendi.")
+    return [filled if o.id == flight.id else o for o in offers]
 
 
 NEAR_KM = 2.5

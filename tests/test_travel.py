@@ -220,3 +220,180 @@ def test_reason_hidden_when_choice_exceeds_budget_guide(monkeypatch):
     _, selected, notes = travel.plan(tight, None)
     assert selected == ["F1", "H1"]                                 # ilk tur: denetçi karar verir
     assert notes == ["Seçilen uçuş ve otel, bütçeden günlük harcamalar düşülünce kalan tutarı aşıyor."]
+
+
+# ---------- Dönüş uçuşu saatleri (seçilen uçuş için 1 ek arama) ----------
+
+FAKE_FLIGHTS_WITH_TOKEN = {
+    "best_flights": [
+        {"flights": [{"departure_airport": {"id": "ESB", "time": "2027-03-12 07:00"},
+                      "arrival_airport": {"id": "FCO", "time": "2027-03-12 09:30"},
+                      "airline": "AJet"}], "price": 200, "departure_token": "TOKEN-1"},
+    ],
+}
+FAKE_RETURNS = {
+    "best_flights": [
+        {"flights": [{"departure_airport": {"id": "FCO", "time": "2027-03-16 18:00"},
+                      "arrival_airport": {"id": "ESB", "time": "2027-03-16 22:15"}}], "price": 260},
+        {"flights": [{"departure_airport": {"id": "FCO", "time": "2027-03-16 13:10"},
+                      "arrival_airport": {"id": "IST", "time": "2027-03-16 16:40"}},
+                     {"departure_airport": {"id": "IST", "time": "2027-03-16 19:00"},
+                      "arrival_airport": {"id": "ESB", "time": "2027-03-16 20:05"}}], "price": 200},
+    ],
+}
+
+
+def _fake_search(monkeypatch, returns=FAKE_RETURNS):
+    calls = []
+
+    def search(params):
+        calls.append(params)
+        raw = returns if "departure_token" in params else FAKE_FLIGHTS_WITH_TOKEN
+        return raw, NOW, "cache"
+    monkeypatch.setattr(serpapi, "search", search)
+    return calls
+
+
+def test_return_legs_use_token_and_same_price_option(monkeypatch):
+    calls = _fake_search(monkeypatch)
+    flight = serpapi.parse_flights(FAKE_FLIGHTS_WITH_TOKEN, NOW, "cache")[0]
+    filled = serpapi.fetch_return_legs(request(), flight)
+    assert calls[-1]["departure_token"] == "TOKEN-1"
+    # teklif fiyatıyla (200) aynı olan dönüş seçilir; son bacağın varışı alınır
+    assert filled.details["return_depart"] == "2027-03-16 13:10"
+    assert filled.details["return_arrive"] == "2027-03-16 20:05"
+    assert filled.price == 200
+
+
+def test_return_legs_mismatched_offer_is_refused(monkeypatch):
+    _fake_search(monkeypatch)
+    flight = serpapi.parse_flights(FAKE_FLIGHTS_WITH_TOKEN, NOW, "cache")[0]
+    stale = flight.model_copy(update={"details": {**flight.details, "depart": "başka saat"}})
+    with pytest.raises(RuntimeError, match="eşleşmiyor"):
+        serpapi.fetch_return_legs(request(), stale)
+
+
+def _live_offers(monkeypatch):
+    monkeypatch.setenv("MODE", "live")
+    monkeypatch.delenv("LLM_MODEL", raising=False)
+    flights = serpapi.parse_flights(FAKE_FLIGHTS_WITH_TOKEN, NOW, "cache")
+    hotels = serpapi.parse_hotels(FAKE_HOTELS, 4, NOW, "cache")
+    monkeypatch.setattr(serpapi, "fetch_offers", lambda req: flights + hotels)
+
+
+def test_plan_fills_return_times_of_selected_flight(monkeypatch):
+    _live_offers(monkeypatch)
+    _fake_search(monkeypatch)
+    offers, selected, notes = travel.plan(request(), None)
+    flight = next(o for o in offers if o.id == selected[0])
+    assert flight.details["return_depart"] == "2027-03-16 13:10"
+    assert not any("Dönüş" in n for n in notes)
+
+
+def test_plan_notes_price_change_from_return_leg(monkeypatch):
+    _live_offers(monkeypatch)
+    _fake_search(monkeypatch, returns={"best_flights": FAKE_RETURNS["best_flights"][:1]})   # yalnız 260
+    offers, selected, notes = travel.plan(request(), None)
+    flight = next(o for o in offers if o.id == selected[0])
+    assert flight.price == 260 and flight.details["return_arrive"] == "2027-03-16 22:15"
+    assert "Dönüş uçuşuyla birlikte uçuş fiyatı güncellendi." in notes
+
+
+def test_plan_keeps_going_when_return_fetch_fails(monkeypatch):
+    _live_offers(monkeypatch)
+
+    def broken(req, offer):
+        raise OSError("internet yok")
+    monkeypatch.setattr(serpapi, "fetch_return_legs", broken)
+    offers, selected, notes = travel.plan(request(), None)
+    assert len(selected) == 2
+    assert next(o for o in offers if o.id == selected[0]).details["return_depart"] is None
+    assert "Dönüş uçuşu saatleri alınamadı (OSError)." in notes
+
+
+def test_mock_mode_never_fetches_return_legs(monkeypatch):
+    def forbidden(req, offer):
+        raise AssertionError("mock modda arama yapılmamalı")
+    monkeypatch.setattr(serpapi, "fetch_return_legs", forbidden)
+    offers, selected, notes = travel.plan(request(), None)
+    assert len(selected) == 2
+
+
+# ---------- Yedek SerpApi hesapları ----------
+
+import io
+import urllib.error
+
+
+def _keys(monkeypatch, *keys):
+    for var in serpapi.KEY_VARS:
+        monkeypatch.delenv(var, raising=False)
+    for var, key in zip(serpapi.KEY_VARS, keys):
+        monkeypatch.setenv(var, key)
+
+
+def _fake_api(monkeypatch, answers: dict):
+    """answers: anahtar -> HTTP kodu (int) ya da JSON cevap (dict). Kullanılan anahtarları döner."""
+    used = []
+
+    class Response(io.BytesIO):
+        def __enter__(self): return self
+        def __exit__(self, *a): pass
+
+    def urlopen(req, timeout):
+        key = req.full_url.split("api_key=")[1]
+        used.append(key)
+        answer = answers[key]
+        if isinstance(answer, int):
+            body = json.dumps({"error": "Your account has run out of searches."}).encode()
+            raise urllib.error.HTTPError(req.full_url, answer, "hata", {}, io.BytesIO(body))
+        return Response(json.dumps(answer).encode())
+
+    monkeypatch.setattr(serpapi.urllib.request, "urlopen", urlopen)
+    return used
+
+
+@pytest.fixture
+def no_cache(tmp_path, monkeypatch):
+    monkeypatch.setattr(cache, "CACHE_DIR", tmp_path)
+
+
+def test_quota_exhausted_switches_to_next_account(monkeypatch, no_cache):
+    _keys(monkeypatch, "anahtar1", "anahtar2", "anahtar3")
+    used = _fake_api(monkeypatch, {"anahtar1": 429, "anahtar2": FAKE_HOTELS, "anahtar3": FAKE_HOTELS})
+    raw, _, mode = serpapi.search(serpapi.hotel_params(request()))
+    assert used == ["anahtar1", "anahtar2"] and mode == "live" and raw == FAKE_HOTELS
+
+
+def test_invalid_key_is_skipped_and_empty_vars_ignored(monkeypatch, no_cache):
+    _keys(monkeypatch, "anahtar1", "", "anahtar3")
+    used = _fake_api(monkeypatch, {"anahtar1": 401, "anahtar3": FAKE_HOTELS})
+    serpapi.search(serpapi.hotel_params(request()))
+    assert used == ["anahtar1", "anahtar3"]
+
+
+def test_all_accounts_exhausted_error_hides_keys(monkeypatch, no_cache):
+    _keys(monkeypatch, "gizli1", "gizli2")
+    _fake_api(monkeypatch, {"gizli1": 429, "gizli2": 429})
+    with pytest.raises(RuntimeError) as error:
+        serpapi.search(serpapi.hotel_params(request()))
+    text = str(error.value)
+    assert "Tüm SerpApi hesapları kullanılamadı" in text and "run out of searches" in text
+    assert "gizli" not in text
+
+
+def test_no_results_does_not_try_other_accounts(monkeypatch, no_cache):
+    _keys(monkeypatch, "anahtar1", "anahtar2")
+    no_results = {"error": "Google Flights hasn't returned any results for this query."}
+    used = _fake_api(monkeypatch, {"anahtar1": no_results, "anahtar2": FAKE_FLIGHTS})
+    with pytest.raises(RuntimeError, match="hasn't returned any results"):
+        serpapi.search(serpapi.flight_params(request()))
+    assert used == ["anahtar1"]
+
+
+def test_server_error_does_not_try_other_accounts(monkeypatch, no_cache):
+    _keys(monkeypatch, "anahtar1", "anahtar2")
+    used = _fake_api(monkeypatch, {"anahtar1": 503, "anahtar2": FAKE_HOTELS})
+    with pytest.raises(RuntimeError, match="HTTP 503"):
+        serpapi.search(serpapi.hotel_params(request()))
+    assert used == ["anahtar1"]
