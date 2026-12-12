@@ -84,3 +84,23 @@ def test_live_rate_is_used_and_cached(live):
 def test_live_rate_falls_back_to_file(live):
     live(error=OSError("internet yok"))
     assert _flight_try() == pytest.approx(200 * CONFIG["rates_to_try"]["EUR"])
+
+
+def _objection():
+    return budget.run(_request(budget_try=1000), OFFERS, ["F1", "H1"])[1].instruction
+
+
+def test_llm_writes_objection(live, monkeypatch):
+    live(error=OSError("internet yok"))
+    monkeypatch.setenv("LLM_MODEL", "test")
+    monkeypatch.setattr(budget, "ask_json", lambda s, u: {"instruction": "Daha sade bir otel bul."})
+    assert _objection() == "Daha sade bir otel bul."
+
+
+@pytest.mark.parametrize("answer", [{}, {"instruction": ""}, {"instruction": "500 TL altı otel seç"},
+                                    {"instruction": None}])
+def test_bad_llm_answer_uses_default(live, monkeypatch, answer):
+    live(error=OSError("internet yok"))
+    monkeypatch.setenv("LLM_MODEL", "test")
+    monkeypatch.setattr(budget, "ask_json", lambda s, u: answer)
+    assert _objection() == budget.DEFAULT_INSTRUCTION

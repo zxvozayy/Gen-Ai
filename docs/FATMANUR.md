@@ -9,7 +9,7 @@ Senin dosyaların: `backend/agents/budget.py`, `data/daily_costs.json`, `fronten
 ## Adımlar: ajan
 - [x] 1. `daily_costs.json`: 6 şehrin hepsi, kaynak linki ve tarihiyle. Şu an yalnızca Roma var ve değer örnek; başka şehirde kod hata verir.
 - [x] 2. `MODE=live` ise kur Frankfurter'dan, hata olursa dosyadaki kur.
-- [ ] 3. LLM itiraz talimatını yazsın (hesap ve `max_total_try` kodda kalır). Aktivite ücretleri hesaba girmediği için şimdilik hedef `travel`.
+- [x] 3. LLM itiraz talimatını yazsın (hesap ve `max_total_try` kodda kalır). Aktivite ücretleri hesaba girmediği için şimdilik hedef `travel`.
 
 ## Adımlar: arayüz (Next.js + Tailwind, `frontend/`)
 - [ ] 4. `data/sample_result.json` ile ekranlar: istek kutusu, ajan akışı, bütçe çubuğu, uçuş ve otel kartı (kaynak + tarih), günlük program.
