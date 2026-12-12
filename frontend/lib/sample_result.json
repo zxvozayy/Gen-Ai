@@ -1,0 +1,228 @@
+{
+  "request": {
+    "origin": "ANK",
+    "destination": "Roma",
+    "start_date": "2027-03-12",
+    "nights": 4,
+    "travelers": 1,
+    "budget_try": 40000.0,
+    "interests": [
+      "museum",
+      "food"
+    ],
+    "pace": "normal"
+  },
+  "offers": [
+    {
+      "id": "F1",
+      "kind": "flight",
+      "title": "Örnek direkt uçuş",
+      "price": 220.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.6
+      },
+      "source": {
+        "provider": "mock",
+        "url": null,
+        "fetched_at": "2026-12-12T00:00:00",
+        "mode": "mock"
+      }
+    },
+    {
+      "id": "F2",
+      "kind": "flight",
+      "title": "Örnek aktarmalı uçuş",
+      "price": 140.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 3.9
+      },
+      "source": {
+        "provider": "mock",
+        "url": null,
+        "fetched_at": "2026-12-12T00:00:00",
+        "mode": "mock"
+      }
+    },
+    {
+      "id": "H1",
+      "kind": "hotel",
+      "title": "Örnek merkez otel (4 gece)",
+      "price": 480.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.7
+      },
+      "source": {
+        "provider": "mock",
+        "url": null,
+        "fetched_at": "2026-12-12T00:00:00",
+        "mode": "mock"
+      }
+    },
+    {
+      "id": "H2",
+      "kind": "hotel",
+      "title": "Örnek hostel (4 gece)",
+      "price": 260.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.1
+      },
+      "source": {
+        "provider": "mock",
+        "url": null,
+        "fetched_at": "2026-12-12T00:00:00",
+        "mode": "mock"
+      }
+    }
+  ],
+  "selected_ids": [
+    "F2",
+    "H2"
+  ],
+  "places": [
+    {
+      "id": "P1",
+      "name": "Colosseum",
+      "category": "history",
+      "lat": 41.8902,
+      "lon": 12.4922,
+      "source": {
+        "provider": "mock",
+        "url": null,
+        "fetched_at": "2026-12-12T00:00:00",
+        "mode": "mock"
+      }
+    },
+    {
+      "id": "P2",
+      "name": "Pantheon",
+      "category": "history",
+      "lat": 41.8986,
+      "lon": 12.4769,
+      "source": {
+        "provider": "mock",
+        "url": null,
+        "fetched_at": "2026-12-12T00:00:00",
+        "mode": "mock"
+      }
+    },
+    {
+      "id": "P3",
+      "name": "Fontana di Trevi",
+      "category": "sight",
+      "lat": 41.9009,
+      "lon": 12.4833,
+      "source": {
+        "provider": "mock",
+        "url": null,
+        "fetched_at": "2026-12-12T00:00:00",
+        "mode": "mock"
+      }
+    },
+    {
+      "id": "P4",
+      "name": "Musei Vaticani",
+      "category": "museum",
+      "lat": 41.9065,
+      "lon": 12.4536,
+      "source": {
+        "provider": "mock",
+        "url": null,
+        "fetched_at": "2026-12-12T00:00:00",
+        "mode": "mock"
+      }
+    },
+    {
+      "id": "P5",
+      "name": "Galleria Borghese",
+      "category": "museum",
+      "lat": 41.9142,
+      "lon": 12.4921,
+      "source": {
+        "provider": "mock",
+        "url": null,
+        "fetched_at": "2026-12-12T00:00:00",
+        "mode": "mock"
+      }
+    }
+  ],
+  "days": [
+    {
+      "day": 1,
+      "place_ids": [
+        "P1"
+      ],
+      "walking_minutes": null,
+      "note": ""
+    },
+    {
+      "day": 2,
+      "place_ids": [
+        "P2"
+      ],
+      "walking_minutes": null,
+      "note": ""
+    },
+    {
+      "day": 3,
+      "place_ids": [
+        "P3"
+      ],
+      "walking_minutes": null,
+      "note": ""
+    },
+    {
+      "day": 4,
+      "place_ids": [
+        "P4"
+      ],
+      "walking_minutes": null,
+      "note": ""
+    },
+    {
+      "day": 5,
+      "place_ids": [
+        "P5"
+      ],
+      "walking_minutes": null,
+      "note": ""
+    }
+  ],
+  "report": {
+    "flights_try": 7757.4,
+    "hotel_try": 14406.6,
+    "daily_try": 16623.0,
+    "total_try": 38787.0,
+    "within_budget": true,
+    "problems": []
+  },
+  "log": [
+    {
+      "agent": "preference",
+      "text": "Roma, 4 gece, 40,000 TL"
+    },
+    {
+      "agent": "activity",
+      "text": "5 mekan, 5 günlük program"
+    },
+    {
+      "agent": "travel",
+      "text": "4 teklif, seçilen: F1, H1"
+    },
+    {
+      "agent": "budget",
+      "text": "Toplam 55,410 TL. Bütçe 15,410 TL aşıldı -> travel: Daha ucuz uçuş ve otel seç"
+    },
+    {
+      "agent": "travel",
+      "text": "4 teklif, seçilen: F2, H2"
+    },
+    {
+      "agent": "budget",
+      "text": "Toplam 38,787 TL. Bütçeye uygun."
+    }
+  ]
+}

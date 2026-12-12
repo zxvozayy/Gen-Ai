@@ -1,0 +1,695 @@
+{
+  "_not": "SerpApi, ANK->Barselona, 2027-01-11, 4 gece",
+  "_meta": {
+    "origin": "ANK",
+    "start_date": "2027-01-11",
+    "nights": 4,
+    "travelers": 1
+  },
+  "offers": [
+    {
+      "id": "F1",
+      "kind": "flight",
+      "title": "Pegasus ESB→BCN (1 aktarma)",
+      "price": 323.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Pegasus",
+        "depart": "2027-01-11 07:30",
+        "arrive": "2027-01-11 14:45",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQkNOGh4SCjIwMjctMDEtMTVqBwgBEgNCQ05yBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:19.705574",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F2",
+      "kind": "flight",
+      "title": "Pegasus ESB→BCN (1 aktarma)",
+      "price": 350.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Pegasus",
+        "depart": "2027-01-11 10:30",
+        "arrive": "2027-01-11 14:45",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQkNOGh4SCjIwMjctMDEtMTVqBwgBEgNCQ05yBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:19.705574",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F3",
+      "kind": "flight",
+      "title": "Pegasus ESB→BCN (1 aktarma)",
+      "price": 354.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Pegasus",
+        "depart": "2027-01-11 07:30",
+        "arrive": "2027-01-11 11:45",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQkNOGh4SCjIwMjctMDEtMTVqBwgBEgNCQ05yBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:19.705574",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F4",
+      "kind": "flight",
+      "title": "Turkish Airlines ESB→BCN (1 aktarma)",
+      "price": 409.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Turkish Airlines",
+        "depart": "2027-01-11 06:30",
+        "arrive": "2027-01-11 10:55",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQkNOGh4SCjIwMjctMDEtMTVqBwgBEgNCQ05yBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:19.705574",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F5",
+      "kind": "flight",
+      "title": "Pegasus ESB→BCN (1 aktarma)",
+      "price": 295.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Pegasus",
+        "depart": "2027-01-11 22:35",
+        "arrive": "2027-01-12 11:45",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQkNOGh4SCjIwMjctMDEtMTVqBwgBEgNCQ05yBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:19.705574",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F6",
+      "kind": "flight",
+      "title": "Turkish Airlines ESB→BCN (1 aktarma)",
+      "price": 428.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Turkish Airlines",
+        "depart": "2027-01-11 19:00",
+        "arrive": "2027-01-11 23:50",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQkNOGh4SCjIwMjctMDEtMTVqBwgBEgNCQ05yBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:19.705574",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F7",
+      "kind": "flight",
+      "title": "Turkish Airlines ESB→BCN (1 aktarma)",
+      "price": 428.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Turkish Airlines",
+        "depart": "2027-01-11 23:55",
+        "arrive": "2027-01-12 10:55",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQkNOGh4SCjIwMjctMDEtMTVqBwgBEgNCQ05yBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:19.705574",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F8",
+      "kind": "flight",
+      "title": "Turkish Airlines ESB→BCN (1 aktarma)",
+      "price": 511.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Turkish Airlines",
+        "depart": "2027-01-11 11:55",
+        "arrive": "2027-01-11 17:05",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQkNOGh4SCjIwMjctMDEtMTVqBwgBEgNCQ05yBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:19.705574",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F9",
+      "kind": "flight",
+      "title": "SunExpress, Lufthansa ESB→BCN (1 aktarma)",
+      "price": 673.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "SunExpress, Lufthansa",
+        "depart": "2027-01-11 07:00",
+        "arrive": "2027-01-11 17:40",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQkNOGh4SCjIwMjctMDEtMTVqBwgBEgNCQ05yBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:19.705574",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F10",
+      "kind": "flight",
+      "title": "SunExpress, Lufthansa ESB→BCN (1 aktarma)",
+      "price": 753.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "SunExpress, Lufthansa",
+        "depart": "2027-01-11 08:40",
+        "arrive": "2027-01-11 14:30",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQkNOGh4SCjIwMjctMDEtMTVqBwgBEgNCQ05yBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:19.705574",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F11",
+      "kind": "flight",
+      "title": "Pegasus, Iberia ESB→BCN (2 aktarma)",
+      "price": 809.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Pegasus, Iberia",
+        "depart": "2027-01-11 05:45",
+        "arrive": "2027-01-11 22:20",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 2,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQkNOGh4SCjIwMjctMDEtMTVqBwgBEgNCQ05yBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:19.705574",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F12",
+      "kind": "flight",
+      "title": "Pegasus, Iberia ESB→BCN (2 aktarma)",
+      "price": 1309.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Pegasus, Iberia",
+        "depart": "2027-01-11 05:45",
+        "arrive": "2027-01-11 17:10",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 2,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQkNOGh4SCjIwMjctMDEtMTVqBwgBEgNCQ05yBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:19.705574",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H1",
+      "kind": "hotel",
+      "title": "Room in Plaza España (4 gece)",
+      "price": 164.0,
+      "currency": "EUR",
+      "details": {
+        "rating": null,
+        "address": null,
+        "checkin": "4:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 41.3785400390625,
+        "lon": 2.1514599323272705
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://beds24.com/booking.php?propid=251783&sr1-best=1&apisource=58&referer=googlehpa",
+        "fetched_at": "2026-12-12T14:57:22.398195",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H2",
+      "kind": "hotel",
+      "title": "Nice room in the center (4 gece)",
+      "price": 144.0,
+      "currency": "EUR",
+      "details": {
+        "rating": null,
+        "address": null,
+        "checkin": "4:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 41.389549255371094,
+        "lon": 2.157979965209961
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://beds24.com/booking.php?propid=252445&sr1-best=1&apisource=58&referer=googlehpa",
+        "fetched_at": "2026-12-12T14:57:22.398195",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H3",
+      "kind": "hotel",
+      "title": "Double Room Rambla (4 gece)",
+      "price": 144.0,
+      "currency": "EUR",
+      "details": {
+        "rating": null,
+        "address": null,
+        "checkin": "4:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 41.39179611206055,
+        "lon": 2.1623241901397705
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://beds24.com/booking.php?propid=251832&sr1-best=1&apisource=58&referer=googlehpa",
+        "fetched_at": "2026-12-12T14:57:22.398195",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H4",
+      "kind": "hotel",
+      "title": "Double Room (4 gece)",
+      "price": 157.0,
+      "currency": "EUR",
+      "details": {
+        "rating": null,
+        "address": null,
+        "checkin": "4:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 41.3908805847168,
+        "lon": 2.160442352294922
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://beds24.com/booking.php?propid=252054&sr1-best=1&apisource=58&referer=googlehpa",
+        "fetched_at": "2026-12-12T14:57:22.398195",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H5",
+      "kind": "hotel",
+      "title": "Double room (4 gece)",
+      "price": 175.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 3.9,
+        "address": null,
+        "checkin": "4:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 41.39078903198242,
+        "lon": 2.1626551151275635
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/search?q=Barcelona+hotels&hl=en&gl=tr",
+        "fetched_at": "2026-12-12T14:57:22.398195",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H6",
+      "kind": "hotel",
+      "title": "Generator Barcelona (4 gece)",
+      "price": 85.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.5,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "10:00 AM",
+        "lat": 41.399238499999996,
+        "lon": 2.1625606
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://staygenerator.com/hostels/barcelona?utm_source=google-my-business&utm_medium=organic&utm_campaign=hostel-Barcelona",
+        "fetched_at": "2026-12-12T14:57:22.398195",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H7",
+      "kind": "hotel",
+      "title": "Hotel Arc La Rambla (4 gece)",
+      "price": 337.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.4,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "12:00 PM",
+        "lat": 41.378206399999996,
+        "lon": 2.1755469
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "http://www.hotelarclarambla.com/",
+        "fetched_at": "2026-12-12T14:57:22.398195",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H8",
+      "kind": "hotel",
+      "title": "Casa Gràcia (4 gece)",
+      "price": 67.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 3.9,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 41.397282,
+        "lon": 2.1591953999999998
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://room00hostel.com/barcelona/casa-gracia-hostel/",
+        "fetched_at": "2026-12-12T14:57:22.398195",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H9",
+      "kind": "hotel",
+      "title": "The Central House Barcelona Gracia (4 gece)",
+      "price": 60.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.4,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 41.395611599999995,
+        "lon": 2.1583899
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.thecentralhousegroup.com/",
+        "fetched_at": "2026-12-12T14:57:22.398195",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H10",
+      "kind": "hotel",
+      "title": "Hotel BESTPRICE Diagonal (4 gece)",
+      "price": 251.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.4,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": null,
+        "lat": 41.4097781,
+        "lon": 2.209824
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://hotelesbestprice.com/hotel-bestprice-barcelona-diagonal/",
+        "fetched_at": "2026-12-12T14:57:22.398195",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H11",
+      "kind": "hotel",
+      "title": "Petit Palace Aston (4 gece)",
+      "price": 266.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 3.8,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "12:00 PM",
+        "lat": 41.3894355,
+        "lon": 2.1474701
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.petitpalace.com/en/hotels/petit-palace-aston/?utm_source=google&utm_medium=organic&utm_campaign=MyBusiness&origin_source=google&origin_medium=organic&origin_campaign=MyBusiness",
+        "fetched_at": "2026-12-12T14:57:22.398195",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H12",
+      "kind": "hotel",
+      "title": "B Hotel (4 gece)",
+      "price": 327.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.5,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 41.376592699999996,
+        "lon": 2.1505237999999998
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.b-hotel.com/?utm_campaign=google-my-business-bhotel&utm_medium=organic&utm_source=google",
+        "fetched_at": "2026-12-12T14:57:22.398195",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H13",
+      "kind": "hotel",
+      "title": "Hotel Barcelona Universal (4 gece)",
+      "price": 326.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.4,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 41.375238499999995,
+        "lon": 2.1683285999999997
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.hotelbarcelonauniversal.com/?utm_campaign=google-my-business-universal&utm_medium=organic&utm_source=google",
+        "fetched_at": "2026-12-12T14:57:22.398195",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H14",
+      "kind": "hotel",
+      "title": "ibis Styles Barcelona Sant Joan Despi (4 gece)",
+      "price": 276.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.1,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "12:00 PM",
+        "lat": 41.375059300000004,
+        "lon": 2.0722956999999997
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://all.accor.com/lien_externe.svlt?goto=fiche_hotel&code_hotel=3289&merchantid=seo-maps-ES-3289&sourceid=aw-cen&utm_medium=seo%20maps&utm_source=google%20Maps&utm_campaign=seo%20maps",
+        "fetched_at": "2026-12-12T14:57:22.398195",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H15",
+      "kind": "hotel",
+      "title": "Hotel Lloret Ramblas Barcelona by Room00 (4 gece)",
+      "price": 269.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.1,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "12:00 PM",
+        "lat": 41.3848473,
+        "lon": 2.1701995
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://byroom00.com/barcelona/lloret-barcelona/",
+        "fetched_at": "2026-12-12T14:57:22.398195",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H16",
+      "kind": "hotel",
+      "title": "Hotel Market Barcelona. (4 gece)",
+      "price": 244.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 3.9,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "12:00 PM",
+        "lat": 41.3791308,
+        "lon": 2.1605784999999997
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.hotelmarketbarcelona.com/",
+        "fetched_at": "2026-12-12T14:57:22.398195",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H17",
+      "kind": "hotel",
+      "title": "Hotel Duquesa de Cardona Barcelona (4 gece)",
+      "price": 440.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.6,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "12:00 PM",
+        "lat": 41.3798075,
+        "lon": 2.1804625
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "http://www.hduquesadecardona.com/",
+        "fetched_at": "2026-12-12T14:57:22.398195",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H18",
+      "kind": "hotel",
+      "title": "Travelodge Barcelona Poblenou (4 gece)",
+      "price": 211.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 3.8,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "12:00 PM",
+        "lat": 41.4,
+        "lon": 2.2011111
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.travelodge.es/hoteles-barcelona/poblenou",
+        "fetched_at": "2026-12-12T14:57:22.398195",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H19",
+      "kind": "hotel",
+      "title": "Hotel 1898 (4 gece)",
+      "price": 524.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.6,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 41.3834945,
+        "lon": 2.1710008
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.hotel1898.com/?utm_source=google&utm_medium=organic&utm_campaign=google-my-business-hotel1898",
+        "fetched_at": "2026-12-12T14:57:22.398195",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H20",
+      "kind": "hotel",
+      "title": "Andante (4 gece)",
+      "price": 334.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.4,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "12:00 PM",
+        "lat": 41.3764627,
+        "lon": 2.1726126
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "http://www.andantehotel.com/",
+        "fetched_at": "2026-12-12T14:57:22.398195",
+        "mode": "live"
+      }
+    }
+  ]
+}

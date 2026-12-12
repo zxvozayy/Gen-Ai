@@ -1,0 +1,629 @@
+{
+  "_not": "SerpApi, ANK->Belgrad, 2027-01-11, 4 gece",
+  "_meta": {
+    "origin": "ANK",
+    "start_date": "2027-01-11",
+    "nights": 4,
+    "travelers": 1
+  },
+  "offers": [
+    {
+      "id": "F1",
+      "kind": "flight",
+      "title": "AJet ESB→BEG (direkt)",
+      "price": 223.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "AJet",
+        "depart": "2027-01-11 13:15",
+        "arrive": "2027-01-11 13:30",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 0,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQkVHGh4SCjIwMjctMDEtMTVqBwgBEgNCRUdyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:28.873439",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F2",
+      "kind": "flight",
+      "title": "AJet ESB→BEG (1 aktarma)",
+      "price": 243.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "AJet",
+        "depart": "2027-01-11 09:55",
+        "arrive": "2027-01-11 13:20",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQkVHGh4SCjIwMjctMDEtMTVqBwgBEgNCRUdyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:28.873439",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F3",
+      "kind": "flight",
+      "title": "Turkish Airlines ESB→BEG (1 aktarma)",
+      "price": 312.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Turkish Airlines",
+        "depart": "2027-01-11 11:55",
+        "arrive": "2027-01-11 14:40",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQkVHGh4SCjIwMjctMDEtMTVqBwgBEgNCRUdyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:28.873439",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F4",
+      "kind": "flight",
+      "title": "Turkish Airlines ESB→BEG (1 aktarma)",
+      "price": 324.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Turkish Airlines",
+        "depart": "2027-01-11 23:55",
+        "arrive": "2027-01-12 08:00",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQkVHGh4SCjIwMjctMDEtMTVqBwgBEgNCRUdyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:28.873439",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F5",
+      "kind": "flight",
+      "title": "Turkish Airlines ESB→BEG (1 aktarma)",
+      "price": 336.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Turkish Airlines",
+        "depart": "2027-01-11 15:55",
+        "arrive": "2027-01-11 19:30",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQkVHGh4SCjIwMjctMDEtMTVqBwgBEgNCRUdyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:28.873439",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F6",
+      "kind": "flight",
+      "title": "Turkish Airlines, Air Serbia ESB→BEG (1 aktarma)",
+      "price": 392.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Turkish Airlines, Air Serbia",
+        "depart": "2027-01-11 14:55",
+        "arrive": "2027-01-11 17:30",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQkVHGh4SCjIwMjctMDEtMTVqBwgBEgNCRUdyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:28.873439",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F7",
+      "kind": "flight",
+      "title": "Turkish Airlines, Air Serbia ESB→BEG (1 aktarma)",
+      "price": 392.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Turkish Airlines, Air Serbia",
+        "depart": "2027-01-11 23:55",
+        "arrive": "2027-01-12 05:10",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQkVHGh4SCjIwMjctMDEtMTVqBwgBEgNCRUdyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:28.873439",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F8",
+      "kind": "flight",
+      "title": "Turkish Airlines ESB→BEG (1 aktarma)",
+      "price": 423.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Turkish Airlines",
+        "depart": "2027-01-11 03:55",
+        "arrive": "2027-01-11 08:00",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQkVHGh4SCjIwMjctMDEtMTVqBwgBEgNCRUdyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:28.873439",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F9",
+      "kind": "flight",
+      "title": "SunExpress, Lufthansa ESB→BEG (1 aktarma)",
+      "price": 814.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "SunExpress, Lufthansa",
+        "depart": "2027-01-11 07:00",
+        "arrive": "2027-01-11 12:50",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQkVHGh4SCjIwMjctMDEtMTVqBwgBEgNCRUdyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:28.873439",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H1",
+      "kind": "hotel",
+      "title": "Sofija (4 gece)",
+      "price": 175.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.8,
+        "address": null,
+        "checkin": "1:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 44.817283630371094,
+        "lon": 20.456083297729492
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.booking.com/hotel/rs/sofija-beograd2.en-gb.html?aid=2068758&utm_source=seogooglelocal&utm_medium=description&utm_term=hotel-15405689&utm_campaign=en-gb&label=seogooglelocal-link-imagesaow-hotel-15405689_grp-1_gendate-20261209",
+        "fetched_at": "2026-12-12T14:57:31.565132",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H2",
+      "kind": "hotel",
+      "title": "Premium Suites Terazije (4 gece)",
+      "price": 157.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.8,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 44.81525802612305,
+        "lon": 20.460670471191406
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.booking.com/hotel/rs/premium-suits-terazije.en-gb.html?aid=2068758&utm_source=seogooglelocal&utm_medium=description&utm_term=hotel-9343916&utm_campaign=en-gb&label=seogooglelocal-link-imagesaow-hotel-9343916_grp-0_gendate-20261209",
+        "fetched_at": "2026-12-12T14:57:31.565132",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H3",
+      "kind": "hotel",
+      "title": "Terazije apartment (4 gece)",
+      "price": 122.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.5,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "10:00 AM",
+        "lat": 44.81101989746094,
+        "lon": 20.462020874023438
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.booking.com/hotel/rs/terazije-apartment-beograd1.en-gb.html?aid=2068758&utm_source=seogooglelocal&utm_medium=description&utm_term=hotel-13802975&utm_campaign=en-gb&label=seogooglelocal-link-imagesaow-hotel-13802975_grp-3_gendate-20261209",
+        "fetched_at": "2026-12-12T14:57:31.565132",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H4",
+      "kind": "hotel",
+      "title": "Parliament Apartment - Apartment (4 gece)",
+      "price": 177.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.5353594,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "10:30 AM",
+        "lat": 44.812095642089844,
+        "lon": 20.466697692871094
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/search?q=Belgrade+hotels&hl=en&gl=tr",
+        "fetched_at": "2026-12-12T14:57:31.565132",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H5",
+      "kind": "hotel",
+      "title": "Five Points Square - City Center (4 gece)",
+      "price": 167.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.1,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "12:00 PM",
+        "lat": 44.816274199999995,
+        "lon": 20.459676100000003
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://fivepointssquare.rs/",
+        "fetched_at": "2026-12-12T14:57:31.565132",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H6",
+      "kind": "hotel",
+      "title": "Saint Sava studio (4 gece)",
+      "price": 134.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.6,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 44.80070495605469,
+        "lon": 20.467634201049805
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.booking.com/hotel/rs/saint-sava-studio.en-gb.html?aid=2068758&utm_source=seogooglelocal&utm_medium=description&utm_term=hotel-9451996&utm_campaign=en-gb&label=seogooglelocal-link-imagesaow-hotel-9451996_grp-0_gendate-20261209",
+        "fetched_at": "2026-12-12T14:57:31.565132",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H7",
+      "kind": "hotel",
+      "title": "Dominic Smart Luxury Suites - Republic Square (4 gece)",
+      "price": 232.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.7,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 44.8153255,
+        "lon": 20.4589541
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "http://www.dominicstay.com/",
+        "fetched_at": "2026-12-12T14:57:31.565132",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H8",
+      "kind": "hotel",
+      "title": "Prince Hall Palace hotel (4 gece)",
+      "price": 234.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.3,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 44.816684699999996,
+        "lon": 20.4579949
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "http://www.princehallpalace.com/",
+        "fetched_at": "2026-12-12T14:57:31.565132",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H9",
+      "kind": "hotel",
+      "title": "Hotel Zira Belgrade (4 gece)",
+      "price": 251.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.3,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "12:00 PM",
+        "lat": 44.808685,
+        "lon": 20.4828501
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://nobelzira.rs/",
+        "fetched_at": "2026-12-12T14:57:31.565132",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H10",
+      "kind": "hotel",
+      "title": "Belgrade City Hotel (4 gece)",
+      "price": 237.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.2,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 44.808605199999995,
+        "lon": 20.4573784
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "http://bgcityhotel.com/",
+        "fetched_at": "2026-12-12T14:57:31.565132",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H11",
+      "kind": "hotel",
+      "title": "Dominic Smart & Luxury Suites - Edition (4 gece)",
+      "price": 224.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.8,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 44.8140163,
+        "lon": 20.4627576
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "http://www.dominicstay.com/",
+        "fetched_at": "2026-12-12T14:57:31.565132",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H12",
+      "kind": "hotel",
+      "title": "Boutique Hotel Madison (4 gece)",
+      "price": 150.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.1,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 44.8076934,
+        "lon": 20.4574586
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://serbiahotelresort.com/listing/boutique-hotel-madison/",
+        "fetched_at": "2026-12-12T14:57:31.565132",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H13",
+      "kind": "hotel",
+      "title": "Centar Forever (4 gece)",
+      "price": 149.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 3.8,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 44.8144722,
+        "lon": 20.459419999999998
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.booking.com/Share-AG5ItL5",
+        "fetched_at": "2026-12-12T14:57:31.565132",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H14",
+      "kind": "hotel",
+      "title": "Eden Hotel (4 gece)",
+      "price": 229.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 44.8140315,
+        "lon": 20.4610576
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://edenhotelbelgrade.com/",
+        "fetched_at": "2026-12-12T14:57:31.565132",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H15",
+      "kind": "hotel",
+      "title": "The Location Hotel (4 gece)",
+      "price": 201.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.6,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "12:00 PM",
+        "lat": 44.821134,
+        "lon": 20.463116799999998
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://locationhotelbelgrade.com/",
+        "fetched_at": "2026-12-12T14:57:31.565132",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H16",
+      "kind": "hotel",
+      "title": "City Joy - sports Center Tašmajdan (4 gece)",
+      "price": 144.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.3,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "12:00 PM",
+        "lat": 44.8089504,
+        "lon": 20.4734294
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.cityjoy.rs/",
+        "fetched_at": "2026-12-12T14:57:31.565132",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H17",
+      "kind": "hotel",
+      "title": "Maccani Luxury Suites (4 gece)",
+      "price": 173.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.4,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "12:00 PM",
+        "lat": 44.811903799999996,
+        "lon": 20.4627433
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "http://www.maccani.rs/",
+        "fetched_at": "2026-12-12T14:57:31.565132",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H18",
+      "kind": "hotel",
+      "title": "Villa Tower Gardos (4 gece)",
+      "price": 163.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.2,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "10:00 AM",
+        "lat": 44.848565799999996,
+        "lon": 20.4103697
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/search?q=Belgrade+hotels&hl=en&gl=tr",
+        "fetched_at": "2026-12-12T14:57:31.565132",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H19",
+      "kind": "hotel",
+      "title": "Hotel Serbia (4 gece)",
+      "price": 205.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 44.78444,
+        "lon": 20.495533299999998
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "http://www.hotelsrbija.com/",
+        "fetched_at": "2026-12-12T14:57:31.565132",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H20",
+      "kind": "hotel",
+      "title": "Mercure Belgrade Excelsior (4 gece)",
+      "price": 320.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.6,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "12:00 PM",
+        "lat": 44.809863899999996,
+        "lon": 20.4656275
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://all.accor.com/lien_externe.svlt?goto=fiche_hotel&code_hotel=B1E1&merchantid=seo-maps-RS-B1E1&sourceid=aw-cen&utm_medium=seo%20maps&utm_source=google%20Maps&utm_campaign=seo%20maps",
+        "fetched_at": "2026-12-12T14:57:31.565132",
+        "mode": "live"
+      }
+    }
+  ]
+}
