@@ -1,6 +1,6 @@
 # BütçeRota arayüzü
 
-İki terminal gerekir.
+En kolayı: `frontend/baslat.bat` dosyasına çift tıkla. Elle açmak istersen iki terminal gerekir.
 
 ```
 python -m backend.api        # proje kökünde, API: http://localhost:8000
