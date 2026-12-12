@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
-from backend.contracts import NeedsInfo
+from backend.contracts import NeedsInfo, TripRequest
 from backend.graph import build_graph
 
 load_dotenv()   # mevcut ortam değişkenlerini ezmez (testlerdeki MODE=mock korunur)
@@ -28,6 +28,7 @@ RESULT_KEYS = ["request", "offers", "selected_ids", "places", "days", "report", 
 
 class PlanRequest(BaseModel):
     text: str
+    previous: TripRequest | None = None   # önceki planın isteği: "bütçe 80 bin olsun" gibi değişiklikler için
 
 
 def _event(name: str, data) -> str:
@@ -43,12 +44,12 @@ def _dump(value):
     return value
 
 
-def plan_events(text: str):
+def plan_events(text: str, previous: TripRequest | None = None):
     """Grafiği adım adım çalıştırır; her yeni log satırını `message` olarak yollar."""
     sent = 0
     state = {}
     try:
-        for state in build_graph().stream({"text": text, "log": []}, stream_mode="values"):
+        for state in build_graph().stream({"text": text, "log": [], **({"previous": previous} if previous else {})}, stream_mode="values"):
             log = state.get("log", [])
             for message in log[sent:]:
                 yield _event("message", _dump(message))
@@ -65,7 +66,7 @@ def plan_events(text: str):
 
 @app.post("/plan")
 def plan(body: PlanRequest):
-    return StreamingResponse(plan_events(body.text), media_type="text/event-stream",
+    return StreamingResponse(plan_events(body.text, body.previous), media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache"})
 
 

@@ -9,11 +9,16 @@ export type PlanEvent =
   | { event: "result"; data: Result }
   | { event: "error"; data: { message: string } };
 
-export async function streamPlan(text: string, onEvent: (e: PlanEvent) => void, signal: AbortSignal) {
+export async function streamPlan(
+  text: string,
+  onEvent: (e: PlanEvent) => void,
+  signal: AbortSignal,
+  previous?: Result["request"] | null,
+) {
   const response = await fetch(`${API_URL}/plan`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ text }),
+    body: JSON.stringify(previous ? { text, previous } : { text }),
     signal,
   });
   if (!response.ok || !response.body) throw new Error(`Sunucu hatası (${response.status})`);

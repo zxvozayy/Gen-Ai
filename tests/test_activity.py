@@ -192,7 +192,8 @@ def test_interest_words_map_to_categories():
     assert activity.wanted_categories(["doğa yürüyüşü"]) == {"nature"}
     everything = {"museum", "history", "sight", "nature"}       # tanınmayan ilgi alanı
     assert activity.wanted_categories(["dinlenme"]) == everything   # "dini" kökü eşleşmez
-    assert activity.wanted_categories(["gece hayatı"]) == everything
+    assert activity.wanted_categories(["gece hayatı"]) == {"nightlife"}
+    assert activity.wanted_categories(["alışveriş"]) == {"shopping"}
 
 
 # ---------- araçlar ----------
@@ -348,3 +349,16 @@ def test_geocode_prefers_city_centre_and_rejects_shops(monkeypatch):
 def test_meal_is_never_first_in_the_day():
     group = [{"category": "food"}, {"category": "museum"}, {"category": "history"}]
     assert [p["category"] for p in activity._meal_in_middle(group)] == ["museum", "food", "history"]
+
+
+@pytest.mark.parametrize("interest, category", [("nature", "nature"), ("shopping", "shopping"),
+                                                ("nightlife", "nightlife"), ("art", "art")])
+def test_interest_changes_the_plan(monkeypatch, interest, category):
+    from backend.agents import preference
+    monkeypatch.setenv("MODE", "live")
+    monkeypatch.delenv("LLM_MODEL", raising=False)
+    monkeypatch.setattr(activity.weather, "rainy_days", lambda *a, **k: set())
+    request = preference._mock().model_copy(update={"interests": [interest]})
+    places, days = activity.run(request, None)
+    assert sum(p.category == category for p in places) >= 3
+    assert f"mekan koydum" in activity.interest_report(places, [interest])

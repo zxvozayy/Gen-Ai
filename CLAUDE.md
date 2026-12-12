@@ -72,7 +72,7 @@ preference -> travel -> activity -> budget -> verifier -> advisor -> son
 
 ## API sözleşmesi (Yiğithan yazar, Fatmanur kullanır)
 
-`POST http://localhost:8000/plan`, gövde `{"text": "..."}`, cevap `text/event-stream`. CORS: `http://localhost:3000`.
+`POST http://localhost:8000/plan`, gövde `{"text": "...", "previous": <önceki result.request, isteğe bağlı>}` ("bütçe 80 bin olsun" gibi değişiklikler için), cevap `text/event-stream`. CORS: `http://localhost:3000`.
 
 | `event` | `data` (JSON) |
 |---|---|
@@ -98,6 +98,10 @@ Cevabı her zaman Pydantic ya da `id` listesiyle doğrula. LLM hata verirse kura
 - Commit, push ve PR açmadan önce kullanıcıya sor.
 - PR öncesi: `git fetch && git merge origin/main`, sonra `python -m pytest`.
 - PR'ı başka bir ekip üyesi inceleyip birleştirir.
+
+## Canlı denetim
+
+`python -m eval.user_agent` sistemi kullanıcı gibi dener (tek bir şeyi değiştirip cevabın değiştiğine bakar, takip cümleleri yazar, saçmalık arar). LLM ve SerpApi kotası harcar. Ajan davranışını değiştiren her işten sonra çalıştır.
 
 ## Bir iş ne zaman biter
 

@@ -7,6 +7,15 @@ import urllib.request
 
 RETRY_STATUSES = {429, 500, 502, 503}
 DEFAULT_WAIT_SECONDS = 5
+# Ücretsiz katmanda kota model başına sayılır: biri dolunca sıradaki denenir.
+GEMINI_FALLBACKS = ["gemini-3.1-flash-lite", "gemini-flash-lite-latest"]
+
+
+def _models() -> list[str]:
+    main = os.environ.get("LLM_MODEL")
+    if "googleapis" not in os.environ.get("LLM_BASE_URL", ""):
+        return [main]
+    return [main] + [m for m in GEMINI_FALLBACKS if m != main]
 
 
 def _post(body: dict, timeout: int) -> dict:
@@ -38,7 +47,6 @@ def _parse(content: str) -> dict:
 def ask_json(system: str, user: str, timeout: int = 30) -> dict:
     """LLM'den JSON cevap alır. Kota/sunucu hatası ya da zaman aşımında bir kez tekrar dener."""
     body = {
-        "model": os.environ.get("LLM_MODEL"),
         "temperature": 0.2,
         "response_format": {"type": "json_object"},
         "messages": [
@@ -46,17 +54,38 @@ def ask_json(system: str, user: str, timeout: int = 30) -> dict:
             {"role": "user", "content": user},
         ],
     }
+    models = _models()
+    for index, model in enumerate(models):
+        try:
+            return _parse(_send({**body, "model": model}, timeout)["choices"][0]["message"]["content"])
+        except (QuotaError, SlowError):
+            if index == len(models) - 1:
+                raise
+
+
+class QuotaError(RuntimeError):
+    """429: bu modelin ücretsiz kotası şimdilik doldu."""
+
+
+class SlowError(RuntimeError):
+    """Model iki denemede de cevap vermedi."""
+
+
+def _send(body: dict, timeout: int) -> dict:
+    """Tek modele istek; sunucu hatası ya da zaman aşımında bir kez tekrar dener."""
     for attempt in (1, 2):
         try:
-            data = _post(body, timeout)
-            break
+            return _post(body, timeout)
         except urllib.error.HTTPError as error:
+            detail = error.read().decode(errors="replace")[:300]
+            if error.code == 429 and len(_models()) > 1:
+                raise QuotaError(f"LLM kotası doldu ({body['model']})") from error
+            if attempt == 2 and error.code in RETRY_STATUSES and error.code != 429:
+                raise SlowError(f"LLM sunucusu meşgul ({error.code})") from error   # sıradaki model denenir
             if attempt == 2 or error.code not in RETRY_STATUSES:
-                detail = error.read().decode(errors="replace")[:300]
                 raise RuntimeError(f"LLM isteği başarısız ({error.code}): {detail}") from error
             wait = error.headers.get("Retry-After", "")
             time.sleep(float(wait) if wait.isdigit() else DEFAULT_WAIT_SECONDS)
         except (TimeoutError, urllib.error.URLError) as error:  # sunucu cevap vermedi
             if attempt == 2:
-                raise RuntimeError(f"LLM cevap vermedi: {error}") from error
-    return _parse(data["choices"][0]["message"]["content"])
+                raise SlowError(f"LLM cevap vermedi: {error}") from error

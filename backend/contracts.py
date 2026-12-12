@@ -16,6 +16,7 @@ class TripRequest(BaseModel):
     budget_try: float
     interests: list[str]
     pace: Literal["relaxed", "normal", "busy"] = "normal"
+    wishes: str = ""                 # uçuş/otel isteği, ör. "lüks otel", "direkt uçuş"
 
 
 class Source(BaseModel):

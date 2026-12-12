@@ -32,12 +32,20 @@ Alanlar:
 - budget_currency: "TRY" ya da kullanıcının yazdığı başka para birimi
 - interests: {INTERESTS} içinden. Mesajdaki TÜM ilgileri yaz. "tarih ve yemek", "tarih severim" gibi ifadelerde "tarih" ilgi alanıdır (history), takvim tarihi değil
 - pace: "relaxed", "normal" ya da "busy"
+- wishes: uçuş ya da otelle ilgili istekler ("lüks otel", "direkt uçuş", "merkezde kalayım"); yoksa boş metin
 - evidence: {CHECKED_FIELDS} alanlarının her biri için mesajdan BİREBİR kopyalanmış kısa alıntı ya da null
 - assumptions: yaptığın varsayımlar, kısa Türkçe cümleler
 - suggested_destination: destination null ise ilgi alanlarına en uygun {CITIES} şehri, değilse null
 - suggestion_reason: bu önerinin tek cümlelik Türkçe gerekçesi
 
+Aynı bilgi birden fazla kez farklı yazılmışsa EN SON yazılanı al.
 Mesajda olmayan bilgiyi uydurma; null bırak."""
+
+FOLLOW_UP = """
+Kullanıcının önceki planı: {previous}
+Bu mesaj o plan için bir DEĞİŞİKLİK olabilir ("bütçe 80 bin olsun", "bir gece daha ekle", "müze yerine doğa").
+Yalnızca bu mesajda değişen alanları doldur, diğerlerini null bırak (travelers dahil; interests için boş liste).
+"artır", "azalt", "bir gece daha" gibi göreli isteklerde önceki değerden yeni değeri hesapla; alıntı olarak o ifadeyi ver."""
 
 
 class Extraction(BaseModel):
@@ -51,6 +59,7 @@ class Extraction(BaseModel):
     budget_currency: str | None = None
     interests: list[str] = []
     pace: Literal["relaxed", "normal", "busy"] | None = None
+    wishes: str | None = None
     evidence: dict[str, str | None] = {}
     assumptions: list[str] = []
     suggested_destination: str | None = None
@@ -62,8 +71,10 @@ def _normalize(text: str) -> str:
     return " ".join(re.sub(r"[^\w\s]", " ", text).split())
 
 
-def _extract(text: str, today: date) -> Extraction:
+def _extract(text: str, today: date, previous: TripRequest | None = None) -> Extraction:
     user = f"Bugünün tarihi: {today.isoformat()}\nMesaj: {text}"
+    if previous:
+        user += FOLLOW_UP.format(previous=previous.model_dump_json())
     raw = llm.ask_json(SYSTEM, user)
     try:
         return Extraction.model_validate(raw)
@@ -107,18 +118,40 @@ def _mock() -> TripRequest:
     )
 
 
-def run(text: str, today: date | None = None) -> tuple[TripRequest, list[str]]:
+def _inherit(data: Extraction, previous: TripRequest, notes: list[str]) -> None:
+    """Mesajda söylenmeyen alanları önceki plandan alır. Mesaj baştan sona yeni bir istekse dokunmaz."""
+    if all(getattr(data, f) is not None for f in ("origin", "start_date", "nights", "budget_try")):
+        return
+    kept = [f for f in CHECKED_FIELDS if getattr(data, f) is None and not (f == "budget_try" and data.budget_currency
+                                                                          not in (None, "TRY"))]
+    for field in kept:
+        setattr(data, field, getattr(previous, field))
+    data.travelers = data.travelers or previous.travelers
+    data.interests = data.interests or previous.interests
+    data.pace = data.pace or previous.pace
+    data.wishes = data.wishes or previous.wishes
+    changed = [f for f in CHECKED_FIELDS if f not in kept]
+    names = {"origin": "kalkış", "destination": "şehir", "start_date": "tarih", "nights": "gece sayısı",
+             "budget_try": "bütçe"}
+    text = ", ".join(names[f] for f in changed) or "tercihler"
+    notes.append(f"Önceki planını hatırlıyorum; yalnızca {text} değişti.")
+
+
+def run(text: str, today: date | None = None,
+        previous: TripRequest | None = None) -> tuple[TripRequest, list[str]]:
     """(istek, log'a yazılacak notlar) döner. Bilgi eksikse NeedsInfo fırlatır."""
     if os.environ.get("MODE", "live") == "mock":
         return _mock(), []
 
     today = today or date.today()
-    data = _extract(text, today)
-    if not data.is_travel_request and not any((data.destination, data.start_date, data.nights, data.budget_try)):
+    data = _extract(text, today, previous)
+    if not data.is_travel_request and not previous and not any((data.destination, data.start_date, data.nights, data.budget_try)):
         raise NeedsInfo("Ben yalnızca seyahat planlayabiliyorum. Nereden, ne zaman, kaç gece ve hangi "
                         "bütçeyle gitmek istediğini yazar mısın?")
     data.origin = _origin_code(data.origin)
-    notes =[f"Alıntısı bulunmadığı için yok sayıldı: {field}" for field in _drop_unsupported(data, text)]
+    notes = [f"Alıntısı bulunmadığı için yok sayıldı: {field}" for field in _drop_unsupported(data, text)]
+    if previous:
+        _inherit(data, previous, notes)
 
     if data.origin and data.origin not in ORIGINS:
         raise NeedsInfo("Şimdilik yalnızca Ankara ya da İstanbul çıkışlı planlıyorum. Hangisinden çıkacaksın?")
@@ -170,5 +203,6 @@ def run(text: str, today: date | None = None) -> tuple[TripRequest, list[str]]:
         budget_try=data.budget_try,
         interests=interests,
         pace=data.pace or "normal",
+        wishes=(data.wishes or "")[:200],
     )
     return request, notes + data.assumptions

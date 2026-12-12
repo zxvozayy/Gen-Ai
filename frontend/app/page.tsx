@@ -27,6 +27,8 @@ export default function Home() {
   const [tab, setTab] = useState<"advice" | "offers" | "trip">("advice");
   const [activeDay, setActiveDay] = useState<number | null>(null);
   const controller = useRef<AbortController | null>(null);
+  const previous = useRef<Result["request"] | null>(null); // son plan: "bütçe 80 bin olsun" diyebilmek için
+  const [remembered, setRemembered] = useState(false);
 
   function reset() {
     controller.current?.abort();
@@ -58,10 +60,12 @@ export default function Home() {
         if (e.event === "message") setMessages((list) => [...list, e.data]);
         if (e.event === "question") setQuestion(e.data.question);
         if (e.event === "result") {
+          previous.current = e.data.request;
+          setRemembered(true);
           setResult(e.data);
         }
         if (e.event === "error") setError(e.data.message);
-      }, current.signal);
+      }, current.signal, previous.current);
     } catch (problem) {
       if (current.signal.aborted) return;
       setError(problem instanceof TypeError ? "Sunucuya ulaşılamadı. API çalışıyor mu?" : (problem as Error).message);
@@ -126,6 +130,16 @@ export default function Home() {
           Kayıtlı planı göster
         </button>
       </form>
+
+      {remembered && !busy && (
+        <p className="flex flex-wrap items-center justify-between gap-2 px-1 text-sm text-slate-600">
+          <span>Bu planı değiştirebilirsin: “bütçe 80 bin olsun”, “müze yerine doğa”, “direkt uçuş istiyorum”.</span>
+          <button type="button" className="font-bold text-teal-dark underline"
+            onClick={() => { previous.current = null; setRemembered(false); reset(); setText(""); }}>
+            Sıfırdan yeni plan
+          </button>
+        </p>
+      )}
 
       {question && (
         <form

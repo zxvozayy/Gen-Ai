@@ -265,3 +265,36 @@ def test_old_cache_is_not_used(tmp_path, monkeypatch):
     assert cache.get("serpapi", {"q": 1})
     monkeypatch.setattr(cache, "MAX_AGE", -cache.MAX_AGE)
     assert cache.get("serpapi", {"q": 1}) is None
+
+
+def test_bigger_budget_sees_better_options():
+    offers = [_offer(f"F{i}", "flight", 100 + 40 * i, stops=0 if i > 11 else 1, duration_min=300) for i in range(15)]
+    offers += [_offer(f"H{i}", "hotel", 100 + 100 * i, rating=3.0 + i / 10) for i in range(15)]
+    rates = {"EUR": 1.0}
+    tight, rich = travel.candidates(offers, 350, rates), travel.candidates(offers, 5000, rates)
+    assert max(o.price for o in tight[1]) <= 300                       # dar bütçe: ucuz oteller
+    assert "H14" in [o.id for o in rich[1]] and "F14" in [o.id for o in rich[0]]
+    req = request().model_copy(update={"budget_try": 200_000})
+    assert travel.spending_style(req, *rich, 5000, rates).startswith("Bütçe bol")
+    assert travel.spending_style(req, *tight, 250, rates).startswith("Bütçe dar")
+
+
+def test_empty_flight_answer_is_retried_with_one_airport(monkeypatch):
+    asked = []
+    def search(params):
+        asked.append(params["arrival_id"])
+        if "," in params["arrival_id"]:
+            raise RuntimeError("SerpApi hatası: Google Flights hasn't returned any results for this query.")
+        return FAKE_FLIGHTS, NOW, "live"
+    monkeypatch.setattr(serpapi, "search", search)
+    *_, used = serpapi.flight_search(request())
+    assert asked == ["FCO,CIA", "FCO"] and used["arrival_id"] == "FCO"
+
+
+def test_false_direct_or_central_claim_is_caught():
+    flight = _offer("F1", "flight", 100, stops=1)
+    far = _offer("H1", "hotel", 100, lat=41.99, lon=12.60)
+    req = request()
+    assert not travel.true_claims("Direkt uçuş seçildi.", req, [flight, far])
+    assert not travel.true_claims("Merkezi konumda bir otel.", req, [flight, far])
+    assert travel.true_claims("Uygun fiyatlı bir seçim.", req, [flight, far])

@@ -69,8 +69,10 @@ def run(request: TripRequest, offers: list[Offer], selected_ids: list[str], plac
         }
         try:
             answer = llm.ask_json(SYSTEM_PROMPT, json.dumps(user, ensure_ascii=False))
-            headline = _clean(answer.get("headline")) or headline
-            written = [r for r in map(_clean, answer.get("reasons") or []) if r]
+            def honest(text):   # "direkt"/"merkezi" yanlışsa cümle atılır
+                return text if text and travel.true_claims(text, request, chosen) else None
+            headline = honest(_clean(answer.get("headline"))) or headline
+            written = [r for r in map(honest, map(_clean, answer.get("reasons") or [])) if r]
             reasons = written[:3] or reasons
         except Exception:
             pass   # kurala dayalı metin kalır

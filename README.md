@@ -55,6 +55,7 @@ python -m pip install -r requirements.txt
 frontend\baslat.bat          # API + arayüz (çift tıkla), http://localhost:3000
 python -m backend.graph "Ankara'dan 11 Ocak'ta 4 gece Roma, 60 bin TL, müze ve yemek"
 python -m pytest             # testler: internete ve LLM'e çıkmaz
+python -m eval.user_agent    # canlı denetim: sistemi kullanıcı gibi dener (kota harcar)
 ```
 
 Her yeni seyahat sorgusu 2 SerpApi araması harcar; aynı sorgu `data/cache/`'ten okunur.
