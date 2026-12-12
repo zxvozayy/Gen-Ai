@@ -9,7 +9,7 @@ from backend.graph import build_graph
 def test_agent_crash_is_logged_not_raised(monkeypatch):
     def broken(request, feedback):
         raise ValueError("Overpass 502")
-    monkeypatch.setattr(activity, "plan", broken)
+    monkeypatch.setattr(activity, "run", broken)
     result = build_graph().invoke({"text": "test", "log": []})
     assert result["errors"] == ["activity: Hata: ValueError: Overpass 502"]
     assert "report" not in result                     # yarım plan denetlenmedi
@@ -86,8 +86,10 @@ def test_mock_data_in_live_mode_is_flagged(monkeypatch):
     monkeypatch.setattr(budget, "_eur_try", lambda fallback: fallback)
     offers = travel._read_offers(travel.EXAMPLE)
     monkeypatch.setattr(travel, "plan", lambda req, fb: (offers, ["F2", "H2"], []))
-    mocked = activity._mock(request)
-    monkeypatch.setattr(activity, "plan", lambda req, fb: mocked)
+    monkeypatch.setenv("MODE", "mock")
+    mocked = activity.run(request, None)                    # example.json
+    monkeypatch.setenv("MODE", "live")
+    monkeypatch.setattr(activity, "run", lambda req, fb: mocked)
     result = build_graph().invoke({"text": "test", "log": []})
     warned = {m.agent for m in result["log"] if m.text.startswith("Uyarı: bu ajan henüz gerçek veri")}
     assert warned == {"activity", "travel"}                 # ikisi de example.json'dan (mode=mock)

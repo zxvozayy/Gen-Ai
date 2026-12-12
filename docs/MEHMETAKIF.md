@@ -7,14 +7,14 @@ Senin dosyaların: `backend/agents/activity.py`, `backend/tools/osm.py`, `wikivo
 `run(request, feedback) -> (list[Place], list[DayPlan])`
 Gün sayısı `request.nights + 1`. `place_ids` yalnızca dönen `places` içinden.
 
-> **Güncelleme (12 Aralık):** ajan gerçek OpenStreetMap verisiyle yazıldı (`activity.py`, `tools/osm.py`, `tools/weather.py`,
-> `tests/test_activity.py`). Başlamadan `git pull` yap. Sana kalan: 3 (Wikivoyage özeti) ve 8 (ölçüm deneyi).
-> Yürüme süresi şimdilik kuş uçuşu tahmini.
-
 ## Adımlar
 - [x] 1. Overpass'tan 6 şehrin müze, tarihi yer ve restoranlarını **bir kez** indir, snapshot yap. Sunucu dolu olabilir: bekleyerek tekrar dene. İsteğe genel bir `User-Agent` koy.
+  - Hedef artık bütün dünya: herhangi bir şehir istenebilir. Sıra: önbellek -> snapshot -> canlı indirme.
+    Snapshot'lar: `python -m backend.tools.osm --all` (bütün başkentler + turistik şehirler, ~300;
+    kaldığı yerden devam eder). "Vienna", "Wien", "Viyana" aynı dosyayı bulur (`places_index.json`).
+    Ajanın Gemini cevapları `data/cache/llm/` altında saklanır; aynı soru ikinci kez sorulmaz.
 - [x] 2. Adı olmayan kayıtları ele; şehir başına makul sayıda (ör. 40) popüler mekan bırak (`wikidata` etiketi iyi bir süzgeç).
-- [ ] 3. Wikivoyage'dan şehir özeti.
+- [x] 3. Wikivoyage'dan şehir özeti.
 - [x] 4. LLM `interests` ve `pace`'e göre `id` seçsin (günde: relaxed 2, normal 3, busy 4).
 - [x] 5. Aynı günün mekanları yakın olsun; sırala, yürüme süresini `walking_minutes`'a yaz (OpenRouteService; yoksa kuş uçuşu mesafeden tahmin).
 - [x] 6. Tarih tahmin aralığındaysa Open-Meteo; yağmurlu güne kapalı mekan.

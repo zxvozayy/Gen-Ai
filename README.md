@@ -71,11 +71,11 @@ Her yeni seyahat sorgusu 2 SerpApi araması harcar; aynı sorgu `data/cache/`'te
 | Veri | Kaynak |
 |---|---|
 | Uçuş, otel | SerpApi (Google Flights / Hotels); yedek: `data/snapshots/offers_*.json` |
-| Mekanlar | OpenStreetMap (ODbL), `data/snapshots/places_*.json`; yenilemek: `python -m backend.tools.osm` |
+| Mekanlar | OpenStreetMap (ODbL), Wikidata, Wikivoyage; `data/snapshots/places_*.json` |
 | Hava | Open-Meteo (yalnızca 16 gün içindeki tarihler) |
 | Döviz | Frankfurter |
 | Günlük harcama | Numbeo, `data/daily_costs.json` (kaynak ve tarih dosyada) |
-| Yürüme süresi | Kuş uçuşu mesafeden tahmin |
+| Yürüme süresi | `backend/tools/route.py` |
 
 ## Birlikte çalışma kuralları
 
@@ -88,5 +88,5 @@ Her yeni seyahat sorgusu 2 SerpApi araması harcar; aynı sorgu `data/cache/`'te
 
 ## Kalan işler
 
-- Aktivite: Wikivoyage şehir özeti ve `eval/` ölçüm deneyi (Mehmet Akif)
+- Ölçüm deneyinin sonuçları: `eval/run.py` (Mehmet Akif)
 - Uçuşlarda dönüş saatleri (Yiğithan)

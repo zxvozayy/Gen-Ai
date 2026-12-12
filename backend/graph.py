@@ -77,13 +77,12 @@ def travel_node(state: State):
 
 def activity_node(state: State):
     try:
-        places, days, notes = activity.plan(state["request"], state.get("feedback"))
+        places, days = activity.run(state["request"], state.get("feedback"))
     except Exception as error:
         return _failed("activity", error)
     log = _msg("activity", f"{len(places)} mekan, {len(days)} günlük program")
     log += _mock_warning("activity", places)
-    return {"places": places, "days": days,
-            "log": log + [AgentMessage(agent="activity", text=n) for n in notes]}
+    return {"places": places, "days": days, "log": log}
 
 
 def budget_node(state: State):

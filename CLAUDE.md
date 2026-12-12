@@ -31,7 +31,7 @@ Multi-agent seyahat araştırma asistanı. 4 kişilik üniversite ders projesi. 
 preference -> (travel || activity) -> budget -> [itiraz varsa travel/activity] -> budget -> son
 ```
 
-- Orkestratör `backend/graph.py` (LangGraph). `travel` ve `activity` için `plan()` çağırır: sonuç + ajan akışına yazılacak notlar. State alanları: `text, request, offers, selected_ids, places, days, report, feedback, retries, log`.
+- Orkestratör `backend/graph.py` (LangGraph). `travel` için `plan()` (sonuç + akış notları), `activity` için `run()` çağırır. State alanları: `text, request, offers, selected_ids, places, days, report, feedback, retries, log`.
 - Ajanlar birbirini doğrudan import etmez; yalnızca state ve `backend/contracts.py` tipleriyle konuşur.
 - Denetçi en fazla 2 kez geri gönderir. Sonunda hâlâ aşım varsa rapor bunu açıkça söyler.
 
