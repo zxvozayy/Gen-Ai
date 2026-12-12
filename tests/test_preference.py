@@ -188,3 +188,22 @@ def test_busy_model_switches_to_next(monkeypatch):
         return {"choices": [{"message": {"content": '{"ok": 1}'}}]}
     monkeypatch.setattr(real, "_post", post)
     assert real.ask_json("s", "u") == {"ok": 1} and used[-1] == "gemini-3.1-flash-lite"
+
+
+def test_model_with_daily_quota_used_up_is_skipped(monkeypatch):
+    import io, urllib.error
+    from backend import llm as real
+    monkeypatch.setenv("LLM_BASE_URL", "https://x.googleapis.com/v1")
+    monkeypatch.setenv("LLM_API_KEY", "k")
+    monkeypatch.setenv("LLM_MODEL", "gemini-3.5-flash-lite")
+    monkeypatch.setattr(real, "_used_up", set())
+    used = []
+    def post(body, timeout):
+        used.append(body["model"])
+        if body["model"] == "gemini-3.5-flash-lite":
+            raise urllib.error.HTTPError("u", 429, "quota", {}, io.BytesIO(b'{"quotaId": "RequestsPerDay-Free"}'))
+        return {"choices": [{"message": {"content": '{"ok": 1}'}}]}
+    monkeypatch.setattr(real, "_post", post)
+    real.ask_json("s", "u")
+    real.ask_json("s", "u")
+    assert used == ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.1-flash-lite"]

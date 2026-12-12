@@ -27,3 +27,6 @@ Orkestratör `plan(request, feedback) -> (offers, selected_ids, notes)` çağır
 
 ## Bitti sayılır
 İnternet kapalıyken teklif dönüyor; her teklifte `source` var; denetçi itiraz edince seçim değişiyor; arayüz `/plan` ile plan alıyor.
+
+## Ek: yedek SerpApi hesapları
+`.env` içinde `SERPAPI_KEY`, `SERPAPI_KEY_2`, `SERPAPI_KEY_3` sırayla denenir. HTTP 401/403/429 (geçersiz anahtar, yetkisiz hesap, arama hakkı bitti ya da saatlik sınır) gelirse sıradaki hesaba geçilir; "sonuç yok" gibi cevaplarda geçilmez. Boş bırakılan satırlar atlanır.

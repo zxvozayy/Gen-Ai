@@ -8,14 +8,16 @@ import urllib.request
 RETRY_STATUSES = {429, 500, 502, 503}
 DEFAULT_WAIT_SECONDS = 5
 # Ücretsiz katmanda kota model başına sayılır: biri dolunca sıradaki denenir.
-GEMINI_FALLBACKS = ["gemini-3.1-flash-lite", "gemini-flash-lite-latest"]
+GEMINI_FALLBACKS = ["gemini-3.1-flash-lite", "gemini-3-flash-preview"]
+_used_up: set[str] = set()   # günlük kotası dolan modeller (program açık kaldıkça denenmez)
 
 
 def _models() -> list[str]:
     main = os.environ.get("LLM_MODEL")
     if "googleapis" not in os.environ.get("LLM_BASE_URL", ""):
         return [main]
-    return [main] + [m for m in GEMINI_FALLBACKS if m != main]
+    models = [main] + [m for m in GEMINI_FALLBACKS if m != main]
+    return [m for m in models if m not in _used_up] or models
 
 
 def _post(body: dict, timeout: int) -> dict:
@@ -77,8 +79,11 @@ def _send(body: dict, timeout: int) -> dict:
         try:
             return _post(body, timeout)
         except urllib.error.HTTPError as error:
-            detail = error.read().decode(errors="replace")[:300]
-            if error.code == 429 and len(_models()) > 1:
+            full = error.read().decode(errors="replace")
+            detail = full[:300]
+            if error.code == 429 and "PerDay" in full:
+                _used_up.add(body["model"])
+            if error.code == 429 and len(_models()) > 0 and "googleapis" in os.environ.get("LLM_BASE_URL", ""):
                 raise QuotaError(f"LLM kotası doldu ({body['model']})") from error
             if attempt == 2 and error.code in RETRY_STATUSES and error.code != 429:
                 raise SlowError(f"LLM sunucusu meşgul ({error.code})") from error   # sıradaki model denenir

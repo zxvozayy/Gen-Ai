@@ -41,6 +41,7 @@ python -m pip install -r requirements.txt
 |---|---|---|
 | `LLM_API_KEY` | aistudio.google.com → Get API key (ücretsiz) | Ajanlar metni anlayamaz |
 | `SERPAPI_KEY` | serpapi.com (ücretsiz, ayda 250 arama) | Kayıtlı uçuş/otel verisi kullanılır, akışta yazar |
+| `SERPAPI_KEY_2`, `_3` | isteğe bağlı | İlk hesabın arama hakkı bitince sırayla denenir |
 
 Sonra `baslat.bat` dosyasına çift tıklayın (arayüz: http://localhost:3000). Arayüzsüz denemek için:
 

@@ -3,6 +3,9 @@
     python -m eval.user_agent            # bütün bölümler
     python -m eval.user_agent butce ilgi # yalnızca seçilenler (butce ilgi tercih takip uc turkce)
 
+Kota uyarısı: tam bir tur yaklaşık 200 LLM isteği yapar; Gemini ücretsiz katmanda model başına günde 500 istek
+var. Demo günü çalıştırmayın ya da yalnızca gereken bölümü çalıştırın.
+
 Bir temel cümle sorar, sonra tek bir şeyi değiştirip cevabın da değişip değişmediğine bakar;
 önceki planın üstüne "bütçe 200 bin olsun" gibi takip cümleleri yazar; konu dışı ve eksik
 mesajlar dener. Her planda veriyle çelişen cümle, hata ve mantıksız seçim arar.

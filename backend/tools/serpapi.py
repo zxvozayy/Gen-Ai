@@ -12,6 +12,7 @@ Gerçek cevapla doğrulandı (ESB->Roma, 15-19 Ocak 2027, 12 Aralık 2026):
 """
 import json
 import os
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta
@@ -74,6 +75,48 @@ def hotel_params(request: TripRequest) -> dict:
     }
 
 
+# Yedek hesaplar: ilk anahtarın kotası dolunca (ya da anahtar geçersizse) sıradakine geçilir.
+KEY_VARS = ["SERPAPI_KEY", "SERPAPI_KEY_2", "SERPAPI_KEY_3"]
+# Doküman (serpapi.com/api-status-and-error-codes): 401 geçersiz anahtar, 403 hesap yetkisiz,
+# 429 arama hakkı bitti ya da saatlik sınır. Bunlarda başka hesap işe yarar.
+SWITCH_KEY_STATUSES = {401, 403, 429}
+
+
+def api_keys() -> list[str]:
+    """.env'de dolu olan SerpApi anahtarları, sırayla."""
+    return [key for var in KEY_VARS if (key := os.environ.get(var, "").strip())]
+
+
+def _request_with_fallback_keys(params: dict, timeout: int) -> dict:
+    """Anahtarları sırayla dener. Hata mesajlarına anahtar yazılmaz."""
+    keys = api_keys()
+    if not keys:
+        raise RuntimeError("SERPAPI_KEY tanımlı değil")
+    problems = []
+    for number, key in enumerate(keys, start=1):
+        url = ENDPOINT + "?" + urllib.parse.urlencode({**params, "api_key": key})
+        req = urllib.request.Request(url, headers={"User-Agent": "butcerota/0.1"})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                response = json.load(resp)
+        except urllib.error.HTTPError as error:
+            if error.code not in SWITCH_KEY_STATUSES:
+                raise RuntimeError(f"SerpApi HTTP {error.code}") from None
+            problems.append(f"hesap {number}: HTTP {error.code} {_error_text(error)}".strip())
+            continue   # sıradaki hesaba geç
+        if "error" in response:   # ör. "sonuç yok": başka hesap da aynı cevabı alır
+            raise RuntimeError(f"SerpApi hatası: {response['error']}")
+        return response
+    raise RuntimeError("Tüm SerpApi hesapları kullanılamadı (" + "; ".join(problems) + ")")
+
+
+def _error_text(error: urllib.error.HTTPError) -> str:
+    try:
+        return str(json.loads(error.read()).get("error", ""))[:100]
+    except Exception:
+        return ""
+
+
 def search(params: dict, timeout: int = 30) -> tuple[dict, datetime, str]:
     """Önce önbellek, yoksa canlı API. (cevap, alınma zamanı, mode) döner.
 
@@ -84,15 +127,7 @@ def search(params: dict, timeout: int = 30) -> tuple[dict, datetime, str]:
         response, fetched_at = cached
         return response, fetched_at, "cache"
 
-    key = os.environ.get("SERPAPI_KEY")
-    if not key:
-        raise RuntimeError("SERPAPI_KEY tanımlı değil")
-    url = ENDPOINT + "?" + urllib.parse.urlencode({**params, "api_key": key})
-    req = urllib.request.Request(url, headers={"User-Agent": "butcerota/0.1"})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        response = json.load(resp)
-    if "error" in response:
-        raise RuntimeError(f"SerpApi hatası: {response['error']}")
+    response = _request_with_fallback_keys(params, timeout)
     fetched_at = cache.put("serpapi", params, response)
     return response, fetched_at, "live"
 
