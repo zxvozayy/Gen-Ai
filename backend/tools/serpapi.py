@@ -12,6 +12,7 @@ Gerçek cevapla doğrulandı (ESB->Roma, 15-19 Ocak 2027, 12 Aralık 2026):
 """
 import json
 import os
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta
@@ -74,6 +75,48 @@ def hotel_params(request: TripRequest) -> dict:
     }
 
 
+# Yedek hesaplar: ilk anahtarın kotası dolunca (ya da anahtar geçersizse) sıradakine geçilir.
+KEY_VARS = ["SERPAPI_KEY", "SERPAPI_KEY_2", "SERPAPI_KEY_3"]
+# Doküman (serpapi.com/api-status-and-error-codes): 401 geçersiz anahtar, 403 hesap yetkisiz,
+# 429 arama hakkı bitti ya da saatlik sınır. Bunlarda başka hesap işe yarar.
+SWITCH_KEY_STATUSES = {401, 403, 429}
+
+
+def api_keys() -> list[str]:
+    """.env'de dolu olan SerpApi anahtarları, sırayla."""
+    return [key for var in KEY_VARS if (key := os.environ.get(var, "").strip())]
+
+
+def _request_with_fallback_keys(params: dict, timeout: int) -> dict:
+    """Anahtarları sırayla dener. Hata mesajlarına anahtar yazılmaz."""
+    keys = api_keys()
+    if not keys:
+        raise RuntimeError("SERPAPI_KEY tanımlı değil")
+    problems = []
+    for number, key in enumerate(keys, start=1):
+        url = ENDPOINT + "?" + urllib.parse.urlencode({**params, "api_key": key})
+        req = urllib.request.Request(url, headers={"User-Agent": "butcerota/0.1"})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                response = json.load(resp)
+        except urllib.error.HTTPError as error:
+            if error.code not in SWITCH_KEY_STATUSES:
+                raise RuntimeError(f"SerpApi HTTP {error.code}") from None
+            problems.append(f"hesap {number}: HTTP {error.code} {_error_text(error)}".strip())
+            continue   # sıradaki hesaba geç
+        if "error" in response:   # ör. "sonuç yok": başka hesap da aynı cevabı alır
+            raise RuntimeError(f"SerpApi hatası: {response['error']}")
+        return response
+    raise RuntimeError("Tüm SerpApi hesapları kullanılamadı (" + "; ".join(problems) + ")")
+
+
+def _error_text(error: urllib.error.HTTPError) -> str:
+    try:
+        return str(json.loads(error.read()).get("error", ""))[:100]
+    except Exception:
+        return ""
+
+
 def search(params: dict, timeout: int = 30) -> tuple[dict, datetime, str]:
     """Önce önbellek, yoksa canlı API. (cevap, alınma zamanı, mode) döner.
 
@@ -84,15 +127,7 @@ def search(params: dict, timeout: int = 30) -> tuple[dict, datetime, str]:
         response, fetched_at = cached
         return response, fetched_at, "cache"
 
-    key = os.environ.get("SERPAPI_KEY")
-    if not key:
-        raise RuntimeError("SERPAPI_KEY tanımlı değil")
-    url = ENDPOINT + "?" + urllib.parse.urlencode({**params, "api_key": key})
-    req = urllib.request.Request(url, headers={"User-Agent": "butcerota/0.1"})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        response = json.load(resp)
-    if "error" in response:
-        raise RuntimeError(f"SerpApi hatası: {response['error']}")
+    response = _request_with_fallback_keys(params, timeout)
     fetched_at = cache.put("serpapi", params, response)
     return response, fetched_at, "live"
 
@@ -178,10 +213,29 @@ def parse_hotels(raw: dict, nights: int, fetched_at: datetime, mode: str) -> lis
     return offers
 
 
+def flight_search(request: TripRequest) -> tuple[dict, datetime, str, dict]:
+    """(cevap, zaman, mode, kullanılan parametreler). Boş cevapta sorguyu başka biçimde tekrar sorar.
+
+    Google Flights iki havalimanlı sorgularda ("FCO,CIA") bazı tarihlerde hiç sonuç vermiyor.
+    """
+    params = flight_params(request)
+    single = {**params, "departure_id": params["departure_id"].split(",")[0],
+              "arrival_id": params["arrival_id"].split(",")[0]}
+    attempts = [params, single, {**params, "deep_search": "true"}]
+    error = None
+    for attempt in attempts:
+        try:
+            return (*search(attempt), attempt)
+        except RuntimeError as failed:
+            if "any results" not in str(failed):
+                raise
+            error = failed
+    raise error
+
+
 def with_return(request: TripRequest, offer: Offer) -> Offer:
     """Seçilen gidiş uçuşunun dönüşünü getirir (1 arama). Fiyat, seçilen gidiş + dönüş toplamıdır."""
-    params = flight_params(request)
-    raw, _, _ = search(params)
+    raw, _, _, params = flight_search(request)
     token = next((item.get("departure_token")
                   for item in raw.get("best_flights", []) + raw.get("other_flights", [])
                   if item.get("flights") and item.get("price") == offer.price
@@ -208,8 +262,7 @@ def seller_prices(request: TripRequest, offer: Offer) -> dict | None:
 
     {"sellers": [(ad, fiyat)], "typical": (alt, üst) | None, "url": Google Flights linki}
     """
-    params = flight_params(request)
-    raw, _, _ = search(params)
+    raw, _, _, params = flight_search(request)
     token = next((i.get("departure_token") for i in raw.get("best_flights", []) + raw.get("other_flights", [])
                   if i.get("flights") and i["flights"][0]["departure_airport"].get("time") == offer.details.get("depart")),
                  None)
@@ -232,6 +285,6 @@ def seller_prices(request: TripRequest, offer: Offer) -> dict | None:
 
 def fetch_offers(request: TripRequest) -> list[Offer]:
     """Canlı (ya da önbellekten) uçuş + otel teklifleri. Hata olursa istisna fırlatır."""
-    raw_f, at_f, mode_f = search(flight_params(request))
+    raw_f, at_f, mode_f, _ = flight_search(request)
     raw_h, at_h, mode_h = search(hotel_params(request))
     return parse_flights(raw_f, at_f, mode_f) + parse_hotels(raw_h, request.nights, at_h, mode_h)

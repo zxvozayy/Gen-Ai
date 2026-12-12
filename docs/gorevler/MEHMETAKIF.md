@@ -1,7 +1,7 @@
 # Mehmet Akif: Aktivite & Rota Ajanı + Ölçüm
 
 Dal: `mehmetakif-activity`
-Senin dosyaların: `backend/agents/activity.py`, `backend/tools/osm.py`, `wikivoyage.py`, `route.py`, `weather.py`, `data/snapshots/places_*.json`, `eval/`, `tests/test_activity.py`
+Senin dosyaların: `backend/agents/activity.py`, `backend/tools/osm.py`, `wikivoyage.py`, `route.py`, `weather.py`, `data/places/places_*.json`, `eval/`, `tests/test_activity.py`
 
 ## Sözleşme
 `run(request, feedback) -> (list[Place], list[DayPlan])`
@@ -10,7 +10,7 @@ Gün sayısı `request.nights + 1`. `place_ids` yalnızca dönen `places` içind
 ## Adımlar
 - [x] 1. Overpass'tan 6 şehrin müze, tarihi yer ve restoranlarını **bir kez** indir, snapshot yap. Sunucu dolu olabilir: bekleyerek tekrar dene. İsteğe genel bir `User-Agent` koy.
   - Hedef artık bütün dünya: herhangi bir şehir istenebilir. Sıra: önbellek -> snapshot -> canlı indirme.
-    Snapshot'lar: `python -m backend.tools.osm --all` (bütün başkentler + turistik şehirler, ~300;
+    Snapshot'lar: `python -m scripts.download_places --all` (bütün başkentler + turistik şehirler, ~300;
     kaldığı yerden devam eder). "Vienna", "Wien", "Viyana" aynı dosyayı bulur (`places_index.json`).
     Ajanın Gemini cevapları `data/cache/llm/` altında saklanır; aynı soru ikinci kez sorulmaz.
 - [x] 2. Adı olmayan kayıtları ele; şehir başına makul sayıda (ör. 40) popüler mekan bırak (`wikidata` etiketi iyi bir süzgeç).

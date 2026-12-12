@@ -135,3 +135,75 @@ def test_off_topic_message_is_refused_clearly(monkeypatch):
     fake_llm(monkeypatch, {"is_travel_request": False, "evidence": {}})
     with pytest.raises(NeedsInfo, match="yalnızca seyahat"):
         preference.run("bana menemen tarifi ver", TODAY)
+
+
+def test_full_quota_switches_to_next_model(monkeypatch):
+    import io, urllib.error
+    from backend import llm as real
+    monkeypatch.setenv("LLM_BASE_URL", "https://x.googleapis.com/v1")
+    monkeypatch.setenv("LLM_API_KEY", "k")
+    monkeypatch.setenv("LLM_MODEL", "gemini-3.5-flash-lite")
+    used = []
+    def post(body, timeout):
+        used.append(body["model"])
+        if len(used) == 1:
+            raise urllib.error.HTTPError("u", 429, "quota", {}, io.BytesIO(b"{}"))
+        return {"choices": [{"message": {"content": '{"ok": 1}'}}]}
+    monkeypatch.setattr(real, "_post", post)
+    assert real.ask_json("s", "u") == {"ok": 1}
+    assert used == ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
+
+
+def _previous():
+    return preference._mock().model_copy(update={"travelers": 2, "interests": ["museum"]})
+
+
+def test_follow_up_changes_only_what_is_said(monkeypatch):
+    calls = fake_llm(monkeypatch, {"budget_try": 80000, "budget_currency": "TRY", "travelers": None,
+                                   "interests": [], "evidence": {"budget_try": "80 bin"}})
+    request, notes = preference.run("bütçe 80 bin olsun", TODAY, _previous())
+    assert request.budget_try == 80000
+    assert (request.destination, request.nights, request.travelers, request.interests) == ("Roma", 4, 2, ["museum"])
+    assert "Kullanıcının önceki planı" in calls[0] and any("yalnızca bütçe değişti" in n for n in notes)
+
+
+def test_complete_new_message_ignores_the_old_plan(monkeypatch):
+    fake_llm(monkeypatch, GOOD)
+    request, _ = preference.run(TEXT, TODAY, _previous())
+    assert request.travelers == 1 and request.interests == ["museum"] and request.start_date == date(2027, 3, 5)
+
+
+def test_busy_model_switches_to_next(monkeypatch):
+    import io, urllib.error
+    from backend import llm as real
+    monkeypatch.setenv("LLM_BASE_URL", "https://x.googleapis.com/v1")
+    monkeypatch.setenv("LLM_API_KEY", "k")
+    monkeypatch.setenv("LLM_MODEL", "gemini-3.5-flash-lite")
+    monkeypatch.setattr(real.time, "sleep", lambda s: None)
+    used = []
+    def post(body, timeout):
+        used.append(body["model"])
+        if body["model"] == "gemini-3.5-flash-lite":
+            raise urllib.error.HTTPError("u", 503, "busy", {}, io.BytesIO(b"{}"))
+        return {"choices": [{"message": {"content": '{"ok": 1}'}}]}
+    monkeypatch.setattr(real, "_post", post)
+    assert real.ask_json("s", "u") == {"ok": 1} and used[-1] == "gemini-3.1-flash-lite"
+
+
+def test_model_with_daily_quota_used_up_is_skipped(monkeypatch):
+    import io, urllib.error
+    from backend import llm as real
+    monkeypatch.setenv("LLM_BASE_URL", "https://x.googleapis.com/v1")
+    monkeypatch.setenv("LLM_API_KEY", "k")
+    monkeypatch.setenv("LLM_MODEL", "gemini-3.5-flash-lite")
+    monkeypatch.setattr(real, "_used_up", set())
+    used = []
+    def post(body, timeout):
+        used.append(body["model"])
+        if body["model"] == "gemini-3.5-flash-lite":
+            raise urllib.error.HTTPError("u", 429, "quota", {}, io.BytesIO(b'{"quotaId": "RequestsPerDay-Free"}'))
+        return {"choices": [{"message": {"content": '{"ok": 1}'}}]}
+    monkeypatch.setattr(real, "_post", post)
+    real.ask_json("s", "u")
+    real.ask_json("s", "u")
+    assert used == ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.1-flash-lite"]

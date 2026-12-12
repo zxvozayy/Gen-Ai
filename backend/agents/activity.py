@@ -14,7 +14,7 @@ from pathlib import Path
 from backend.contracts import DayPlan, Feedback, Place, TripRequest
 from backend.tools import osm, route, weather, wikivoyage
 
-SNAPSHOT = Path(__file__).resolve().parents[2] / "data" / "snapshots" / "example.json"
+SNAPSHOT = Path(__file__).resolve().parents[2] / "data" / "test_data" / "example.json"  # MODE=mock
 
 PER_DAY = {"relaxed": 2, "normal": 3, "busy": 4}       # günde kaç mekan (restoran dahil)
 SLOWER = {"busy": "normal", "normal": "relaxed", "relaxed": "relaxed"}
@@ -25,22 +25,25 @@ LLM_CACHE_DIR = osm.CACHE_DIR / "llm"                   # aynı soru Gemini'ye i
 # Tercih Analisti ilgi alanını Türkçe ya da İngilizce yazabilir: kelime kökü -> kategori.
 # Kök kelime başında aranır ("din" -> "dinlenme" olmasın diye) ve osm.slug ile karşılaştırılır.
 INTEREST_WORDS = {
-    "museum": ["muze", "museum", "sanat", "art", "galeri", "galler", "sergi", "exhibit"],
+    "museum": ["muze", "museum", "sergi", "exhibit"],
+    "art": ["sanat", "art", "galeri", "galler"],
     "history": ["tarih", "histor", "mimar", "architect", "kultur", "cultur", "antik", "ancient",
                 "dini", "relig", "cami", "mosque", "kilise", "church", "saray", "palace"],
     "food": ["yemek", "food", "gastro", "mutfak", "cuisine", "restoran", "restaurant",
              "lezzet", "yeme"],
     "nature": ["doga", "nature", "park", "plaj", "beach", "bahce", "garden", "yuruyus", "hiking"],
-    "sight": ["manzara", "view", "simge", "landmark", "gezi", "sightseeing", "foto", "photo",
-              "carsi", "bazaar", "market", "alisveris", "shopping"],
+    "shopping": ["alisveris", "shopping", "carsi", "bazaar", "market", "pazar", "avm"],
+    "nightlife": ["gece", "nightlife", "bar", "kulup", "club", "eglence"],
+    "sight": ["manzara", "view", "simge", "landmark", "gezi", "sightseeing", "foto", "photo"],
 }
-CATEGORY_TR = {"museum": "müze", "history": "tarihi yer", "sight": "simge yapı",
-               "nature": "doğa", "food": "yemek"}
+CATEGORY_TR = {"museum": "müze", "art": "sanat galerisi", "history": "tarihi yer", "sight": "simge yapı",
+               "nature": "doğa", "food": "yemek", "shopping": "alışveriş", "nightlife": "gece hayatı"}
 
 SELECT_PROMPT = """Sen deneyimli bir seyahat planlayıcısısın. Sana bir şehrin mekan listesi
 (popularity: mekanın kaç dilde Wikipedia sayfası olduğu), şehir özeti, kullanıcının ilgi alanları,
 temposu ve tam olarak kaç mekan gerektiği (count) verilecek. Seçerken:
-- Önce şehrin mutlaka görülmesi gereken en ünlü yerlerini al, sonra ilgi alanlarına göre tamamla.
+- En önemli ölçüt kullanıcının ilgi alanları: yeterli mekan varsa seçimlerin en az yarısı ilgi alanına uysun.
+- Kalanını şehrin mutlaka görülmesi gereken en ünlü yerlerinden al.
 - Çeşitlilik olsun: kullanıcı özellikle istemiyorsa aynı türden (ör. kilise) çok fazla seçme.
 - Birbirinin parçası olan iki kaydı (ör. bir saray ve içindeki müze) birlikte seçme.
 YALNIZCA listedeki id'leri kullan, listede olmayan mekan önerme. Sayı, saat ya da fiyat yazma.
@@ -81,9 +84,11 @@ def run(request: TripRequest, feedback: Feedback | None,
     day_count = request.nights + 1
     categories = wanted_categories(request.interests)
 
-    sights = [p for p in catalog["places"] if p["category"] != "food"]
+    sights = [p for p in catalog["places"] if p["category"] not in ("food", "nightlife")
+              and (p["category"] != "shopping" or "shopping" in categories)]
     foods = [p for p in catalog["places"] if p["category"] == "food"] if "food" in categories else []
-    per_day = PER_DAY[pace] - (1 if foods else 0)          # bir yer öğle yemeğine ayrılır
+    nights = [p for p in catalog["places"] if p["category"] == "nightlife"] if "nightlife" in categories else []
+    per_day = max(1, PER_DAY[pace] - bool(foods) - bool(nights))   # yemek ve gece için yer ayrılır
     count = min(per_day * day_count, len(sights))
 
     chosen_ids = None
@@ -92,6 +97,8 @@ def run(request: TripRequest, feedback: Feedback | None,
     if not chosen_ids:
         chosen_ids = rule_select(sights, categories, count)
     by_id = {p["id"]: p for p in catalog["places"]}
+    if request.interests:
+        chosen_ids = favour_interests(chosen_ids, sights, categories)
 
     groups = split_days([by_id[i] for i in chosen_ids], day_count)
     rainy = set()
@@ -103,6 +110,7 @@ def run(request: TripRequest, feedback: Feedback | None,
     if hotel:                        # her güne otele yakın uçtan başla
         groups = [_start_near(group, hotel) for group in groups]
     groups = [_meal_in_middle(group) for group in groups]     # gün restoranla başlamasın
+    groups = add_meals(groups, nights)                        # gece mekanı günün sonuna
 
     days = [DayPlan(day=i + 1, place_ids=[p["id"] for p in group],
                     walking_minutes=route.walking_minutes(_points(group)) if group else None)
@@ -176,7 +184,10 @@ def rule_select(pool: list[dict], categories: set[str], count: int) -> list[str]
 def llm_select(request: TripRequest, catalog: dict, pool: list[dict], count: int,
                feedback: Feedback | None) -> list[str] | None:
     """LLM `count` id seçer. Listede olmayan id atılır; eksik kalırsa kural tamamlar."""
-    shown = sorted(pool, key=lambda p: -p.get("popularity", 0))[:MAX_LLM_PLACES]
+    categories = wanted_categories(request.interests)
+    ranked = sorted(pool, key=lambda p: -p.get("popularity", 0))
+    focus = [p for p in ranked if p["category"] in categories][:MAX_LLM_PLACES // 2] if request.interests else []
+    shown = (focus + [p for p in ranked if p not in focus])[:MAX_LLM_PLACES]
     user = {
         "city": catalog.get("city"),
         "city_summary": (catalog.get("summary") or {}).get("text"),
@@ -205,6 +216,35 @@ def llm_select(request: TripRequest, catalog: dict, pool: list[dict], count: int
         rest = [p for p in pool if p["id"] not in chosen]
         chosen += rule_select(rest, wanted_categories(request.interests), count - len(chosen))
     return chosen[:count]
+
+
+def favour_interests(chosen_ids: list[str], pool: list[dict], categories: set[str]) -> list[str]:
+    """Seçimin en az yarısı ilgi alanından olsun; eksikse en az popüler ilgisiz yerlerle değiştirir."""
+    by_id = {p["id"]: p for p in pool}
+    fits = [i for i in chosen_ids if by_id[i]["category"] in categories]
+    spare = sorted((p for p in pool if p["category"] in categories and p["id"] not in chosen_ids),
+                   key=lambda p: -p.get("popularity", 0))
+    missing = min((len(chosen_ids) + 1) // 2 - len(fits), len(spare))
+    if missing <= 0:
+        return chosen_ids
+    others = sorted((i for i in chosen_ids if i not in fits), key=lambda i: by_id[i].get("popularity", 0))
+    dropped = set(others[:missing])
+    return [i for i in chosen_ids if i not in dropped] + [p["id"] for p in spare[:missing]]
+
+
+def interest_report(places: list[Place], interests: list[str]) -> str:
+    """Ajanın akışta söylediği cümle: hangi ilgi için kaç mekan koyduğu, neyi bulamadığı."""
+    found, missing = [], []
+    for interest in interests:
+        wanted = wanted_categories([interest])
+        count = sum(p.category in wanted for p in places)
+        name = CATEGORY_TR.get(interest, interest)
+        (found if count else missing).append(f"{name} için {count} mekan" if count else name)
+    text = ", ".join(found) + " koydum." if found else ""
+    if missing:
+        text += f" {', '.join(missing)} için bu şehirde verim yok."
+    text = text.strip()
+    return text[:1].upper() + text[1:]
 
 
 # ---------- Günlere bölme ve sıralama ----------

@@ -1,5 +1,7 @@
 """Ulaşım & Konaklama ajanı testleri. İnternete çıkmaz."""
+import io
 import json
+import urllib.error
 from datetime import datetime
 
 import pytest
@@ -265,3 +267,113 @@ def test_old_cache_is_not_used(tmp_path, monkeypatch):
     assert cache.get("serpapi", {"q": 1})
     monkeypatch.setattr(cache, "MAX_AGE", -cache.MAX_AGE)
     assert cache.get("serpapi", {"q": 1}) is None
+
+
+def test_bigger_budget_sees_better_options():
+    offers = [_offer(f"F{i}", "flight", 100 + 40 * i, stops=0 if i > 11 else 1, duration_min=300) for i in range(15)]
+    offers += [_offer(f"H{i}", "hotel", 100 + 100 * i, rating=3.0 + i / 10) for i in range(15)]
+    rates = {"EUR": 1.0}
+    tight, rich = travel.candidates(offers, 350, rates), travel.candidates(offers, 5000, rates)
+    assert max(o.price for o in tight[1]) <= 300                       # dar bütçe: ucuz oteller
+    assert "H14" in [o.id for o in rich[1]] and "F14" in [o.id for o in rich[0]]
+    req = request().model_copy(update={"budget_try": 200_000})
+    assert travel.spending_style(req, *rich, 5000, rates).startswith("Bütçe bol")
+    assert travel.spending_style(req, *tight, 250, rates).startswith("Bütçe dar")
+
+
+def test_empty_flight_answer_is_retried_with_one_airport(monkeypatch):
+    asked = []
+    def search(params):
+        asked.append(params["arrival_id"])
+        if "," in params["arrival_id"]:
+            raise RuntimeError("SerpApi hatası: Google Flights hasn't returned any results for this query.")
+        return FAKE_FLIGHTS, NOW, "live"
+    monkeypatch.setattr(serpapi, "search", search)
+    *_, used = serpapi.flight_search(request())
+    assert asked == ["FCO,CIA", "FCO"] and used["arrival_id"] == "FCO"
+
+
+def test_false_direct_or_central_claim_is_caught():
+    flight = _offer("F1", "flight", 100, stops=1)
+    far = _offer("H1", "hotel", 100, lat=41.99, lon=12.60)
+    req = request()
+    assert not travel.true_claims("Direkt uçuş seçildi.", req, [flight, far])
+    assert not travel.true_claims("Merkezi konumda bir otel.", req, [flight, far])
+    assert travel.true_claims("Uygun fiyatlı bir seçim.", req, [flight, far])
+
+
+# ---------- Yedek SerpApi hesapları ----------
+
+
+def _keys(monkeypatch, *keys):
+    for var in serpapi.KEY_VARS:
+        monkeypatch.delenv(var, raising=False)
+    for var, key in zip(serpapi.KEY_VARS, keys):
+        monkeypatch.setenv(var, key)
+
+
+def _fake_api(monkeypatch, answers: dict):
+    """answers: anahtar -> HTTP kodu (int) ya da JSON cevap (dict). Kullanılan anahtarları döner."""
+    used = []
+
+    class Response(io.BytesIO):
+        def __enter__(self): return self
+        def __exit__(self, *a): pass
+
+    def urlopen(req, timeout):
+        key = req.full_url.split("api_key=")[1]
+        used.append(key)
+        answer = answers[key]
+        if isinstance(answer, int):
+            body = json.dumps({"error": "Your account has run out of searches."}).encode()
+            raise urllib.error.HTTPError(req.full_url, answer, "hata", {}, io.BytesIO(body))
+        return Response(json.dumps(answer).encode())
+
+    monkeypatch.setattr(serpapi.urllib.request, "urlopen", urlopen)
+    return used
+
+
+@pytest.fixture
+def no_cache(tmp_path, monkeypatch):
+    monkeypatch.setattr(cache, "CACHE_DIR", tmp_path)
+
+
+def test_quota_exhausted_switches_to_next_account(monkeypatch, no_cache):
+    _keys(monkeypatch, "anahtar1", "anahtar2", "anahtar3")
+    used = _fake_api(monkeypatch, {"anahtar1": 429, "anahtar2": FAKE_HOTELS, "anahtar3": FAKE_HOTELS})
+    raw, _, mode = serpapi.search(serpapi.hotel_params(request()))
+    assert used == ["anahtar1", "anahtar2"] and mode == "live" and raw == FAKE_HOTELS
+
+
+def test_invalid_key_is_skipped_and_empty_vars_ignored(monkeypatch, no_cache):
+    _keys(monkeypatch, "anahtar1", "", "anahtar3")
+    used = _fake_api(monkeypatch, {"anahtar1": 401, "anahtar3": FAKE_HOTELS})
+    serpapi.search(serpapi.hotel_params(request()))
+    assert used == ["anahtar1", "anahtar3"]
+
+
+def test_all_accounts_exhausted_error_hides_keys(monkeypatch, no_cache):
+    _keys(monkeypatch, "gizli1", "gizli2")
+    _fake_api(monkeypatch, {"gizli1": 429, "gizli2": 429})
+    with pytest.raises(RuntimeError) as error:
+        serpapi.search(serpapi.hotel_params(request()))
+    text = str(error.value)
+    assert "Tüm SerpApi hesapları kullanılamadı" in text and "run out of searches" in text
+    assert "gizli" not in text
+
+
+def test_no_results_does_not_try_other_accounts(monkeypatch, no_cache):
+    _keys(monkeypatch, "anahtar1", "anahtar2")
+    no_results = {"error": "Google Flights hasn't returned any results for this query."}
+    used = _fake_api(monkeypatch, {"anahtar1": no_results, "anahtar2": FAKE_FLIGHTS})
+    with pytest.raises(RuntimeError, match="hasn't returned any results"):
+        serpapi.search(serpapi.flight_params(request()))
+    assert used == ["anahtar1"]
+
+
+def test_server_error_does_not_try_other_accounts(monkeypatch, no_cache):
+    _keys(monkeypatch, "anahtar1", "anahtar2")
+    used = _fake_api(monkeypatch, {"anahtar1": 503, "anahtar2": FAKE_HOTELS})
+    with pytest.raises(RuntimeError, match="HTTP 503"):
+        serpapi.search(serpapi.hotel_params(request()))
+    assert used == ["anahtar1"]

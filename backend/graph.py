@@ -28,6 +28,7 @@ MAX_RETRIES = 2
 
 class State(TypedDict, total=False):
     text: str
+    previous: TripRequest                       # kullanıcının bir önceki planı (değişiklik istekleri için)
     request: TripRequest
     offers: list[Offer]
     selected_ids: list[str]
@@ -73,7 +74,9 @@ def _location(offer: Offer | None) -> tuple[float, float] | None:
 
 def preference_node(state: State):
     try:
-        request, notes = preference.run(state["text"])
+        previous = state.get("previous")
+        request, notes = (preference.run(state["text"], previous=previous) if previous
+                          else preference.run(state["text"]))
     except NeedsInfo:
         raise  # kullanıcıya soru; API bunu `question` olayına çevirir
     except Exception as error:
@@ -123,6 +126,8 @@ def activity_node(state: State):
     except Exception as error:
         return _failed("activity", error)
     log = _mock_warning("activity", places)
+    if state["request"].interests and not state.get("feedback"):
+        log += _msg("activity", activity.interest_report(places, state["request"].interests))
 
     if far and not state.get("hotel_objection"):
         km, center = far

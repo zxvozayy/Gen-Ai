@@ -1,7 +1,7 @@
 # Yiğithan: Ulaşım & Konaklama Ajanı + API
 
 Dal: `yigithan-travel`
-Senin dosyaların: `backend/agents/travel.py`, `backend/tools/serpapi.py`, `backend/tools/cache.py`, `data/snapshots/offers_*.json`, `tests/test_travel.py`, `backend/api.py` (yeni), `tests/test_api.py`
+Senin dosyaların: `backend/agents/travel.py`, `backend/tools/serpapi.py`, `backend/tools/cache.py`, `data/offers/offers_*.json`, `tests/test_travel.py`, `backend/api.py` (yeni), `tests/test_api.py`
 
 **Önce API'yi yaz:** Fatmanur'un arayüzü ona bağlanacak.
 
@@ -21,9 +21,12 @@ Orkestratör `plan(request, feedback) -> (offers, selected_ids, notes)` çağır
 - [x] 3. `cache.py`: aynı sorgu ikinci kez API'ye gitmesin.
 - [x] 4. Cevabı `Offer`'a çevir (`details` anahtarları `CLAUDE.md`'de), `source` dolu.
 - [x] 5. Yedek zinciri: canlı → cache → snapshot.
-- [x] 6. 6 şehir için snapshot al. (Tekrar almak için: `python -m backend.agents.travel`, 12 arama.)
+- [x] 6. 6 şehir için snapshot al. (Tekrar almak için: `python -m scripts.save_offers`, 12 arama.)
 - [x] 7. LLM seçimi: en fazla 10 uçuş ve 10 otel ver, `{"flight_id","hotel_id","reason"}` iste. Geçersiz `id` ya da LLM hatasında kuralla seç.
 - [x] 8. `feedback.target == "travel"` ise `feedback.instruction`'a uy ve toplamı `max_total_try` altında tut (kur: `data/daily_costs.json`). Mümkün değilse en ucuz ikiliyi ver.
 
 ## Bitti sayılır
 İnternet kapalıyken teklif dönüyor; her teklifte `source` var; denetçi itiraz edince seçim değişiyor; arayüz `/plan` ile plan alıyor.
+
+## Ek: yedek SerpApi hesapları
+`.env` içinde `SERPAPI_KEY`, `SERPAPI_KEY_2`, `SERPAPI_KEY_3` sırayla denenir. HTTP 401/403/429 (geçersiz anahtar, yetkisiz hesap, arama hakkı bitti ya da saatlik sınır) gelirse sıradaki hesaba geçilir; "sonuç yok" gibi cevaplarda geçilmez. Boş bırakılan satırlar atlanır.

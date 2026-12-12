@@ -1,91 +1,78 @@
 # BütçeRota: Multi-Agent Seyahat Araştırma Asistanı
 
-> "Ankara'dan 4 gece Roma, 40.000 TL, müze ve yemek seviyorum."
+Kullanıcı ne istediğini yazar; **altı ajan** birlikte uçuş, otel ve gezilecek yerleri araştırır, birbirini denetler ve her fiyatın kaynağı görünen bir öneri çıkarır.
 
-Ajanlar uçuş, otel ve gezilecek yerleri araştırır, birbirini denetler ve **her fiyatın kaynağı görünen** bir plan çıkarır.
-
-## Arkadaşlar, buradan başlayın
-
-```
-git clone https://github.com/zxvozayy/Gen-Ai.git
-cd Gen-Ai
-claude
-```
-
-Claude'a yazın: **"Başlayalım."**
-Claude sizi GitHub hesabınızdan tanır, görev dosyanızı açıp ilk adımdan başlar.
+> "Ankara'dan 11 Ocak'ta 4 gece Roma, 60 bin TL, müze ve yemek."
+> Sonra: "bütçe 80 bin olsun", "müze yerine doğa", "bir gece daha ekle".
 
 ## Ajanlar
 
-| Ajan | Kararı | Araçları | Sahibi |
-|---|---|---|---|
-| Tercih Analisti | Metinden ne isteniyor, eksik ne, hangi şehir | LLM | [Hasan](docs/HASAN.md) |
-| Ulaşım & Konaklama | Hangi uçuş ve otel | SerpApi, önbellek | [Yiğithan](docs/YIGITHAN.md) (+ API) |
-| Aktivite & Rota | Hangi mekan, hangi gün, hangi sırayla | OpenStreetMap, Wikivoyage, rota, hava | [Mehmet Akif](docs/MEHMETAKIF.md) |
-| Bütçe Denetçisi | Plan kabul mü, kime ne için geri dönecek | Hesap kodu, kur | [Fatmanur](docs/FATMANUR.md) |
+| Ajan | Ne yapar | Sorumlu |
+|---|---|---|
+| Tercih Analisti | Cümleyi yapılandırılmış isteğe çevirir, eksik varsa sorar | Hasan |
+| Ulaşım & Konaklama | Uçuş ve oteli bütçeye göre seçer | Yiğithan |
+| Aktivite & Rota | Mekanları seçip günlere dağıtır, otel uzaksa itiraz eder | Mehmet Akif |
+| Bütçe Denetçisi | Toplamı hesaplar, aşımda geri gönderir | Fatmanur |
+| Doğrulama | Uçuş fiyatını satıcıda kontrol eder | Hasan |
+| Öneri | Herkesi dinleyip son kararı yazar | Hasan |
 
-**Doğrulama Ajanı** seçilen uçuşun satıcıdaki fiyatını kontrol eder, Skyscanner ve Google Flights linki verir.
-Sonuncu ajan **Öneri Ajanı**: diğerlerinin sonuçlarını ve konuşmalarını okuyup son öneriyi verir.
+Orkestratör ve API: Hasan, Yiğithan. Arayüz: Fatmanur.
+
+```mermaid
+flowchart LR
+    U[Kullanıcı] --> P[Tercih] --> T[Ulaşım] --> A[Aktivite] --> B[Bütçe] --> V[Doğrulama] --> O[Öneri]
+    A -. "otel uzak" .-> T
+    B -. "pahalı" .-> T
+```
+
+**Temel kural:** LLM fiyat, saat ve adres yazmaz; araç çıktısındaki kaydın `id` değerini seçer, rakamı kod kopyalar.
+
+Dosyaların tek tek açıklaması ve sunum soruları: **[docs/MIMARI.md](docs/MIMARI.md)**
+
+## Çalıştırma
 
 ```
-Tercih -> Ulaşım -> Aktivite -> Bütçe -> Doğrulama -> Öneri
-            ^          |          |
-            +----------+----------+   "otel uzak" / "bu pahalı" itirazları
-```
-
-**Neden multi-agent:** her ajanın kendi görevi, verisi ve kararı var; birbirine adresli mesaj gönderiyor, başka ajanın kararına itiraz edebiliyor ve son karar hepsinin çıktısından kuruluyor. Orkestratör: `backend/graph.py`.
-
-**Temel kural:** LLM fiyat, saat ve adres yazmaz. Araç çıktısındaki kaydın `id` değerini seçer; sayıları kod kopyalar.
-
-## Kurulum
-
-```
-git pull
 python -m pip install -r requirements.txt
 ```
 
-`.env.example` dosyasını `.env` olarak kopyalayın ve anahtarları yazın (`.env` git'e girmez):
+`.env.example` dosyasını `.env` olarak kopyalayıp anahtarları yazın (`.env` git'e girmez):
 
-| Değişken | Nereden | Olmazsa ne olur |
+| Değişken | Nereden | Olmazsa |
 |---|---|---|
 | `LLM_API_KEY` | aistudio.google.com → Get API key (ücretsiz) | Ajanlar metni anlayamaz |
-| `SERPAPI_KEY` | serpapi.com (ücretsiz, ayda 250 arama) | Uçuş/otel için kayıtlı veri kullanılır, akışta yazar |
+| `SERPAPI_KEY` | serpapi.com (ücretsiz, ayda 250 arama) | Kayıtlı uçuş/otel verisi kullanılır, akışta yazar |
+| `SERPAPI_KEY_2`, `_3` | isteğe bağlı | İlk hesabın arama hakkı bitince sırayla denenir |
+
+Sonra `baslat.bat` dosyasına çift tıklayın (arayüz: http://localhost:3000). Arayüzsüz denemek için:
 
 ```
-frontend\baslat.bat          # API + arayüz (çift tıkla), http://localhost:3000
 python -m backend.graph "Ankara'dan 11 Ocak'ta 4 gece Roma, 60 bin TL, müze ve yemek"
-python -m pytest             # testler: internete ve LLM'e çıkmaz
 ```
 
-Her yeni seyahat sorgusu 2 SerpApi araması harcar; aynı sorgu `data/cache/`'ten okunur.
+## Test ve denetim
 
-## Kapsam (ilk sürüm)
-
-- Kalkış: İstanbul, Ankara
-- Varış: Roma, Barselona, Belgrad, Saraybosna, Budapeşte, Tiflis
-- 2-7 gece, ekonomi uçuş, rezervasyon yok
+```
+python -m pytest             # ajan mantığı, internetsiz
+python -m eval.user_agent    # canlı denetim: sistemi kullanıcı gibi dener (kota harcar)
+python -m eval.run           # ölçüm: sistemimiz ile araçsız tek LLM karşılaştırması
+```
 
 ## Veri kaynakları
 
 | Veri | Kaynak |
 |---|---|
-| Uçuş, otel | SerpApi (Google Flights / Hotels); yedek: `data/snapshots/offers_*.json` |
-| Mekanlar | OpenStreetMap (ODbL), Wikidata, Wikivoyage; `data/snapshots/places_*.json` |
+| Uçuş, otel | SerpApi (Google Flights / Hotels); yedek: `data/offers/` |
+| Mekanlar | OpenStreetMap (ODbL), Wikidata, Wikivoyage: `data/places/` |
 | Hava | Open-Meteo (yalnızca 16 gün içindeki tarihler) |
 | Döviz | Frankfurter |
-| Günlük harcama | Numbeo, `data/daily_costs.json` (kaynak ve tarih dosyada) |
-| Yürüme süresi | `backend/tools/route.py` |
+| Günlük harcama | Numbeo: `data/daily_costs.json` |
 
-## Birlikte çalışma kuralları
+## Kapsam ve sınırlar
 
-1. Herkes kendi dalında: `hasan-core`, `yigithan-travel`, `mehmetakif-activity`, `fatmanur-budget-ui`.
-2. `main`'e yalnızca pull request ile; önce `python -m pytest` geçmeli.
-3. `backend/contracts.py` ortak sözleşmedir; değişiklik ekibe sorulur.
-4. Başkasının dosyasını değiştirme, sahibine söyle.
-5. `.env` asla git'e girmez.
-6. Testler `mock` modda çalışır; uygulama `live` modda gerçek veriyle çalışır.
+- Kalkış Ankara/İstanbul; varış Roma, Barselona, Belgrad, Saraybosna, Budapeşte, Tiflis; 2-7 gece.
+- Rezervasyon yapmaz, plan ve kaynak linki verir.
+- Günlük harcama ve yürüme süresi tahmindir; restoranların açık olduğu doğrulanmaz.
 
-## Kalan işler
+## Ekip çalışma kuralları
 
-- Ölçüm deneyinin sonuçları: `eval/run.py` (Mehmet Akif)
-- Uçuşlarda dönüş saatleri (Yiğithan)
+Claude ile çalışanlar için talimat: [CLAUDE.md](CLAUDE.md). Görev dosyaları: [docs/gorevler/](docs/gorevler/).

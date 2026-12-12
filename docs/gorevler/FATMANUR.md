@@ -12,7 +12,7 @@ Senin dosyaların: `backend/agents/budget.py`, `data/daily_costs.json`, `fronten
 - [x] 3. LLM itiraz talimatını yazsın (hesap ve `max_total_try` kodda kalır). Aktivite ücretleri hesaba girmediği için şimdilik hedef `travel`.
 
 ## Adımlar: arayüz (Next.js + Tailwind, `frontend/`)
-- [x] 4. `data/sample_result.json` ile ekranlar: istek kutusu, ajan akışı, bütçe çubuğu, uçuş ve otel kartı (kaynak + tarih), günlük program.
+- [x] 4. `frontend/lib/sample_result.json` ile ekranlar: istek kutusu, ajan akışı, bütçe çubuğu, uçuş ve otel kartı (kaynak + tarih), günlük program.
 - [x] 5. Harita: Leaflet + OpenStreetMap.
 - [x] 6. `source.mode == "mock"` ise görünür "örnek veri" etiketi.
 - [x] 7. Yiğithan'ın `/plan` API'sine bağlan; `question` olayında soruyu göster.

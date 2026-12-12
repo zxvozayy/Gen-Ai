@@ -23,14 +23,14 @@ import sys
 import time
 import urllib.error
 import urllib.parse
-from datetime import date, datetime
+from datetime import datetime
 from pathlib import Path
 
 import backend.llm
 from backend.agents import activity, preference
 from backend.contracts import TripRequest
 from backend.graph import build_graph
-from backend.tools import osm
+from backend.tools import osm, places_filter
 from backend.tools.route import distance_km
 
 HERE = Path(__file__).resolve().parent
@@ -108,11 +108,11 @@ class PlaceChecker:
                     tags = element.get("tags", {})
                     for key, value in tags.items():
                         if key == "name" or key.startswith("name:"):
-                            names.add(osm._norm_name(value))
+                            names.add(places_filter._norm_name(value))
                     meta = raw["wikidata"].get(tags.get("wikidata", ""), {})
                     for label in (meta.get("label_tr"), meta.get("label_en")):
                         if label:
-                            names.add(osm._norm_name(label))
+                            names.add(places_filter._norm_name(label))
                 self.osm_ids.setdefault(city, set()).update(
                     f"osm-{e['id']}" for e in raw["overpass"]["elements"])
             self.osm_names[city] = sorted(names)
@@ -124,7 +124,7 @@ class PlaceChecker:
         return place_id in self.osm_ids.get(city, set()) or self.exists(name, city, center)
 
     def exists(self, name: str, city: str, center: dict | None) -> bool:
-        norm = osm._norm_name(name)
+        norm = places_filter._norm_name(name)
         if not norm:
             return False
         for known in self._names(city):
