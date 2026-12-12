@@ -70,10 +70,13 @@ preference -> (travel || activity) -> budget -> [itiraz varsa travel/activity] -
 
 `result` örneği: `data/sample_result.json`.
 
+- `question`: `build_graph()` çağrısı `NeedsInfo` fırlatır, soru `.question` alanında. Kullanıcı cevaplayınca arayüz önceki metinle cevabı birleştirip yeni bir `/plan` isteği atar.
+- `error`: ajan hataları fırlatılmaz; son state'te `errors` listesi doluysa `result` yerine `error` gönderilir. Hata satırları zaten `log` içinde `message` olarak akar.
+
 ## LLM kullanımı
 
 `from backend.llm import ask_json` → `ask_json(system, user) -> dict`. Ortam: `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`.
-Gemini ve Groq OpenAI uyumlu adres verir; adresi ve güncel model adını sağlayıcının dokümanından al.
+Ekip modeli: **Gemini ücretsiz katmanı, `gemini-3.5-flash-lite`** (12 Aralık 2026 denemesi: 10 cümlede 10/10, ~1 sn). `gemini-3.5-flash` bu denemede ~10 kat yavaştı ve zaman aşımına düştü; `gemini-2.5-flash` yeni kullanıcılara kapalı. Anahtar: aistudio.google.com → Get API key (faturalandırma bağlama).
 Cevabı her zaman Pydantic ya da `id` listesiyle doğrula. LLM hata verirse kurala dayalı bir yedek seçim yap.
 
 ## Git

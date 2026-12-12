@@ -1,14 +1,19 @@
 """HASAN — Orkestratör: ajanları LangGraph ile bağlar."""
 import operator
 import sys
+from pathlib import Path
 from typing import Annotated, TypedDict
 
+from dotenv import load_dotenv
 from langgraph.graph import END, START, StateGraph
 
 from backend.agents import activity, budget, preference, travel
 from backend.contracts import (
-    AgentMessage, BudgetReport, DayPlan, Feedback, Offer, Place, TripRequest,
+    AgentMessage, BudgetReport, DayPlan, Feedback, NeedsInfo, Offer, Place, TripRequest,
 )
+
+# Proje kökündeki .env; sistemdeki değişkenleri ezmez, böylece testler MODE=mock kalır.
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
 MAX_RETRIES = 2
 
@@ -24,33 +29,55 @@ class State(TypedDict, total=False):
     feedback: Feedback | None
     retries: int
     log: Annotated[list[AgentMessage], operator.add]
+    errors: Annotated[list[str], operator.add]  # paralel ajanlar aynı anda yazabilir
 
 
 def _msg(agent: str, text: str) -> list[AgentMessage]:
     return [AgentMessage(agent=agent, text=text)]
 
 
+def _failed(agent: str, error: Exception) -> dict:
+    text = f"Hata: {type(error).__name__}: {error}"
+    return {"errors": [f"{agent}: {text}"], "log": _msg(agent, text)}
+
+
 def preference_node(state: State):
-    request = preference.run(state["text"])
+    try:
+        request, notes = preference.run(state["text"])
+    except NeedsInfo:
+        raise  # kullanıcıya soru; API bunu `question` olayına çevirir
+    except Exception as error:
+        return _failed("preference", error)
+    summary = f"{request.destination}, {request.nights} gece, {request.budget_try:,.0f} TL"
     return {"request": request, "retries": 0, "feedback": None,
-            "log": _msg("preference", f"{request.destination}, {request.nights} gece, "
-                                      f"{request.budget_try:,.0f} TL")}
+            "log": _msg("preference", summary) + [AgentMessage(agent="preference", text=n) for n in notes]}
 
 
 def travel_node(state: State):
-    offers, selected = travel.run(state["request"], state.get("feedback"))
+    try:
+        offers, selected = travel.run(state["request"], state.get("feedback"))
+    except Exception as error:
+        return _failed("travel", error)
     return {"offers": offers, "selected_ids": selected,
             "log": _msg("travel", f"{len(offers)} teklif, seçilen: {', '.join(selected)}")}
 
 
 def activity_node(state: State):
-    places, days = activity.run(state["request"], state.get("feedback"))
+    try:
+        places, days = activity.run(state["request"], state.get("feedback"))
+    except Exception as error:
+        return _failed("activity", error)
     return {"places": places, "days": days,
             "log": _msg("activity", f"{len(places)} mekan, {len(days)} günlük program")}
 
 
 def budget_node(state: State):
-    report, feedback = budget.run(state["request"], state["offers"], state["selected_ids"])
+    if state.get("errors"):
+        return {"feedback": None}  # bir ajan çöktü; denetlenecek tam plan yok
+    try:
+        report, feedback = budget.run(state["request"], state["offers"], state["selected_ids"])
+    except Exception as error:
+        return {"feedback": None, **_failed("budget", error)}
     retries = state["retries"]
     if feedback and retries >= MAX_RETRIES:
         feedback = None  # pes et, aşımı dürüstçe raporla
@@ -63,8 +90,12 @@ def budget_node(state: State):
             "log": _msg("budget", text)}
 
 
+def after_preference(state: State):
+    return END if state.get("errors") else ["travel", "activity"]  # paralel
+
+
 def after_budget(state: State):
-    return state["feedback"].target if state["feedback"] else END
+    return state["feedback"].target if state.get("feedback") else END
 
 
 def build_graph():
@@ -74,8 +105,7 @@ def build_graph():
     graph.add_node("activity", activity_node)
     graph.add_node("budget", budget_node)
     graph.add_edge(START, "preference")
-    graph.add_edge("preference", "travel")    # travel ve activity paralel
-    graph.add_edge("preference", "activity")
+    graph.add_conditional_edges("preference", after_preference, ["travel", "activity", END])
     graph.add_edge("travel", "budget")
     graph.add_edge("activity", "budget")
     graph.add_conditional_edges("budget", after_budget, ["travel", "activity", END])
@@ -84,6 +114,11 @@ def build_graph():
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    result = build_graph().invoke({"text": "Ankara'dan 4 gece Roma, 40.000 TL", "log": []})
+    text = " ".join(sys.argv[1:]) or "Ankara'dan 4 gece Roma, 40.000 TL"
+    try:
+        result = build_graph().invoke({"text": text, "log": []})
+    except NeedsInfo as question:
+        print(f"[soru] {question.question}")
+        sys.exit(0)
     for message in result["log"]:
         print(f"[{message.agent}] {message.text}")
