@@ -1,17 +1,41 @@
 """FATMANUR — Bütçe Denetçisi: hesabı kod yapar, aşım varsa ilgili ajana itiraz eder."""
 import json
+import os
+import urllib.request
 from pathlib import Path
 
 from backend.contracts import BudgetReport, Feedback, Offer, TripRequest
 
-COSTS = Path(__file__).resolve().parents[2] / "data" / "daily_costs.json"
+DATA = Path(__file__).resolve().parents[2] / "data"
+COSTS = DATA / "daily_costs.json"
+RATE_CACHE = DATA / "cache" / "eur_try.json"
+RATE_URL = "https://api.frankfurter.dev/v2/rate/EUR/TRY"
+
+
+def _eur_try(fallback: float) -> float:
+    """live modda güncel kur; hata olursa son kaydedilen, o da yoksa dosyadaki kur."""
+    if os.environ.get("MODE", "mock") != "live":
+        return fallback
+    try:
+        request = urllib.request.Request(RATE_URL, headers={"User-Agent": "butcerota/0.1"})
+        with urllib.request.urlopen(request, timeout=10) as response:
+            rate = float(json.load(response)["rate"])
+        RATE_CACHE.parent.mkdir(parents=True, exist_ok=True)
+        RATE_CACHE.write_text(json.dumps({"rate": rate}), encoding="utf-8")
+        return rate
+    except (OSError, ValueError, KeyError, TypeError):
+        try:
+            return float(json.loads(RATE_CACHE.read_text(encoding="utf-8"))["rate"])
+        except (OSError, ValueError, KeyError, TypeError):
+            return fallback
 
 
 def run(
     request: TripRequest, offers: list[Offer], selected_ids: list[str]
 ) -> tuple[BudgetReport, Feedback | None]:
     config = json.loads(COSTS.read_text(encoding="utf-8"))
-    rates = config["rates_to_try"]
+    rates = dict(config["rates_to_try"])
+    rates["EUR"] = _eur_try(rates["EUR"])
     by_id = {o.id: o for o in offers}
 
     totals = {"flight": 0.0, "hotel": 0.0}
