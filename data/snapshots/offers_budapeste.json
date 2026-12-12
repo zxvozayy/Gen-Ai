@@ -1,0 +1,667 @@
+{
+  "_not": "SerpApi, ANK->Budapeşte, 2027-01-11, 4 gece",
+  "offers": [
+    {
+      "id": "F1",
+      "kind": "flight",
+      "title": "Pegasus ESB→BUD (1 aktarma)",
+      "price": 226.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Pegasus",
+        "depart": "2027-01-11 07:30",
+        "arrive": "2027-01-11 14:15",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQlVEGh4SCjIwMjctMDEtMTVqBwgBEgNCVURyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:39.946613",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F2",
+      "kind": "flight",
+      "title": "Pegasus ESB→BUD (1 aktarma)",
+      "price": 253.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Pegasus",
+        "depart": "2027-01-11 11:00",
+        "arrive": "2027-01-11 14:15",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQlVEGh4SCjIwMjctMDEtMTVqBwgBEgNCVURyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:39.946613",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F3",
+      "kind": "flight",
+      "title": "Turkish Airlines ESB→BUD (1 aktarma)",
+      "price": 364.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Turkish Airlines",
+        "depart": "2027-01-11 08:55",
+        "arrive": "2027-01-11 13:00",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQlVEGh4SCjIwMjctMDEtMTVqBwgBEgNCVURyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:39.946613",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F4",
+      "kind": "flight",
+      "title": "Turkish Airlines ESB→BUD (1 aktarma)",
+      "price": 301.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Turkish Airlines",
+        "depart": "2027-01-11 23:55",
+        "arrive": "2027-01-12 13:00",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQlVEGh4SCjIwMjctMDEtMTVqBwgBEgNCVURyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:39.946613",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F5",
+      "kind": "flight",
+      "title": "Turkish Airlines ESB→BUD (1 aktarma)",
+      "price": 352.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Turkish Airlines",
+        "depart": "2027-01-11 23:55",
+        "arrive": "2027-01-12 08:15",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQlVEGh4SCjIwMjctMDEtMTVqBwgBEgNCVURyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:39.946613",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F6",
+      "kind": "flight",
+      "title": "Turkish Airlines ESB→BUD (1 aktarma)",
+      "price": 383.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Turkish Airlines",
+        "depart": "2027-01-11 03:55",
+        "arrive": "2027-01-11 08:15",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQlVEGh4SCjIwMjctMDEtMTVqBwgBEgNCVURyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:39.946613",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F7",
+      "kind": "flight",
+      "title": "Turkish Airlines ESB→BUD (1 aktarma)",
+      "price": 383.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Turkish Airlines",
+        "depart": "2027-01-11 15:55",
+        "arrive": "2027-01-11 19:10",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQlVEGh4SCjIwMjctMDEtMTVqBwgBEgNCVURyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:39.946613",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F8",
+      "kind": "flight",
+      "title": "Turkish Airlines, Air Serbia ESB→BUD (2 aktarma)",
+      "price": 498.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Turkish Airlines, Air Serbia",
+        "depart": "2027-01-11 23:55",
+        "arrive": "2027-01-12 14:40",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 2,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQlVEGh4SCjIwMjctMDEtMTVqBwgBEgNCVURyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:39.946613",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F9",
+      "kind": "flight",
+      "title": "SunExpress, Lufthansa ESB→BUD (1 aktarma)",
+      "price": 776.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "SunExpress, Lufthansa",
+        "depart": "2027-01-11 07:00",
+        "arrive": "2027-01-11 23:40",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQlVEGh4SCjIwMjctMDEtMTVqBwgBEgNCVURyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:39.946613",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F10",
+      "kind": "flight",
+      "title": "SunExpress, Lufthansa ESB→BUD (1 aktarma)",
+      "price": 1470.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "SunExpress, Lufthansa",
+        "depart": "2027-01-11 07:00",
+        "arrive": "2027-01-11 13:40",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 1,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQlVEGh4SCjIwMjctMDEtMTVqBwgBEgNCVURyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:39.946613",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "F11",
+      "kind": "flight",
+      "title": "Turkish Airlines, Lufthansa ESB→BUD (2 aktarma)",
+      "price": 2354.0,
+      "currency": "EUR",
+      "details": {
+        "airline": "Turkish Airlines, Lufthansa",
+        "depart": "2027-01-11 15:55",
+        "arrive": "2027-01-11 23:40",
+        "return_depart": null,
+        "return_arrive": null,
+        "stops": 2,
+        "rating": null
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/flights?hl=en&gl=tr&curr=EUR&tfs=CBwQAhoeEgoyMDI3LTAxLTExagcIARIDRVNCcgcIARIDQlVEGh4SCjIwMjctMDEtMTVqBwgBEgNCVURyBwgBEgNFU0JAAUgBcAGYAQE&tfu=EgIIAQ",
+        "fetched_at": "2026-12-12T14:57:39.946613",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H1",
+      "kind": "hotel",
+      "title": "Luxurious Apartment in the heart of Budapest (4 gece)",
+      "price": 178.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 3.2970588,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 47.48283004760742,
+        "lon": 19.064929962158203
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.booking.com/hotel/hu/luxurious-apartment-in-the-heart-of-budapest.en-gb.html?aid=2068758&utm_source=seogooglelocal&utm_medium=description&utm_term=hotel-10049636&utm_campaign=en-gb&label=seogooglelocal-link-imagesaow-hotel-10049636_grp-0_gendate-20261209",
+        "fetched_at": "2026-12-12T14:57:43.117296",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H2",
+      "kind": "hotel",
+      "title": "City Centre Loft Next to Synagogue - One-Bedroom Apartment (4 gece)",
+      "price": 120.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.8,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "10:00 AM",
+        "lat": 47.49568176269531,
+        "lon": 19.062410354614258
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/search?q=Budapest+hotels&hl=en&gl=tr",
+        "fetched_at": "2026-12-12T14:57:43.117296",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H3",
+      "kind": "hotel",
+      "title": "Riverside City - Studio (4 gece)",
+      "price": 163.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.410959,
+        "address": null,
+        "checkin": "12:00 PM",
+        "checkout": "10:00 AM",
+        "lat": 47.488529205322266,
+        "lon": 19.05470085144043
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.freecancellations.com/search/F2giQ1MHHiEAXFIBVVhYTQ8KVxY0F1xF?lat=47.48853&lng=19.0547&language=en",
+        "fetched_at": "2026-12-12T14:57:43.117296",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H4",
+      "kind": "hotel",
+      "title": "L1 City Centre Loft (4 gece)",
+      "price": 119.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 2.8500001,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "10:00 AM",
+        "lat": 47.48386764526367,
+        "lon": 19.06216049194336
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.booking.com/hotel/hu/l1-city-centre-loft.en-gb.html?aid=2068758&utm_source=seogooglelocal&utm_medium=description&utm_term=hotel-12491516&utm_campaign=en-gb&label=seogooglelocal-link-imagesaow-hotel-12491516_grp-0_gendate-20261209",
+        "fetched_at": "2026-12-12T14:57:43.117296",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H5",
+      "kind": "hotel",
+      "title": "Top Central Location - Modern Luxury - Apartment (4 gece)",
+      "price": 159.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 3.85,
+        "address": null,
+        "checkin": "4:00 PM",
+        "checkout": "10:00 AM",
+        "lat": 47.49546813964844,
+        "lon": 19.060110092163086
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.google.com/travel/search?q=Budapest+hotels&hl=en&gl=tr",
+        "fetched_at": "2026-12-12T14:57:43.117296",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H6",
+      "kind": "hotel",
+      "title": "Prestige Hotel Budapest (4 gece)",
+      "price": 422.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.8,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "12:00 PM",
+        "lat": 47.5009832,
+        "lon": 19.0484919
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "http://www.prestigehotelbudapest.com/",
+        "fetched_at": "2026-12-12T14:57:43.117296",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H7",
+      "kind": "hotel",
+      "title": "MEININGER Budapest Great Market Hall (4 gece)",
+      "price": 42.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.4,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 47.4860432,
+        "lon": 19.060125499999998
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.meininger-hotels.com/en/hotels/budapest/hotel-budapest-great-market-hall/?utm_source=gmb&utm_medium=referral&utm_campaign=BUD-CS&utm_content=website",
+        "fetched_at": "2026-12-12T14:57:43.117296",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H8",
+      "kind": "hotel",
+      "title": "Novotel Budapest Danube (4 gece)",
+      "price": 301.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.3,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "12:00 PM",
+        "lat": 47.5084187,
+        "lon": 19.0389789
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://all.accor.com/lien_externe.svlt?goto=fiche_hotel&code_hotel=6151&merchantid=seo-maps-HU-6151&sourceid=aw-cen&utm_medium=seo%20maps&utm_source=google%20Maps&utm_campaign=seo%20maps",
+        "fetched_at": "2026-12-12T14:57:43.117296",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H9",
+      "kind": "hotel",
+      "title": "Eurostars Ambassador (4 gece)",
+      "price": 247.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.7,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "12:00 PM",
+        "lat": 47.5052944,
+        "lon": 19.064853199999998
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.eurostarsambassador.com/?referer_code=lb0gg00yx&utm_source=google&utm_medium=business&utm_campaign=lb0gg00yx",
+        "fetched_at": "2026-12-12T14:57:43.117296",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H10",
+      "kind": "hotel",
+      "title": "B&B Hotel Budapest City (4 gece)",
+      "price": 219.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.4,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "12:00 PM",
+        "lat": 47.4801766,
+        "lon": 19.068199699999997
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.hotel-bb.com/hu/hotel/budapest-city?utm_source=googlemaps&utm_medium=fichehotel&utm_campaign=yext",
+        "fetched_at": "2026-12-12T14:57:43.117296",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H11",
+      "kind": "hotel",
+      "title": "Monastery Boutique Hotel Budapest (4 gece)",
+      "price": 277.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.7,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 47.5018684,
+        "lon": 19.03885
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://monasterybudapest.accenthotels.com/hu",
+        "fetched_at": "2026-12-12T14:57:43.117296",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H12",
+      "kind": "hotel",
+      "title": "Rumor Rooms (4 gece)",
+      "price": 347.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.7,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 47.498360999999996,
+        "lon": 19.0551369
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.rumorrooms.hu/",
+        "fetched_at": "2026-12-12T14:57:43.117296",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H13",
+      "kind": "hotel",
+      "title": "Radisson Blu Beke Hotel, Budapest (4 gece)",
+      "price": 316.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.4,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "12:00 PM",
+        "lat": 47.508282,
+        "lon": 19.0595493
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.radissonhotels.com/en-us/hotels/radisson-blu-budapest?cid=a:se+b:gmb+c:emea+i:local+e:rdb+d:cese+h:HUBUDBEK",
+        "fetched_at": "2026-12-12T14:57:43.117296",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H14",
+      "kind": "hotel",
+      "title": "Nova City Apartments (4 gece)",
+      "price": 176.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.5,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "10:00 AM",
+        "lat": 47.500995499999995,
+        "lon": 19.0731683
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.novacitybudapest.com/",
+        "fetched_at": "2026-12-12T14:57:43.117296",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H15",
+      "kind": "hotel",
+      "title": "Radisson Hotel Budapest BudaPart (4 gece)",
+      "price": 274.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.3,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 47.4685145,
+        "lon": 19.0549332
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.radissonhotels.com/en-us/hotels/radisson-budapest-budapart?cid=a:se+b:gmb+c:emea+i:local+e:rad+d:cese+h:HUBUDBUD",
+        "fetched_at": "2026-12-12T14:57:43.117296",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H16",
+      "kind": "hotel",
+      "title": "Hotel Rum Budapest (4 gece)",
+      "price": 280.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.4,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 47.4905074,
+        "lon": 19.0591218
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "http://www.hotelrumbudapest.com/",
+        "fetched_at": "2026-12-12T14:57:43.117296",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H17",
+      "kind": "hotel",
+      "title": "Danubius Hotel Astoria (4 gece)",
+      "price": 264.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.2,
+        "address": null,
+        "checkin": "3:00 PM",
+        "checkout": "11:00 AM",
+        "lat": 47.494101199999996,
+        "lon": 19.0596004
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.danubiushotels.com/en/our-hotels-budapest/danubius-hotel-astoria",
+        "fetched_at": "2026-12-12T14:57:43.117296",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H18",
+      "kind": "hotel",
+      "title": "Eurostars Palazzo Zichy (4 gece)",
+      "price": 198.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.6,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "12:00 PM",
+        "lat": 47.490162600000005,
+        "lon": 19.0688478
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.eurostarspalazzozichy.com/",
+        "fetched_at": "2026-12-12T14:57:43.117296",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H19",
+      "kind": "hotel",
+      "title": "Boutique Hotel Budapest (4 gece)",
+      "price": 287.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.4,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "10:00 AM",
+        "lat": 47.488090899999996,
+        "lon": 19.057946299999998
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "http://www.charmhotelbudapest.com/",
+        "fetched_at": "2026-12-12T14:57:43.117296",
+        "mode": "live"
+      }
+    },
+    {
+      "id": "H20",
+      "kind": "hotel",
+      "title": "Ikonik Parlament (4 gece)",
+      "price": 243.0,
+      "currency": "EUR",
+      "details": {
+        "rating": 4.6,
+        "address": null,
+        "checkin": "2:00 PM",
+        "checkout": "12:00 PM",
+        "lat": 47.50679780000001,
+        "lon": 19.053257
+      },
+      "source": {
+        "provider": "serpapi",
+        "url": "https://www.eurostarshotels.com/ikonik-parlament.html?referer_code=lb0gg00yx&utm_source=google&utm_medium=business&utm_campaign=lb0gg00yx",
+        "fetched_at": "2026-12-12T14:57:43.117296",
+        "mode": "live"
+      }
+    }
+  ]
+}
