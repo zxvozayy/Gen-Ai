@@ -45,7 +45,7 @@ export default function Map({ days, places, hotel, active }: { days: DayPlan[]; 
     >
       <FollowSize />
       <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · yaya rotası <a href="https://routing.openstreetmap.de/about.html">FOSSGIS</a>'
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
       {days.filter((day) => active == null || day.day === active).map((day) => {

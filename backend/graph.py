@@ -1,6 +1,6 @@
 """HASAN — Orkestratör: ajanları LangGraph ile bağlar ve aralarındaki mesajları taşır.
 
-preference -> travel -> activity -> budget -> verifier -> advisor
+preference -> travel -> activity -> budget -> routes -> verifier -> advisor
                 ^          |           |
                 +----------+-----------+   (aktivite "otel uzak", bütçe "pahalı" diye geri gönderebilir)
 """
@@ -37,6 +37,7 @@ class State(TypedDict, total=False):
     report: BudgetReport
     recommendation: Recommendation
     check: Verification
+    weather_warning: str                        # hava hesaba katılamadıysa nedeni
     feedback: Feedback | None
     retries: int
     rejected: list[list[str]]                   # denetçinin reddettiği uçuş+otel seçimleri
@@ -111,17 +112,27 @@ def travel_node(state: State):
         log = _msg("travel", answer, asker)
     log += _mock_warning("travel", offers)
     seen = {m.text for m in state.get("log", []) if m.agent == "travel"}   # aynı not her turda tekrarlanmasın
-    for note in notes:
+    flight = next((o for o in offers if o.id in selected and o.kind == "flight"), None)
+    for note in notes + travel.odd_hours(flight):
         if note not in seen:
             log += _msg("travel", note)
     return {"offers": offers, "selected_ids": selected, "log": log}
+
+
+def _flight_times(state: State) -> dict:
+    """Seçilen uçuşun iniş ve dönüş kalkış saati: aktivite ajanı varış ve dönüş gününü hafifletir."""
+    chosen = state.get("selected_ids") or []
+    flight = next((o for o in state.get("offers") or [] if o.id in chosen and o.kind == "flight"), None)
+    details = flight.details if flight else {}
+    return {"arrive": details.get("arrive"), "depart": details.get("return_depart")}
 
 
 def activity_node(state: State):
     hotel = _hotel(state)
     location = _location(hotel)
     try:
-        places, days = activity.run(state["request"], state.get("feedback"), hotel=location)
+        places, days = activity.run(state["request"], state.get("feedback"), hotel=location,
+                                    **_flight_times(state))
         far = activity.review_hotel(places, *location) if location else None
     except Exception as error:
         return _failed("activity", error)
@@ -146,6 +157,24 @@ def activity_node(state: State):
             "log": log + _msg("activity", text, "budget")}
 
 
+def routes_node(state: State):
+    """Bütçe onaylandıktan sonra aktivite ajanı yolları çıkarır (kesinleşen plan için bir kez)."""
+    hotel = _hotel(state)
+    request = state["request"]
+    try:
+        days, text = activity.plan_routes(state["days"], state["places"], _location(hotel),
+                                          hotel.title if hotel else None)
+    except Exception as error:   # yol tarifi çıkmaması planı bozmaz
+        return {"log": _msg("activity", f"Yol tarifi çıkarılamadı ({type(error).__name__}).", "advisor")}
+    log = _msg("activity", text, "advisor")
+    warning = ""
+    if os.environ.get("MODE", "live") == "live":
+        report, missing = activity.weather_report(request, *travel.CITY_CENTER[request.destination])
+        log += _msg("activity", report, "advisor")
+        warning = report if missing else ""
+    return {"days": days, "weather_warning": warning, "log": log}
+
+
 def budget_node(state: State):
     if state.get("errors"):
         return {"feedback": None}  # bir ajan çöktü; denetlenecek tam plan yok
@@ -157,6 +186,8 @@ def budget_node(state: State):
     rejected = state.get("rejected", [])
     text = f"Toplam {report.total_try:,.0f} TL. "
     text += "Bütçeye uygun." if report.within_budget else "; ".join(report.problems)
+    if not feedback:
+        text += " (Müze bileti, havalimanı ulaşımı ve bagaj ücreti bu hesaba dahil değil.)"
     if feedback and state["selected_ids"] in rejected:
         feedback = None  # ulaşım ajanı reddedilen seçimi tekrar getirdi: daha ucuzu yok
         text += (". Daha ucuz uçuş ve otel bulunamadı; bütçeyi artırmak, geceyi kısaltmak"
@@ -168,7 +199,7 @@ def budget_node(state: State):
         retries += 1
         rejected = rejected + [state["selected_ids"]]
     return {"report": report, "feedback": feedback, "retries": retries, "rejected": rejected,
-            "log": _msg("budget", text, feedback.target if feedback else "verifier")}
+            "log": _msg("budget", text, feedback.target if feedback else "activity")}
 
 
 def verifier_node(state: State):
@@ -185,6 +216,10 @@ def advisor_node(state: State):
     issues = []
     if location and activity.review_hotel(state["places"], *location):
         issues.append("Otel gezilecek yerlere uzak; bütçeye uyan daha merkezi bir seçenek çıkmadı.")
+    chosen = state.get("selected_ids") or []
+    issues += travel.odd_hours(next((o for o in state["offers"] if o.id in chosen and o.kind == "flight"), None))
+    if state.get("weather_warning"):
+        issues.append(state["weather_warning"])
     try:
         result = advisor.run(state["request"], state["offers"], state["selected_ids"], state["places"],
                              state["days"], state["report"], state.get("log", []), issues, state.get("check"))
@@ -205,7 +240,7 @@ def after_activity(state: State):
 def after_budget(state: State):
     if state.get("errors"):
         return END
-    return state["feedback"].target if state.get("feedback") else "verifier"
+    return state["feedback"].target if state.get("feedback") else "routes"
 
 
 def build_graph():
@@ -214,13 +249,15 @@ def build_graph():
     graph.add_node("travel", travel_node)
     graph.add_node("activity", activity_node)
     graph.add_node("budget", budget_node)
+    graph.add_node("routes", routes_node)
     graph.add_node("verifier", verifier_node)
     graph.add_node("advisor", advisor_node)
     graph.add_edge(START, "preference")
     graph.add_conditional_edges("preference", after_preference, ["travel", END])
     graph.add_edge("travel", "activity")          # aktivite, seçilen oteli bilmeli
     graph.add_conditional_edges("activity", after_activity, ["travel", "budget"])
-    graph.add_conditional_edges("budget", after_budget, ["travel", "activity", "verifier", END])
+    graph.add_conditional_edges("budget", after_budget, ["travel", "activity", "routes", END])
+    graph.add_edge("routes", "verifier")
     graph.add_edge("verifier", "advisor")
     graph.add_edge("advisor", END)
     return graph.compile()

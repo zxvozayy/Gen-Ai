@@ -43,6 +43,7 @@ export default function BudgetBar({ report, budget }: { report: Report; budget: 
           </li>
         ))}
       </ul>
+      <p className="mt-2 text-xs text-slate-500">Dahil değil: müze biletleri, havalimanı ulaşımı, bagaj ücreti.</p>
       {report.problems.length > 0 && (
         <ul className="mt-3 list-disc pl-5 text-sm text-rose-700">
           {report.problems.map((problem) => <li key={problem}>{problem}</li>)}

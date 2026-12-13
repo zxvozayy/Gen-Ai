@@ -115,6 +115,21 @@ def add_return(request: TripRequest, offers: list[Offer], selected: list[str], n
     return [full if o.id == chosen.id else o for o in offers]
 
 
+def odd_hours(flight: Offer | None) -> list[str]:
+    """Gece yarısı inen ya da sabaha karşı dönen uçuş için uyarı cümleleri."""
+    def hour(key: str) -> tuple[int, str] | None:
+        value = (flight.details.get(key) or "") if flight else ""
+        return (int(value[11:13]), value[11:16]) if len(value) >= 16 else None
+
+    warnings = []
+    landing, back = hour("arrive"), hour("return_depart")
+    if landing and (landing[0] >= 23 or landing[0] < 6):
+        warnings.append(f"Gidiş uçuşu gece iniyor ({landing[1]}): şehre ulaşımı ve otele giriş saatini kontrol et.")
+    if back and back[0] < 8:
+        warnings.append(f"Dönüş uçuşu sabah erken ({back[1]}): gece havalimanına gitmen gerekecek.")
+    return warnings
+
+
 NEAR_KM = 2.5
 
 

@@ -18,7 +18,9 @@ backend/                 Sunucu ve ajanlar (Python)
 │   ├── cache.py         aynı aramayı tekrar yapmamak için
 │   ├── osm.py           gezilecek yer verisi (OpenStreetMap)
 │   ├── places_filter.py ham harita kayıtlarını süzen kurallar
-│   ├── route.py         gezme sırası ve yürüme süresi
+│   ├── route.py         gezme sırası ve yürüme süresi (OpenStreetMap yaya rotası)
+│   ├── hours.py         mekanın kapalı olduğu günler
+│   ├── directions.py    otobüs/metro hattı ve araba süresi (Google Maps, SerpApi)
 │   ├── weather.py       yağmur tahmini
 │   └── wikivoyage.py    şehir özeti
 ├── graph.py             Orkestratör: ajanları bağlar, mesajları taşır
@@ -85,6 +87,9 @@ Yedek modele geçiliyor; o da olmazsa her ajanın kurala dayalı bir yedek seçi
 
 **Sınırları neler?** (açıkça söyleyin)
 - Yalnızca Ankara/İstanbul çıkışlı, 6 şehir, 2-7 gece.
-- Günlük harcama ve yürüme süresi tahmin.
+- Günlük harcama tahmin; müze bileti, havalimanı ulaşımı ve bagaj dahil değil. Yürüme süresi yaya yolundan; rota servisi cevap vermezse kuş uçuşu tahmin. Toplu taşıma yalnızca uzun yürüyüşlerde aranır (kota) ve gündüz seferlerine göredir. Hava tahmini yalnızca 16 gün öncesinden var. Geçici kapalı yerler haritada görünmeyebilir; bilinenler `data/closed_places.json` içinde.
+
+**Rotayı kim buluyor?**
+Aktivite & Rota ajanı: yürüme süresini yaya rotası servisinden alıyor, uzun yollarda otobüs/metro arıyor ve hangisiyle gidileceğine kendi karar veriyor. Google Maps linki yalnızca kontrol için.
 - Otel fiyatı ikinci kez doğrulanmıyor.
 - Ücretsiz servis kotaları: SerpApi ayda 250 arama, Gemini dakikalık sınır.
