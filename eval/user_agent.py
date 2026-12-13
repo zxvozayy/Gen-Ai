@@ -14,7 +14,7 @@ import re
 import sys
 import time
 
-from backend.agents import preference, travel
+from backend.agents import activity, preference, travel
 from backend.contracts import NeedsInfo
 from backend.graph import build_graph
 
@@ -96,7 +96,9 @@ def check(where: str, p: Plan) -> None:
         fail(where, "dönüş uçuşu saati yok")
     if f"({r.nights} gece)" not in p.hotel.title:
         fail(where, "otel gece sayısı uyuşmuyor")
-    if len(p.days) != r.nights + 1 or any(not d.place_ids for d in p.days[:-1]):
+    free = activity.day_factors(len(p.days), r.start_date, p.flight.details.get("arrive"),
+                                p.flight.details.get("return_depart"))
+    if len(p.days) != r.nights + 1 or any(not d.place_ids and f for d, f in zip(p.days, free)):   # uçuş günü boş olabilir
         fail(where, "gün programı eksik")
     names = [x.name for x in p.places]
     if len(names) != len(set(names)):
@@ -192,7 +194,7 @@ def uc() -> None:
     for text, expected in [
         ("merhaba", "seyahat"), ("bana menemen tarifi ver", "seyahat"), ("Roma'ya gitmek istiyorum", "bütçe"),
         ("İzmir'den 11 Ocak'ta 4 gece Roma, 60 bin TL", "İstanbul"),
-        ("Ankara'dan 11 Ocak'ta 4 gece Paris, 60 bin TL", "Barselona"),
+        ("Ankara'dan 11 Ocak'ta 4 gece Atlantis, 60 bin TL", "Atlantis"),
         ("Ankara'dan 11 Ocak'ta 4 gece Roma, 900 euro", "Türk lirası"),
         ("Ankara'dan 11 Ocak'ta 1 gece Roma, 30 bin TL", "gecelik"),
         ("Ankara'dan 3 Mart 2026'da 4 gece Roma, 60 bin TL", "tarih"),

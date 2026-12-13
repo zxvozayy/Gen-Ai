@@ -6,18 +6,17 @@ koşulları ve bot koruması); onlar için kullanıcıya hazır doldurulmuş lin
 import os
 from datetime import timedelta
 
+from backend import cities
 from backend.contracts import Link, Offer, TripRequest, Verification
 
 TOLERANCE = 0.05   # satıcı fiyatı bundan fazla farklıysa uyar
-AIRPORT = {"Roma": "fco", "Barselona": "bcn", "Belgrad": "beg", "Saraybosna": "sjj",
-           "Budapeşte": "bud", "Tiflis": "tbs"}
 
 
 def skyscanner_url(request: TripRequest, flight: Offer) -> str:
     """Aynı rota ve tarihlerle hazır Skyscanner araması."""
     origin = "esb" if request.origin == "ANK" else "saw" if "SAW→" in flight.title else "ist"
     back = request.start_date + timedelta(days=request.nights)
-    return (f"https://www.skyscanner.com.tr/transport/flights/{origin}/{AIRPORT[request.destination]}/"
+    return (f"https://www.skyscanner.com.tr/transport/flights/{origin}/{cities.airports(request.destination)[0].lower()}/"
             f"{request.start_date:%y%m%d}/{back:%y%m%d}/?adults={request.travelers}")
 
 

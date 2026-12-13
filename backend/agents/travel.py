@@ -6,6 +6,7 @@ from datetime import datetime
 from pathlib import Path
 from statistics import median
 
+from backend import cities
 from backend.contracts import Feedback, Offer, TripRequest
 from backend.text import fold
 from backend.tools.route import distance_km
@@ -22,11 +23,6 @@ CHEAP_OUTLIER = 0.3   # ortanca otel fiyatının bu oranından ucuzu büyük ola
 CITY_SLUG = {
     "Roma": "roma", "Barselona": "barselona", "Belgrad": "belgrad",
     "Saraybosna": "saraybosna", "Budapeşte": "budapeste", "Tiflis": "tiflis",
-}
-# Şehir merkezi (enlem, boylam): otelin merkeze uzaklığı için
-CITY_CENTER = {
-    "Roma": (41.8986, 12.4769), "Barselona": (41.3870, 2.1700), "Belgrad": (44.8170, 20.4570),
-    "Saraybosna": (43.8590, 18.4300), "Budapeşte": (47.4980, 19.0500), "Tiflis": (41.6940, 44.8010),
 }
 ORIGIN_NAMES = {"ANK": "Ankara", "IST": "İstanbul"}
 
@@ -122,6 +118,9 @@ def odd_hours(flight: Offer | None) -> list[str]:
         return (int(value[11:13]), value[11:16]) if len(value) >= 16 else None
 
     warnings = []
+    start, end = ((flight.details.get(k) or "")[:10] for k in ("depart", "arrive")) if flight else ("", "")
+    if start and end > start:
+        warnings.append("Gidiş uçuşu ertesi gün iniyor: ilk gece yolda geçiyor, otel giriş tarihini buna göre ayarla.")
     landing, back = hour("arrive"), hour("return_depart")
     if landing and (landing[0] >= 23 or landing[0] < 6):
         warnings.append(f"Gidiş uçuşu gece iniyor ({landing[1]}): şehre ulaşımı ve otele giriş saatini kontrol et.")
@@ -171,7 +170,7 @@ def load_snapshot(request: TripRequest, notes: list[str] | None = None) -> list[
     city = request.destination
     path = SNAPSHOT_DIR / f"offers_{CITY_SLUG.get(city, city)}.json"
     if not path.exists():
-        raise RuntimeError(f"{city} için canlı veri alınamadı ve snapshot yok ({path.name})")
+        raise RuntimeError(f"{city} için şu an uçuş ve otel sonucu alınamadı; bu şehrin kayıtlı yedek verisi yok")
     raw = json.loads(path.read_text(encoding="utf-8"))
     meta = raw.get("_meta") or {}
     nights_factor = request.nights / meta["nights"] if meta.get("nights") else 1
@@ -251,9 +250,9 @@ def true_claims(text: str, request: TripRequest, chosen: list[Offer]) -> bool:
 
 def center_km(city: str, offer: Offer) -> float | None:
     """Otelin şehir merkezine kuş uçuşu uzaklığı."""
-    if offer.kind != "hotel" or offer.details.get("lat") is None or city not in CITY_CENTER:
+    if offer.kind != "hotel" or offer.details.get("lat") is None or city not in cities.all_cities():
         return None
-    lat, lon = CITY_CENTER[city]
+    lat, lon = cities.center(city)
     return round(distance_km(lat, lon, offer.details["lat"], offer.details["lon"]), 1)
 
 
@@ -262,10 +261,10 @@ def flight_hotel_budget(request: TripRequest, config: dict) -> float | None:
 
     Kesin hesap Bütçe Denetçisi'nde; burada dosyadaki kurla kaba bir tahmin yeterli.
     """
-    city = config.get("cities", {}).get(request.destination)
-    if not city:
+    cost = cities.daily_cost(request.destination, config)
+    if not cost:
         return None
-    daily = city["per_person_per_day"] * config["rates_to_try"][city["currency"]]
+    daily = cost[0] * config["rates_to_try"][cost[1]]
     left = request.budget_try - daily * (request.nights + 1) * request.travelers
     return round(left, 2) if left > 0 else None
 

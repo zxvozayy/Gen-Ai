@@ -11,7 +11,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ValidationError
 
-from backend import llm
+from backend import cities, llm
 from backend.text import fold
 from backend.contracts import CITIES, ORIGINS, NeedsInfo, TripRequest
 
@@ -25,7 +25,7 @@ SYSTEM = f"""Sen bir seyahat asistanının tercih analistisin. Kullanıcının m
 Alanlar:
 - is_travel_request: mesaj bir seyahatle ilgiliyse true; tarif, sohbet, ödev gibi konu dışıysa false
 - origin: "ANK" (Ankara), "IST" (İstanbul), başka bir şehir adı ya da null
-- destination: {CITIES} içinden biri (bu yazımla), listede olmayan bir şehir adı ya da null
+- destination: gidilecek şehrin Türkçe adı (ör. "Londra", "Viyana", "Tokyo") ya da null
 - start_date: "YYYY-MM-DD" ya da null. Bugünün tarihine göre çöz. Yalnızca ay verilmişse o ayın ilk cumasını al ve assumptions'a yaz.
 - nights: tam sayı ya da null. "hafta sonu" 2 gecedir.
 - travelers: tam sayı; söylenmemişse 1
@@ -36,7 +36,7 @@ Alanlar:
 - wishes: uçuş ya da otelle ilgili istekler ("lüks otel", "direkt uçuş", "merkezde kalayım"); yoksa boş metin
 - evidence: {CHECKED_FIELDS} alanlarının her biri için mesajdan BİREBİR kopyalanmış kısa alıntı ya da null
 - assumptions: yaptığın varsayımlar, kısa Türkçe cümleler
-- suggested_destination: destination null ise ilgi alanlarına en uygun {CITIES} şehri, değilse null
+- suggested_destination: destination null ise (ya da yalnızca ülke/bölge söylendiyse) isteğe en uygun şehir, değilse null
 - suggestion_reason: bu önerinin tek cümlelik Türkçe gerekçesi
 
 Kullanıcı Türkçe karakter kullanmayabilir ("muze", "Istanbul", "butce"), hepsini büyük harfle yazabilir ya da
@@ -107,10 +107,10 @@ def _origin_code(origin: str | None) -> str | None:
 
 
 def _city_name(city: str | None) -> str | None:
-    """Model "Budapeste" ya da "TIFLIS" yazsa da listedeki yazıma çevirir."""
+    """Model "Budapeste", "TIFLIS" ya da "London" yazsa da listedeki yazıma çevirir."""
     if city is None:
         return None
-    return next((known for known in CITIES if fold(known) == fold(city)), city)
+    return cities.find(city) or city
 
 
 def _mock() -> TripRequest:
@@ -162,8 +162,10 @@ def run(text: str, today: date | None = None,
 
     if data.origin and data.origin not in ORIGINS:
         raise NeedsInfo("Şimdilik yalnızca Ankara ya da İstanbul çıkışlı planlıyorum. Hangisinden çıkacaksın?")
-    if data.destination and data.destination not in CITIES:
-        raise NeedsInfo(f"Şimdilik yalnızca şu şehirleri planlayabiliyorum: {', '.join(CITIES)}. Hangisi olsun?")
+    if data.destination and data.destination not in cities.all_cities():
+        raise NeedsInfo(f"{data.destination} için veri bulamadım. Bir şehir adı yazar mısın? (ör. Roma, Paris, Tokyo)")
+    if data.destination and data.origin and fold(data.destination) == {"ANK": "ankara", "IST": "istanbul"}[data.origin]:
+        raise NeedsInfo("Kalkış ve varış aynı şehir görünüyor. Nereye gitmek istiyorsun?")
     if data.budget_try is None and data.budget_currency not in (None, "TRY"):
         raise NeedsInfo("Bütçeni Türk lirası olarak yazar mısın?")
 
@@ -197,8 +199,9 @@ def run(text: str, today: date | None = None,
     interests = [i for i in data.interests if i in INTERESTS]
     destination = data.destination
     if destination is None:
-        destination = data.suggested_destination if data.suggested_destination in CITIES else CITIES[0]
-        reason = data.suggestion_reason if data.suggested_destination in CITIES else "Varsayılan şehir."
+        suggested = cities.find(data.suggested_destination)
+        destination = suggested or CITIES[0]
+        reason = data.suggestion_reason if suggested else "Varsayılan şehir."
         notes.append(f"Şehir belirtilmedi, {destination} önerildi: {reason}")
 
     request = TripRequest(

@@ -72,6 +72,8 @@ def test_odd_flight_hours_are_warned():
     night = travel.odd_hours(flight(arrive="2027-01-10 23:40", return_depart="2027-01-14 05:00"))
     assert len(night) == 2 and "05:00" in night[1]
     assert travel.odd_hours(None) == []
+    next_day = travel.odd_hours(flight(depart="2027-03-06 17:00", arrive="2027-03-07 11:55"))
+    assert len(next_day) == 1 and "ertesi gün" in next_day[0]
 
 
 def test_weather_outside_forecast_range_is_admitted():

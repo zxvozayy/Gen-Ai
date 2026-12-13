@@ -115,6 +115,7 @@ class Recommendation(BaseModel):
 
 
 ORIGINS = ["ANK", "IST"]
+# Numbeo verisi ve kayıtlı uçuş/otel yedeği olan 6 şehir. Planlanabilen bütün şehirler: backend/cities.py
 CITIES = ["Roma", "Barselona", "Belgrad", "Saraybosna", "Budapeşte", "Tiflis"]
 
 

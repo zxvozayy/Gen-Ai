@@ -25,6 +25,16 @@ LONG_WALK_MINUTES = 60                                  # bunu aşan gün için 
 LONG_LEG_MINUTES = 20       # bundan uzun yürüyüş için otobüs/metro aranır
 TRANSIT_GAIN_MINUTES = 10   # toplu taşıma en az bu kadar kazandırıyorsa önerilir
 MAX_ROUTE_SEARCHES = 6      # plan başına en fazla rota araması (SerpApi kotası)
+# Ayrı gezilemeyen yerler: parça -> içinden girildiği yer. Wikidata bunu her zaman söylemiyor
+# (Sistina Şapeli orada Apostolik Saray'ın parçası, oysa yalnızca Vatikan Müzeleri turuyla giriliyor).
+SAME_VISIT = {"Q2943": "Q182955", "Q145093": "Q182955"}     # Sistina ve Apostolik Saray
+SAME_DAY = [("Q182955", "Q12512")]       # yan yana büyük duraklar: Vatikan Müzeleri + San Pietro
+# Restoran seçimi: zincir tarzı hızlı yemek önerilmez, şehrin mutfağı öne alınır (puan verisi yok).
+FAST_FOOD = {"burger", "hot_dog", "sandwich", "chicken", "fast_food"}
+LOCAL_FOOD = {"Roma": {"italian", "roman"}, "Barselona": {"spanish", "catalan", "tapas", "mediterranean"},
+              "Belgrad": {"serbian", "balkan"}, "Saraybosna": {"bosnian", "balkan"},
+              "Budapeşte": {"hungarian"}, "Tiflis": {"georgian"}}
+NOT_LOCAL_KM = 0.7          # şehir mutfağı olmayan restoran bu kadar uzaktaymış gibi sayılır
 CLOSED = Path(__file__).resolve().parents[2] / "data" / "closed_places.json"  # haritada görünmeyen kapalılar
 FAMOUS = 10            # bu kadar dilde Wikipedia sayfası olan çarşı (Kapalıçarşı) herkese önerilebilir
 MUST_SEE = 3           # şehrin en ünlü bu kadar yeri (Kolezyum, San Pietro) planda olur; üç mekana biri
@@ -107,11 +117,15 @@ def run(request: TripRequest, feedback: Feedback | None,
     catalog = {**catalog, "places": [p for p in catalog["places"]          # kapalı olduğu bilinenler
                                      if len(hours.closed_weekdays(p.get("opening_hours"))) < 7
                                      and p.get("wikidata") not in closed]}
+    present = {p.get("wikidata") for p in catalog["places"]}
+    catalog["places"] = [p for p in catalog["places"]                      # ayrı gezilemeyen parça
+                         if SAME_VISIT.get(p.get("wikidata")) not in present - {None}]
 
     sights = [p for p in catalog["places"] if p["category"] not in ("food", "nightlife")
               and (p["category"] != "shopping" or "shopping" in categories
                    or p.get("popularity", 0) >= FAMOUS)]
-    foods = [p for p in catalog["places"] if p["category"] == "food"] if "food" in categories else []
+    foods = [p for p in catalog["places"] if p["category"] == "food"
+             and not cuisines(p) & FAST_FOOD] if "food" in categories else []
     nights = [p for p in catalog["places"] if p["category"] == "nightlife"] if "nightlife" in categories else []
     per_day = max(1, PER_DAY[pace] - bool(foods) - bool(nights))   # yemek ve gece için yer ayrılır
     factors = day_factors(day_count, request.start_date, arrive, depart)
@@ -131,6 +145,7 @@ def run(request: TripRequest, feedback: Feedback | None,
 
     groups = split_days([by_id[i] for i in chosen_ids], day_count, factors)
     groups = balance_durations(groups, DAY_MINUTES[pace])
+    groups = keep_together(groups, SAME_DAY)
     rainy = set()
     if mode == "live" and catalog.get("center"):
         rainy = weather.rainy_days(catalog["center"]["lat"], catalog["center"]["lon"],
@@ -140,7 +155,8 @@ def run(request: TripRequest, feedback: Feedback | None,
     groups = [_order(group) for group in groups]
     if hotel:                        # her güne otele yakın uçtan başla
         groups = [_start_near(group, hotel) for group in groups]
-    groups = insert_meals(groups, foods, request.start_date)                      # yemek rotanın ortasına, az sapmayla
+    local = LOCAL_FOOD.get(request.destination, set()) | {"regional", "local"}
+    groups = insert_meals(groups, foods, request.start_date, local)    # yemek rotanın ortasına, az sapmayla
     groups = add_meals(groups, nights, request.start_date)                        # gece mekanı günün sonuna
 
     table = route.foot_table([pt for g in groups for pt in _points(g)]) if mode == "live" else None
@@ -440,16 +456,18 @@ def _parse_time(value: str | datetime | None) -> datetime | None:
 
 def day_factors(day_count: int, start: date, arrive=None, depart=None) -> list[float]:
     """Her günün ne kadarı gezilebilir: 1 tam gün, 0.5 yarım, 0 boş.
-    Akşam (17:00 sonrası) inilen ilk gün boş, öğleden sonra inilen yarım; öğleden önce
-    kalkan dönüş uçuşunun günü boş, 16:00'dan önce kalkanınki yarım (havalimanına erken gidilir)."""
+    Akşam (17:00 sonrası) inilen ilk gün boş, öğleden sonra inilen yarım; 14:00'e kadar
+    kalkan dönüş uçuşunun günü boş, 18:00'e kadar kalkanınki yarım (havalimanında iki saat önce olunur)."""
     factors = [1.0] * day_count
     landing, leaving = _parse_time(arrive), _parse_time(depart)
-    if landing and landing.date() == start:
+    late = (landing.date() - start).days if landing else -1     # uzun uçuş ertesi gün iner
+    if 0 <= late < day_count:
+        factors[:late] = [0.0] * late
         hour = landing.hour + landing.minute / 60
-        factors[0] = 0.0 if hour >= 17 else 0.5 if hour >= 12 else 1.0
+        factors[late] = 0.0 if hour >= 17 else 0.5 if hour >= 12 else 1.0
     if leaving and leaving.date() == start + timedelta(days=day_count - 1):
         hour = leaving.hour + leaving.minute / 60
-        factors[-1] = min(factors[-1], 0.0 if hour <= 12 else 0.5 if hour <= 16 else 1.0)
+        factors[-1] = min(factors[-1], 0.0 if hour <= 14 else 0.5 if hour <= 18 else 1.0)
     return factors if sum(factors) > 0 else [1.0] * day_count
 
 
@@ -563,6 +581,28 @@ def balance_durations(groups: list[list[dict]], budget: int, rounds: int = 10) -
     return groups
 
 
+def keep_together(groups: list[list[dict]], pairs: list[tuple[str, str]]) -> list[list[dict]]:
+    """Çiftin iki mekanı ayrı günlere düştüyse birini diğerinin gününe alır; karşılığında o günün
+    en uzak mekanı öbür güne geçer (gün başına mekan sayısı değişmez). Günde tek mekan varsa olmaz."""
+    groups = [list(g) for g in groups]
+    where = {p.get("wikidata"): i for i, group in enumerate(groups) for p in group}
+    for first, second in pairs:
+        i, j = where.get(first), where.get(second)
+        if i is None or j is None or i == j:
+            continue
+        if len(groups[i]) < 2:                       # dolu olan güne taşı
+            i, j, first, second = j, i, second, first
+        if len(groups[i]) < 2:
+            continue
+        anchor = next(p for p in groups[i] if p.get("wikidata") == first)
+        mate = next(p for p in groups[j] if p.get("wikidata") == second)
+        out = max((p for p in groups[i] if p is not anchor),
+                  key=lambda p: route.distance_km(anchor["lat"], anchor["lon"], p["lat"], p["lon"]))
+        groups[i][groups[i].index(out)] = mate
+        groups[j][groups[j].index(mate)] = out
+    return groups
+
+
 def arrange_for_rain(groups: list[list[dict]], rainy: set[int]) -> list[list[dict]]:
     """Yağmurlu günlere kapalı mekan oranı en yüksek grupları verir. Gruplar bölünmez,
     yalnızca günleri değişir; böylece aynı günün mekanları yine birbirine yakın kalır."""
@@ -661,8 +701,13 @@ def add_meals(groups: list[list[dict]], foods: list[dict],
     return result
 
 
-def insert_meals(groups: list[list[dict]], foods: list[dict],
-                 start: date | None = None) -> list[list[dict]]:
+def cuisines(place: dict) -> set[str]:
+    """OSM `cuisine` etiketi: "italian;pizza" -> {"italian", "pizza"}."""
+    return {c.strip() for c in (place.get("cuisine") or "").split(";") if c.strip()}
+
+
+def insert_meals(groups: list[list[dict]], foods: list[dict], start: date | None = None,
+                 local: set[str] | None = None) -> list[list[dict]]:
     """Sıralanmış her güne, rotanın ortasına konduğunda en az yol uzatan (henüz kullanılmamış)
     restoranı koyar: gün restoranla başlamaz, öğle yemeği için rotadan sapılmaz."""
     left = list(foods)
@@ -680,7 +725,7 @@ def insert_meals(groups: list[list[dict]], foods: list[dict],
             if after:
                 extra += (route.distance_km(meal["lat"], meal["lon"], after["lat"], after["lon"])
                           - route.distance_km(before["lat"], before["lon"], after["lat"], after["lon"]))
-            return extra
+            return extra + (NOT_LOCAL_KM if local and not cuisines(meal) & local else 0)
         meal = min(open_, key=detour)
         left.remove(meal)
         result.append(group[:middle] + [meal] + group[middle:])

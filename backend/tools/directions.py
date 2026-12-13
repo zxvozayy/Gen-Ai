@@ -20,7 +20,7 @@ def _minutes(seconds) -> int:
 def _vehicle(icon: str) -> str:
     """Araç türü ikon dosyasının adından anlaşılır (ör. .../it-metro.svg)."""
     name = icon.rsplit("/", 1)[-1].lower()
-    return next((tr for word, tr in VEHICLES.items() if word in name), "Hat")
+    return next((tr for word, tr in VEHICLES.items() if word in name), "")
 
 
 def parse(raw: dict) -> dict:
@@ -49,7 +49,8 @@ def parse(raw: dict) -> dict:
 def transit(start: tuple[float, float], end: tuple[float, float]) -> dict:
     """Canlı arama (24 saat önbellekli). Hata olursa istisna fırlatır."""
     tomorrow = datetime.now(timezone.utc).date() + timedelta(days=1)
-    daytime = datetime.combine(tomorrow, time(9, 0), tzinfo=timezone.utc)  # gündüz seferleri
+    local_offset = round(start[1] / 15)          # boylamdan yaklaşık saat farkı
+    daytime = datetime.combine(tomorrow, time(11, 0), tzinfo=timezone.utc) - timedelta(hours=local_offset)
     raw, _, _ = serpapi.search({
         "engine": "google_maps_directions",
         "start_coords": f"{start[0]:.5f},{start[1]:.5f}",

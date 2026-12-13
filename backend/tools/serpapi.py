@@ -17,6 +17,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta
 
+from backend import cities
 from backend.contracts import Offer, Source, TripRequest
 from backend.tools import cache
 
@@ -25,23 +26,6 @@ CURRENCY = "EUR"
 
 # Kalkış kodlarımız -> havalimanı IATA kodları (SerpApi virgülle çoklu kabul eder)
 ORIGIN_AIRPORTS = {"ANK": "ESB", "IST": "IST,SAW"}
-CITY_AIRPORTS = {
-    "Roma": "FCO,CIA",
-    "Barselona": "BCN",
-    "Belgrad": "BEG",
-    "Saraybosna": "SJJ",
-    "Budapeşte": "BUD",
-    "Tiflis": "TBS",
-}
-# Otel aramasında `q` için İngilizce şehir adı
-CITY_QUERY = {
-    "Roma": "Rome",
-    "Barselona": "Barcelona",
-    "Belgrad": "Belgrade",
-    "Saraybosna": "Sarajevo",
-    "Budapeşte": "Budapest",
-    "Tiflis": "Tbilisi",
-}
 
 
 def flight_params(request: TripRequest) -> dict:
@@ -49,7 +33,7 @@ def flight_params(request: TripRequest) -> dict:
     return {
         "engine": "google_flights",
         "departure_id": ORIGIN_AIRPORTS[request.origin],
-        "arrival_id": CITY_AIRPORTS[request.destination],
+        "arrival_id": ",".join(cities.airports(request.destination)),
         "outbound_date": request.start_date.isoformat(),
         "return_date": return_date.isoformat(),
         "type": "1",            # gidiş-dönüş
@@ -65,7 +49,7 @@ def hotel_params(request: TripRequest) -> dict:
     check_out = request.start_date + timedelta(days=request.nights)
     return {
         "engine": "google_hotels",
-        "q": f"{CITY_QUERY[request.destination]} hotels",
+        "q": cities.hotel_query(request.destination),
         "check_in_date": request.start_date.isoformat(),
         "check_out_date": check_out.isoformat(),
         "adults": str(request.travelers),

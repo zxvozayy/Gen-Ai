@@ -14,6 +14,7 @@ from typing import Annotated, TypedDict
 from dotenv import load_dotenv
 from langgraph.graph import END, START, StateGraph
 
+from backend import cities
 from backend.agents import activity, advisor, budget, preference, travel, verifier
 from backend.contracts import (
     AgentMessage, BudgetReport, DayPlan, Feedback, NeedsInfo, Offer, Place, Recommendation, TripRequest,
@@ -169,7 +170,7 @@ def routes_node(state: State):
     log = _msg("activity", text, "advisor")
     warning = ""
     if os.environ.get("MODE", "live") == "live":
-        report, missing = activity.weather_report(request, *travel.CITY_CENTER[request.destination])
+        report, missing = activity.weather_report(request, *cities.center(request.destination))
         log += _msg("activity", report, "advisor")
         warning = report if missing else ""
     return {"days": days, "weather_warning": warning, "log": log}
@@ -188,6 +189,8 @@ def budget_node(state: State):
     text += "Bütçeye uygun." if report.within_budget else "; ".join(report.problems)
     if not feedback:
         text += " (Müze bileti, havalimanı ulaşımı ve bagaj ücreti bu hesaba dahil değil.)"
+        if cities.estimated_costs(state["request"].destination):
+            text += " Bu şehirde günlük harcama ülke fiyat düzeyinden tahmin edildi."
     if feedback and state["selected_ids"] in rejected:
         feedback = None  # ulaşım ajanı reddedilen seçimi tekrar getirdi: daha ucuzu yok
         text += (". Daha ucuz uçuş ve otel bulunamadı; bütçeyi artırmak, geceyi kısaltmak"
@@ -218,6 +221,8 @@ def advisor_node(state: State):
         issues.append("Otel gezilecek yerlere uzak; bütçeye uyan daha merkezi bir seçenek çıkmadı.")
     chosen = state.get("selected_ids") or []
     issues += travel.odd_hours(next((o for o in state["offers"] if o.id in chosen and o.kind == "flight"), None))
+    if cities.estimated_costs(state["request"].destination):
+        issues.append("Günlük harcama bu şehir için ülke fiyat düzeyinden tahmindir; gerçek fiyatlar farklı olabilir.")
     if state.get("weather_warning"):
         issues.append(state["weather_warning"])
     try:

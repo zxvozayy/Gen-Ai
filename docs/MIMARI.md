@@ -25,6 +25,7 @@ backend/                 Sunucu ve ajanlar (Python)
 │   └── wikivoyage.py    şehir özeti
 ├── graph.py             Orkestratör: ajanları bağlar, mesajları taşır
 ├── contracts.py         Ajanların ortak veri tipleri
+├── cities.py            planlanabilen şehirler: havalimanı, merkez, günlük harcama
 ├── llm.py               Yapay zekâ modeline istek (kota dolarsa yedek model)
 ├── text.py              Türkçe metin karşılaştırma
 └── api.py               Arayüzün bağlandığı HTTP sunucusu
@@ -86,7 +87,7 @@ Yedek modele geçiliyor; o da olmazsa her ajanın kurala dayalı bir yedek seçi
 `python -m pytest`: ajanların mantığı, internetsiz. `python -m eval.user_agent`: sistemi kullanıcı gibi canlı deneyen denetim; bir şeyi değiştirip cevabın da değiştiğine bakıyor.
 
 **Sınırları neler?** (açıkça söyleyin)
-- Yalnızca Ankara/İstanbul çıkışlı, 6 şehir, 2-7 gece.
+- Yalnızca Ankara/İstanbul çıkışlı, 2-7 gece. 291 şehir (`data/cities.json`); 6 şehir dışında günlük harcama ülke fiyat düzeyinden tahmin, yedek uçuş/otel verisi yok.
 - Günlük harcama tahmin; müze bileti, havalimanı ulaşımı ve bagaj dahil değil. Yürüme süresi yaya yolundan; rota servisi cevap vermezse kuş uçuşu tahmin. Toplu taşıma yalnızca uzun yürüyüşlerde aranır (kota) ve gündüz seferlerine göredir. Hava tahmini yalnızca 16 gün öncesinden var. Geçici kapalı yerler haritada görünmeyebilir; bilinenler `data/closed_places.json` içinde.
 
 **Rotayı kim buluyor?**
