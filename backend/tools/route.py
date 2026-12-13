@@ -1,15 +1,30 @@
 """MEHMET AKİF — Gün içi sıralama ve yürüme süresi.
 
-Süre şimdilik kuş uçuşu mesafeden tahmin edilir: mesafe x sokak payı / yürüme hızı.
+Yürüme süresi gerçek yaya rotasından gelir (FOSSGIS OSRM, OpenStreetMap verisi; plan başına tek
+istek, saniyede en fazla bir istek). Servis cevap vermezse kuş uçuşu mesafeden tahmin edilir:
+mesafe x sokak payı / yürüme hızı. Kullanım koşulları: https://routing.openstreetmap.de/about.html
 """
+import hashlib
+import json
 import math
+import os
+import threading
+import time
+import urllib.request
 from itertools import permutations
+from pathlib import Path
 
 WALK_KMH = 4.5      # ortalama yürüme hızı
 DETOUR = 1.3        # sokaklar düz çizgi değil: kuş uçuşu mesafeye eklenen pay
 EXACT_LIMIT = 7     # bu kadar mekana kadar tüm sıralamalar denenir (7! = 5040)
 
 Point = tuple[float, float]   # (enlem, boylam)
+
+FOOT_TABLE_URL = "https://routing.openstreetmap.de/routed-foot/table/v1/driving/"
+USER_AGENT = "butcerota/0.1 (universite ders projesi)"
+CACHE_DIR = Path(__file__).resolve().parents[2] / "data" / "cache"
+_lock = threading.Lock()
+_last_request = [0.0]
 
 
 def distance_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
@@ -46,6 +61,43 @@ def best_order(points: list[Point]) -> list[int]:
     return best
 
 
-def walking_minutes(points: list[Point]) -> int:
-    """Sıralı noktalar arasında tahmini toplam yürüme süresi (dakika)."""
-    return round(path_km(points) * DETOUR / WALK_KMH * 60)
+def walking_minutes(points: list[Point], table: dict | None = None) -> int:
+    """Sıralı noktalar arasında toplam yürüme süresi (dakika). `table` (foot_table) varsa
+    gerçek yaya rotası, yoksa ya da bir ayak eksikse kuş uçuşu tahmini kullanılır."""
+    total = 0.0
+    for a, b in zip(points, points[1:]):
+        real = (table or {}).get((a, b))
+        total += real if real is not None else distance_km(*a, *b) * DETOUR / WALK_KMH * 60
+    return round(total)
+
+
+def foot_table(points: list[Point], timeout: int = 10) -> dict | None:
+    """Noktalar arası gerçek yürüme süreleri: {(a, b): dakika}. Tek istekle bütün tablo gelir;
+    sonuç önbelleğe yazılır. İnternet ya da servis yoksa None (çağıran kuş uçuşuna döner).
+    Testler internete çıkmaz."""
+    points = list(dict.fromkeys(points))
+    if len(points) < 2 or "PYTEST_CURRENT_TEST" in os.environ:
+        return None
+    coords = ";".join(f"{lon:.5f},{lat:.5f}" for lat, lon in points)
+    path = CACHE_DIR / f"foot_{hashlib.sha256(coords.encode()).hexdigest()[:20]}.json"
+    try:
+        if path.exists():
+            minutes = json.loads(path.read_text(encoding="utf-8"))
+        else:
+            request = urllib.request.Request(FOOT_TABLE_URL + coords + "?annotations=duration",
+                                             headers={"User-Agent": USER_AGENT})
+            with _lock:                                   # saniyede en fazla bir istek
+                time.sleep(max(0.0, 1.1 - (time.time() - _last_request[0])))
+                _last_request[0] = time.time()
+                with urllib.request.urlopen(request, timeout=timeout) as response:
+                    data = json.load(response)
+            if data.get("code") != "Ok":
+                return None
+            minutes = [[None if s is None else round(s / 60, 1) for s in row]
+                       for row in data["durations"]]
+            CACHE_DIR.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(minutes), encoding="utf-8")
+    except Exception:
+        return None
+    return {(a, b): minutes[i][j] for i, a in enumerate(points) for j, b in enumerate(points)
+            if i != j and minutes[i][j] is not None}
