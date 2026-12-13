@@ -7,7 +7,7 @@ süresi de geliyor; yani bir ayak için tek arama yetiyor. Süreler saniye.
 """
 from datetime import datetime, time, timedelta, timezone
 
-from backend.tools import serpapi
+from backend.tools import cache, serpapi
 
 VEHICLES = {"metro": "Metro", "subway": "Metro", "tram": "Tramvay", "bus": "Otobüs",
             "rail": "Tren", "train": "Tren", "funicular": "Füniküler", "ferry": "Vapur"}
@@ -46,8 +46,14 @@ def parse(raw: dict) -> dict:
     return found
 
 
+ROUTE_AGE = timedelta(days=30)    # hatlar fiyatlar gibi sık değişmez
+
+
 def transit(start: tuple[float, float], end: tuple[float, float]) -> dict:
-    """Canlı arama (24 saat önbellekli). Hata olursa istisna fırlatır."""
+    """Aynı yol ROUTE_AGE içinde sorulduysa kayıttan, yoksa canlı arama. Hata olursa istisna fırlatır."""
+    key = {"start": f"{start[0]:.5f},{start[1]:.5f}", "end": f"{end[0]:.5f},{end[1]:.5f}"}
+    if saved := cache.get("rota", key, ROUTE_AGE):
+        return saved[0]
     tomorrow = datetime.now(timezone.utc).date() + timedelta(days=1)
     local_offset = round(start[1] / 15)          # boylamdan yaklaşık saat farkı
     daytime = datetime.combine(tomorrow, time(11, 0), tzinfo=timezone.utc) - timedelta(hours=local_offset)
@@ -60,7 +66,9 @@ def transit(start: tuple[float, float], end: tuple[float, float]) -> dict:
         "distance_unit": "0",
         "hl": "tr",
     })
-    return parse(raw)
+    found = parse(raw)
+    cache.put("rota", key, found)
+    return found
 
 
 def maps_url(start: tuple[float, float], end: tuple[float, float], mode: str) -> str:
