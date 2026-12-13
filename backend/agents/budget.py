@@ -4,6 +4,7 @@ import os
 import urllib.request
 from pathlib import Path
 
+from backend import cities
 from backend.contracts import BudgetReport, Feedback, Offer, TripRequest
 from backend.llm import ask_json
 
@@ -79,8 +80,8 @@ def run(
         if value == 0:
             problems.append(f"Seçilmiş {kind} yok")
 
-    city = config["cities"][request.destination]
-    daily = city["per_person_per_day"] * rates[city["currency"]]
+    amount, currency = cities.daily_cost(request.destination, config)
+    daily = amount * rates[currency]
     daily *= (request.nights + 1) * request.travelers
 
     total = totals["flight"] + totals["hotel"] + daily

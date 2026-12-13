@@ -13,7 +13,7 @@ Sonuç: eval/results.md (tablo) ve eval/results.json (ham veri).
   Tek LLM: söylediği TL fiyatı, aynı istek için aracın bulduğu aynı türden bir teklife %10'dan yakın.
 - Bütçeye uyan plan: sistemde denetçinin kodla yaptığı hesap. Tek LLM'de kendi iddiası; fiyatları
   da eşleşiyorsa "doğrulanmış".
-- Gerçekte var olan mekan: sistemde mekanın OSM numarası şehrin verisinde var. Tek LLM'de (cömert
+- Kaynakta adıyla doğrulanan mekan: sistemde mekanın OSM numarası şehrin verisinde var. Tek LLM'de (cömert
   davranılır, böylece karşılaştırma sistemin lehine kaymaz) ad, Türkçe karakter ve aksan farkı yok
   sayılarak şehrin OSM/Wikidata adlarıyla eşleşiyor; ya da adın ayırt edici bir kelimesi
   ("Orsay Müzesi" -> "orsay") şehirdeki bir mekan adında geçiyor; ya da Wikidata/Nominatim'de şehir
@@ -443,7 +443,7 @@ def write_report(rows: list[dict], model: str, prices_source: str) -> None:
         f"| Kaynakla eşleşen fiyat | {pct(s['spm'], s['sp'])} | {pct(s['lpm'], s['lp'])} |",
         f"| Bütçeye uyan plan | {pct(s['sb'], s['sbn'])} | iddia {pct(s['lb'], n_llm)}, "
         f"doğrulanmış {pct(s['lbv'], n_llm)} |",
-        f"| Gerçekte var olan mekan | {pct(s['spr'], s['spl'])} | {pct(s['lpr'], s['lpl'])} |",
+        f"| Kaynakta adıyla doğrulanan mekan | {pct(s['spr'], s['spl'])} | {pct(s['lpr'], s['lpl'])} |",
         f"| Ortalama süre | {avg(s_time)} | {avg(l_time)} |",
         f"| Hata veren istek | {s['serr']}/{n} | {s['lerr']}/{n_llm} |",
         "",
@@ -489,7 +489,7 @@ def write_report(rows: list[dict], model: str, prices_source: str) -> None:
         lines += [f"- {city}: `{error[:200]}`" for city, error in errors]
         lines.append("")
     if invented:
-        lines += ["## Tek LLM'in hiçbir kaynakta bulunamayan mekanları", ""]
+        lines += ["## Tek LLM'in adı kaynakta eşleşmeyen mekanları", "", "Dikkat: bu ölçüt ad eşleştirmesine dayanır. Eşleşmeyenlerin birçoğu gerçek bir yerin farklı Türkçe adıdır (ör. Latin Köprüsü, Barış Köprüsü); uydurma mekan oranı olarak okunmamalı.", ""]
         lines += [f"- {name}" for name in invented[:40]]
         lines.append("")
     (HERE / "results.md").write_text("\n".join(lines), encoding="utf-8")

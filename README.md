@@ -11,7 +11,7 @@ Kullanıcı ne istediğini yazar; **altı ajan** birlikte uçuş, otel ve gezile
 |---|---|---|
 | Tercih Analisti | Cümleyi yapılandırılmış isteğe çevirir, eksik varsa sorar | Hasan |
 | Ulaşım & Konaklama | Uçuş ve oteli bütçeye göre seçer | Yiğithan |
-| Aktivite & Rota | Mekanları seçip günlere dağıtır, otel uzaksa itiraz eder | Mehmet Akif |
+| Aktivite & Rota | Mekanları seçip günlere dağıtır, otel uzaksa itiraz eder, yolları (yürüme, otobüs/metro, araba süresi) çıkarır | Mehmet Akif |
 | Bütçe Denetçisi | Toplamı hesaplar, aşımda geri gönderir | Fatmanur |
 | Doğrulama | Uçuş fiyatını satıcıda kontrol eder | Hasan |
 | Öneri | Herkesi dinleyip son kararı yazar | Hasan |
@@ -63,15 +63,20 @@ python -m eval.run           # ölçüm: sistemimiz ile araçsız tek LLM karş�
 |---|---|
 | Uçuş, otel | SerpApi (Google Flights / Hotels); yedek: `data/offers/` |
 | Mekanlar | OpenStreetMap (ODbL), Wikidata, Wikivoyage: `data/places/` |
+| Yol tarifi | FOSSGIS yaya rotası; otobüs/metro ve araba: SerpApi (Google Maps) |
 | Hava | Open-Meteo (yalnızca 16 gün içindeki tarihler) |
 | Döviz | Frankfurter |
-| Günlük harcama | Numbeo: `data/daily_costs.json` |
+| Günlük harcama | Numbeo: `data/daily_costs.json`; diğer şehirlerde Dünya Bankası fiyat düzeyinden tahmin |
+| Havalimanları | OurAirports: `data/cities.json` (`python -m scripts.build_cities`) |
 
 ## Kapsam ve sınırlar
 
-- Kalkış Ankara/İstanbul; varış Roma, Barselona, Belgrad, Saraybosna, Budapeşte, Tiflis; 2-7 gece.
+- Kalkış Ankara/İstanbul; varış `data/cities.json` içindeki 291 şehir; 2-7 gece.
+- Roma, Barselona, Belgrad, Saraybosna, Budapeşte, Tiflis: günlük harcama Numbeo verisi, kayıtlı uçuş/otel yedeği var. Diğer şehirlerde günlük harcama ülke fiyat düzeyinden tahmindir ve uçuş/otel için canlı arama gerekir.
 - Rezervasyon yapmaz, plan ve kaynak linki verir.
-- Günlük harcama ve yürüme süresi tahmindir; restoranların açık olduğu doğrulanmaz.
+- Günlük harcama tahmindir; müze bileti, havalimanı ulaşımı ve bagaj dahil değildir.
+- Toplu taşıma yalnızca uzun yürüyüşlerde aranır ve gündüz seferlerine göredir.
+- Restoran puanı ve güncel açıklık durumu doğrulanmaz.
 
 ## Ekip çalışma kuralları
 

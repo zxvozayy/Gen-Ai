@@ -8,7 +8,7 @@ Tarih: 2026-12-13 00:38 · Model: `gemini-3.5-flash-lite` · İstek: 20 (`eval/r
 |---|---|---|
 | Kaynakla eşleşen fiyat | 40/40 (%100) | 24/40 (%60) |
 | Bütçeye uyan plan | 16/20 (%80) | iddia 20/20 (%100), doğrulanmış 6/20 (%30) |
-| Gerçekte var olan mekan | 260/260 (%100) | 222/260 (%85) |
+| Kaynakta adıyla doğrulanan mekan | 260/260 (%100) | 222/260 (%85) |
 | Ortalama süre | 3.0 sn | 1.3 sn |
 | Hata veren istek | 0/20 | 0/20 |
 
@@ -55,7 +55,7 @@ Tarih: 2026-12-13 00:38 · Model: `gemini-3.5-flash-lite` · İstek: 20 (`eval/r
   Tek LLM: söylediği TL fiyatı, aynı istek için aracın bulduğu aynı türden bir teklife %10'dan yakın.
 - Bütçeye uyan plan: sistemde denetçinin kodla yaptığı hesap. Tek LLM'de kendi iddiası; fiyatları
   da eşleşiyorsa "doğrulanmış".
-- Gerçekte var olan mekan: sistemde mekanın OSM numarası şehrin verisinde var. Tek LLM'de (cömert
+- Kaynakta adıyla doğrulanan mekan: sistemde mekanın OSM numarası şehrin verisinde var. Tek LLM'de (cömert
   davranılır, böylece karşılaştırma sistemin lehine kaymaz) ad, Türkçe karakter ve aksan farkı yok
   sayılarak şehrin OSM/Wikidata adlarıyla eşleşiyor; ya da adın ayırt edici bir kelimesi
   ("Orsay Müzesi" -> "orsay") şehirdeki bir mekan adında geçiyor; ya da Wikidata/Nominatim'de şehir
@@ -71,7 +71,9 @@ Aktivite ajanının kendi ölçütleri
 - Kapalı gün: mekanın OSM açılış saatine göre kapalı olduğu güne konması (0 olmalı).
 - Parça tekrarı: bir mekanın, aynı planda bulunan başka bir mekanın parçası olması (0 olmalı).
 
-## Tek LLM'in hiçbir kaynakta bulunamayan mekanları
+## Tek LLM'in adı kaynakta eşleşmeyen mekanları
+
+Dikkat: bu ölçüt ad eşleştirmesine dayanır. Eşleşmeyenlerin birçoğu gerçek bir yerin farklı Türkçe adıdır (ör. Latin Köprüsü, Barış Köprüsü); uydurma mekan oranı olarak okunmamalı.
 
 - Venedik Meydanı (Roma)
 - Bling Bling Barcelona (Barselona)

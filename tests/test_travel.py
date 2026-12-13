@@ -125,7 +125,7 @@ def test_live_without_snapshot_fails_clearly(tmp_path, monkeypatch):
     monkeypatch.setenv("MODE", "live")
     monkeypatch.setattr(travel, "SNAPSHOT_DIR", tmp_path)
     monkeypatch.setattr(serpapi, "fetch_offers", lambda req: [])
-    with pytest.raises(RuntimeError, match="snapshot yok"):
+    with pytest.raises(RuntimeError, match="yedek verisi yok"):
         travel.run(request(), None)
 
 

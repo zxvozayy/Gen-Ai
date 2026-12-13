@@ -59,11 +59,18 @@ def test_missing_fields_are_asked_together(monkeypatch):
         assert part in info.value.question
 
 
-def test_unsupported_city_is_asked(monkeypatch):
-    paris = {**GOOD, "destination": "Paris", "evidence": {**GOOD["evidence"], "destination": "Paris"}}
-    fake_llm(monkeypatch, paris)
-    with pytest.raises(NeedsInfo, match="Barselona"):
-        preference.run(TEXT.replace("Roma'ya", "Paris"), TODAY)
+def test_city_outside_the_list_is_asked(monkeypatch):
+    nowhere = {**GOOD, "destination": "Atlantis", "evidence": {**GOOD["evidence"], "destination": "Atlantis"}}
+    fake_llm(monkeypatch, nowhere)
+    with pytest.raises(NeedsInfo, match="Atlantis"):
+        preference.run(TEXT.replace("Roma'ya", "Atlantis"), TODAY)
+
+
+def test_any_listed_city_is_accepted(monkeypatch):
+    london = {**GOOD, "destination": "London", "evidence": {**GOOD["evidence"], "destination": "London"}}
+    fake_llm(monkeypatch, london)
+    request, _ = preference.run(TEXT.replace("Roma'ya", "London"), TODAY)
+    assert request.destination == "Londra"
 
 
 def test_city_is_suggested_when_missing(monkeypatch):

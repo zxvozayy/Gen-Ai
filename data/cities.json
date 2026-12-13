@@ -1,0 +1,3255 @@
+{
+ "Abu Dabi": {
+  "airports": [
+   "AUH"
+  ],
+  "country": "AE",
+  "country_en": "United Arab Emirates",
+  "daily_eur": 57,
+  "en": "Abu Dhabi",
+  "lat": 24.4538352,
+  "lon": 54.3774014
+ },
+ "Abuja": {
+  "airports": [
+   "ABV"
+  ],
+  "country": "NG",
+  "country_en": "Nigeria",
+  "daily_eur": 20,
+  "en": "Abuja",
+  "lat": 9.0643305,
+  "lon": 7.4892974
+ },
+ "Addis Ababa": {
+  "airports": [
+   "ADD"
+  ],
+  "country": "ET",
+  "country_en": "Ethiopia",
+  "daily_eur": 25,
+  "en": "Addis Ababa",
+  "lat": 9.0358119,
+  "lon": 38.7524315
+ },
+ "Aden": {
+  "airports": [
+   "ADE"
+  ],
+  "country": "YE",
+  "country_en": "Yemen",
+  "daily_eur": 46.0,
+  "en": "Aden",
+  "lat": 12.789585,
+  "lon": 45.028504
+ },
+ "Agra": {
+  "airports": [
+   "AGR"
+  ],
+  "country": "IN",
+  "country_en": "India",
+  "daily_eur": 20,
+  "en": "Agra",
+  "lat": 27.1752554,
+  "lon": 78.0098161
+ },
+ "Akra": {
+  "airports": [
+   "ACC"
+  ],
+  "country": "GH",
+  "country_en": "Ghana",
+  "daily_eur": 35,
+  "en": "Accra",
+  "lat": 5.5571096,
+  "lon": -0.2012376
+ },
+ "Almatı": {
+  "airports": [
+   "ALA"
+  ],
+  "country": "KZ",
+  "country_en": "Kazakhstan",
+  "daily_eur": 31,
+  "en": "Almaty",
+  "lat": 43.2363924,
+  "lon": 76.9457275
+ },
+ "Amman": {
+  "airports": [
+   "ADJ",
+   "AMM"
+  ],
+  "country": "JO",
+  "country_en": "Jordan",
+  "daily_eur": 37,
+  "en": "Amman",
+  "lat": 31.9515694,
+  "lon": 35.9239625
+ },
+ "Amsterdam": {
+  "airports": [
+   "AMS",
+   "RTM"
+  ],
+  "country": "NL",
+  "country_en": "Netherlands",
+  "daily_eur": 72,
+  "en": "Amsterdam",
+  "lat": 52.3730796,
+  "lon": 4.8924534
+ },
+ "Andorra la Vella": {
+  "airports": [
+   "LEU"
+  ],
+  "country": "AD",
+  "country_en": "Andorra",
+  "daily_eur": 63,
+  "en": "Andorra la Vella",
+  "lat": 42.5069391,
+  "lon": 1.5212467
+ },
+ "Ankara": {
+  "airports": [
+   "ESB"
+  ],
+  "country": "TR",
+  "country_en": "Turkey",
+  "daily_eur": 38,
+  "en": "Ankara",
+  "lat": 39.9207759,
+  "lon": 32.8540497
+ },
+ "Antalya": {
+  "airports": [
+   "AYT"
+  ],
+  "country": "TR",
+  "country_en": "Turkey",
+  "daily_eur": 38,
+  "en": "Antalya",
+  "lat": 36.8865728,
+  "lon": 30.7030242
+ },
+ "Antananarivo": {
+  "airports": [
+   "TNR"
+  ],
+  "country": "MG",
+  "country_en": "Madagascar",
+  "daily_eur": 24,
+  "en": "Antananarivo",
+  "lat": -18.9100122,
+  "lon": 47.5255809
+ },
+ "Apia": {
+  "airports": [
+   "APW"
+  ],
+  "country": "WS",
+  "country_en": "Samoa",
+  "daily_eur": 56,
+  "en": "Apia",
+  "lat": -13.8345235,
+  "lon": -171.7630955
+ },
+ "Asmara": {
+  "airports": [
+   "ASM"
+  ],
+  "country": "ER",
+  "country_en": "Eritrea",
+  "daily_eur": 29,
+  "en": "Asmara",
+  "lat": 15.3389667,
+  "lon": 38.9326763
+ },
+ "Astana": {
+  "airports": [
+   "NQZ"
+  ],
+  "country": "KZ",
+  "country_en": "Kazakhstan",
+  "daily_eur": 31,
+  "en": "Astana",
+  "lat": 51.1282804,
+  "lon": 71.4304708
+ },
+ "Asunción": {
+  "airports": [
+   "ASU"
+  ],
+  "country": "PY",
+  "country_en": "Paraguay",
+  "daily_eur": 32,
+  "en": "Asunción",
+  "lat": -25.2800459,
+  "lon": -57.6343814
+ },
+ "Atina": {
+  "airports": [
+   "ATH"
+  ],
+  "country": "GR",
+  "country_en": "Greece",
+  "daily_eur": 55,
+  "en": "Athens",
+  "lat": 37.9755648,
+  "lon": 23.7348324
+ },
+ "Auckland": {
+  "airports": [
+   "AKL"
+  ],
+  "country": "NZ",
+  "country_en": "New Zealand",
+  "daily_eur": 74,
+  "en": "Auckland",
+  "lat": -36.852095,
+  "lon": 174.7631803
+ },
+ "Aşkabat": {
+  "airports": [
+   "ASB"
+  ],
+  "country": "TM",
+  "country_en": "Turkmenistan",
+  "daily_eur": 46.0,
+  "en": "Ashgabat",
+  "lat": 37.9404648,
+  "lon": 58.3823487
+ },
+ "Bakü": {
+  "airports": [
+   "GYD"
+  ],
+  "country": "AZ",
+  "country_en": "Azerbaijan",
+  "daily_eur": 27,
+  "en": "Baku",
+  "lat": 40.3755885,
+  "lon": 49.8328009
+ },
+ "Bamako": {
+  "airports": [
+   "BKO"
+  ],
+  "country": "ML",
+  "country_en": "Mali",
+  "daily_eur": 28,
+  "en": "Bamako",
+  "lat": 12.649319,
+  "lon": -8.000337
+ },
+ "Bandar Seri Begavan": {
+  "airports": [
+   "BWN"
+  ],
+  "country": "BN",
+  "country_en": "Brunei",
+  "daily_eur": 34,
+  "en": "Bandar Seri Begawan",
+  "lat": 4.8895453,
+  "lon": 114.9417574
+ },
+ "Bangkok": {
+  "airports": [
+   "DMK",
+   "BKK"
+  ],
+  "country": "TH",
+  "country_en": "Thailand",
+  "daily_eur": 27,
+  "en": "Bangkok",
+  "lat": 13.7524938,
+  "lon": 100.4935089
+ },
+ "Bangui": {
+  "airports": [
+   "BGF"
+  ],
+  "country": "CF",
+  "country_en": "Central African Republic",
+  "daily_eur": 37,
+  "en": "Bangui",
+  "lat": 4.3635118,
+  "lon": 18.5835913
+ },
+ "Banjul": {
+  "airports": [
+   "BJL"
+  ],
+  "country": "GM",
+  "country_en": "The Gambia",
+  "daily_eur": 24,
+  "en": "Banjul",
+  "lat": 13.45535,
+  "lon": -16.575646
+ },
+ "Barselona": {
+  "airports": [
+   "BCN"
+  ],
+  "country": "ES",
+  "country_en": "Spain",
+  "en": "Barcelona",
+  "lat": 41.3825802,
+  "lon": 2.177073
+ },
+ "Basseterre": {
+  "airports": [
+   "SKB"
+  ],
+  "country": "KN",
+  "country_en": "Saint Kitts and Nevis",
+  "daily_eur": 66,
+  "en": "Basseterre",
+  "lat": 17.2960919,
+  "lon": -62.722301
+ },
+ "Batum": {
+  "airports": [
+   "BUS"
+  ],
+  "country": "GE",
+  "country_en": "Georgia",
+  "daily_eur": 33,
+  "en": "Batumi",
+  "lat": 41.6509502,
+  "lon": 41.6360085
+ },
+ "Bağdat": {
+  "airports": [
+   "BGW"
+  ],
+  "country": "IQ",
+  "country_en": "Iraq",
+  "daily_eur": 35,
+  "en": "Baghdad",
+  "lat": 33.3061701,
+  "lon": 44.3872213
+ },
+ "Belgrad": {
+  "airports": [
+   "BEG"
+  ],
+  "country": "RS",
+  "country_en": "Serbia",
+  "en": "Belgrade",
+  "lat": 44.8153318,
+  "lon": 20.4456588
+ },
+ "Belmopán": {
+  "airports": [
+   "BZE"
+  ],
+  "country": "BZ",
+  "country_en": "Belize",
+  "daily_eur": 45,
+  "en": "Belmopan",
+  "lat": 17.250199,
+  "lon": -88.770018
+ },
+ "Berlin": {
+  "airports": [
+   "BER"
+  ],
+  "country": "DE",
+  "country_en": "Germany",
+  "daily_eur": 68,
+  "en": "Berlin",
+  "lat": 52.5173885,
+  "lon": 13.3951309
+ },
+ "Bern": {
+  "airports": [
+   "BRN"
+  ],
+  "country": "CH",
+  "country_en": "Switzerland",
+  "daily_eur": 107,
+  "en": "Bern",
+  "lat": 46.9484742,
+  "lon": 7.4521749
+ },
+ "Beyrut": {
+  "airports": [
+   "BEY"
+  ],
+  "country": "LB",
+  "country_en": "Lebanon",
+  "daily_eur": 55,
+  "en": "Beirut",
+  "lat": 33.8959203,
+  "lon": 35.47843
+ },
+ "Bissau": {
+  "airports": [
+   "OXB"
+  ],
+  "country": "GW",
+  "country_en": "Guinea-Bissau",
+  "daily_eur": 32,
+  "en": "Bissau",
+  "lat": 11.861324,
+  "lon": -15.583055
+ },
+ "Bişkek": {
+  "airports": [
+   "BSZ"
+  ],
+  "country": "KG",
+  "country_en": "Kyrgyzstan",
+  "daily_eur": 28,
+  "en": "Bishkek",
+  "lat": 42.8761424,
+  "lon": 74.6036724
+ },
+ "Bloemfontein": {
+  "airports": [
+   "BFN"
+  ],
+  "country": "ZA",
+  "country_en": "South Africa",
+  "daily_eur": 36,
+  "en": "Bloemfontein",
+  "lat": -29.116395,
+  "lon": 26.215496
+ },
+ "Bodrum": {
+  "airports": [
+   "BJV"
+  ],
+  "country": "TR",
+  "country_en": "Turkey",
+  "daily_eur": 38,
+  "en": "Bodrum",
+  "lat": 37.0343987,
+  "lon": 27.430651
+ },
+ "Bogotá": {
+  "airports": [
+   "BOG"
+  ],
+  "country": "CO",
+  "country_en": "Colombia",
+  "daily_eur": 34,
+  "en": "list of municipalities in Bogotá",
+  "lat": 4.6533817,
+  "lon": -74.0836331
+ },
+ "Boston": {
+  "airports": [
+   "BOS"
+  ],
+  "country": "US",
+  "country_en": "United States",
+  "daily_eur": 84,
+  "en": "Boston",
+  "lat": 42.3588336,
+  "lon": -71.0578303
+ },
+ "Brasília": {
+  "airports": [
+   "BSB"
+  ],
+  "country": "BR",
+  "country_en": "Brazil",
+  "daily_eur": 39,
+  "en": "Brasília",
+  "lat": -15.7939869,
+  "lon": -47.8828
+ },
+ "Bratislava": {
+  "airports": [
+   "BTS"
+  ],
+  "country": "SK",
+  "country_en": "Slovakia",
+  "daily_eur": 53,
+  "en": "Bratislava",
+  "lat": 48.1435026,
+  "lon": 17.1082867
+ },
+ "Brazzaville": {
+  "airports": [
+   "BZV"
+  ],
+  "country": "CG",
+  "country_en": "Republic of the Congo",
+  "daily_eur": 33,
+  "en": "Brazzaville",
+  "lat": -4.2694407,
+  "lon": 15.2712256
+ },
+ "Bridgetown": {
+  "airports": [
+   "BGI"
+  ],
+  "country": "BB",
+  "country_en": "Barbados",
+  "daily_eur": 110,
+  "en": "Roman Catholic Diocese of Bridgetown",
+  "lat": 13.0977832,
+  "lon": -59.6184184
+ },
+ "Brugge": {
+  "airports": [
+   "OST"
+  ],
+  "country": "BE",
+  "country_en": "Belgium",
+  "daily_eur": 73,
+  "en": "Bruges",
+  "lat": 51.2085526,
+  "lon": 3.226772
+ },
+ "Brüksel Şehri": {
+  "airports": [
+   "BRU",
+   "CRL"
+  ],
+  "country": "BE",
+  "country_en": "Belgium",
+  "daily_eur": 73,
+  "en": "Brussels",
+  "lat": 50.8467372,
+  "lon": 4.352493
+ },
+ "Budapeşte": {
+  "airports": [
+   "BUD"
+  ],
+  "country": "HU",
+  "country_en": "Hungary",
+  "en": "Budapest",
+  "lat": 47.4978789,
+  "lon": 19.0402383
+ },
+ "Buenos Aires": {
+  "airports": [
+   "AEP",
+   "EZE"
+  ],
+  "country": "AR",
+  "country_en": "Argentina",
+  "daily_eur": 38,
+  "en": "Buenos Aires",
+  "lat": -34.6095579,
+  "lon": -58.3887904
+ },
+ "Buhara": {
+  "airports": [
+   "BHK"
+  ],
+  "country": "UZ",
+  "country_en": "Uzbekistan",
+  "daily_eur": 24,
+  "en": "Bukhara",
+  "lat": 39.7759835,
+  "lon": 64.415153
+ },
+ "Bursa": {
+  "airports": [
+   "YEI"
+  ],
+  "country": "TR",
+  "country_en": "Turkey",
+  "daily_eur": 38,
+  "en": "Bursa",
+  "lat": 40.1825734,
+  "lon": 29.0675039
+ },
+ "Busan": {
+  "airports": [
+   "PUS"
+  ],
+  "country": "KR",
+  "country_en": "South Korea",
+  "daily_eur": 52,
+  "en": "Busan",
+  "lat": 35.1799528,
+  "lon": 129.0752365
+ },
+ "Bükreş": {
+  "airports": [
+   "BBU",
+   "OTP"
+  ],
+  "country": "RO",
+  "country_en": "Romania",
+  "daily_eur": 41,
+  "en": "Bucharest",
+  "lat": 44.4361414,
+  "lon": 26.102684
+ },
+ "Cakarta": {
+  "airports": [
+   "HLP",
+   "CGK"
+  ],
+  "country": "ID",
+  "country_en": "Indonesia",
+  "daily_eur": 26,
+  "en": "Jakarta",
+  "lat": -6.1754049,
+  "lon": 106.827168
+ },
+ "Canberra": {
+  "airports": [
+   "CBR"
+  ],
+  "country": "AU",
+  "country_en": "Australia",
+  "daily_eur": 79,
+  "en": "Canberra",
+  "lat": -35.2975906,
+  "lon": 149.1012676
+ },
+ "Cancún": {
+  "airports": [
+   "CUN"
+  ],
+  "country": "MX",
+  "country_en": "Mexico",
+  "daily_eur": 49,
+  "en": "Cancún",
+  "lat": 21.0881471,
+  "lon": -86.7711514
+ },
+ "Cape Town": {
+  "airports": [
+   "CPT"
+  ],
+  "country": "ZA",
+  "country_en": "South Africa",
+  "daily_eur": 36,
+  "en": "Cape Town",
+  "lat": -33.9288301,
+  "lon": 18.4172197
+ },
+ "Caracas": {
+  "airports": [
+   "CCS"
+  ],
+  "country": "VE",
+  "country_en": "Venezuela",
+  "daily_eur": 46.0,
+  "en": "Caracas",
+  "lat": 10.5060934,
+  "lon": -66.9146008
+ },
+ "Cartagena": {
+  "airports": [
+   "CTG"
+  ],
+  "country": "CO",
+  "country_en": "Colombia",
+  "daily_eur": 34,
+  "en": "Cartagena",
+  "lat": 10.4265566,
+  "lon": -75.5441671
+ },
+ "Castries": {
+  "airports": [
+   "UVF"
+  ],
+  "country": "LC",
+  "country_en": "Saint Lucia",
+  "daily_eur": 49,
+  "en": "Castries",
+  "lat": 14.0095966,
+  "lon": -60.9902359
+ },
+ "Cenevre": {
+  "airports": [
+   "GVA"
+  ],
+  "country": "CH",
+  "country_en": "Switzerland",
+  "daily_eur": 107,
+  "en": "Geneva",
+  "lat": 46.2017559,
+  "lon": 6.1466014
+ },
+ "Cezayir": {
+  "airports": [
+   "ALG"
+  ],
+  "country": "DZ",
+  "country_en": "Algeria",
+  "daily_eur": 26,
+  "en": "Algiers",
+  "lat": 36.7729333,
+  "lon": 3.0588445
+ },
+ "Chiang Mai": {
+  "airports": [
+   "CNX"
+  ],
+  "country": "TH",
+  "country_en": "Thailand",
+  "daily_eur": 27,
+  "en": "Chiang Mai",
+  "lat": 18.7882778,
+  "lon": 98.9858802
+ },
+ "Chicago": {
+  "airports": [
+   "MDW",
+   "ORD"
+  ],
+  "country": "US",
+  "country_en": "United States",
+  "daily_eur": 84,
+  "en": "Chicago",
+  "lat": 41.8755616,
+  "lon": -87.6244212
+ },
+ "Cibuti": {
+  "airports": [
+   "JIB"
+  ],
+  "country": "DJ",
+  "country_en": "Djibouti",
+  "daily_eur": 42,
+  "en": "Djibouti",
+  "lat": 11.5936903,
+  "lon": 43.1472724
+ },
+ "Cotonou": {
+  "airports": [
+   "COO"
+  ],
+  "country": "BJ",
+  "country_en": "Benin",
+  "daily_eur": 28,
+  "en": "Cotonou",
+  "lat": 6.3676953,
+  "lon": 2.4252507
+ },
+ "Cuba": {
+  "airports": [
+   "JUB"
+  ],
+  "country": "SS",
+  "country_en": "South Sudan",
+  "daily_eur": 43,
+  "en": "Juba",
+  "lat": 4.8459246,
+  "lon": 31.5959173
+ },
+ "Cusco": {
+  "airports": [
+   "CUZ"
+  ],
+  "country": "PE",
+  "country_en": "Peru",
+  "daily_eur": 45,
+  "en": "Cusco",
+  "lat": -13.5170887,
+  "lon": -71.9785356
+ },
+ "Dakar": {
+  "airports": [
+   "DSS"
+  ],
+  "country": "SN",
+  "country_en": "Senegal",
+  "daily_eur": 33,
+  "en": "Dakar Department",
+  "lat": 14.693425,
+  "lon": -17.447938
+ },
+ "Dakka": {
+  "airports": [
+   "DAC"
+  ],
+  "country": "BD",
+  "country_en": "Bangladesh",
+  "daily_eur": 24,
+  "en": "Dhaka",
+  "lat": 23.7643863,
+  "lon": 90.3890144
+ },
+ "Dili": {
+  "airports": [
+   "DIL"
+  ],
+  "country": "TL",
+  "country_en": "Timor-Leste",
+  "daily_eur": 37,
+  "en": "Dili",
+  "lat": -8.5536809,
+  "lon": 125.5784093
+ },
+ "Dodoma": {
+  "airports": [
+   "DOD"
+  ],
+  "country": "TZ",
+  "country_en": "Tanzania",
+  "daily_eur": 21,
+  "en": "Dodoma",
+  "lat": -6.1791181,
+  "lon": 35.7468174
+ },
+ "Doha": {
+  "airports": [
+   "DOH"
+  ],
+  "country": "QA",
+  "country_en": "Qatar",
+  "daily_eur": 63,
+  "en": "Doha",
+  "lat": 25.2856329,
+  "lon": 51.5264162
+ },
+ "Doğu Kudüs": {
+  "airports": [
+   "TLV"
+  ],
+  "country": "PS",
+  "country_en": "Palestine",
+  "daily_eur": 46.0,
+  "en": "East Jerusalem",
+  "lat": 31.78336,
+  "lon": 35.23388
+ },
+ "Dubai": {
+  "airports": [
+   "DXB",
+   "SHJ",
+   "DWC"
+  ],
+  "country": "AE",
+  "country_en": "United Arab Emirates",
+  "daily_eur": 57,
+  "en": "Dubai",
+  "lat": 25.2647227,
+  "lon": 55.2924146
+ },
+ "Dublin": {
+  "airports": [
+   "DUB"
+  ],
+  "country": "IE",
+  "country_en": "Ireland",
+  "daily_eur": 85,
+  "en": "Dublin",
+  "lat": 53.3493795,
+  "lon": -6.2605593
+ },
+ "Dubrovnik": {
+  "airports": [
+   "DBV"
+  ],
+  "country": "HR",
+  "country_en": "Croatia",
+  "daily_eur": 49,
+  "en": "Dubrovnik",
+  "lat": 42.6491029,
+  "lon": 18.0939501
+ },
+ "Duşanbe": {
+  "airports": [
+   "DYU"
+  ],
+  "country": "TJ",
+  "country_en": "Tajikistan",
+  "daily_eur": 27,
+  "en": "Dushanbe",
+  "lat": 38.5856814,
+  "lon": 68.760331
+ },
+ "Edinburgh": {
+  "airports": [
+   "EDI"
+  ],
+  "country": "GB",
+  "country_en": "United Kingdom",
+  "daily_eur": 77,
+  "en": "Edinburgh",
+  "lat": 55.9533456,
+  "lon": -3.1883749
+ },
+ "Edirne": {
+  "airports": [
+   "TEQ"
+  ],
+  "country": "TR",
+  "country_en": "Turkey",
+  "daily_eur": 38,
+  "en": "Edirne",
+  "lat": 41.6759327,
+  "lon": 26.5587225
+ },
+ "Encemine": {
+  "airports": [
+   "NDJ"
+  ],
+  "country": "TD",
+  "country_en": "Chad",
+  "daily_eur": 32,
+  "en": "N'Djamena",
+  "lat": 12.1191543,
+  "lon": 15.0502758
+ },
+ "Erivan": {
+  "airports": [
+   "EVN"
+  ],
+  "country": "AM",
+  "country_en": "Armenia",
+  "daily_eur": 34,
+  "en": "Yerevan",
+  "lat": 40.1777112,
+  "lon": 44.5126233
+ },
+ "Eskişehir": {
+  "airports": [
+   "AOE"
+  ],
+  "country": "TR",
+  "country_en": "Turkey",
+  "daily_eur": 38,
+  "en": "Eskişehir",
+  "lat": 39.7743941,
+  "lon": 30.519116
+ },
+ "Fes": {
+  "airports": [
+   "FEZ"
+  ],
+  "country": "MA",
+  "country_en": "Morocco",
+  "daily_eur": 35,
+  "en": "Fez",
+  "lat": 34.0261952,
+  "lon": -5.0231849
+ },
+ "Fethiye": {
+  "airports": [
+   "DLM"
+  ],
+  "country": "TR",
+  "country_en": "Turkey",
+  "daily_eur": 38,
+  "en": "Fethiye",
+  "lat": 36.6221154,
+  "lon": 29.1153384
+ },
+ "Floransa": {
+  "airports": [
+   "FLR"
+  ],
+  "country": "IT",
+  "country_en": "Italy",
+  "daily_eur": 61,
+  "en": "Florence",
+  "lat": 43.7697955,
+  "lon": 11.2556404
+ },
+ "Freetown": {
+  "airports": [
+   "FNA"
+  ],
+  "country": "SL",
+  "country_en": "Sierra Leone",
+  "daily_eur": 21,
+  "en": "Freetown",
+  "lat": 8.479004,
+  "lon": -13.26795
+ },
+ "Funafuti": {
+  "airports": [
+   "FUN"
+  ],
+  "country": "TV",
+  "country_en": "Tuvalu",
+  "daily_eur": 81,
+  "en": "Funafuti",
+  "lat": -8.5199633,
+  "lon": 179.1982548
+ },
+ "Gaborone": {
+  "airports": [
+   "GBE"
+  ],
+  "country": "BW",
+  "country_en": "Botswana",
+  "daily_eur": 33,
+  "en": "Gaborone",
+  "lat": -24.6581357,
+  "lon": 25.9088474
+ },
+ "Gaziantep": {
+  "airports": [
+   "GZT"
+  ],
+  "country": "TR",
+  "country_en": "Turkey",
+  "daily_eur": 38,
+  "en": "Gaziantep",
+  "lat": 37.0628317,
+  "lon": 37.3792617
+ },
+ "Georgetown": {
+  "airports": [
+   "GEO"
+  ],
+  "country": "GY",
+  "country_en": "Guyana",
+  "daily_eur": 39,
+  "en": "Georgetown",
+  "lat": 6.8032561,
+  "lon": -58.1455403
+ },
+ "Gietaga": {
+  "airports": [
+   "GID"
+  ],
+  "country": "BI",
+  "country_en": "Burundi",
+  "daily_eur": 38,
+  "en": "Gitega",
+  "lat": -3.4284953,
+  "lon": 29.9249718
+ },
+ "Granada": {
+  "airports": [
+   "GRX"
+  ],
+  "country": "ES",
+  "country_en": "Spain",
+  "daily_eur": 57,
+  "en": "Granada",
+  "lat": 37.1734995,
+  "lon": -3.5995337
+ },
+ "Guatemala": {
+  "airports": [
+   "GUA"
+  ],
+  "country": "GT",
+  "country_en": "Guatemala",
+  "daily_eur": 37,
+  "en": "Guatemala City",
+  "lat": 14.6416142,
+  "lon": -90.5132836
+ },
+ "Göreme": {
+  "airports": [
+   "NAV",
+   "ASR"
+  ],
+  "country": "TR",
+  "country_en": "Turkey",
+  "daily_eur": 38,
+  "en": "Göreme",
+  "lat": 38.642089,
+  "lon": 34.8296234
+ },
+ "Hamburg": {
+  "airports": [
+   "HAM"
+  ],
+  "country": "DE",
+  "country_en": "Germany",
+  "daily_eur": 68,
+  "en": "Hamburg",
+  "lat": 53.5501721,
+  "lon": 10.0013165
+ },
+ "Hanoi": {
+  "airports": [
+   "HAN"
+  ],
+  "country": "VN",
+  "country_en": "Vietnam",
+  "daily_eur": 25,
+  "en": "Hanoi",
+  "lat": 21.0283334,
+  "lon": 105.854041
+ },
+ "Harare": {
+  "airports": [
+   "HRE"
+  ],
+  "country": "ZW",
+  "country_en": "Zimbabwe",
+  "daily_eur": 20,
+  "en": "Harare",
+  "lat": -17.831773,
+  "lon": 31.045686
+ },
+ "Hartum": {
+  "airports": [
+   "KRT"
+  ],
+  "country": "SD",
+  "country_en": "Sudan",
+  "daily_eur": 34,
+  "en": "Khartoum",
+  "lat": 15.5635972,
+  "lon": 32.5349123
+ },
+ "Havana": {
+  "airports": [
+   "HAV"
+  ],
+  "country": "CU",
+  "country_en": "Cuba",
+  "daily_eur": 46.0,
+  "en": "Havana",
+  "lat": 23.135305,
+  "lon": -82.3589631
+ },
+ "Helsinki": {
+  "airports": [
+   "HEL"
+  ],
+  "country": "FI",
+  "country_en": "Finland",
+  "daily_eur": 76,
+  "en": "Helsinki",
+  "lat": 60.1666204,
+  "lon": 24.9435408
+ },
+ "Ho Chi Minh": {
+  "airports": [
+   "SGN"
+  ],
+  "country": "VN",
+  "country_en": "Vietnam",
+  "daily_eur": 25,
+  "en": "Ho Chi Minh City",
+  "lat": 10.7737261,
+  "lon": 106.7166008
+ },
+ "Hoi An": {
+  "airports": [
+   "DAD"
+  ],
+  "country": "VN",
+  "country_en": "Vietnam",
+  "daily_eur": 25,
+  "en": "Hội An",
+  "lat": 15.8795863,
+  "lon": 108.3319406
+ },
+ "Hong Kong": {
+  "airports": [
+   "SZX"
+  ],
+  "country": "CN",
+  "country_en": "People's Republic of China",
+  "daily_eur": 40,
+  "en": "Hong Kong",
+  "lat": 22.2818333,
+  "lon": 114.1582831
+ },
+ "Honiara": {
+  "airports": [
+   "HIR"
+  ],
+  "country": "SB",
+  "country_en": "Solomon Islands",
+  "daily_eur": 77,
+  "en": "Honiara",
+  "lat": -9.4310769,
+  "lon": 159.9552552
+ },
+ "Jaipur": {
+  "airports": [
+   "JAI"
+  ],
+  "country": "IN",
+  "country_en": "India",
+  "daily_eur": 20,
+  "en": "Jaipur",
+  "lat": 26.9154576,
+  "lon": 75.8189817
+ },
+ "Kabil": {
+  "airports": [
+   "KBL"
+  ],
+  "country": "AF",
+  "country_en": "Afghanistan",
+  "daily_eur": 20,
+  "en": "Kabul",
+  "lat": 34.5269503,
+  "lon": 69.1850584
+ },
+ "Kahire": {
+  "airports": [
+   "CAI",
+   "SPX"
+  ],
+  "country": "EG",
+  "country_en": "Egypt",
+  "daily_eur": 20,
+  "en": "Cairo",
+  "lat": 30.0443879,
+  "lon": 31.2357257
+ },
+ "Kampala": {
+  "airports": [
+   "EBB"
+  ],
+  "country": "UG",
+  "country_en": "Uganda",
+  "daily_eur": 31,
+  "en": "Kampala District",
+  "lat": 0.3177137,
+  "lon": 32.5813539
+ },
+ "Kap Şehri": {
+  "airports": [
+   "CPT"
+  ],
+  "country": "ZA",
+  "country_en": "South Africa",
+  "daily_eur": 36,
+  "en": "Cape Town",
+  "lat": -33.9288301,
+  "lon": 18.4172197
+ },
+ "Katmandu": {
+  "airports": [
+   "KTM"
+  ],
+  "country": "NP",
+  "country_en": "Nepal",
+  "daily_eur": 21,
+  "en": "Kathmandu",
+  "lat": 27.708317,
+  "lon": 85.3205817
+ },
+ "Kigali": {
+  "airports": [
+   "KGL"
+  ],
+  "country": "RW",
+  "country_en": "Rwanda",
+  "daily_eur": 22,
+  "en": "Kigali",
+  "lat": -1.9534357,
+  "lon": 30.1140089
+ },
+ "Kingston": {
+  "airports": [
+   "KIN"
+  ],
+  "country": "JM",
+  "country_en": "Jamaica",
+  "daily_eur": 52,
+  "en": "Kingston",
+  "lat": 17.9712148,
+  "lon": -76.7928128
+ },
+ "Kingstown": {
+  "airports": [
+   "SVD"
+  ],
+  "country": "VC",
+  "country_en": "Saint Vincent and the Grenadines",
+  "daily_eur": 52,
+  "en": "Kingstown",
+  "lat": 13.1561864,
+  "lon": -61.2279621
+ },
+ "Kinşasa": {
+  "airports": [
+   "FIH"
+  ],
+  "country": "CD",
+  "country_en": "Democratic Republic of the Congo",
+  "daily_eur": 39,
+  "en": "Kinshasa",
+  "lat": -4.32171,
+  "lon": 15.3122511
+ },
+ "Kişinev": {
+  "airports": [
+   "RMO"
+  ],
+  "country": "MD",
+  "country_en": "Moldova",
+  "daily_eur": 42,
+  "en": "Chișinău",
+  "lat": 47.0245117,
+  "lon": 28.8322923
+ },
+ "Kolombo": {
+  "airports": [
+   "RML",
+   "CMB"
+  ],
+  "country": "LK",
+  "country_en": "Sri Lanka",
+  "daily_eur": 23,
+  "en": "Colombo",
+  "lat": 6.9388614,
+  "lon": 79.8542005
+ },
+ "Konakri": {
+  "airports": [
+   "CKY"
+  ],
+  "country": "GN",
+  "country_en": "Guinea",
+  "daily_eur": 27,
+  "en": "Conakry",
+  "lat": 9.5170602,
+  "lon": -13.6998434
+ },
+ "Konya": {
+  "airports": [
+   "KYA"
+  ],
+  "country": "TR",
+  "country_en": "Turkey",
+  "daily_eur": 38,
+  "en": "Konya",
+  "lat": 37.872734,
+  "lon": 32.4924376
+ },
+ "Kopenhag": {
+  "airports": [
+   "CPH"
+  ],
+  "country": "DK",
+  "country_en": "Denmark",
+  "daily_eur": 87,
+  "en": "Copenhagen",
+  "lat": 55.6867243,
+  "lon": 12.5700724
+ },
+ "Krakow": {
+  "airports": [
+   "KRK"
+  ],
+  "country": "PL",
+  "country_en": "Poland",
+  "daily_eur": 46,
+  "en": "Kraków",
+  "lat": 50.0469432,
+  "lon": 19.9971534
+ },
+ "Kuala Lumpur": {
+  "airports": [
+   "SZB",
+   "KUL"
+  ],
+  "country": "MY",
+  "country_en": "Malaysia",
+  "daily_eur": 28,
+  "en": "Kuala Lumpur",
+  "lat": 3.147777777,
+  "lon": 101.695277777
+ },
+ "Kudüs": {
+  "airports": [
+   "TLV"
+  ],
+  "country": "PS",
+  "country_en": "Palestine",
+  "daily_eur": 46.0,
+  "en": "Jerusalem",
+  "lat": 31.7788472,
+  "lon": 35.2257856
+ },
+ "Kuveyt": {
+  "airports": [
+   "KWI"
+  ],
+  "country": "KW",
+  "country_en": "Kuwait",
+  "daily_eur": 50,
+  "en": "Kuwait City",
+  "lat": 29.3796532,
+  "lon": 47.9734174
+ },
+ "Kyoto": {
+  "airports": [
+   "ITM"
+  ],
+  "country": "JP",
+  "country_en": "Japan",
+  "daily_eur": 58,
+  "en": "Kyoto",
+  "lat": 35.0115754,
+  "lon": 135.7681441
+ },
+ "Köln": {
+  "airports": [
+   "CGN",
+   "DUS"
+  ],
+  "country": "DE",
+  "country_en": "Germany",
+  "daily_eur": 68,
+  "en": "Cologne",
+  "lat": 50.938361,
+  "lon": 6.959974
+ },
+ "La Paz": {
+  "airports": [
+   "LPB"
+  ],
+  "country": "BO",
+  "country_en": "Bolivia",
+  "daily_eur": 33,
+  "en": "La Paz",
+  "lat": -16.4955455,
+  "lon": -68.1336229
+ },
+ "Lahey": {
+  "airports": [
+   "RTM",
+   "AMS"
+  ],
+  "country": "NL",
+  "country_en": "Netherlands",
+  "daily_eur": 72,
+  "en": "The Hague",
+  "lat": 52.0799838,
+  "lon": 4.3113461
+ },
+ "Las Vegas": {
+  "airports": [
+   "LAS"
+  ],
+  "country": "US",
+  "country_en": "United States",
+  "daily_eur": 84,
+  "en": "Las Vegas",
+  "lat": 36.1674263,
+  "lon": -115.1484131
+ },
+ "Lefkoşa": {
+  "airports": [
+   "ECN",
+   "LCA"
+  ],
+  "country": "CY",
+  "country_en": "Cyprus",
+  "daily_eur": 56,
+  "en": "Nicosia",
+  "lat": 35.1746503,
+  "lon": 33.3638783
+ },
+ "Libreville": {
+  "airports": [
+   "LBV"
+  ],
+  "country": "GA",
+  "country_en": "Gabon",
+  "daily_eur": 40,
+  "en": "Libreville",
+  "lat": 0.4086518,
+  "lon": 9.4418849
+ },
+ "Lilongwe": {
+  "airports": [
+   "LLW"
+  ],
+  "country": "MW",
+  "country_en": "Malawi",
+  "daily_eur": 28,
+  "en": "Lilongwe",
+  "lat": -13.9875107,
+  "lon": 33.768144
+ },
+ "Lima": {
+  "airports": [
+   "LIM"
+  ],
+  "country": "PE",
+  "country_en": "Peru",
+  "daily_eur": 45,
+  "en": "Lima",
+  "lat": -12.0459808,
+  "lon": -77.0305912
+ },
+ "Lizbon": {
+  "airports": [
+   "LIS"
+  ],
+  "country": "PT",
+  "country_en": "Portugal",
+  "daily_eur": 54,
+  "en": "Lisbon",
+  "lat": 38.7077507,
+  "lon": -9.1365919
+ },
+ "Ljubljana": {
+  "airports": [
+   "LJU"
+  ],
+  "country": "SI",
+  "country_en": "Slovenia",
+  "daily_eur": 56,
+  "en": "Ljubljana",
+  "lat": 46.0500268,
+  "lon": 14.5069289
+ },
+ "Lobamba": {
+  "airports": [
+   "SHO"
+  ],
+  "country": "SZ",
+  "country_en": "Eswatini",
+  "daily_eur": 35,
+  "en": "Lobamba",
+  "lat": -26.4462848,
+  "lon": 31.2083781
+ },
+ "Lomé": {
+  "airports": [
+   "LFW"
+  ],
+  "country": "TG",
+  "country_en": "Togo",
+  "daily_eur": 31,
+  "en": "Lomé",
+  "lat": 6.130419,
+  "lon": 1.215829
+ },
+ "Londra": {
+  "airports": [
+   "LHR",
+   "LGW",
+   "LTN"
+  ],
+  "country": "GB",
+  "country_en": "United Kingdom",
+  "daily_eur": 77,
+  "en": "London",
+  "lat": 51.5074456,
+  "lon": -0.1277653
+ },
+ "Los Angeles": {
+  "airports": [
+   "LAX",
+   "BUR",
+   "LGB"
+  ],
+  "country": "US",
+  "country_en": "United States",
+  "daily_eur": 84,
+  "en": "Los Angeles",
+  "lat": 34.0536923,
+  "lon": -118.2427676
+ },
+ "Luanda": {
+  "airports": [
+   "NBJ"
+  ],
+  "country": "AO",
+  "country_en": "Q916",
+  "daily_eur": 33,
+  "en": "Luanda",
+  "lat": -8.8272699,
+  "lon": 13.2439512
+ },
+ "Luksor": {
+  "airports": [
+   "LXR"
+  ],
+  "country": "EG",
+  "country_en": "Egypt",
+  "daily_eur": 20,
+  "en": "Luxor",
+  "lat": 25.702096,
+  "lon": 32.647186
+ },
+ "Lusaka": {
+  "airports": [
+   "LUN"
+  ],
+  "country": "ZM",
+  "country_en": "Zambia",
+  "daily_eur": 28,
+  "en": "Lusaka",
+  "lat": -15.4163395,
+  "lon": 28.2818414
+ },
+ "Lyon": {
+  "airports": [
+   "LYS"
+  ],
+  "country": "FR",
+  "country_en": "France",
+  "daily_eur": 69,
+  "en": "Lyon",
+  "lat": 45.7578137,
+  "lon": 4.8320114
+ },
+ "Lüksemburg": {
+  "airports": [
+   "LUX"
+  ],
+  "country": "LU",
+  "country_en": "Luxembourg",
+  "daily_eur": 82,
+  "en": "Luxembourg",
+  "lat": 49.6112768,
+  "lon": 6.129799
+ },
+ "Madrid": {
+  "airports": [
+   "MAD"
+  ],
+  "country": "ES",
+  "country_en": "Spain",
+  "daily_eur": 57,
+  "en": "Madrid",
+  "lat": 40.416782,
+  "lon": -3.703507
+ },
+ "Majuro": {
+  "airports": [
+   "MAJ"
+  ],
+  "country": "MH",
+  "country_en": "Marshall Islands",
+  "daily_eur": 80,
+  "en": "Majuro",
+  "lat": 7.0909924,
+  "lon": 171.3816354
+ },
+ "Malé": {
+  "airports": [
+   "MLE"
+  ],
+  "country": "MV",
+  "country_en": "Maldives",
+  "daily_eur": 52,
+  "en": "Malé",
+  "lat": 4.1779879,
+  "lon": 73.5107387
+ },
+ "Managua": {
+  "airports": [
+   "MGA"
+  ],
+  "country": "NI",
+  "country_en": "Nicaragua",
+  "daily_eur": 31,
+  "en": "Managua",
+  "lat": 12.11,
+  "lon": -86.25
+ },
+ "Manila": {
+  "airports": [
+   "MNL"
+  ],
+  "country": "PH",
+  "country_en": "Philippines",
+  "daily_eur": 30,
+  "en": "Manila",
+  "lat": 14.5904492,
+  "lon": 120.9803621
+ },
+ "Maputo": {
+  "airports": [
+   "MPM"
+  ],
+  "country": "MZ",
+  "country_en": "Mozambique",
+  "daily_eur": 33,
+  "en": "Maputo",
+  "lat": -25.966213,
+  "lon": 32.56745
+ },
+ "Marakeş": {
+  "airports": [
+   "RAK"
+  ],
+  "country": "MA",
+  "country_en": "Morocco",
+  "daily_eur": 35,
+  "en": "Marrakech",
+  "lat": 31.6258257,
+  "lon": -7.9891608
+ },
+ "Mardin": {
+  "airports": [
+   "MQM"
+  ],
+  "country": "TR",
+  "country_en": "Turkey",
+  "daily_eur": 38,
+  "en": "Mardin Province",
+  "lat": 37.3132581,
+  "lon": 40.7354383
+ },
+ "Marsilya": {
+  "airports": [
+   "MRS"
+  ],
+  "country": "FR",
+  "country_en": "France",
+  "daily_eur": 69,
+  "en": "Marseille",
+  "lat": 43.2963986,
+  "lon": 5.3777888
+ },
+ "Maseru": {
+  "airports": [
+   "MSU"
+  ],
+  "country": "LS",
+  "country_en": "Lesotho",
+  "daily_eur": 29,
+  "en": "Maseru",
+  "lat": -29.310054,
+  "lon": 27.478222
+ },
+ "Maskat": {
+  "airports": [
+   "MCT"
+  ],
+  "country": "OM",
+  "country_en": "Oman",
+  "daily_eur": 40,
+  "en": "Muscat",
+  "lat": 23.6123628,
+  "lon": 58.5938134
+ },
+ "Mbabane": {
+  "airports": [
+   "SHO"
+  ],
+  "country": "SZ",
+  "country_en": "Eswatini",
+  "daily_eur": 35,
+  "en": "Mbabane",
+  "lat": -26.325745,
+  "lon": 31.144663
+ },
+ "Meksiko": {
+  "airports": [
+   "MEX",
+   "NLU",
+   "TLC"
+  ],
+  "country": "MX",
+  "country_en": "Mexico",
+  "daily_eur": 49,
+  "en": "Mexico City",
+  "lat": 19.4326296,
+  "lon": -99.1331785
+ },
+ "Melbourne": {
+  "airports": [
+   "MEL",
+   "AVV"
+  ],
+  "country": "AU",
+  "country_en": "Australia",
+  "daily_eur": 79,
+  "en": "Melbourne",
+  "lat": -37.8142454,
+  "lon": 144.9631732
+ },
+ "Mename": {
+  "airports": [
+   "BAH"
+  ],
+  "country": "BH",
+  "country_en": "Bahrain",
+  "daily_eur": 41,
+  "en": "Manama",
+  "lat": 26.2235041,
+  "lon": 50.5822436
+ },
+ "Miami": {
+  "airports": [
+   "MIA",
+   "FLL"
+  ],
+  "country": "US",
+  "country_en": "United States",
+  "daily_eur": 84,
+  "en": "Miami",
+  "lat": 25.7741566,
+  "lon": -80.1935973
+ },
+ "Milano": {
+  "airports": [
+   "LIN",
+   "MXP",
+   "BGY"
+  ],
+  "country": "IT",
+  "country_en": "Italy",
+  "daily_eur": 61,
+  "en": "Milan",
+  "lat": 45.4641943,
+  "lon": 9.1896346
+ },
+ "Minsk": {
+  "airports": [
+   "MSQ"
+  ],
+  "country": "BY",
+  "country_en": "Belarus",
+  "daily_eur": 23,
+  "en": "Minsk",
+  "lat": 53.9024716,
+  "lon": 27.5618225
+ },
+ "Mogadişu": {
+  "airports": [
+   "MGQ"
+  ],
+  "country": "SO",
+  "country_en": "Somalia",
+  "daily_eur": 46.0,
+  "en": "Mogadishu",
+  "lat": 2.0349312,
+  "lon": 45.3419183
+ },
+ "Monako": {
+  "airports": [
+   "NCE"
+  ],
+  "country": "MC",
+  "country_en": "Monaco",
+  "daily_eur": 46.0,
+  "en": "Monaco",
+  "lat": 43.7309893,
+  "lon": 7.4211282
+ },
+ "Monrovia": {
+  "airports": [
+   "ROB"
+  ],
+  "country": "LR",
+  "country_en": "Liberia",
+  "daily_eur": 20,
+  "en": "Monrovia",
+  "lat": 6.3203562,
+  "lon": -10.8060492
+ },
+ "Montevideo": {
+  "airports": [
+   "MVD"
+  ],
+  "country": "UY",
+  "country_en": "Uruguay",
+  "daily_eur": 61,
+  "en": "Montevideo",
+  "lat": -34.9058916,
+  "lon": -56.1913095
+ },
+ "Montreal": {
+  "airports": [
+   "YUL"
+  ],
+  "country": "CA",
+  "country_en": "Canada",
+  "daily_eur": 75,
+  "en": "Montreal",
+  "lat": 45.5031824,
+  "lon": -73.5698065
+ },
+ "Moroni": {
+  "airports": [
+   "HAH"
+  ],
+  "country": "KM",
+  "country_en": "Comoros",
+  "daily_eur": 49,
+  "en": "Moroni",
+  "lat": -11.7040306,
+  "lon": 43.251909
+ },
+ "Moskova": {
+  "airports": [
+   "VKO",
+   "SVO",
+   "ZIA"
+  ],
+  "country": "RU",
+  "country_en": "Russia",
+  "daily_eur": 31,
+  "en": "Moscow",
+  "lat": 55.7505412,
+  "lon": 37.6174782
+ },
+ "Mumbai": {
+  "airports": [
+   "BOM",
+   "NMI"
+  ],
+  "country": "IN",
+  "country_en": "India",
+  "daily_eur": 20,
+  "en": "Mumbai",
+  "lat": 19.054999,
+  "lon": 72.8692035
+ },
+ "Münih": {
+  "airports": [
+   "MUC"
+  ],
+  "country": "DE",
+  "country_en": "Germany",
+  "daily_eur": 68,
+  "en": "Munich",
+  "lat": 48.1371079,
+  "lon": 11.5753822
+ },
+ "Nairobi": {
+  "airports": [
+   "NBO"
+  ],
+  "country": "KE",
+  "country_en": "Kenya",
+  "daily_eur": 29,
+  "en": "Nairobi",
+  "lat": -1.2890006,
+  "lon": 36.8172812
+ },
+ "Napoli": {
+  "airports": [
+   "NAP"
+  ],
+  "country": "IT",
+  "country_en": "Italy",
+  "daily_eur": 61,
+  "en": "Naples",
+  "lat": 40.8358846,
+  "lon": 14.2487679
+ },
+ "Nassau": {
+  "airports": [
+   "NAS"
+  ],
+  "country": "BS",
+  "country_en": "The Bahamas",
+  "daily_eur": 91,
+  "en": "Nassau",
+  "lat": 25.0782266,
+  "lon": -77.3383438
+ },
+ "Naypyidaw": {
+  "airports": [
+   "NYT"
+  ],
+  "country": "MM",
+  "country_en": "Myanmar",
+  "daily_eur": 26,
+  "en": "Naypyidaw",
+  "lat": 19.7753289,
+  "lon": 96.1032552
+ },
+ "New Orleans": {
+  "airports": [
+   "MSY"
+  ],
+  "country": "US",
+  "country_en": "United States",
+  "daily_eur": 84,
+  "en": "New Orleans",
+  "lat": 29.9574657,
+  "lon": -90.0629493
+ },
+ "New York": {
+  "airports": [
+   "LGA",
+   "EWR",
+   "JFK"
+  ],
+  "country": "US",
+  "country_en": "United States",
+  "daily_eur": 84,
+  "en": "New York City",
+  "lat": 40.7127281,
+  "lon": -74.0060152
+ },
+ "Niamey": {
+  "airports": [
+   "NIM"
+  ],
+  "country": "NE",
+  "country_en": "Niger",
+  "daily_eur": 29,
+  "en": "Niamey",
+  "lat": 13.524834,
+  "lon": 2.109823
+ },
+ "Nice": {
+  "airports": [
+   "NCE"
+  ],
+  "country": "FR",
+  "country_en": "France",
+  "daily_eur": 69,
+  "en": "Nice",
+  "lat": 43.7009358,
+  "lon": 7.2683912
+ },
+ "Nuakşot": {
+  "airports": [
+   "NKC"
+  ],
+  "country": "MR",
+  "country_en": "Mauritania",
+  "daily_eur": 28,
+  "en": "Nouakchott",
+  "lat": 18.08581,
+  "lon": -15.9785
+ },
+ "Nuku'alofa": {
+  "airports": [
+   "TBU"
+  ],
+  "country": "TO",
+  "country_en": "Tonga",
+  "daily_eur": 65,
+  "en": "Nukuʻalofa",
+  "lat": -21.1343401,
+  "lon": -175.201808
+ },
+ "Nusantara": {
+  "airports": [
+   "BPN"
+  ],
+  "country": "ID",
+  "country_en": "Indonesia",
+  "daily_eur": 26,
+  "en": "Nusantara",
+  "lat": -0.9730669,
+  "lon": 116.7087104
+ },
+ "Osaka": {
+  "airports": [
+   "ITM",
+   "UKB",
+   "KIX"
+  ],
+  "country": "JP",
+  "country_en": "Japan",
+  "daily_eur": 58,
+  "en": "Osaka",
+  "lat": 34.6937569,
+  "lon": 135.5014539
+ },
+ "Ottawa": {
+  "airports": [
+   "YOW"
+  ],
+  "country": "CA",
+  "country_en": "Canada",
+  "daily_eur": 75,
+  "en": "Ottawa",
+  "lat": 45.4208777,
+  "lon": -75.6901106
+ },
+ "Ouagadougou": {
+  "airports": [
+   "OUA"
+  ],
+  "country": "BF",
+  "country_en": "Burkina Faso",
+  "daily_eur": 28,
+  "en": "Ouagadougou",
+  "lat": 12.3681873,
+  "lon": -1.5270944
+ },
+ "Panama": {
+  "airports": [
+   "PTY"
+  ],
+  "country": "PA",
+  "country_en": "Panama",
+  "daily_eur": 41,
+  "en": "Panama City",
+  "lat": 8.9714493,
+  "lon": -79.5341802
+ },
+ "Paramaribo": {
+  "airports": [
+   "PBM"
+  ],
+  "country": "SR",
+  "country_en": "Suriname",
+  "daily_eur": 35,
+  "en": "Paramaribo",
+  "lat": 5.8247628,
+  "lon": -55.1703941
+ },
+ "Paris": {
+  "airports": [
+   "ORY",
+   "CDG"
+  ],
+  "country": "FR",
+  "country_en": "France",
+  "daily_eur": 69,
+  "en": "Paris",
+  "lat": 48.8534951,
+  "lon": 2.3483915
+ },
+ "Pekin": {
+  "airports": [
+   "PEK",
+   "PKX"
+  ],
+  "country": "CN",
+  "country_en": "People's Republic of China",
+  "daily_eur": 40,
+  "en": "Beijing",
+  "lat": 39.90403,
+  "lon": 116.407526
+ },
+ "Phnom Penh": {
+  "airports": [
+   "KTI"
+  ],
+  "country": "KH",
+  "country_en": "Cambodia",
+  "daily_eur": 31,
+  "en": "Phnom Penh",
+  "lat": 11.568271,
+  "lon": 104.9224426
+ },
+ "Phuket": {
+  "airports": [
+   "HKT"
+  ],
+  "country": "TH",
+  "country_en": "Thailand",
+  "daily_eur": 27,
+  "en": "Phuket",
+  "lat": 7.8847901,
+  "lon": 98.3891503
+ },
+ "Podgorica": {
+  "airports": [
+   "TGD"
+  ],
+  "country": "ME",
+  "country_en": "Montenegro",
+  "daily_eur": 41,
+  "en": "Podgorica",
+  "lat": 42.4415238,
+  "lon": 19.2621081
+ },
+ "Port Louis": {
+  "airports": [
+   "MRU"
+  ],
+  "country": "MU",
+  "country_en": "Mauritius",
+  "daily_eur": 37,
+  "en": "Port Louis",
+  "lat": -20.1624522,
+  "lon": 57.5028044
+ },
+ "Port Moresby": {
+  "airports": [
+   "POM"
+  ],
+  "country": "PG",
+  "country_en": "Papua New Guinea",
+  "daily_eur": 56,
+  "en": "Port Moresby",
+  "lat": -9.4743301,
+  "lon": 147.1599504
+ },
+ "Port Vila": {
+  "airports": [
+   "VLI"
+  ],
+  "country": "VU",
+  "country_en": "Vanuatu",
+  "daily_eur": 85,
+  "en": "Port Vila",
+  "lat": -17.7414972,
+  "lon": 168.3150163
+ },
+ "Port of Spain": {
+  "airports": [
+   "POS"
+  ],
+  "country": "TT",
+  "country_en": "Trinidad and Tobago",
+  "daily_eur": 48,
+  "en": "Port of Spain",
+  "lat": 10.6572678,
+  "lon": -61.5180173
+ },
+ "Port-au-Prince": {
+  "airports": [
+   "PAP"
+  ],
+  "country": "HT",
+  "country_en": "Haiti",
+  "daily_eur": 85,
+  "en": "Port-au-Prince",
+  "lat": 18.547327,
+  "lon": -72.3395928
+ },
+ "Porto": {
+  "airports": [
+   "OPO"
+  ],
+  "country": "PT",
+  "country_en": "Portugal",
+  "daily_eur": 54,
+  "en": "Porto",
+  "lat": 41.1502195,
+  "lon": -8.6103497
+ },
+ "Porto-Novo": {
+  "airports": [
+   "COO"
+  ],
+  "country": "BJ",
+  "country_en": "Benin",
+  "daily_eur": 28,
+  "en": "Porto-Novo",
+  "lat": 6.4990718,
+  "lon": 2.6253361
+ },
+ "Prag": {
+  "airports": [
+   "PRG"
+  ],
+  "country": "CZ",
+  "country_en": "Czech Republic",
+  "daily_eur": 56,
+  "en": "Prague",
+  "lat": 50.0874654,
+  "lon": 14.4212535
+ },
+ "Praia": {
+  "airports": [
+   "RAI"
+  ],
+  "country": "CV",
+  "country_en": "Cape Verde",
+  "daily_eur": 45,
+  "en": "Praia",
+  "lat": 14.9162811,
+  "lon": -23.5095095
+ },
+ "Pretoria": {
+  "airports": [
+   "HLA",
+   "JNB"
+  ],
+  "country": "ZA",
+  "country_en": "South Africa",
+  "daily_eur": 36,
+  "en": "Pretoria",
+  "lat": -25.7459277,
+  "lon": 28.1879101
+ },
+ "Priştine": {
+  "airports": [
+   "PRN"
+  ],
+  "country": "XK",
+  "country_en": "Kosovo",
+  "daily_eur": 34,
+  "en": "Pristina",
+  "lat": 42.6638771,
+  "lon": 21.1640849
+ },
+ "Putrajaya": {
+  "airports": [
+   "KUL",
+   "SZB"
+  ],
+  "country": "MY",
+  "country_en": "Malaysia",
+  "daily_eur": 28,
+  "en": "Putrajaya",
+  "lat": 2.9179726,
+  "lon": 101.6840801
+ },
+ "Pyongyang": {
+  "airports": [
+   "FNJ"
+  ],
+  "country": "KP",
+  "country_en": "North Korea",
+  "daily_eur": 46.0,
+  "en": "Pyongyang",
+  "lat": 39.0196585,
+  "lon": 125.7526222
+ },
+ "Quito": {
+  "airports": [
+   "UIO"
+  ],
+  "country": "EC",
+  "country_en": "Ecuador",
+  "daily_eur": 37,
+  "en": "Quito",
+  "lat": -0.2201641,
+  "lon": -78.5123274
+ },
+ "Rabat": {
+  "airports": [
+   "RBA"
+  ],
+  "country": "MA",
+  "country_en": "Morocco",
+  "daily_eur": 35,
+  "en": "Rabat",
+  "lat": 34.0218454,
+  "lon": -6.8408929
+ },
+ "Ramallah": {
+  "airports": [
+   "TLV"
+  ],
+  "country": "PS",
+  "country_en": "Palestine",
+  "daily_eur": 46.0,
+  "en": "Ramallah",
+  "lat": 31.896944444,
+  "lon": 35.201666666
+ },
+ "Reykjavík": {
+  "airports": [
+   "KEF"
+  ],
+  "country": "IS",
+  "country_en": "Iceland",
+  "daily_eur": 108,
+  "en": "Reykjavík",
+  "lat": 64.145981,
+  "lon": -21.9422367
+ },
+ "Riga": {
+  "airports": [
+   "RIX"
+  ],
+  "country": "LV",
+  "country_en": "Latvia",
+  "daily_eur": 52,
+  "en": "Riga",
+  "lat": 56.9493977,
+  "lon": 24.1051846
+ },
+ "Rio de Janeiro": {
+  "airports": [
+   "GIG",
+   "SDU"
+  ],
+  "country": "BR",
+  "country_en": "Brazil",
+  "daily_eur": 39,
+  "en": "Rio de Janeiro",
+  "lat": -22.9381535,
+  "lon": -43.463841
+ },
+ "Riyad": {
+  "airports": [
+   "RUH"
+  ],
+  "country": "SA",
+  "country_en": "Saudi Arabia",
+  "daily_eur": 42,
+  "en": "Riyadh",
+  "lat": 24.638916,
+  "lon": 46.7160104
+ },
+ "Roma": {
+  "airports": [
+   "FCO",
+   "CIA"
+  ],
+  "country": "IT",
+  "country_en": "Italy",
+  "en": "Rome",
+  "lat": 41.8933203,
+  "lon": 12.4829321
+ },
+ "Roseau": {
+  "airports": [
+   "DCF"
+  ],
+  "country": "DM",
+  "country_en": "Dominica",
+  "daily_eur": 48,
+  "en": "Roseau",
+  "lat": 15.2991923,
+  "lon": -61.3872868
+ },
+ "Rotterdam": {
+  "airports": [
+   "RTM",
+   "AMS"
+  ],
+  "country": "NL",
+  "country_en": "Netherlands",
+  "daily_eur": 72,
+  "en": "Rotterdam",
+  "lat": 51.9244424,
+  "lon": 4.47775
+ },
+ "Safranbolu": {
+  "airports": [
+   "ONQ"
+  ],
+  "country": "TR",
+  "country_en": "Turkey",
+  "daily_eur": 38,
+  "en": "Safranbolu",
+  "lat": 41.2456658,
+  "lon": 32.6929575
+ },
+ "Saint George's": {
+  "airports": [
+   "GND"
+  ],
+  "country": "GD",
+  "country_en": "Grenada",
+  "daily_eur": 52,
+  "en": "St. George's",
+  "lat": 12.0535331,
+  "lon": -61.751805
+ },
+ "Salzburg": {
+  "airports": [
+   "SZG"
+  ],
+  "country": "AT",
+  "country_en": "Austria",
+  "daily_eur": 71,
+  "en": "Salzburg",
+  "lat": 47.7981346,
+  "lon": 13.0464806
+ },
+ "San Francisco": {
+  "airports": [
+   "OAK",
+   "SFO",
+   "SJC"
+  ],
+  "country": "US",
+  "country_en": "United States",
+  "daily_eur": 84,
+  "en": "San Francisco",
+  "lat": 37.7879363,
+  "lon": -122.4075201
+ },
+ "San José": {
+  "airports": [
+   "SJO"
+  ],
+  "country": "CR",
+  "country_en": "Costa Rica",
+  "daily_eur": 52,
+  "en": "San José",
+  "lat": 9.9327373,
+  "lon": -84.0796683
+ },
+ "San Marino": {
+  "airports": [
+   "RMI"
+  ],
+  "country": "SM",
+  "country_en": "San Marino",
+  "daily_eur": 69,
+  "en": "San Marino",
+  "lat": 43.9363996,
+  "lon": 12.4466991
+ },
+ "San Salvador": {
+  "airports": [
+   "SAL"
+  ],
+  "country": "SV",
+  "country_en": "El Salvador",
+  "daily_eur": 39,
+  "en": "San Salvador",
+  "lat": 13.697629,
+  "lon": -89.191156
+ },
+ "Sana'a": {
+  "airports": [
+   "SAH"
+  ],
+  "country": "YE",
+  "country_en": "Yemen",
+  "daily_eur": 46.0,
+  "en": "Sanaa",
+  "lat": 15.3538569,
+  "lon": 44.2058841
+ },
+ "Santiago": {
+  "airports": [
+   "SCL"
+  ],
+  "country": "CL",
+  "country_en": "Chile",
+  "daily_eur": 43,
+  "en": "Santiago",
+  "lat": -33.4376995,
+  "lon": -70.6510671
+ },
+ "Santo Domingo": {
+  "airports": [
+   "SDQ"
+  ],
+  "country": "DO",
+  "country_en": "Dominican Republic",
+  "daily_eur": 32,
+  "en": "Santo Domingo",
+  "lat": 18.4713858,
+  "lon": -69.8918436
+ },
+ "Saraybosna": {
+  "airports": [
+   "SJJ"
+  ],
+  "country": "BA",
+  "country_en": "Bosnia and Herzegovina",
+  "en": "Sarajevo",
+  "lat": 43.8570713,
+  "lon": 18.4126147
+ },
+ "Selanik": {
+  "airports": [
+   "SKG"
+  ],
+  "country": "GR",
+  "country_en": "Greece",
+  "daily_eur": 55,
+  "en": "Thessaloniki",
+  "lat": 40.6403167,
+  "lon": 22.9352716
+ },
+ "Selçuk": {
+  "airports": [
+   "ADB"
+  ],
+  "country": "TR",
+  "country_en": "Turkey",
+  "daily_eur": 38,
+  "en": "Selçuk",
+  "lat": 37.9479646,
+  "lon": 27.3685018
+ },
+ "Semerkant": {
+  "airports": [
+   "SKD"
+  ],
+  "country": "UZ",
+  "country_en": "Uzbekistan",
+  "daily_eur": 24,
+  "en": "Samarkand",
+  "lat": 39.6550017,
+  "lon": 66.9756954
+ },
+ "Seul": {
+  "airports": [
+   "GMP",
+   "ICN"
+  ],
+  "country": "KR",
+  "country_en": "South Korea",
+  "daily_eur": 52,
+  "en": "Seoul",
+  "lat": 37.5666791,
+  "lon": 126.9782914
+ },
+ "Sevilla": {
+  "airports": [
+   "SVQ"
+  ],
+  "country": "ES",
+  "country_en": "Spain",
+  "daily_eur": 57,
+  "en": "Seville",
+  "lat": 37.3886303,
+  "lon": -5.9953403
+ },
+ "Sidney": {
+  "airports": [
+   "SYD",
+   "WSI"
+  ],
+  "country": "AU",
+  "country_en": "Australia",
+  "daily_eur": 79,
+  "en": "Sydney",
+  "lat": -33.8698439,
+  "lon": 151.2082848
+ },
+ "Siem Reap": {
+  "airports": [
+   "SAI"
+  ],
+  "country": "KH",
+  "country_en": "Cambodia",
+  "daily_eur": 31,
+  "en": "Siem Reap",
+  "lat": 13.3617562,
+  "lon": 103.8590321
+ },
+ "Singapur": {
+  "airports": [
+   "SIN"
+  ],
+  "country": "SG",
+  "country_en": "Singapore",
+  "daily_eur": 65,
+  "en": "Singapore",
+  "lat": 1.2899175,
+  "lon": 103.8519072
+ },
+ "Sofya": {
+  "airports": [
+   "SOF"
+  ],
+  "country": "BG",
+  "country_en": "Bulgaria",
+  "daily_eur": 20,
+  "en": "Sofia",
+  "lat": 42.6977028,
+  "lon": 23.3217359
+ },
+ "Split": {
+  "airports": [
+   "SPU"
+  ],
+  "country": "HR",
+  "country_en": "Croatia",
+  "daily_eur": 49,
+  "en": "Split",
+  "lat": 43.5116383,
+  "lon": 16.4399659
+ },
+ "Sri Jayawardenapura-Kotte": {
+  "airports": [
+   "RML",
+   "CMB"
+  ],
+  "country": "LK",
+  "country_en": "Sri Lanka",
+  "daily_eur": 23,
+  "en": "Sri Jayawardenepura Kotte",
+  "lat": 6.9,
+  "lon": 79.916388888
+ },
+ "St. John's": {
+  "airports": [
+   "ANU"
+  ],
+  "country": "AG",
+  "country_en": "Antigua and Barbuda",
+  "daily_eur": 68,
+  "en": "St. John's",
+  "lat": 17.1184569,
+  "lon": -61.8448509
+ },
+ "St. Petersburg": {
+  "airports": [
+   "LED"
+  ],
+  "country": "RU",
+  "country_en": "Russia",
+  "daily_eur": 31,
+  "en": "Saint Petersburg",
+  "lat": 59.938732,
+  "lon": 30.316229
+ },
+ "Stockholm": {
+  "airports": [
+   "ARN"
+  ],
+  "country": "SE",
+  "country_en": "Sweden",
+  "daily_eur": 76,
+  "en": "Stockholm",
+  "lat": 59.3251172,
+  "lon": 18.0710935
+ },
+ "Sucre": {
+  "airports": [
+   "SRE"
+  ],
+  "country": "BO",
+  "country_en": "Bolivia",
+  "daily_eur": 33,
+  "en": "Sucre",
+  "lat": -19.0477251,
+  "lon": -65.2594306
+ },
+ "Suva": {
+  "airports": [
+   "SUV"
+  ],
+  "country": "FJ",
+  "country_en": "Fiji",
+  "daily_eur": 32,
+  "en": "Suva",
+  "lat": -18.1415884,
+  "lon": 178.4421662
+ },
+ "São Paulo": {
+  "airports": [
+   "BEL"
+  ],
+  "country": "BR",
+  "country_en": "Brazil",
+  "daily_eur": 39,
+  "en": "São Paulo",
+  "lat": -1.2043218,
+  "lon": -47.1583944
+ },
+ "São Tomé": {
+  "airports": [
+   "TMS"
+  ],
+  "country": "ST",
+  "country_en": "São Tomé and Príncipe",
+  "daily_eur": 56,
+  "en": "São Tomé",
+  "lat": 0.3389242,
+  "lon": 6.7313031
+ },
+ "Tahran": {
+  "airports": [
+   "THR",
+   "IKA",
+   "PYK"
+  ],
+  "country": "IR",
+  "country_en": "Iran",
+  "daily_eur": 150,
+  "en": "Tehran",
+  "lat": 35.6892523,
+  "lon": 51.3896004
+ },
+ "Taipei": {
+  "airports": [
+   "TSA",
+   "TPE"
+  ],
+  "country": "TW",
+  "country_en": "Taiwan",
+  "daily_eur": 46.0,
+  "en": "Taipei",
+  "lat": 25.0375198,
+  "lon": 121.5636796
+ },
+ "Tallinn": {
+  "airports": [
+   "TLL"
+  ],
+  "country": "EE",
+  "country_en": "Estonia",
+  "daily_eur": 63,
+  "en": "Tallinn",
+  "lat": 59.437242,
+  "lon": 24.7572693
+ },
+ "Taşkent": {
+  "airports": [
+   "TAS"
+  ],
+  "country": "UZ",
+  "country_en": "Uzbekistan",
+  "daily_eur": 24,
+  "en": "Tashkent",
+  "lat": 41.3123363,
+  "lon": 69.2787079
+ },
+ "Tegucigalpa": {
+  "airports": [
+   "XPL"
+  ],
+  "country": "HN",
+  "country_en": "Honduras",
+  "daily_eur": 41,
+  "en": "Tegucigalpa",
+  "lat": 14.1058135,
+  "lon": -87.2047053
+ },
+ "Tel Aviv": {
+  "airports": [
+   "TLV"
+  ],
+  "country": "IL",
+  "country_en": "Israel",
+  "daily_eur": 88,
+  "en": "Tel Aviv",
+  "lat": 32.0878132,
+  "lon": 34.7849936
+ },
+ "Thimphu": {
+  "airports": [
+   "PBH"
+  ],
+  "country": "BT",
+  "country_en": "Bhutan",
+  "daily_eur": 20,
+  "en": "Thimphu",
+  "lat": 27.4713546,
+  "lon": 89.6336729
+ },
+ "Tiflis": {
+  "airports": [
+   "TBS"
+  ],
+  "country": "GE",
+  "country_en": "Georgia",
+  "en": "Tbilisi",
+  "lat": 41.6934591,
+  "lon": 44.8014495
+ },
+ "Tiran": {
+  "airports": [
+   "TIA"
+  ],
+  "country": "AL",
+  "country_en": "Albania",
+  "daily_eur": 45,
+  "en": "Tirana",
+  "lat": 41.3283781,
+  "lon": 19.8179825
+ },
+ "Tokyo": {
+  "airports": [
+   "HND",
+   "NRT"
+  ],
+  "country": "JP",
+  "country_en": "Japan",
+  "daily_eur": 58,
+  "en": "Tokyo",
+  "lat": 35.6768601,
+  "lon": 139.7638947
+ },
+ "Toronto": {
+  "airports": [
+   "YYZ"
+  ],
+  "country": "CA",
+  "country_en": "Canada",
+  "daily_eur": 75,
+  "en": "Toronto",
+  "lat": 43.6534817,
+  "lon": -79.3839347
+ },
+ "Trablus": {
+  "airports": [
+   "MJI"
+  ],
+  "country": "LY",
+  "country_en": "Libya",
+  "daily_eur": 28,
+  "en": "Tripoli",
+  "lat": 32.896672,
+  "lon": 13.1777923
+ },
+ "Trabzon": {
+  "airports": [
+   "TZX"
+  ],
+  "country": "TR",
+  "country_en": "Turkey",
+  "daily_eur": 38,
+  "en": "Trabzon",
+  "lat": 41.0054605,
+  "lon": 39.7301463
+ },
+ "Tunus": {
+  "airports": [
+   "TUN"
+  ],
+  "country": "TN",
+  "country_en": "Tunisia",
+  "daily_eur": 27,
+  "en": "Tunis",
+  "lat": 36.8002068,
+  "lon": 10.1857757
+ },
+ "Ubud": {
+  "airports": [
+   "DPS"
+  ],
+  "country": "ID",
+  "country_en": "Indonesia",
+  "daily_eur": 26,
+  "en": "Ubud",
+  "lat": -8.5170195,
+  "lon": 115.2550507
+ },
+ "Ulan Batur": {
+  "airports": [
+   "UBN"
+  ],
+  "country": "MN",
+  "country_en": "Mongolia",
+  "daily_eur": 28,
+  "en": "Ulaanbaatar",
+  "lat": 47.940974,
+  "lon": 106.9179638
+ },
+ "Vaduz": {
+  "airports": [
+   "FDH"
+  ],
+  "country": "LI",
+  "country_en": "Liechtenstein",
+  "daily_eur": 46.0,
+  "en": "Vaduz",
+  "lat": 47.1392862,
+  "lon": 9.5227962
+ },
+ "Valensiya": {
+  "airports": [
+   "VLC"
+  ],
+  "country": "ES",
+  "country_en": "Spain",
+  "daily_eur": 57,
+  "en": "Valencia",
+  "lat": 39.4697065,
+  "lon": -0.3763353
+ },
+ "Valletta": {
+  "airports": [
+   "MLA"
+  ],
+  "country": "MT",
+  "country_en": "Malta",
+  "daily_eur": 58,
+  "en": "Valletta",
+  "lat": 35.8989979,
+  "lon": 14.5136607
+ },
+ "Vancouver": {
+  "airports": [
+   "YVR"
+  ],
+  "country": "CA",
+  "country_en": "Canada",
+  "daily_eur": 75,
+  "en": "Vancouver",
+  "lat": 49.2608724,
+  "lon": -123.113952
+ },
+ "Varşova": {
+  "airports": [
+   "WAW",
+   "WMI"
+  ],
+  "country": "PL",
+  "country_en": "Poland",
+  "daily_eur": 46,
+  "en": "Warsaw",
+  "lat": 52.2333742,
+  "lon": 21.0711489
+ },
+ "Vatikan": {
+  "airports": [
+   "CIA",
+   "FCO"
+  ],
+  "country": "VA",
+  "country_en": "Vatican City",
+  "daily_eur": 46.0,
+  "en": "Vatican City",
+  "lat": 41.9034912,
+  "lon": 12.4528349
+ },
+ "Venedik": {
+  "airports": [
+   "VCE",
+   "TSF"
+  ],
+  "country": "IT",
+  "country_en": "Italy",
+  "daily_eur": 61,
+  "en": "Venice",
+  "lat": 45.4371908,
+  "lon": 12.3345898
+ },
+ "Victoria": {
+  "airports": [
+   "SEZ"
+  ],
+  "country": "SC",
+  "country_en": "Seychelles",
+  "daily_eur": 48,
+  "en": "Victoria",
+  "lat": -4.6232085,
+  "lon": 55.452359
+ },
+ "Vientiane": {
+  "airports": [
+   "VTE"
+  ],
+  "country": "LA",
+  "country_en": "Laos",
+  "daily_eur": 24,
+  "en": "Vientiane",
+  "lat": 17.9640988,
+  "lon": 102.6133707
+ },
+ "Vilnius": {
+  "airports": [
+   "VNO"
+  ],
+  "country": "LT",
+  "country_en": "Lithuania",
+  "daily_eur": 52,
+  "en": "Vilnius",
+  "lat": 54.6870458,
+  "lon": 25.2829111
+ },
+ "Viyana": {
+  "airports": [
+   "VIE"
+  ],
+  "country": "AT",
+  "country_en": "Austria",
+  "daily_eur": 71,
+  "en": "Vienna",
+  "lat": 48.2083537,
+  "lon": 16.3725042
+ },
+ "Washington": {
+  "airports": [
+   "DCA",
+   "IAD",
+   "BWI"
+  ],
+  "country": "US",
+  "country_en": "United States",
+  "daily_eur": 84,
+  "en": "Washington, D.C.",
+  "lat": 38.8950982,
+  "lon": -77.0363849
+ },
+ "Wellington": {
+  "airports": [
+   "WLG"
+  ],
+  "country": "NZ",
+  "country_en": "New Zealand",
+  "daily_eur": 74,
+  "en": "Wellington",
+  "lat": -41.2887953,
+  "lon": 174.7772114
+ },
+ "Windhoek": {
+  "airports": [
+   "WDH"
+  ],
+  "country": "NA",
+  "country_en": "Namibia",
+  "daily_eur": 34,
+  "en": "Windhoek",
+  "lat": -22.5335601,
+  "lon": 17.0454775
+ },
+ "Yamoussoukro": {
+  "airports": [
+   "BYK"
+  ],
+  "country": "CI",
+  "country_en": "Ivory Coast",
+  "daily_eur": 33,
+  "en": "Yamoussoukro",
+  "lat": 6.8200066,
+  "lon": -5.2776034
+ },
+ "Yaren": {
+  "airports": [
+   "INU"
+  ],
+  "country": "NR",
+  "country_en": "Nauru",
+  "daily_eur": 72,
+  "en": "Yaren District",
+  "lat": -0.5471064,
+  "lon": 166.9163479
+ },
+ "Yaunde": {
+  "airports": [
+   "NSI"
+  ],
+  "country": "CM",
+  "country_en": "Cameroon",
+  "daily_eur": 30,
+  "en": "Yaoundé",
+  "lat": 3.8689867,
+  "lon": 11.5213344
+ },
+ "Yeni Delhi": {
+  "airports": [
+   "DEL",
+   "DXN"
+  ],
+  "country": "IN",
+  "country_en": "India",
+  "daily_eur": 20,
+  "en": "New Delhi",
+  "lat": 28.6138954,
+  "lon": 77.2090057
+ },
+ "Zagreb": {
+  "airports": [
+   "ZAG"
+  ],
+  "country": "HR",
+  "country_en": "Croatia",
+  "daily_eur": 49,
+  "en": "Zagreb",
+  "lat": 45.8130967,
+  "lon": 15.9772795
+ },
+ "Zanzibar": {
+  "airports": [
+   "ZNZ"
+  ],
+  "country": "TZ",
+  "country_en": "Tanzania",
+  "daily_eur": 21,
+  "en": "Stone Town",
+  "lat": -6.162658,
+  "lon": 39.1900121
+ },
+ "Zürih": {
+  "airports": [
+   "ZRH"
+  ],
+  "country": "CH",
+  "country_en": "Switzerland",
+  "daily_eur": 107,
+  "en": "Zurich",
+  "lat": 47.3744489,
+  "lon": 8.5410422
+ },
+ "Çanakkale": {
+  "airports": [
+   "CKZ"
+  ],
+  "country": "TR",
+  "country_en": "Turkey",
+  "daily_eur": 38,
+  "en": "Çanakkale",
+  "lat": 40.146271,
+  "lon": 26.4028892
+ },
+ "Üsküp": {
+  "airports": [
+   "SKP"
+  ],
+  "country": "MK",
+  "country_en": "North Macedonia",
+  "daily_eur": 34,
+  "en": "Skopje",
+  "lat": 41.9960783,
+  "lon": 21.4316871
+ },
+ "İsfahan": {
+  "airports": [
+   "IFN"
+  ],
+  "country": "IR",
+  "country_en": "Iran",
+  "daily_eur": 150,
+  "en": "Isfahan",
+  "lat": 32.6707877,
+  "lon": 51.6650002
+ },
+ "İskenderiye": {
+  "airports": [
+   "HBE"
+  ],
+  "country": "EG",
+  "country_en": "Egypt",
+  "daily_eur": 20,
+  "en": "Alexandria",
+  "lat": 31.1991806,
+  "lon": 29.8951716
+ },
+ "İslamabad": {
+  "airports": [
+   "ISB"
+  ],
+  "country": "PK",
+  "country_en": "Pakistan",
+  "daily_eur": 20,
+  "en": "Islamabad",
+  "lat": 33.6938118,
+  "lon": 73.0651511
+ },
+ "İstanbul": {
+  "airports": [
+   "SAW",
+   "IST"
+  ],
+  "country": "TR",
+  "country_en": "Turkey",
+  "daily_eur": 38,
+  "en": "Istanbul",
+  "lat": 41.006381,
+  "lon": 28.9758715
+ },
+ "İzmir": {
+  "airports": [
+   "ADB"
+  ],
+  "country": "TR",
+  "country_en": "Turkey",
+  "daily_eur": 38,
+  "en": "İzmir",
+  "lat": 38.4192537,
+  "lon": 27.128469
+ },
+ "Şanghay": {
+  "airports": [
+   "SHA",
+   "PVG"
+  ],
+  "country": "CN",
+  "country_en": "People's Republic of China",
+  "daily_eur": 40,
+  "en": "Shanghai",
+  "lat": 31.2323437,
+  "lon": 121.4691024
+ },
+ "Şanlıurfa": {
+  "airports": [
+   "GNY"
+  ],
+  "country": "TR",
+  "country_en": "Turkey",
+  "daily_eur": 38,
+  "en": "Şanlıurfa Province",
+  "lat": 37.1596239,
+  "lon": 38.791929
+ },
+ "Şiraz": {
+  "airports": [
+   "SYZ"
+  ],
+  "country": "IR",
+  "country_en": "Iran",
+  "daily_eur": 150,
+  "en": "Shiraz",
+  "lat": 29.6060218,
+  "lon": 52.5378041
+ }
+}

@@ -617,3 +617,30 @@ def test_restaurant_is_not_planned_on_its_closed_day():
     assert "leopoldo" not in [x["id"] for x in planned] and "acik" in [x["id"] for x in planned]
     [tuesday] = activity.insert_meals([day], [closed_monday, further], monday + timedelta(days=1))
     assert "leopoldo" in [x["id"] for x in tuesday]
+
+
+def test_midday_return_flight_leaves_last_day_empty():
+    start = date(2027, 1, 11)
+    assert activity.day_factors(3, start, None, "2027-01-13 13:10")[-1] == 0
+    assert activity.day_factors(3, start, None, "2027-01-13 16:00")[-1] == 0.5
+
+
+@pytest.mark.parametrize("interests", [[], ["tarih", "yemek"], ["müze", "alışveriş"], ["sanat", "doğa"]])
+@pytest.mark.parametrize("pace", ["relaxed", "normal", "busy"])
+def test_rome_vatican_is_one_visit(monkeypatch, interests, pace):
+    """Sistina ayrı durak olmaz; Vatikan Müzeleri ile San Pietro aynı güne düşer; hızlı yemek önerilmez."""
+    catalog = activity.osm.load_catalog("Roma")
+    monkeypatch.setattr(activity, "load_catalog", lambda city, mode: catalog)
+    request = TripRequest(origin="IST", destination="Roma", start_date=date(2027, 1, 14), nights=4,
+                          budget_try=80000, interests=interests, pace=pace)
+    for arrive in ("2027-01-14 08:00", "2027-01-14 13:00"):
+        places, days = activity.run(request, None, arrive=arrive, depart="2027-01-18 13:10")
+        names = {p.id: p.name for p in places}
+        by_day = [[names[i] for i in d.place_ids] for d in days]
+        assert "Sistina Şapeli" not in names.values()
+        assert "Fonzie - The Burger's House" not in names.values()
+        assert by_day[-1] == []
+        vatican = {n: i for i, day in enumerate(by_day) for n in day
+                   if n in ("Vatikan Müzeleri", "San Pietro Bazilikası")}
+        if len(set(vatican.values())) > 1:          # yalnızca günde tek mekan varken ayrılabilir
+            assert max(len(day) for day in by_day) <= 2, by_day
