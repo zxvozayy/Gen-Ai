@@ -2,12 +2,12 @@
 import pytest
 
 from backend.agents import activity, preference
-from backend.contracts import NeedsInfo
-from backend.graph import build_graph
+from backend.contracts import NeedsInfo, Offer, Source
+from backend.graph import _flight_times, build_graph
 
 
 def test_agent_crash_is_logged_not_raised(monkeypatch):
-    def broken(request, feedback, hotel=None):
+    def broken(request, feedback, hotel=None, **flight_times):
         raise ValueError("Overpass 502")
     monkeypatch.setattr(activity, "run", broken)
     result = build_graph().invoke({"text": "test", "log": []})
@@ -89,7 +89,7 @@ def test_mock_data_in_live_mode_is_flagged(monkeypatch):
     monkeypatch.setenv("MODE", "mock")
     mocked = activity.run(request, None)                    # example.json
     monkeypatch.setenv("MODE", "live")
-    monkeypatch.setattr(activity, "run", lambda req, fb, hotel=None: mocked)
+    monkeypatch.setattr(activity, "run", lambda req, fb, hotel=None, **flight_times: mocked)
     result = build_graph().invoke({"text": "test", "log": []})
     warned = {m.agent for m in result["log"] if m.text.startswith("Uyarı: bu ajan henüz gerçek veri")}
     assert warned == {"activity", "travel"}                 # ikisi de example.json'dan (mode=mock)
@@ -115,7 +115,7 @@ def test_agents_talk_to_each_other_in_order():
     result = build_graph().invoke({"text": "test", "log": []})
     route = [(m.agent, m.to) for m in result["log"]]
     for step in [("preference", "travel"), ("travel", "activity"), ("activity", "budget"),
-                 ("budget", "travel"), ("travel", "budget"), ("budget", "verifier"), ("verifier", "advisor"), ("advisor", None)]:
+                 ("budget", "travel"), ("travel", "budget"), ("budget", "activity"), ("activity", "advisor"), ("verifier", "advisor"), ("advisor", None)]:
         assert step in route
     assert result["log"][-1].agent == "advisor" and result["recommendation"].within_budget
 
@@ -145,3 +145,12 @@ def test_unsolved_objection_reaches_recommendation(monkeypatch):
     assert sum((m.agent, m.to) == ("activity", "travel") for m in result["log"]) == 1   # bir kez itiraz
     assert any("daha merkezi" in m.text.lower() for m in result["log"] if m.agent == "travel")
     assert any("Otel gezilecek yerlere uzak" in c for c in result["recommendation"].cautions)
+
+
+def test_activity_gets_selected_flight_times():
+    flight = Offer(id="F1", kind="flight", title="Uçuş", price=100, currency="EUR",
+                   source=Source(mode="mock", provider="test", fetched_at="2026-12-13T10:00:00"),
+                   details={"arrive": "2027-01-10 19:00", "return_depart": "2027-01-14 08:00"})
+    state = {"offers": [flight], "selected_ids": ["F1"]}
+    assert _flight_times(state) == {"arrive": "2027-01-10 19:00", "depart": "2027-01-14 08:00"}
+    assert _flight_times({}) == {"arrive": None, "depart": None}

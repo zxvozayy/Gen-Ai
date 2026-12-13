@@ -12,7 +12,7 @@ type Props = { days: DayPlan[]; places: Place[]; start: string; active: number |
 export default function DayProgram({ days, places, start, active, onSelect }: Props) {
   const byId = new Map(places.map((place) => [place.id, place]));
   return (
-    <Card label={`${days.length} günlük program · güne tıkla, haritada gör`}>
+    <Card label={`${days.length} günlük program · güne tıkla: harita ve yol tarifi`}>
       <ol className="mt-2 max-h-[calc(100%-1.5rem)] space-y-1 overflow-y-auto">
         {days.map((day) => {
           const stops = day.place_ids.map((id) => byId.get(id)).filter((p): p is Place => Boolean(p));
@@ -38,6 +38,30 @@ export default function DayProgram({ days, places, start, active, onSelect }: Pr
               </div>
               {categories[0] && <span className="text-xs font-bold uppercase tracking-wide text-accent-dark">{categories[0]}</span>}
               </button>
+              {active === day.day && day.legs && day.legs.length > 0 && (
+                <ul className="mb-2 ml-14 space-y-2 border-l-2 border-slate-200 pl-3 text-sm">
+                  {day.legs.map((leg) => (
+                    <li key={`${leg.from_name}-${leg.to_name}`}>
+                      <p className="text-slate-700">
+                        {leg.from_name} → {leg.to_name}:{" "}
+                        <strong>
+                          {leg.mode === "transit" ? `toplu taşıma ${leg.transit_minutes} dk` : `yürü ${leg.walk_minutes} dk`}
+                        </strong>
+                      </p>
+                      <p className="text-xs text-slate-500">
+                        {leg.mode === "transit" && `Yürürsen ${leg.walk_minutes} dk · `}
+                        {leg.drive_minutes != null && `Araba/taksi ${leg.drive_minutes} dk · `}
+                        <a href={leg.maps_url} target="_blank" rel="noreferrer" className="font-bold text-accent-dark underline underline-offset-4">
+                          Google Maps&apos;te kontrol et ↗
+                        </a>
+                      </p>
+                      {leg.lines.map((line) => (
+                        <p key={line} className="text-xs text-slate-600">🚇 {line}</p>
+                      ))}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           );
         })}

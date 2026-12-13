@@ -30,7 +30,17 @@ export type Offer = {
 };
 
 export type Place = { id: string; name: string; category: string; lat: number; lon: number; source: Source };
-export type DayPlan = { day: number; place_ids: string[]; walking_minutes: number | null; note: string };
+export type Leg = {
+  from_name: string;
+  to_name: string;
+  mode: "walk" | "transit";
+  walk_minutes: number;
+  transit_minutes: number | null;
+  drive_minutes: number | null;
+  lines: string[];
+  maps_url: string;
+};
+export type DayPlan = { day: number; place_ids: string[]; walking_minutes: number | null; note: string; legs?: Leg[] };
 
 export type Report = {
   flights_try: number;

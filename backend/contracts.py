@@ -45,11 +45,24 @@ class Place(BaseModel):
     source: Source
 
 
+class Leg(BaseModel):
+    """Bir duraktan diğerine nasıl gidileceği (Aktivite & Rota ajanı yazar)."""
+    from_name: str
+    to_name: str
+    mode: Literal["walk", "transit"]     # ajanın önerisi
+    walk_minutes: int                    # tamamını yürüyerek
+    transit_minutes: int | None = None
+    drive_minutes: int | None = None     # araba / taksi
+    lines: list[str] = []                # "Metro A (Termini → Ottaviano)"
+    maps_url: str
+
+
 class DayPlan(BaseModel):
     day: int
     place_ids: list[str]
     walking_minutes: int | None = None
     note: str = ""                   # LLM yazar, rakam içermez
+    legs: list[Leg] = []             # otelden ilk mekana ve mekanlar arası yollar
 
 
 class BudgetReport(BaseModel):

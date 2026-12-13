@@ -13,8 +13,8 @@ from datetime import date, datetime, timedelta
 from itertools import permutations
 from pathlib import Path
 
-from backend.contracts import DayPlan, Feedback, Place, TripRequest
-from backend.tools import hours, osm, route, weather, wikivoyage
+from backend.contracts import DayPlan, Feedback, Leg, Place, TripRequest
+from backend.tools import directions, hours, osm, route, weather, wikivoyage
 
 SNAPSHOT = Path(__file__).resolve().parents[2] / "data" / "test_data" / "example.json"  # MODE=mock
 
@@ -22,6 +22,10 @@ PER_DAY = {"relaxed": 2, "normal": 3, "busy": 4}       # günde kaç mekan (rest
 SLOWER = {"busy": "normal", "normal": "relaxed", "relaxed": "relaxed"}
 MAX_LLM_PLACES = 60                                     # LLM'e gösterilecek en fazla mekan
 LONG_WALK_MINUTES = 60                                  # bunu aşan gün için toplu taşıma önerilir
+LONG_LEG_MINUTES = 20       # bundan uzun yürüyüş için otobüs/metro aranır
+TRANSIT_GAIN_MINUTES = 10   # toplu taşıma en az bu kadar kazandırıyorsa önerilir
+MAX_ROUTE_SEARCHES = 6      # plan başına en fazla rota araması (SerpApi kotası)
+CLOSED = Path(__file__).resolve().parents[2] / "data" / "closed_places.json"  # haritada görünmeyen kapalılar
 FAMOUS = 10            # bu kadar dilde Wikipedia sayfası olan çarşı (Kapalıçarşı) herkese önerilebilir
 MUST_SEE = 3           # şehrin en ünlü bu kadar yeri (Kolezyum, San Pietro) planda olur; üç mekana biri
 # Kaba ziyaret süreleri (dakika): günleri dengelemek için; LLM değil kural belirler.
@@ -99,8 +103,10 @@ def run(request: TripRequest, feedback: Feedback | None,
         pace = SLOWER[pace]          # itiraz geldiyse programı hafiflet
     day_count = request.nights + 1
     categories = wanted_categories(request.interests)
-    catalog = {**catalog, "places": [p for p in catalog["places"]          # kalıcı olarak kapalı
-                                     if len(hours.closed_weekdays(p.get("opening_hours"))) < 7]}
+    closed = json.loads(CLOSED.read_text(encoding="utf-8"))
+    catalog = {**catalog, "places": [p for p in catalog["places"]          # kapalı olduğu bilinenler
+                                     if len(hours.closed_weekdays(p.get("opening_hours"))) < 7
+                                     and p.get("wikidata") not in closed]}
 
     sights = [p for p in catalog["places"] if p["category"] not in ("food", "nightlife")
               and (p["category"] != "shopping" or "shopping" in categories
@@ -155,6 +161,74 @@ def run(request: TripRequest, feedback: Feedback | None,
 
 
 # ---------- Veri ----------
+
+def plan_routes(days: list[DayPlan], places: list[Place], hotel: route.Point | None,
+                hotel_name: str | None = None) -> tuple[list[DayPlan], str]:
+    """Her gün için otel -> ilk mekan ve mekanlar arası yolları çıkarır, yürümek mi toplu taşıma mı
+    karar verir. (günler, ajan akışına yazılacak cümle) döner. Toplu taşıma yalnızca uzun
+    yürüyüşlerde aranır; arama yapılamazsa yürüme önerilir ve link verilir."""
+    live = os.environ.get("MODE", "live") == "live"
+    by_id = {p.id: p for p in places}
+    stops = []                                    # gün başına [(ad, nokta), ...]
+    for day in days:
+        chain = [(by_id[i].name, (by_id[i].lat, by_id[i].lon)) for i in day.place_ids if i in by_id]
+        if chain and hotel:
+            chain.insert(0, (hotel_name or "Otel", hotel))
+        stops.append(chain)
+    points = [point for chain in stops for _, point in chain]
+    table = route.foot_table(points) if live else None
+    pairs = [(a, b) for chain in stops for a, b in zip(chain, chain[1:])]
+    minutes = {(a[1], b[1]): route.walking_minutes([a[1], b[1]], table) for a, b in pairs}
+
+    long = sorted((k for k, m in minutes.items() if m > LONG_LEG_MINUTES), key=lambda k: -minutes[k])
+    found, failed = {}, 0
+    for key in long[:MAX_ROUTE_SEARCHES] if live else []:
+        try:
+            found[key] = directions.transit(*key)
+        except Exception:
+            failed += 1
+
+    result, rides = [], []
+    for day, chain in zip(days, stops):
+        legs, walked = [], 0
+        for (from_name, start), (to_name, end) in zip(chain, chain[1:]):
+            walk = minutes[(start, end)]
+            info = found.get((start, end), {})
+            transit = info.get("transit_minutes")
+            ride = bool(transit) and walk > LONG_LEG_MINUTES and transit <= walk - TRANSIT_GAIN_MINUTES
+            legs.append(Leg(from_name=from_name, to_name=to_name, mode="transit" if ride else "walk",
+                            walk_minutes=walk, transit_minutes=transit,
+                            drive_minutes=info.get("drive_minutes"),
+                            lines=info.get("lines", []) if ride else [],
+                            maps_url=directions.maps_url(start, end, "transit" if ride else "walking")))
+            walked += (info.get("transit_walk_minutes") or 0) if ride else walk
+            if ride:
+                rides.append(f"{day.day}. gün {from_name} → {to_name}: {', '.join(legs[-1].lines)}")
+        result.append(day.model_copy(update={"legs": legs,
+                                             "walking_minutes": walked if chain else None}))
+
+    if rides:
+        text = f"Yolları çıkardım; {len(rides)} yerde yürümek yerine toplu taşıma öneriyorum. " + " | ".join(rides)
+    else:
+        text = "Yolları çıkardım; duraklar yürüme mesafesinde."
+    if failed or len(long) > MAX_ROUTE_SEARCHES:
+        text += " Bazı uzun yollar için hat bilgisi alınamadı; haritadaki linkten bakabilirsin."
+    return result, text
+
+
+def weather_report(request: TripRequest, lat: float, lon: float) -> tuple[str, bool]:
+    """(ajanın söylediği cümle, hava hesaba katılamadı mı) döner."""
+    if not weather.in_forecast_range(request.start_date):
+        return ("Hava durumu hesaba katılmadı: tahmin yalnızca gidişe 16 günden az kala var. "
+                "Tarih yaklaşınca planı tekrar iste."), True
+    rainy = weather.rainy_days(lat, lon, request.start_date, request.nights + 1)
+    if rainy is None:
+        return "Hava durumu hesaba katılmadı: tahmin servisine ulaşılamadı.", True
+    if not rainy:
+        return "Hava tahminine baktım: yağışlı gün görünmüyor.", False
+    listed = ", ".join(f"{d}." for d in sorted(rainy))
+    return f"Hava tahminine baktım: {listed} gün yağışlı; kapalı mekanları o günlere öncelikle koydum.", False
+
 
 def load_catalog(city: str | None, mode: str) -> dict:
     """mock: example.json; live: osm.load_catalog (önbellek -> canlı -> snapshot)."""
