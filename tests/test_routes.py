@@ -89,3 +89,12 @@ def test_known_closed_place_is_never_planned(monkeypatch):
     monkeypatch.setattr(activity, "load_catalog", lambda city, mode: {"city": city, "places": [closed, open_]})
     places, _ = activity.run(request(date(2027, 1, 10)), None)
     assert [p.name for p in places] == ["Açık Müze"]
+
+
+def test_same_route_is_searched_only_once(monkeypatch, tmp_path):
+    monkeypatch.setattr(directions.cache, "CACHE_DIR", tmp_path)
+    calls = []
+    monkeypatch.setattr(directions.serpapi, "search",
+                        lambda params: (calls.append(params) or {"directions": []}, None, "live"))
+    first = directions.transit((41.9, 12.4), (41.8, 12.5))
+    assert directions.transit((41.9, 12.4), (41.8, 12.5)) == first and len(calls) == 1

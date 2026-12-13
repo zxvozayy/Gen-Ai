@@ -18,14 +18,14 @@ def make_key(provider: str, params: dict) -> str:
     return f"{provider}_{digest[:16]}"
 
 
-def get(provider: str, params: dict) -> tuple[dict, datetime] | None:
+def get(provider: str, params: dict, max_age: timedelta | None = None) -> tuple[dict, datetime] | None:
     """Önbellekte varsa (cevap, alınma zamanı), yoksa None."""
     path = CACHE_DIR / f"{make_key(provider, params)}.json"
     if not path.exists():
         return None
     stored = json.loads(path.read_text(encoding="utf-8"))
     fetched_at = datetime.fromisoformat(stored["fetched_at"])
-    if datetime.now() - fetched_at > MAX_AGE:
+    if datetime.now() - fetched_at > (max_age or MAX_AGE):
         return None
     return stored["response"], fetched_at
 
