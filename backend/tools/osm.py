@@ -136,8 +136,30 @@ def overpass_query(lat: float, lon: float) -> str:
 );
 out center tags;"""
 
+def extras_query(lat: float, lon: float) -> str:
+    """Gece hayatı, alışveriş ve sanat: çoğunun Wikipedia sayfası olmadığından ayrı sorgu."""
+    wide, near = _bbox(lat, lon, SIGHT_KM), _bbox(lat, lon, FOOD_KM)
+    return f"""[out:json][timeout:300];
+(
+  nwr["amenity"~"^(bar|pub|nightclub|biergarten)$"]["name"][!"brand"]{near};
+  nwr["shop"~"^(mall|department_store)$"]["name"]{wide};
+  nwr["amenity"="marketplace"]["name"]{wide};
+  nwr["tourism"="gallery"]["name"]{wide};
+  nwr["amenity"="arts_centre"]["name"]{wide};
+);
+out center tags;"""
+
+
+def fetch_extras(lat: float, lon: float, attempts: int, wait: int) -> dict:
+    return _overpass(extras_query(lat, lon), attempts, wait)
+
+
 def fetch_overpass(lat: float, lon: float, attempts: int, wait: int) -> dict:
-    body = urllib.parse.urlencode({"data": overpass_query(lat, lon)}).encode()
+    return _overpass(overpass_query(lat, lon), attempts, wait)
+
+
+def _overpass(query: str, attempts: int, wait: int) -> dict:
+    body = urllib.parse.urlencode({"data": query}).encode()
 
     def fetch():
         data = request_json(OVERPASS_URL, data=body, timeout=330)
@@ -150,7 +172,10 @@ def fetch_overpass(lat: float, lon: float, attempts: int, wait: int) -> dict:
 
 def fetch_wikidata(qids: list[str], attempts: int = 2, wait: int = 5) -> dict[str, dict]:
     """Q-id -> {"popularity", "description" (Türkçe), "label_tr", "label_en", "lat", "lon",
-    "is_place"}.
+    "is_place", "part_of"}.
+
+    part_of: kaydın parçası olduğu ya da içinde bulunduğu yerler (P361, P276). "Raffaello
+    Odaları" Vatikan Müzeleri'nin içindedir; ikisi aynı plana ayrı ayrı girmesin.
 
     is_place: kayıt bir insan ya da olay değil ve koordinatı var. OSM'de türbenin wikidata'sı
     padişahı, bir anıtınki kuşatmayı gösterebiliyor; onların ünü mekana sayılmaz. Olay: belli
@@ -186,7 +211,22 @@ def fetch_wikidata(qids: list[str], attempts: int = 2, wait: int = 5) -> dict[st
                          "label_tr": row.get("labelTr", {}).get("value"),
                          "label_en": row.get("labelEn", {}).get("value"),
                          "is_place": (row["human"]["value"] == "false"
-                                      and row["event"]["value"] == "false" and lat is not None)}
+                                      and row["event"]["value"] == "false" and lat is not None),
+                         "part_of": []}
+        parts_query = """SELECT ?item ?part WHERE {
+  VALUES ?item { %s }
+  ?item wdt:P361|wdt:P276 ?part .
+}""" % values
+        parts_body = urllib.parse.urlencode({"query": parts_query}).encode()
+        parts = _with_retry(
+            lambda: request_json(WIKIDATA_SPARQL_URL, data=parts_body, timeout=120,
+                                 headers={"Accept": "application/sparql-results+json"}),
+            "Wikidata", attempts, wait)
+        for row in parts["results"]["bindings"]:
+            qid = row["item"]["value"].rsplit("/", 1)[-1]
+            part = row["part"]["value"].rsplit("/", 1)[-1]
+            if qid in info and part.startswith("Q") and part not in info[qid]["part_of"]:
+                info[qid]["part_of"].append(part)
     return info
 
 def fetch_raw(city: str, query: str | None = None, place: dict | None = None,
@@ -196,12 +236,31 @@ def fetch_raw(city: str, query: str | None = None, place: dict | None = None,
     started = time.time()
     place = place or geocode(query or city, expect_qid, fallback)
     overpass = fetch_overpass(place["lat"], place["lon"], attempts, wait)
-    qids = [q for q in (_qid(e.get("tags", {})) for e in overpass["elements"]) if q]
+    extras = fetch_extras(place["lat"], place["lon"], attempts, wait)
+    elements = overpass["elements"] + extras["elements"]
+    qids = [q for q in (_qid(e.get("tags", {})) for e in elements) if q]
     wikidata = fetch_wikidata(qids, attempts, wait)
     return {"city": city, "geocode": place,
             "fetched_at": datetime.now().isoformat(timespec="seconds"),
             "seconds": round(time.time() - started, 1),
-            "overpass": overpass, "wikidata": wikidata}
+            "overpass": overpass, "extras": extras, "wikidata": wikidata}
+
+
+def upgrade_raw(raw: dict, attempts: int = 4, wait: int = 15) -> bool:
+    """Eski önbelleğe eksik parçaları ekler (gece hayatı/alışveriş/sanat sorgusu, Wikidata'nın
+    part_of alanı). Bir şey eklendiyse True; Overpass ana sorgusu yeniden çalışmaz."""
+    changed = False
+    if "extras" not in raw:
+        geo = raw["geocode"]
+        raw["extras"] = fetch_extras(geo["lat"], geo["lon"], attempts, wait)
+        changed = True
+    elements = raw["overpass"]["elements"] + raw["extras"]["elements"]
+    qids = {q for q in (_qid(e.get("tags", {})) for e in elements) if q}
+    stale = [q for q in qids if q not in raw["wikidata"] or "part_of" not in raw["wikidata"][q]]
+    if stale:
+        raw["wikidata"].update(fetch_wikidata(stale, attempts, wait))
+        changed = True
+    return changed
 
 def _save_cache(city: str, raw: dict) -> None:
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
@@ -246,12 +305,14 @@ def build_index() -> Path:
 # ---------- Ajanın kullandığı giriş ----------
 
 def load_catalog(city: str) -> dict:
-    """Önbellek -> hazır snapshot -> canlı. Hiçbiri yoksa RuntimeError (mekan uydurulmaz)."""
-    if cache_path(city).exists():
-        return make_catalog(_read(cache_path(city)), "cache")
+    """Hazır snapshot -> önbellek -> canlı. Hiçbiri yoksa RuntimeError (mekan uydurulmaz).
+
+    Snapshot önce: depodaki dosya ekipte herkeste aynıdır; yerel önbellek eski olabilir."""
     found = find_snapshot(city)
     if found:
         return _read(found)
+    if cache_path(city).exists():
+        return make_catalog(_read(cache_path(city)), "cache")
     place = geocode(city)                       # LookupError: böyle bir şehir yok
     found = find_snapshot(qid=place["wikidata"])  # "Wien" yazıldıysa Viyana snapshot'ı
     if found:

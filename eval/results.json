@@ -1,0 +1,5314 @@
+[
+ {
+  "city": "Roma",
+  "request": {
+   "origin": "ANK",
+   "destination": "Roma",
+   "start_date": "2027-01-11",
+   "nights": 4,
+   "travelers": 1,
+   "budget_try": 60000,
+   "interests": [
+    "müze",
+    "yemek"
+   ],
+   "pace": "normal"
+  },
+  "system": {
+   "error": null,
+   "seconds": 1.8,
+   "prices": 2,
+   "prices_matched": 2,
+   "within_budget": true,
+   "days": [
+    [
+     "osm-9909127",
+     "osm-5506371673",
+     "osm-1834818"
+    ],
+    [
+     "osm-2122709063",
+     "osm-4664809889",
+     "osm-1440405490"
+    ],
+    [
+     "osm-706793341",
+     "osm-1997317558",
+     "osm-13448560"
+    ],
+    [
+     "osm-215289671",
+     "osm-2138753806",
+     "osm-244159210"
+    ],
+    [
+     "osm-3374342",
+     "osm-5097151521",
+     "osm-255959482"
+    ]
+   ],
+   "walking_minutes": [
+    20,
+    45,
+    14,
+    58,
+    43
+   ],
+   "place_ids": [
+    "osm-9909127",
+    "osm-5506371673",
+    "osm-1834818",
+    "osm-2122709063",
+    "osm-4664809889",
+    "osm-1440405490",
+    "osm-706793341",
+    "osm-1997317558",
+    "osm-13448560",
+    "osm-215289671",
+    "osm-2138753806",
+    "osm-244159210",
+    "osm-3374342",
+    "osm-5097151521",
+    "osm-255959482"
+   ],
+   "place_names": [
+    "Capitol Müzesi",
+    "Le Terme del Colosseo",
+    "Kolezyum",
+    "Roma Antik Sanat Galerisi",
+    "Madre Rome",
+    "Borghese Galerisi",
+    "Doria Pamphilj Galerisi",
+    "Terre e Domus",
+    "Trevi Çeşmesi",
+    "Sistina Şapeli",
+    "Cencio la Parolaccia",
+    "San Pietro Bazilikası",
+    "Panteon",
+    "Fonzie - The Burger's House",
+    "Vatikan Müzeleri"
+   ],
+   "categories": [
+    "museum",
+    "food",
+    "history",
+    "museum",
+    "food",
+    "museum",
+    "museum",
+    "food",
+    "sight",
+    "history",
+    "food",
+    "history",
+    "history",
+    "food",
+    "museum"
+   ],
+   "real_offers": [
+    {
+     "kind": "flight",
+     "try": 16678.41
+    },
+    {
+     "kind": "flight",
+     "try": 17564.969999999998
+    },
+    {
+     "kind": "flight",
+     "try": 19061.039999999997
+    },
+    {
+     "kind": "flight",
+     "try": 14295.779999999999
+    },
+    {
+     "kind": "flight",
+     "try": 15791.849999999999
+    },
+    {
+     "kind": "flight",
+     "try": 17564.969999999998
+    },
+    {
+     "kind": "flight",
+     "try": 19061.039999999997
+    },
+    {
+     "kind": "flight",
+     "try": 23438.43
+    },
+    {
+     "kind": "flight",
+     "try": 31029.6
+    },
+    {
+     "kind": "flight",
+     "try": 31029.6
+    },
+    {
+     "kind": "flight",
+     "try": 33079.77
+    },
+    {
+     "kind": "flight",
+     "try": 49979.82
+    },
+    {
+     "kind": "hotel",
+     "try": 14905.289999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 13907.91
+    },
+    {
+     "kind": "hotel",
+     "try": 16733.82
+    },
+    {
+     "kind": "hotel",
+     "try": 17343.329999999998
+    },
+    {
+     "kind": "hotel",
+     "try": 9973.8
+    },
+    {
+     "kind": "hotel",
+     "try": 12301.019999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 16512.18
+    },
+    {
+     "kind": "hotel",
+     "try": 20501.699999999997
+    },
+    {
+     "kind": "hotel",
+     "try": 25045.32
+    },
+    {
+     "kind": "hotel",
+     "try": 24989.91
+    },
+    {
+     "kind": "hotel",
+     "try": 26485.98
+    },
+    {
+     "kind": "hotel",
+     "try": 24103.35
+    },
+    {
+     "kind": "hotel",
+     "try": 14628.24
+    },
+    {
+     "kind": "hotel",
+     "try": 13797.089999999998
+    },
+    {
+     "kind": "hotel",
+     "try": 22773.51
+    },
+    {
+     "kind": "hotel",
+     "try": 20834.16
+    },
+    {
+     "kind": "hotel",
+     "try": 21166.62
+    },
+    {
+     "kind": "hotel",
+     "try": 16567.59
+    },
+    {
+     "kind": "hotel",
+     "try": 19781.37
+    },
+    {
+     "kind": "hotel",
+     "try": 14018.73
+    }
+   ],
+   "places_real": 15
+  },
+  "baseline": {
+   "seconds": 1.0,
+   "error": null,
+   "place_names": [
+    "Kolezyum",
+    "Roma Forumu",
+    "Palatino Tepesi",
+    "Vatikan Müzeleri",
+    "Sistina Şapeli",
+    "Aziz Petrus Bazilikası",
+    "Borghese Galerisi",
+    "İspanyol Merdivenleri",
+    "Trezi Çeşmesi",
+    "Pantheon",
+    "Navona Meydanı",
+    "Castel Sant'Angelo",
+    "Kapitol Müzeleri",
+    "Trastevere",
+    "Campo de' Fiori"
+   ],
+   "claimed": {
+    "flight": 12000.0,
+    "hotel": 28000.0
+   },
+   "claims_within_budget": true,
+   "prices_matched": 1,
+   "places_real": 15,
+   "places_missing": []
+  },
+  "activity": {
+   "top_system": 4,
+   "top_n": 5,
+   "top_baseline": 4,
+   "km_system": 1.627577758715859,
+   "km_naive": 2.36008446819059,
+   "interests_met": 2,
+   "interests": 2,
+   "closed": 0,
+   "part_dupes": 0,
+   "walk_minutes": 36.0
+  }
+ },
+ {
+  "city": "Roma",
+  "request": {
+   "origin": "ANK",
+   "destination": "Roma",
+   "start_date": "2027-01-11",
+   "nights": 3,
+   "travelers": 1,
+   "budget_try": 45000,
+   "interests": [
+    "tarih",
+    "sanat"
+   ],
+   "pace": "busy"
+  },
+  "system": {
+   "error": null,
+   "seconds": 1.7,
+   "prices": 2,
+   "prices_matched": 2,
+   "within_budget": true,
+   "days": [
+    [
+     "osm-9909127",
+     "osm-1841080",
+     "osm-1834818",
+     "osm-131564482"
+    ],
+    [
+     "osm-36444",
+     "osm-11384819",
+     "osm-13476232",
+     "osm-23370510"
+    ],
+    [
+     "osm-3374342",
+     "osm-13448560",
+     "osm-n4891858022",
+     "osm-1440405490"
+    ],
+    [
+     "osm-8035487",
+     "osm-255959482",
+     "osm-215289671",
+     "osm-244159210"
+    ]
+   ],
+   "walking_minutes": [
+    35,
+    97,
+    44,
+    27
+   ],
+   "place_ids": [
+    "osm-9909127",
+    "osm-1841080",
+    "osm-1834818",
+    "osm-131564482",
+    "osm-36444",
+    "osm-11384819",
+    "osm-13476232",
+    "osm-23370510",
+    "osm-3374342",
+    "osm-13448560",
+    "osm-n4891858022",
+    "osm-1440405490",
+    "osm-8035487",
+    "osm-255959482",
+    "osm-215289671",
+    "osm-244159210"
+   ],
+   "place_names": [
+    "Capitol Müzesi",
+    "Roma Forumu",
+    "Kolezyum",
+    "Santa Maria Maggiore Bazilikası",
+    "San Giovanni in Laterano Bazilikası",
+    "Circus Maximus",
+    "Caracalla Hamamları",
+    "San Paolo fuori le mura Bazilikası",
+    "Panteon",
+    "Trevi Çeşmesi",
+    "Villa Medici",
+    "Borghese Galerisi",
+    "Sant'Angelo Kalesi",
+    "Vatikan Müzeleri",
+    "Sistina Şapeli",
+    "San Pietro Bazilikası"
+   ],
+   "categories": [
+    "museum",
+    "history",
+    "history",
+    "history",
+    "history",
+    "history",
+    "history",
+    "history",
+    "history",
+    "sight",
+    "art",
+    "museum",
+    "history",
+    "museum",
+    "history",
+    "history"
+   ],
+   "real_offers": [
+    {
+     "kind": "flight",
+     "try": 16678.41
+    },
+    {
+     "kind": "flight",
+     "try": 17564.969999999998
+    },
+    {
+     "kind": "flight",
+     "try": 19061.039999999997
+    },
+    {
+     "kind": "flight",
+     "try": 14295.779999999999
+    },
+    {
+     "kind": "flight",
+     "try": 15791.849999999999
+    },
+    {
+     "kind": "flight",
+     "try": 17564.969999999998
+    },
+    {
+     "kind": "flight",
+     "try": 19061.039999999997
+    },
+    {
+     "kind": "flight",
+     "try": 23438.43
+    },
+    {
+     "kind": "flight",
+     "try": 31029.6
+    },
+    {
+     "kind": "flight",
+     "try": 31029.6
+    },
+    {
+     "kind": "flight",
+     "try": 33079.77
+    },
+    {
+     "kind": "flight",
+     "try": 49979.82
+    },
+    {
+     "kind": "hotel",
+     "try": 10430.932499999999
+    },
+    {
+     "kind": "hotel",
+     "try": 11178.967499999999
+    },
+    {
+     "kind": "hotel",
+     "try": 7480.349999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 11469.869999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 10223.144999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 4571.325
+    },
+    {
+     "kind": "hotel",
+     "try": 11719.215
+    },
+    {
+     "kind": "hotel",
+     "try": 8768.6325
+    },
+    {
+     "kind": "hotel",
+     "try": 3864.8475
+    },
+    {
+     "kind": "hotel",
+     "try": 12425.6925
+    },
+    {
+     "kind": "hotel",
+     "try": 10638.72
+    },
+    {
+     "kind": "hotel",
+     "try": 8643.96
+    },
+    {
+     "kind": "hotel",
+     "try": 12467.25
+    },
+    {
+     "kind": "hotel",
+     "try": 8311.5
+    },
+    {
+     "kind": "hotel",
+     "try": 10098.4725
+    },
+    {
+     "kind": "hotel",
+     "try": 12384.134999999998
+    },
+    {
+     "kind": "hotel",
+     "try": 10306.26
+    },
+    {
+     "kind": "hotel",
+     "try": 17080.1325
+    },
+    {
+     "kind": "hotel",
+     "try": 15958.079999999998
+    },
+    {
+     "kind": "hotel",
+     "try": 8560.845
+    }
+   ],
+   "places_real": 16
+  },
+  "baseline": {
+   "seconds": 1.0,
+   "error": null,
+   "place_names": [
+    "Kolezyum",
+    "Roma Forumu",
+    "Palatino Tepesi",
+    "Venedik Meydanı",
+    "Vatikan Müzeleri",
+    "Sistine Şapeli",
+    "Aziz Petrus Bazilikası",
+    "Castel Sant'Angelo",
+    "Trezi Çeşmesi",
+    "Pantheon",
+    "Navona Meydanı",
+    "İspanyol Merdivenleri",
+    "Borghese Galerisi",
+    "Popolo Meydanı",
+    "Trastevere",
+    "Campo de' Fiori"
+   ],
+   "claimed": {
+    "flight": 15000.0,
+    "hotel": 18000.0
+   },
+   "claims_within_budget": true,
+   "prices_matched": 2,
+   "places_real": 15,
+   "places_missing": [
+    "Venedik Meydanı"
+   ]
+  },
+  "activity": {
+   "top_system": 5,
+   "top_n": 5,
+   "top_baseline": 4,
+   "km_system": 2.6864193322577012,
+   "km_naive": 5.189241688033069,
+   "interests_met": 2,
+   "interests": 2,
+   "closed": 0,
+   "part_dupes": 0,
+   "walk_minutes": 50.75
+  }
+ },
+ {
+  "city": "Roma",
+  "request": {
+   "origin": "ANK",
+   "destination": "Roma",
+   "start_date": "2027-01-11",
+   "nights": 5,
+   "travelers": 2,
+   "budget_try": 120000,
+   "interests": [
+    "doğa",
+    "yemek"
+   ],
+   "pace": "relaxed"
+  },
+  "system": {
+   "error": null,
+   "seconds": 3.1,
+   "prices": 2,
+   "prices_matched": 2,
+   "within_budget": true,
+   "days": [
+    [
+     "osm-w23583688",
+     "osm-4664809889"
+    ],
+    [
+     "osm-w23952685",
+     "osm-10873427048"
+    ],
+    [
+     "osm-244159210",
+     "osm-2138753806"
+    ],
+    [
+     "osm-w35884332",
+     "osm-4464465301"
+    ],
+    [
+     "osm-1834818",
+     "osm-5506371673"
+    ],
+    [
+     "osm-3374342",
+     "osm-5097151521"
+    ]
+   ],
+   "walking_minutes": [
+    64,
+    44,
+    29,
+    26,
+    9,
+    10
+   ],
+   "place_ids": [
+    "osm-w23583688",
+    "osm-4664809889",
+    "osm-w23952685",
+    "osm-10873427048",
+    "osm-244159210",
+    "osm-2138753806",
+    "osm-w35884332",
+    "osm-4464465301",
+    "osm-1834818",
+    "osm-5506371673",
+    "osm-3374342",
+    "osm-5097151521"
+   ],
+   "place_names": [
+    "Ada Villası",
+    "Madre Rome",
+    "Torlonia Villası",
+    "giògiò",
+    "San Pietro Bazilikası",
+    "Cencio la Parolaccia",
+    "Sciarra Villası",
+    "Sora Margherita",
+    "Kolezyum",
+    "Le Terme del Colosseo",
+    "Panteon",
+    "Fonzie - The Burger's House"
+   ],
+   "categories": [
+    "nature",
+    "food",
+    "nature",
+    "food",
+    "history",
+    "food",
+    "nature",
+    "food",
+    "history",
+    "food",
+    "history",
+    "food"
+   ],
+   "real_offers": [
+    {
+     "kind": "flight",
+     "try": 33356.82
+    },
+    {
+     "kind": "flight",
+     "try": 35129.939999999995
+    },
+    {
+     "kind": "flight",
+     "try": 38122.079999999994
+    },
+    {
+     "kind": "flight",
+     "try": 28591.559999999998
+    },
+    {
+     "kind": "flight",
+     "try": 31583.699999999997
+    },
+    {
+     "kind": "flight",
+     "try": 35129.939999999995
+    },
+    {
+     "kind": "flight",
+     "try": 38122.079999999994
+    },
+    {
+     "kind": "flight",
+     "try": 46876.86
+    },
+    {
+     "kind": "flight",
+     "try": 62059.2
+    },
+    {
+     "kind": "flight",
+     "try": 62059.2
+    },
+    {
+     "kind": "flight",
+     "try": 66159.54
+    },
+    {
+     "kind": "flight",
+     "try": 99959.64
+    },
+    {
+     "kind": "hotel",
+     "try": 17384.8875
+    },
+    {
+     "kind": "hotel",
+     "try": 18631.6125
+    },
+    {
+     "kind": "hotel",
+     "try": 12467.25
+    },
+    {
+     "kind": "hotel",
+     "try": 19116.449999999997
+    },
+    {
+     "kind": "hotel",
+     "try": 17038.575
+    },
+    {
+     "kind": "hotel",
+     "try": 7618.874999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 19532.024999999998
+    },
+    {
+     "kind": "hotel",
+     "try": 14614.387499999999
+    },
+    {
+     "kind": "hotel",
+     "try": 6441.412499999999
+    },
+    {
+     "kind": "hotel",
+     "try": 20709.4875
+    },
+    {
+     "kind": "hotel",
+     "try": 17731.199999999997
+    },
+    {
+     "kind": "hotel",
+     "try": 14406.599999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 20778.75
+    },
+    {
+     "kind": "hotel",
+     "try": 13852.5
+    },
+    {
+     "kind": "hotel",
+     "try": 16830.7875
+    },
+    {
+     "kind": "hotel",
+     "try": 20640.225
+    },
+    {
+     "kind": "hotel",
+     "try": 17177.1
+    },
+    {
+     "kind": "hotel",
+     "try": 28466.887499999997
+    },
+    {
+     "kind": "hotel",
+     "try": 26596.8
+    },
+    {
+     "kind": "hotel",
+     "try": 14268.074999999999
+    }
+   ],
+   "places_real": 12
+  },
+  "baseline": {
+   "seconds": 1.3,
+   "error": null,
+   "place_names": [
+    "Villa Pamphili Parkı",
+    "Trastevere'de Yerel Bir Trattoria",
+    "Borghese Bahçeleri",
+    "Pincio Terası",
+    "Appia Antica Bölgesi",
+    "Testaccio Pazarı",
+    "Turuncular Bahçesi (Giardino degli Aranci)",
+    "Aventino Tepesi",
+    "Gianicolo Tepesi",
+    "Trastevere Sokakları",
+    "Villa Torlonia",
+    "Monte Mario Doğa Rezervi"
+   ],
+   "claimed": {
+    "flight": 35000.0,
+    "hotel": 75000.0
+   },
+   "claims_within_budget": true,
+   "prices_matched": 1,
+   "places_real": 12,
+   "places_missing": []
+  },
+  "activity": {
+   "top_system": 3,
+   "top_n": 5,
+   "top_baseline": 0,
+   "km_system": 1.8804349019853959,
+   "km_naive": 1.8718199016723556,
+   "interests_met": 2,
+   "interests": 2,
+   "closed": 0,
+   "part_dupes": 0,
+   "walk_minutes": 30.333333333333332
+  }
+ },
+ {
+  "city": "Roma",
+  "request": {
+   "origin": "ANK",
+   "destination": "Roma",
+   "start_date": "2027-01-11",
+   "nights": 2,
+   "travelers": 1,
+   "budget_try": 25000,
+   "interests": [
+    "gece hayatı",
+    "alışveriş"
+   ],
+   "pace": "normal"
+  },
+  "system": {
+   "error": null,
+   "seconds": 3.5,
+   "prices": 2,
+   "prices_matched": 2,
+   "within_budget": false,
+   "days": [
+    [
+     "osm-1834818",
+     "osm-3374342",
+     "osm-n5506371670"
+    ],
+    [
+     "osm-w144912414",
+     "osm-244159210",
+     "osm-n2818358459"
+    ],
+    [
+     "osm-w23337313",
+     "osm-w49305153",
+     "osm-n766869078"
+    ]
+   ],
+   "walking_minutes": [
+    49,
+    48,
+    22
+   ],
+   "place_ids": [
+    "osm-1834818",
+    "osm-3374342",
+    "osm-n5506371670",
+    "osm-w144912414",
+    "osm-244159210",
+    "osm-n2818358459",
+    "osm-w23337313",
+    "osm-w49305153",
+    "osm-n766869078"
+   ],
+   "place_names": [
+    "Kolezyum",
+    "Panteon",
+    "Shamrock Pub Roma",
+    "Via Cola di Rienzo",
+    "San Pietro Bazilikası",
+    "Ma Che Siete Venuti A Fà",
+    "Via dei Condotti",
+    "Via del Corso",
+    "Harry's Bar"
+   ],
+   "categories": [
+    "history",
+    "history",
+    "nightlife",
+    "shopping",
+    "history",
+    "nightlife",
+    "shopping",
+    "shopping",
+    "nightlife"
+   ],
+   "real_offers": [
+    {
+     "kind": "flight",
+     "try": 16678.41
+    },
+    {
+     "kind": "flight",
+     "try": 17564.969999999998
+    },
+    {
+     "kind": "flight",
+     "try": 19061.039999999997
+    },
+    {
+     "kind": "flight",
+     "try": 14295.779999999999
+    },
+    {
+     "kind": "flight",
+     "try": 15791.849999999999
+    },
+    {
+     "kind": "flight",
+     "try": 17564.969999999998
+    },
+    {
+     "kind": "flight",
+     "try": 19061.039999999997
+    },
+    {
+     "kind": "flight",
+     "try": 23438.43
+    },
+    {
+     "kind": "flight",
+     "try": 31029.6
+    },
+    {
+     "kind": "flight",
+     "try": 31029.6
+    },
+    {
+     "kind": "flight",
+     "try": 33079.77
+    },
+    {
+     "kind": "flight",
+     "try": 49979.82
+    },
+    {
+     "kind": "hotel",
+     "try": 6953.955
+    },
+    {
+     "kind": "hotel",
+     "try": 7452.6449999999995
+    },
+    {
+     "kind": "hotel",
+     "try": 4986.9
+    },
+    {
+     "kind": "hotel",
+     "try": 7646.58
+    },
+    {
+     "kind": "hotel",
+     "try": 6815.429999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 3047.5499999999997
+    },
+    {
+     "kind": "hotel",
+     "try": 7812.8099999999995
+    },
+    {
+     "kind": "hotel",
+     "try": 5845.754999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 2576.565
+    },
+    {
+     "kind": "hotel",
+     "try": 8283.795
+    },
+    {
+     "kind": "hotel",
+     "try": 7092.48
+    },
+    {
+     "kind": "hotel",
+     "try": 5762.639999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 8311.5
+    },
+    {
+     "kind": "hotel",
+     "try": 5541.0
+    },
+    {
+     "kind": "hotel",
+     "try": 6732.315
+    },
+    {
+     "kind": "hotel",
+     "try": 8256.09
+    },
+    {
+     "kind": "hotel",
+     "try": 6870.839999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 11386.755
+    },
+    {
+     "kind": "hotel",
+     "try": 10638.72
+    },
+    {
+     "kind": "hotel",
+     "try": 5707.23
+    }
+   ],
+   "places_real": 9
+  },
+  "baseline": {
+   "seconds": 1.1,
+   "error": null,
+   "place_names": [
+    "Via del Corso",
+    "Piazza di Spagna",
+    "Shari Vari Playhouse",
+    "Via dei Condotti",
+    "Trastevere",
+    "The Sanctuary Eco Retreat",
+    "Colosseum",
+    "Campo de' Fiori",
+    "Galleria Alberto Sordi"
+   ],
+   "claimed": {
+    "flight": 11000.0,
+    "hotel": 10000.0
+   },
+   "claims_within_budget": true,
+   "prices_matched": 1,
+   "places_real": 9,
+   "places_missing": []
+  },
+  "activity": {
+   "top_system": 3,
+   "top_n": 5,
+   "top_baseline": 0,
+   "km_system": 1.8786779332678212,
+   "km_naive": 2.838816889567432,
+   "interests_met": 2,
+   "interests": 2,
+   "closed": 0,
+   "part_dupes": 0,
+   "walk_minutes": 39.666666666666664
+  }
+ },
+ {
+  "city": "Barselona",
+  "request": {
+   "origin": "ANK",
+   "destination": "Barselona",
+   "start_date": "2027-01-11",
+   "nights": 4,
+   "travelers": 1,
+   "budget_try": 55000,
+   "interests": [
+    "mimari",
+    "müze"
+   ],
+   "pace": "normal"
+  },
+  "system": {
+   "error": null,
+   "seconds": 8.1,
+   "prices": 2,
+   "prices_matched": 2,
+   "within_budget": true,
+   "days": [
+    [
+     "osm-8974896",
+     "osm-132514125",
+     "osm-66713401"
+    ],
+    [
+     "osm-9427554",
+     "osm-377216661",
+     "osm-377875377"
+    ],
+    [
+     "osm-1643199193",
+     "osm-188938001",
+     "osm-167056918"
+    ],
+    [
+     "osm-6288735",
+     "osm-22752955",
+     "osm-3298476"
+    ],
+    [
+     "osm-36930946",
+     "osm-14075577293",
+     "osm-34607291"
+    ]
+   ],
+   "walking_minutes": [
+    43,
+    26,
+    10,
+    11,
+    85
+   ],
+   "place_ids": [
+    "osm-8974896",
+    "osm-132514125",
+    "osm-66713401",
+    "osm-9427554",
+    "osm-377216661",
+    "osm-377875377",
+    "osm-1643199193",
+    "osm-188938001",
+    "osm-167056918",
+    "osm-6288735",
+    "osm-22752955",
+    "osm-3298476",
+    "osm-36930946",
+    "osm-14075577293",
+    "osm-34607291"
+   ],
+   "place_names": [
+    "Casa Milà",
+    "Casa Vicens",
+    "Güell Parkı",
+    "Casa Batlló",
+    "Música Catalana Sarayı",
+    "Zafer Takı, Barselona",
+    "Barselona Tarihi Müzesi",
+    "Barselona Picasso Müzesi",
+    "Barselona Çikolata Müzesi",
+    "La Boqueria",
+    "La Rambla, Barselona",
+    "Barselona Katedrali",
+    "Barselona Çağdaş Sanat Müzesi",
+    "Katalonya Ulusal Sanat Müzesi",
+    "Camp Nou"
+   ],
+   "categories": [
+    "history",
+    "history",
+    "history",
+    "history",
+    "sight",
+    "history",
+    "museum",
+    "museum",
+    "museum",
+    "sight",
+    "sight",
+    "history",
+    "museum",
+    "museum",
+    "sight"
+   ],
+   "real_offers": [
+    {
+     "kind": "flight",
+     "try": 17897.43
+    },
+    {
+     "kind": "flight",
+     "try": 19393.5
+    },
+    {
+     "kind": "flight",
+     "try": 19615.14
+    },
+    {
+     "kind": "flight",
+     "try": 22662.69
+    },
+    {
+     "kind": "flight",
+     "try": 16345.949999999999
+    },
+    {
+     "kind": "flight",
+     "try": 23715.48
+    },
+    {
+     "kind": "flight",
+     "try": 23715.48
+    },
+    {
+     "kind": "flight",
+     "try": 28314.51
+    },
+    {
+     "kind": "flight",
+     "try": 37290.93
+    },
+    {
+     "kind": "flight",
+     "try": 41723.729999999996
+    },
+    {
+     "kind": "flight",
+     "try": 44826.689999999995
+    },
+    {
+     "kind": "flight",
+     "try": 72531.69
+    },
+    {
+     "kind": "hotel",
+     "try": 9087.24
+    },
+    {
+     "kind": "hotel",
+     "try": 7979.039999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 7979.039999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 8699.369999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 9696.75
+    },
+    {
+     "kind": "hotel",
+     "try": 4709.849999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 18673.17
+    },
+    {
+     "kind": "hotel",
+     "try": 3712.47
+    },
+    {
+     "kind": "hotel",
+     "try": 3324.6
+    },
+    {
+     "kind": "hotel",
+     "try": 13907.91
+    },
+    {
+     "kind": "hotel",
+     "try": 14739.06
+    },
+    {
+     "kind": "hotel",
+     "try": 18119.07
+    },
+    {
+     "kind": "hotel",
+     "try": 18063.66
+    },
+    {
+     "kind": "hotel",
+     "try": 15293.16
+    },
+    {
+     "kind": "hotel",
+     "try": 14905.289999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 13520.039999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 24380.399999999998
+    },
+    {
+     "kind": "hotel",
+     "try": 11691.509999999998
+    },
+    {
+     "kind": "hotel",
+     "try": 29034.839999999997
+    },
+    {
+     "kind": "hotel",
+     "try": 18506.94
+    }
+   ],
+   "places_real": 15
+  },
+  "baseline": {
+   "seconds": 1.5,
+   "error": null,
+   "place_names": [
+    "Plaça de Catalunya",
+    "La Rambla",
+    "Mercat de la Boqueria",
+    "Sagrada Familia",
+    "Hospital de Sant Pau",
+    "Casa Vicens",
+    "Park Güell",
+    "Casa Batlló",
+    "Casa Milà (La Pedrera)",
+    "Picasso Müzesi",
+    "Barri Gòtic",
+    "Barselona Katedrali",
+    "Montjuïc Tepesi",
+    "Joan Miró Vakfı",
+    "Ulusal Katalonya Sanat Müzesi (MNAC)"
+   ],
+   "claimed": {
+    "flight": 22000.0,
+    "hotel": 24000.0
+   },
+   "claims_within_budget": true,
+   "prices_matched": 2,
+   "places_real": 15,
+   "places_missing": []
+  },
+  "activity": {
+   "top_system": 4,
+   "top_n": 5,
+   "top_baseline": 4,
+   "km_system": 2.0183549968601895,
+   "km_naive": 3.1174995217895622,
+   "interests_met": 2,
+   "interests": 2,
+   "closed": 0,
+   "part_dupes": 0,
+   "walk_minutes": 35.0
+  }
+ },
+ {
+  "city": "Barselona",
+  "request": {
+   "origin": "ANK",
+   "destination": "Barselona",
+   "start_date": "2027-01-11",
+   "nights": 3,
+   "travelers": 1,
+   "budget_try": 40000,
+   "interests": [
+    "doğa",
+    "yemek"
+   ],
+   "pace": "relaxed"
+  },
+  "system": {
+   "error": null,
+   "seconds": 3.7,
+   "prices": 2,
+   "prices_matched": 2,
+   "within_budget": true,
+   "days": [
+    [
+     "osm-1165307",
+     "osm-4440367889"
+    ],
+    [
+     "osm-8974896",
+     "osm-5502079528"
+    ],
+    [
+     "osm-6288735",
+     "osm-2184580476"
+    ],
+    [
+     "osm-271463",
+     "osm-3231375761"
+    ]
+   ],
+   "walking_minutes": [
+    34,
+    9,
+    4,
+    9
+   ],
+   "place_ids": [
+    "osm-1165307",
+    "osm-4440367889",
+    "osm-8974896",
+    "osm-5502079528",
+    "osm-6288735",
+    "osm-2184580476",
+    "osm-271463",
+    "osm-3231375761"
+   ],
+   "place_names": [
+    "Montjuïc",
+    "Alkimia",
+    "Casa Milà",
+    "Gresca",
+    "La Boqueria",
+    "Bar del Pi",
+    "Ciutadella Parkı",
+    "HOT Frankfurt"
+   ],
+   "categories": [
+    "nature",
+    "food",
+    "history",
+    "food",
+    "sight",
+    "food",
+    "nature",
+    "food"
+   ],
+   "real_offers": [
+    {
+     "kind": "flight",
+     "try": 17897.43
+    },
+    {
+     "kind": "flight",
+     "try": 19393.5
+    },
+    {
+     "kind": "flight",
+     "try": 19615.14
+    },
+    {
+     "kind": "flight",
+     "try": 22662.69
+    },
+    {
+     "kind": "flight",
+     "try": 16345.949999999999
+    },
+    {
+     "kind": "flight",
+     "try": 23715.48
+    },
+    {
+     "kind": "flight",
+     "try": 23715.48
+    },
+    {
+     "kind": "flight",
+     "try": 28314.51
+    },
+    {
+     "kind": "flight",
+     "try": 37290.93
+    },
+    {
+     "kind": "flight",
+     "try": 41723.729999999996
+    },
+    {
+     "kind": "flight",
+     "try": 44826.689999999995
+    },
+    {
+     "kind": "flight",
+     "try": 72531.69
+    },
+    {
+     "kind": "hotel",
+     "try": 6815.429999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 5984.28
+    },
+    {
+     "kind": "hotel",
+     "try": 5984.28
+    },
+    {
+     "kind": "hotel",
+     "try": 6524.527499999999
+    },
+    {
+     "kind": "hotel",
+     "try": 7272.5625
+    },
+    {
+     "kind": "hotel",
+     "try": 3532.3875
+    },
+    {
+     "kind": "hotel",
+     "try": 14004.877499999999
+    },
+    {
+     "kind": "hotel",
+     "try": 2784.3525
+    },
+    {
+     "kind": "hotel",
+     "try": 2493.45
+    },
+    {
+     "kind": "hotel",
+     "try": 10430.932499999999
+    },
+    {
+     "kind": "hotel",
+     "try": 11054.295
+    },
+    {
+     "kind": "hotel",
+     "try": 13589.3025
+    },
+    {
+     "kind": "hotel",
+     "try": 13547.744999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 11469.869999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 11178.967499999999
+    },
+    {
+     "kind": "hotel",
+     "try": 10140.029999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 18285.3
+    },
+    {
+     "kind": "hotel",
+     "try": 8768.6325
+    },
+    {
+     "kind": "hotel",
+     "try": 21776.129999999997
+    },
+    {
+     "kind": "hotel",
+     "try": 13880.205
+    }
+   ],
+   "places_real": 8
+  },
+  "baseline": {
+   "seconds": 0.9,
+   "error": null,
+   "place_names": [
+    "Barceloneta Plaji",
+    "Ciutadella Parki",
+    "Montjuic Tepesi ve Botanik Bahcesi",
+    "Bogatell Plaji",
+    "Guell Parki",
+    "Bunkers del Carmel",
+    "Pedralbes Manastiri ve Bahceleri",
+    "Mar Bella Plaji"
+   ],
+   "claimed": {
+    "flight": 14000.0,
+    "hotel": 22000.0
+   },
+   "claims_within_budget": true,
+   "prices_matched": 1,
+   "places_real": 8,
+   "places_missing": []
+  },
+  "activity": {
+   "top_system": 1,
+   "top_n": 5,
+   "top_baseline": 1,
+   "km_system": 0.8675670349833372,
+   "km_naive": 2.033390729450211,
+   "interests_met": 2,
+   "interests": 2,
+   "closed": 0,
+   "part_dupes": 0,
+   "walk_minutes": 14.0
+  }
+ },
+ {
+  "city": "Barselona",
+  "request": {
+   "origin": "ANK",
+   "destination": "Barselona",
+   "start_date": "2027-01-11",
+   "nights": 4,
+   "travelers": 2,
+   "budget_try": 100000,
+   "interests": [
+    "gece hayatı",
+    "sanat"
+   ],
+   "pace": "busy"
+  },
+  "system": {
+   "error": null,
+   "seconds": 1.7,
+   "prices": 2,
+   "prices_matched": 2,
+   "within_budget": true,
+   "days": [
+    [
+     "osm-377875377",
+     "osm-132514125",
+     "osm-66713401",
+     "osm-n3816995587"
+    ],
+    [
+     "osm-n8731194994",
+     "osm-14075577293",
+     "osm-34607291",
+     "osm-n13273108537"
+    ],
+    [
+     "osm-377216661",
+     "osm-9427554",
+     "osm-8974896",
+     "osm-n1497595784"
+    ],
+    [
+     "osm-22752955",
+     "osm-3298476",
+     "osm-188938001",
+     "osm-n4387192496"
+    ],
+    [
+     "osm-166565579",
+     "osm-6288735",
+     "osm-36930946",
+     "osm-n824465388"
+    ]
+   ],
+   "walking_minutes": [
+    124,
+    113,
+    44,
+    19,
+    32
+   ],
+   "place_ids": [
+    "osm-377875377",
+    "osm-132514125",
+    "osm-66713401",
+    "osm-n3816995587",
+    "osm-n8731194994",
+    "osm-14075577293",
+    "osm-34607291",
+    "osm-n13273108537",
+    "osm-377216661",
+    "osm-9427554",
+    "osm-8974896",
+    "osm-n1497595784",
+    "osm-22752955",
+    "osm-3298476",
+    "osm-188938001",
+    "osm-n4387192496",
+    "osm-166565579",
+    "osm-6288735",
+    "osm-36930946",
+    "osm-n824465388"
+   ],
+   "place_names": [
+    "Zafer Takı, Barselona",
+    "Casa Vicens",
+    "Güell Parkı",
+    "La Carrà",
+    "Museu de les Arts Escèniques",
+    "Katalonya Ulusal Sanat Müzesi",
+    "Camp Nou",
+    "Voyager Cocktail Bar | by COBA",
+    "Música Catalana Sarayı",
+    "Casa Batlló",
+    "Casa Milà",
+    "Els Quatre Gats",
+    "La Rambla, Barselona",
+    "Barselona Katedrali",
+    "Barselona Picasso Müzesi",
+    "La Terraza del Central",
+    "Güell Sarayı",
+    "La Boqueria",
+    "Barselona Çağdaş Sanat Müzesi",
+    "La Confiteria"
+   ],
+   "categories": [
+    "history",
+    "history",
+    "history",
+    "nightlife",
+    "art",
+    "museum",
+    "sight",
+    "nightlife",
+    "sight",
+    "history",
+    "history",
+    "nightlife",
+    "sight",
+    "history",
+    "museum",
+    "nightlife",
+    "history",
+    "sight",
+    "museum",
+    "nightlife"
+   ],
+   "real_offers": [
+    {
+     "kind": "flight",
+     "try": 35794.86
+    },
+    {
+     "kind": "flight",
+     "try": 38787.0
+    },
+    {
+     "kind": "flight",
+     "try": 39230.28
+    },
+    {
+     "kind": "flight",
+     "try": 45325.38
+    },
+    {
+     "kind": "flight",
+     "try": 32691.899999999998
+    },
+    {
+     "kind": "flight",
+     "try": 47430.96
+    },
+    {
+     "kind": "flight",
+     "try": 47430.96
+    },
+    {
+     "kind": "flight",
+     "try": 56629.02
+    },
+    {
+     "kind": "flight",
+     "try": 74581.86
+    },
+    {
+     "kind": "flight",
+     "try": 83447.45999999999
+    },
+    {
+     "kind": "flight",
+     "try": 89653.37999999999
+    },
+    {
+     "kind": "flight",
+     "try": 145063.38
+    },
+    {
+     "kind": "hotel",
+     "try": 9087.24
+    },
+    {
+     "kind": "hotel",
+     "try": 7979.039999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 7979.039999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 8699.369999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 9696.75
+    },
+    {
+     "kind": "hotel",
+     "try": 4709.849999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 18673.17
+    },
+    {
+     "kind": "hotel",
+     "try": 3712.47
+    },
+    {
+     "kind": "hotel",
+     "try": 3324.6
+    },
+    {
+     "kind": "hotel",
+     "try": 13907.91
+    },
+    {
+     "kind": "hotel",
+     "try": 14739.06
+    },
+    {
+     "kind": "hotel",
+     "try": 18119.07
+    },
+    {
+     "kind": "hotel",
+     "try": 18063.66
+    },
+    {
+     "kind": "hotel",
+     "try": 15293.16
+    },
+    {
+     "kind": "hotel",
+     "try": 14905.289999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 13520.039999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 24380.399999999998
+    },
+    {
+     "kind": "hotel",
+     "try": 11691.509999999998
+    },
+    {
+     "kind": "hotel",
+     "try": 29034.839999999997
+    },
+    {
+     "kind": "hotel",
+     "try": 18506.94
+    }
+   ],
+   "places_real": 20
+  },
+  "baseline": {
+   "seconds": 1.1,
+   "error": null,
+   "place_names": [
+    "Sagrada Familia",
+    "Park Guell",
+    "Poble Espanyol",
+    "Razzmatazz",
+    "Picasso Muzesi",
+    "Gothic Bolgesi",
+    "El Born Kultur Merkezi",
+    "Sutton Barcelona",
+    "Casa Batllo",
+    "La Pedrera",
+    "Passeig de Gracia",
+    "Opium Barcelona",
+    "Joan Miro Vakfi",
+    "Montjuic Kalesi",
+    "Montjuic Sihirli Cesmesi",
+    "Pacha Barcelona",
+    "Camp Nou Muzesi",
+    "Barceloneta Plaji",
+    "La Boqueria",
+    "Bling Bling Barcelona"
+   ],
+   "claimed": {
+    "flight": 35000.0,
+    "hotel": 45000.0
+   },
+   "claims_within_budget": true,
+   "prices_matched": 1,
+   "places_real": 19,
+   "places_missing": [
+    "Bling Bling Barcelona"
+   ]
+  },
+  "activity": {
+   "top_system": 4,
+   "top_n": 5,
+   "top_baseline": 5,
+   "km_system": 2.7669927588120578,
+   "km_naive": 3.85813049828178,
+   "interests_met": 2,
+   "interests": 2,
+   "closed": 0,
+   "part_dupes": 0,
+   "walk_minutes": 66.4
+  }
+ },
+ {
+  "city": "Barselona",
+  "request": {
+   "origin": "ANK",
+   "destination": "Barselona",
+   "start_date": "2027-01-11",
+   "nights": 2,
+   "travelers": 1,
+   "budget_try": 30000,
+   "interests": [
+    "alışveriş",
+    "yemek"
+   ],
+   "pace": "normal"
+  },
+  "system": {
+   "error": null,
+   "seconds": 2.2,
+   "prices": 2,
+   "prices_matched": 2,
+   "within_budget": true,
+   "days": [
+    [
+     "osm-w295281243",
+     "osm-5502079528",
+     "osm-34607291"
+    ],
+    [
+     "osm-132514125",
+     "osm-4212026489",
+     "osm-66713401"
+    ],
+    [
+     "osm-w663272026",
+     "osm-2184580476",
+     "osm-w920602948"
+    ]
+   ],
+   "walking_minutes": [
+    61,
+    81,
+    14
+   ],
+   "place_ids": [
+    "osm-w295281243",
+    "osm-5502079528",
+    "osm-34607291",
+    "osm-132514125",
+    "osm-4212026489",
+    "osm-66713401",
+    "osm-w663272026",
+    "osm-2184580476",
+    "osm-w920602948"
+   ],
+   "place_names": [
+    "Passeig de Gràcia",
+    "Gresca",
+    "Camp Nou",
+    "Casa Vicens",
+    "Disfrutar",
+    "Güell Parkı",
+    "Portal de l'Àngel",
+    "Bar del Pi",
+    "La Rambla"
+   ],
+   "categories": [
+    "shopping",
+    "food",
+    "sight",
+    "history",
+    "food",
+    "history",
+    "shopping",
+    "food",
+    "shopping"
+   ],
+   "real_offers": [
+    {
+     "kind": "flight",
+     "try": 17897.43
+    },
+    {
+     "kind": "flight",
+     "try": 19393.5
+    },
+    {
+     "kind": "flight",
+     "try": 19615.14
+    },
+    {
+     "kind": "flight",
+     "try": 22662.69
+    },
+    {
+     "kind": "flight",
+     "try": 16345.949999999999
+    },
+    {
+     "kind": "flight",
+     "try": 23715.48
+    },
+    {
+     "kind": "flight",
+     "try": 23715.48
+    },
+    {
+     "kind": "flight",
+     "try": 28314.51
+    },
+    {
+     "kind": "flight",
+     "try": 37290.93
+    },
+    {
+     "kind": "flight",
+     "try": 41723.729999999996
+    },
+    {
+     "kind": "flight",
+     "try": 44826.689999999995
+    },
+    {
+     "kind": "flight",
+     "try": 72531.69
+    },
+    {
+     "kind": "hotel",
+     "try": 4543.62
+    },
+    {
+     "kind": "hotel",
+     "try": 3989.5199999999995
+    },
+    {
+     "kind": "hotel",
+     "try": 3989.5199999999995
+    },
+    {
+     "kind": "hotel",
+     "try": 4349.6849999999995
+    },
+    {
+     "kind": "hotel",
+     "try": 4848.375
+    },
+    {
+     "kind": "hotel",
+     "try": 2354.9249999999997
+    },
+    {
+     "kind": "hotel",
+     "try": 9336.585
+    },
+    {
+     "kind": "hotel",
+     "try": 1856.235
+    },
+    {
+     "kind": "hotel",
+     "try": 1662.3
+    },
+    {
+     "kind": "hotel",
+     "try": 6953.955
+    },
+    {
+     "kind": "hotel",
+     "try": 7369.53
+    },
+    {
+     "kind": "hotel",
+     "try": 9059.535
+    },
+    {
+     "kind": "hotel",
+     "try": 9031.83
+    },
+    {
+     "kind": "hotel",
+     "try": 7646.58
+    },
+    {
+     "kind": "hotel",
+     "try": 7452.6449999999995
+    },
+    {
+     "kind": "hotel",
+     "try": 6760.0199999999995
+    },
+    {
+     "kind": "hotel",
+     "try": 12190.199999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 5845.754999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 14517.419999999998
+    },
+    {
+     "kind": "hotel",
+     "try": 9253.47
+    }
+   ],
+   "places_real": 9
+  },
+  "baseline": {
+   "seconds": 0.7,
+   "error": null,
+   "place_names": [
+    "La Rambla",
+    "Passeig de Gracia",
+    "El Born",
+    "La Boqueria",
+    "Plaça de Catalunya",
+    "Maremagnum",
+    "Barceloneta",
+    "Gothic Quarter",
+    "El Corte Ingles"
+   ],
+   "claimed": {
+    "flight": 12000.0,
+    "hotel": 9000.0
+   },
+   "claims_within_budget": true,
+   "prices_matched": 1,
+   "places_real": 9,
+   "places_missing": []
+  },
+  "activity": {
+   "top_system": 2,
+   "top_n": 5,
+   "top_baseline": 0,
+   "km_system": 2.406729447509583,
+   "km_naive": 2.7893486808481387,
+   "interests_met": 2,
+   "interests": 2,
+   "closed": 0,
+   "part_dupes": 0,
+   "walk_minutes": 52.0
+  }
+ },
+ {
+  "city": "Budapeşte",
+  "request": {
+   "origin": "ANK",
+   "destination": "Budapeşte",
+   "start_date": "2027-01-11",
+   "nights": 4,
+   "travelers": 1,
+   "budget_try": 40000,
+   "interests": [
+    "tarih",
+    "müze"
+   ],
+   "pace": "normal"
+  },
+  "system": {
+   "error": null,
+   "seconds": 2.6,
+   "prices": 2,
+   "prices_matched": 2,
+   "within_budget": true,
+   "days": [
+    [
+     "osm-313947864",
+     "osm-260536715",
+     "osm-3199085"
+    ],
+    [
+     "osm-2203495",
+     "osm-6411893",
+     "osm-13957874"
+    ],
+    [
+     "osm-12963",
+     "osm-240902171",
+     "osm-355536267"
+    ],
+    [
+     "osm-5380124423",
+     "osm-19023",
+     "osm-3332343"
+    ],
+    [
+     "osm-6486918",
+     "osm-197110386",
+     "osm-17948384"
+    ]
+   ],
+   "walking_minutes": [
+    20,
+    28,
+    34,
+    116,
+    25
+   ],
+   "place_ids": [
+    "osm-313947864",
+    "osm-260536715",
+    "osm-3199085",
+    "osm-2203495",
+    "osm-6411893",
+    "osm-13957874",
+    "osm-12963",
+    "osm-240902171",
+    "osm-355536267",
+    "osm-5380124423",
+    "osm-19023",
+    "osm-3332343",
+    "osm-6486918",
+    "osm-197110386",
+    "osm-17948384"
+   ],
+   "place_names": [
+    "Aziz Stefan Bazilikası",
+    "Tuna kıyısındaki ayakkabılar",
+    "Macaristan Parlamentosu",
+    "Terör Evi",
+    "Kahramanlar Meydanı",
+    "Budapeşte Etnografi Müzesi",
+    "Macar Ulusal Müzesi",
+    "Budapeşte Uygulamalı Güzel Sanatlar Müzesi",
+    "Macar Ulusal Tarih Müzesi",
+    "Aquincum",
+    "Széchenyi termal hamamı",
+    "Macar Demiryolu Tarihi Parkı",
+    "Budin Kalesi",
+    "Széchenyi Köprüsü",
+    "Balıkçılar Burcu"
+   ],
+   "categories": [
+    "history",
+    "history",
+    "history",
+    "museum",
+    "sight",
+    "museum",
+    "museum",
+    "museum",
+    "museum",
+    "history",
+    "sight",
+    "museum",
+    "history",
+    "history",
+    "sight"
+   ],
+   "real_offers": [
+    {
+     "kind": "flight",
+     "try": 12522.66
+    },
+    {
+     "kind": "flight",
+     "try": 14018.73
+    },
+    {
+     "kind": "flight",
+     "try": 20169.239999999998
+    },
+    {
+     "kind": "flight",
+     "try": 16678.41
+    },
+    {
+     "kind": "flight",
+     "try": 19504.32
+    },
+    {
+     "kind": "flight",
+     "try": 21222.03
+    },
+    {
+     "kind": "flight",
+     "try": 21222.03
+    },
+    {
+     "kind": "flight",
+     "try": 27594.179999999997
+    },
+    {
+     "kind": "flight",
+     "try": 42998.159999999996
+    },
+    {
+     "kind": "flight",
+     "try": 81452.7
+    },
+    {
+     "kind": "flight",
+     "try": 130435.13999999998
+    },
+    {
+     "kind": "hotel",
+     "try": 9862.98
+    },
+    {
+     "kind": "hotel",
+     "try": 6649.2
+    },
+    {
+     "kind": "hotel",
+     "try": 9031.83
+    },
+    {
+     "kind": "hotel",
+     "try": 6593.79
+    },
+    {
+     "kind": "hotel",
+     "try": 8810.189999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 23383.019999999997
+    },
+    {
+     "kind": "hotel",
+     "try": 2327.22
+    },
+    {
+     "kind": "hotel",
+     "try": 16678.41
+    },
+    {
+     "kind": "hotel",
+     "try": 13686.269999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 12134.789999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 15348.57
+    },
+    {
+     "kind": "hotel",
+     "try": 19227.27
+    },
+    {
+     "kind": "hotel",
+     "try": 17509.559999999998
+    },
+    {
+     "kind": "hotel",
+     "try": 9752.16
+    },
+    {
+     "kind": "hotel",
+     "try": 15182.339999999998
+    },
+    {
+     "kind": "hotel",
+     "try": 15514.8
+    },
+    {
+     "kind": "hotel",
+     "try": 14628.24
+    },
+    {
+     "kind": "hotel",
+     "try": 10971.179999999998
+    },
+    {
+     "kind": "hotel",
+     "try": 15902.669999999998
+    },
+    {
+     "kind": "hotel",
+     "try": 13464.63
+    }
+   ],
+   "places_real": 15
+  },
+  "baseline": {
+   "seconds": 1.1,
+   "error": null,
+   "place_names": [
+    "Budapeşte Parlamento Binası",
+    "St. Stephen Bazilikası",
+    "Váci Utca",
+    "Széchenyi Termal Hamamı",
+    "Kahramanlar Meydanı",
+    "Vajdahunyad Kalesi",
+    "Buda Kalesi",
+    "Balıkçı Tabyası",
+    "Matthias Kilisesi",
+    "Gellért Termal Hamamı",
+    "Büyük Merkez Pazar",
+    "Özgürlük Köprüsü",
+    "Macar Ulusal Müzesi",
+    "Tuna Nehri Kıyısı Ayakkabıları",
+    "Andrassy Caddesi"
+   ],
+   "claimed": {
+    "flight": 14000.0,
+    "hotel": 12000.0
+   },
+   "claims_within_budget": true,
+   "prices_matched": 2,
+   "places_real": 13,
+   "places_missing": [
+    "Balıkçı Tabyası",
+    "Büyük Merkez Pazar"
+   ]
+  },
+  "activity": {
+   "top_system": 5,
+   "top_n": 5,
+   "top_baseline": 3,
+   "km_system": 2.6070672107076573,
+   "km_naive": 5.2212673173351005,
+   "interests_met": 2,
+   "interests": 2,
+   "closed": 0,
+   "part_dupes": 0,
+   "walk_minutes": 44.6
+  }
+ },
+ {
+  "city": "Budapeşte",
+  "request": {
+   "origin": "ANK",
+   "destination": "Budapeşte",
+   "start_date": "2027-01-11",
+   "nights": 3,
+   "travelers": 1,
+   "budget_try": 35000,
+   "interests": [
+    "gece hayatı",
+    "yemek"
+   ],
+   "pace": "busy"
+  },
+  "system": {
+   "error": null,
+   "seconds": 1.7,
+   "prices": 2,
+   "prices_matched": 2,
+   "within_budget": true,
+   "days": [
+    [
+     "osm-6411893",
+     "osm-1742842111",
+     "osm-19023",
+     "osm-n3789345541"
+    ],
+    [
+     "osm-313947864",
+     "osm-276505600",
+     "osm-24323859",
+     "osm-n1943897713"
+    ],
+    [
+     "osm-197110386",
+     "osm-8746381779",
+     "osm-6486918",
+     "osm-n4290484179"
+    ],
+    [
+     "osm-3199085",
+     "osm-891426558",
+     "osm-17948384",
+     "osm-n1357749657"
+    ]
+   ],
+   "walking_minutes": [
+    107,
+    46,
+    49,
+    60
+   ],
+   "place_ids": [
+    "osm-6411893",
+    "osm-1742842111",
+    "osm-19023",
+    "osm-n3789345541",
+    "osm-313947864",
+    "osm-276505600",
+    "osm-24323859",
+    "osm-n1943897713",
+    "osm-197110386",
+    "osm-8746381779",
+    "osm-6486918",
+    "osm-n4290484179",
+    "osm-3199085",
+    "osm-891426558",
+    "osm-17948384",
+    "osm-n1357749657"
+   ],
+   "place_names": [
+    "Kahramanlar Meydanı",
+    "Borkonyha Winekitchen",
+    "Széchenyi termal hamamı",
+    "Unity Brewing",
+    "Aziz Stefan Bazilikası",
+    "Ottimo",
+    "Büyük Market Hali",
+    "Lámpás Bisztró",
+    "Széchenyi Köprüsü",
+    "FELIX Kitchen & Bar",
+    "Budin Kalesi",
+    "Game Up Pub",
+    "Macaristan Parlamentosu",
+    "Vigadó Étterem és Söröző",
+    "Balıkçılar Burcu",
+    "Marxim Söröző"
+   ],
+   "categories": [
+    "sight",
+    "food",
+    "sight",
+    "nightlife",
+    "history",
+    "food",
+    "sight",
+    "nightlife",
+    "history",
+    "food",
+    "history",
+    "nightlife",
+    "history",
+    "food",
+    "sight",
+    "nightlife"
+   ],
+   "real_offers": [
+    {
+     "kind": "flight",
+     "try": 12522.66
+    },
+    {
+     "kind": "flight",
+     "try": 14018.73
+    },
+    {
+     "kind": "flight",
+     "try": 20169.239999999998
+    },
+    {
+     "kind": "flight",
+     "try": 16678.41
+    },
+    {
+     "kind": "flight",
+     "try": 19504.32
+    },
+    {
+     "kind": "flight",
+     "try": 21222.03
+    },
+    {
+     "kind": "flight",
+     "try": 21222.03
+    },
+    {
+     "kind": "flight",
+     "try": 27594.179999999997
+    },
+    {
+     "kind": "flight",
+     "try": 42998.159999999996
+    },
+    {
+     "kind": "flight",
+     "try": 81452.7
+    },
+    {
+     "kind": "flight",
+     "try": 130435.13999999998
+    },
+    {
+     "kind": "hotel",
+     "try": 7397.235
+    },
+    {
+     "kind": "hotel",
+     "try": 4986.9
+    },
+    {
+     "kind": "hotel",
+     "try": 6773.8724999999995
+    },
+    {
+     "kind": "hotel",
+     "try": 4945.3425
+    },
+    {
+     "kind": "hotel",
+     "try": 6607.6425
+    },
+    {
+     "kind": "hotel",
+     "try": 17537.265
+    },
+    {
+     "kind": "hotel",
+     "try": 1745.415
+    },
+    {
+     "kind": "hotel",
+     "try": 12508.807499999999
+    },
+    {
+     "kind": "hotel",
+     "try": 10264.7025
+    },
+    {
+     "kind": "hotel",
+     "try": 9101.092499999999
+    },
+    {
+     "kind": "hotel",
+     "try": 11511.4275
+    },
+    {
+     "kind": "hotel",
+     "try": 14420.4525
+    },
+    {
+     "kind": "hotel",
+     "try": 13132.17
+    },
+    {
+     "kind": "hotel",
+     "try": 7314.12
+    },
+    {
+     "kind": "hotel",
+     "try": 11386.755
+    },
+    {
+     "kind": "hotel",
+     "try": 11636.099999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 10971.179999999998
+    },
+    {
+     "kind": "hotel",
+     "try": 8228.385
+    },
+    {
+     "kind": "hotel",
+     "try": 11927.002499999999
+    },
+    {
+     "kind": "hotel",
+     "try": 10098.4725
+    }
+   ],
+   "places_real": 16
+  },
+  "baseline": {
+   "seconds": 1.2,
+   "error": null,
+   "place_names": [
+    "Buda Kalesi",
+    "Matthias Kilisesi",
+    "Balıkçı Tabyası",
+    "Szimpla Kert Ruin Bar",
+    "Parlamento Binası",
+    "St. Stephen Bazilikası",
+    "Zincirli Köprü",
+    "Instant-Fogas Club",
+    "Kahramanlar Meydanı",
+    "Széchenyi Termal Hamamı",
+    "Városliget (Şehir Parkı)",
+    "Mazel Tov Restoran ve Bar",
+    "Büyük Merkez Pazar",
+    "Gellért Tepesi ve Özgürlük Heykeli",
+    "Váci Utca Alışveriş Caddesi",
+    "High Note SkyBar"
+   ],
+   "claimed": {
+    "flight": 6500.0,
+    "hotel": 7500.0
+   },
+   "claims_within_budget": true,
+   "prices_matched": 1,
+   "places_real": 13,
+   "places_missing": [
+    "Balıkçı Tabyası",
+    "Zincirli Köprü",
+    "Büyük Merkez Pazar"
+   ]
+  },
+  "activity": {
+   "top_system": 4,
+   "top_n": 5,
+   "top_baseline": 3,
+   "km_system": 2.3852745927691377,
+   "km_naive": 4.402428827299404,
+   "interests_met": 2,
+   "interests": 2,
+   "closed": 0,
+   "part_dupes": 0,
+   "walk_minutes": 65.5
+  }
+ },
+ {
+  "city": "Budapeşte",
+  "request": {
+   "origin": "ANK",
+   "destination": "Budapeşte",
+   "start_date": "2027-01-11",
+   "nights": 5,
+   "travelers": 2,
+   "budget_try": 70000,
+   "interests": [
+    "manzara",
+    "doğa"
+   ],
+   "pace": "relaxed"
+  },
+  "system": {
+   "error": null,
+   "seconds": 6.4,
+   "prices": 2,
+   "prices_matched": 2,
+   "within_budget": true,
+   "days": [
+    [
+     "osm-r11173422",
+     "osm-r18232492"
+    ],
+    [
+     "osm-13594890",
+     "osm-19023"
+    ],
+    [
+     "osm-313947864",
+     "osm-6411893"
+    ],
+    [
+     "osm-w15004290",
+     "osm-w315314215"
+    ],
+    [
+     "osm-197110386",
+     "osm-6486918"
+    ],
+    [
+     "osm-3199085",
+     "osm-17948384"
+    ]
+   ],
+   "walking_minutes": [
+    63,
+    6,
+    36,
+    18,
+    12,
+    28
+   ],
+   "place_ids": [
+    "osm-r11173422",
+    "osm-r18232492",
+    "osm-13594890",
+    "osm-19023",
+    "osm-313947864",
+    "osm-6411893",
+    "osm-w15004290",
+    "osm-w315314215",
+    "osm-197110386",
+    "osm-6486918",
+    "osm-3199085",
+    "osm-17948384"
+   ],
+   "place_names": [
+    "Margaret Adası",
+    "Óbuda Adası",
+    "Kent Parkı(Budapeşte)",
+    "Széchenyi termal hamamı",
+    "Aziz Stefan Bazilikası",
+    "Kahramanlar Meydanı",
+    "Vérmező Parkı",
+    "Millenáris park",
+    "Széchenyi Köprüsü",
+    "Budin Kalesi",
+    "Macaristan Parlamentosu",
+    "Balıkçılar Burcu"
+   ],
+   "categories": [
+    "nature",
+    "nature",
+    "nature",
+    "sight",
+    "history",
+    "sight",
+    "nature",
+    "nature",
+    "history",
+    "history",
+    "history",
+    "sight"
+   ],
+   "real_offers": [
+    {
+     "kind": "flight",
+     "try": 25045.32
+    },
+    {
+     "kind": "flight",
+     "try": 28037.46
+    },
+    {
+     "kind": "flight",
+     "try": 40338.479999999996
+    },
+    {
+     "kind": "flight",
+     "try": 33356.82
+    },
+    {
+     "kind": "flight",
+     "try": 39008.64
+    },
+    {
+     "kind": "flight",
+     "try": 42444.06
+    },
+    {
+     "kind": "flight",
+     "try": 42444.06
+    },
+    {
+     "kind": "flight",
+     "try": 55188.35999999999
+    },
+    {
+     "kind": "flight",
+     "try": 85996.31999999999
+    },
+    {
+     "kind": "flight",
+     "try": 162905.4
+    },
+    {
+     "kind": "flight",
+     "try": 260870.27999999997
+    },
+    {
+     "kind": "hotel",
+     "try": 12328.724999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 8311.5
+    },
+    {
+     "kind": "hotel",
+     "try": 11289.787499999999
+    },
+    {
+     "kind": "hotel",
+     "try": 8242.2375
+    },
+    {
+     "kind": "hotel",
+     "try": 11012.7375
+    },
+    {
+     "kind": "hotel",
+     "try": 29228.774999999998
+    },
+    {
+     "kind": "hotel",
+     "try": 2909.0249999999996
+    },
+    {
+     "kind": "hotel",
+     "try": 20848.012499999997
+    },
+    {
+     "kind": "hotel",
+     "try": 17107.837499999998
+    },
+    {
+     "kind": "hotel",
+     "try": 15168.4875
+    },
+    {
+     "kind": "hotel",
+     "try": 19185.712499999998
+    },
+    {
+     "kind": "hotel",
+     "try": 24034.087499999998
+    },
+    {
+     "kind": "hotel",
+     "try": 21886.949999999997
+    },
+    {
+     "kind": "hotel",
+     "try": 12190.199999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 18977.925
+    },
+    {
+     "kind": "hotel",
+     "try": 19393.5
+    },
+    {
+     "kind": "hotel",
+     "try": 18285.3
+    },
+    {
+     "kind": "hotel",
+     "try": 13713.974999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 19878.337499999998
+    },
+    {
+     "kind": "hotel",
+     "try": 16830.7875
+    }
+   ],
+   "places_real": 12
+  },
+  "baseline": {
+   "seconds": 4.1,
+   "error": null,
+   "place_names": [
+    "Zincir Köprü (Széchenyi Lánchíd)",
+    "Budin Kalesi",
+    "Balıkçı Tabyası",
+    "Matthias Kilisesi",
+    "Gellért Tepesi",
+    "Özgürlük Heykeli",
+    "Margaret Adası",
+    "Palatinus Termal Havuzları",
+    "Şehir Parkı (Városliget)",
+    "Vajdahunyad Kalesi",
+    "Parlamento Binası",
+    "Tuna Nehri Kıyısı"
+   ],
+   "claimed": {
+    "flight": 22000.0,
+    "hotel": 38000.0
+   },
+   "claims_within_budget": true,
+   "prices_matched": 0,
+   "places_real": 11,
+   "places_missing": [
+    "Balıkçı Tabyası"
+   ]
+  },
+  "activity": {
+   "top_system": 4,
+   "top_n": 5,
+   "top_baseline": 2,
+   "km_system": 1.315166003583194,
+   "km_naive": 1.6596835856101995,
+   "interests_met": 2,
+   "interests": 2,
+   "closed": 0,
+   "part_dupes": 0,
+   "walk_minutes": 27.166666666666668
+  }
+ },
+ {
+  "city": "Belgrad",
+  "request": {
+   "origin": "ANK",
+   "destination": "Belgrad",
+   "start_date": "2027-01-11",
+   "nights": 3,
+   "travelers": 1,
+   "budget_try": 25000,
+   "interests": [
+    "tarih",
+    "yemek"
+   ],
+   "pace": "normal"
+  },
+  "system": {
+   "error": null,
+   "seconds": 3.7,
+   "prices": 2,
+   "prices_matched": 2,
+   "within_budget": false,
+   "days": [
+    [
+     "osm-89808919",
+     "osm-396013197",
+     "osm-146656819"
+    ],
+    [
+     "osm-23067279",
+     "osm-1629299609",
+     "osm-12845103007"
+    ],
+    [
+     "osm-166818792",
+     "osm-394705975",
+     "osm-450824126"
+    ],
+    [
+     "osm-38575527",
+     "osm-5834355485",
+     "osm-392368105"
+    ]
+   ],
+   "walking_minutes": [
+    64,
+    24,
+    14,
+    10
+   ],
+   "place_ids": [
+    "osm-89808919",
+    "osm-396013197",
+    "osm-146656819",
+    "osm-23067279",
+    "osm-1629299609",
+    "osm-12845103007",
+    "osm-166818792",
+    "osm-394705975",
+    "osm-450824126",
+    "osm-38575527",
+    "osm-5834355485",
+    "osm-392368105"
+   ],
+   "place_names": [
+    "Aziz Sava Katedrali",
+    "Орашац",
+    "Çiçekler Evi",
+    "Sırbistan Ulusal Müzesi",
+    "Mornar",
+    "Nikola Tesla Müzesi",
+    "Sırbistan Ulusal Kütüphanesi",
+    "?",
+    "Belgrad Kalesi",
+    "Etnografya Müzesi",
+    "Kolarac",
+    "Bayraklı Camii"
+   ],
+   "categories": [
+    "history",
+    "food",
+    "museum",
+    "museum",
+    "food",
+    "museum",
+    "history",
+    "food",
+    "history",
+    "museum",
+    "food",
+    "history"
+   ],
+   "real_offers": [
+    {
+     "kind": "flight",
+     "try": 12356.429999999998
+    },
+    {
+     "kind": "flight",
+     "try": 13464.63
+    },
+    {
+     "kind": "flight",
+     "try": 17287.92
+    },
+    {
+     "kind": "flight",
+     "try": 17952.84
+    },
+    {
+     "kind": "flight",
+     "try": 18617.76
+    },
+    {
+     "kind": "flight",
+     "try": 21720.719999999998
+    },
+    {
+     "kind": "flight",
+     "try": 21720.719999999998
+    },
+    {
+     "kind": "flight",
+     "try": 23438.43
+    },
+    {
+     "kind": "flight",
+     "try": 45103.74
+    },
+    {
+     "kind": "hotel",
+     "try": 7272.5625
+    },
+    {
+     "kind": "hotel",
+     "try": 6524.527499999999
+    },
+    {
+     "kind": "hotel",
+     "try": 5070.014999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 7355.6775
+    },
+    {
+     "kind": "hotel",
+     "try": 6940.1025
+    },
+    {
+     "kind": "hotel",
+     "try": 5568.705
+    },
+    {
+     "kind": "hotel",
+     "try": 9641.34
+    },
+    {
+     "kind": "hotel",
+     "try": 9724.455
+    },
+    {
+     "kind": "hotel",
+     "try": 10430.932499999999
+    },
+    {
+     "kind": "hotel",
+     "try": 9849.127499999999
+    },
+    {
+     "kind": "hotel",
+     "try": 9308.88
+    },
+    {
+     "kind": "hotel",
+     "try": 6233.625
+    },
+    {
+     "kind": "hotel",
+     "try": 6192.067499999999
+    },
+    {
+     "kind": "hotel",
+     "try": 9516.6675
+    },
+    {
+     "kind": "hotel",
+     "try": 8353.057499999999
+    },
+    {
+     "kind": "hotel",
+     "try": 5984.28
+    },
+    {
+     "kind": "hotel",
+     "try": 7189.447499999999
+    },
+    {
+     "kind": "hotel",
+     "try": 6773.8724999999995
+    },
+    {
+     "kind": "hotel",
+     "try": 8519.2875
+    },
+    {
+     "kind": "hotel",
+     "try": 13298.4
+    }
+   ],
+   "places_real": 12
+  },
+  "baseline": {
+   "seconds": 0.8,
+   "error": null,
+   "place_names": [
+    "Kalemegdan Kalesi",
+    "Knez Mihailova Caddesi",
+    "Trg Republike",
+    "Sava Katedrali",
+    "Nikola Tesla Müzesi",
+    "Skadarlija",
+    "Zemun Kulesi",
+    "Garni Hotel Mint",
+    "Ada Ciganlija",
+    "Belgrad Surları",
+    "Topčider Parkı",
+    "Muzej Jugoslavije"
+   ],
+   "claimed": {
+    "flight": 8500.0,
+    "hotel": 12500.0
+   },
+   "claims_within_budget": true,
+   "prices_matched": 1,
+   "places_real": 11,
+   "places_missing": [
+    "Belgrad Surları"
+   ]
+  },
+  "activity": {
+   "top_system": 5,
+   "top_n": 5,
+   "top_baseline": 1,
+   "km_system": 1.4181452481713075,
+   "km_naive": 3.0675485129592097,
+   "interests_met": 2,
+   "interests": 2,
+   "closed": 0,
+   "part_dupes": 0,
+   "walk_minutes": 28.0
+  }
+ },
+ {
+  "city": "Belgrad",
+  "request": {
+   "origin": "ANK",
+   "destination": "Belgrad",
+   "start_date": "2027-01-11",
+   "nights": 4,
+   "travelers": 1,
+   "budget_try": 30000,
+   "interests": [
+    "gece hayatı"
+   ],
+   "pace": "busy"
+  },
+  "system": {
+   "error": null,
+   "seconds": 3.7,
+   "prices": 2,
+   "prices_matched": 2,
+   "within_budget": false,
+   "days": [
+    [
+     "osm-89808919",
+     "osm-146656819",
+     "osm-401550537",
+     "osm-n5629085937"
+    ],
+    [
+     "osm-113034470",
+     "osm-23078690",
+     "osm-12845103007",
+     "osm-n4162210293"
+    ],
+    [
+     "osm-1347976",
+     "osm-23067279",
+     "osm-392368105",
+     "osm-n11286579318"
+    ],
+    [
+     "osm-450824126",
+     "osm-9466610",
+     "osm-36005092",
+     "osm-n6326273985"
+    ],
+    [
+     "osm-166818792",
+     "osm-37052159",
+     "osm-38575527",
+     "osm-n8037676450"
+    ]
+   ],
+   "walking_minutes": [
+    86,
+    22,
+    41,
+    60,
+    15
+   ],
+   "place_ids": [
+    "osm-89808919",
+    "osm-146656819",
+    "osm-401550537",
+    "osm-n5629085937",
+    "osm-113034470",
+    "osm-23078690",
+    "osm-12845103007",
+    "osm-n4162210293",
+    "osm-1347976",
+    "osm-23067279",
+    "osm-392368105",
+    "osm-n11286579318",
+    "osm-450824126",
+    "osm-9466610",
+    "osm-36005092",
+    "osm-n6326273985",
+    "osm-166818792",
+    "osm-37052159",
+    "osm-38575527",
+    "osm-n8037676450"
+   ],
+   "place_names": [
+    "Aziz Sava Katedrali",
+    "Çiçekler Evi",
+    "Afrika Sanatı Müzesi",
+    "Dogma Brewery & Tap Room",
+    "Aziz Mark Kilisesi",
+    "Taşmeydan Parkı",
+    "Nikola Tesla Müzesi",
+    "Klub studenata tehnike",
+    "Botanik Bahçe",
+    "Sırbistan Ulusal Müzesi",
+    "Bayraklı Camii",
+    "Demokratija bar",
+    "Belgrad Kalesi",
+    "Askerî Müze",
+    "Çağdaş Sanat Müzesi",
+    "Harat's Irish Pub",
+    "Sırbistan Ulusal Kütüphanesi",
+    "St. Michael Katedrali",
+    "Etnografya Müzesi",
+    "Gunners Pub"
+   ],
+   "categories": [
+    "history",
+    "museum",
+    "museum",
+    "nightlife",
+    "history",
+    "nature",
+    "museum",
+    "nightlife",
+    "nature",
+    "museum",
+    "history",
+    "nightlife",
+    "history",
+    "museum",
+    "museum",
+    "nightlife",
+    "history",
+    "history",
+    "museum",
+    "nightlife"
+   ],
+   "real_offers": [
+    {
+     "kind": "flight",
+     "try": 12356.429999999998
+    },
+    {
+     "kind": "flight",
+     "try": 13464.63
+    },
+    {
+     "kind": "flight",
+     "try": 17287.92
+    },
+    {
+     "kind": "flight",
+     "try": 17952.84
+    },
+    {
+     "kind": "flight",
+     "try": 18617.76
+    },
+    {
+     "kind": "flight",
+     "try": 21720.719999999998
+    },
+    {
+     "kind": "flight",
+     "try": 21720.719999999998
+    },
+    {
+     "kind": "flight",
+     "try": 23438.43
+    },
+    {
+     "kind": "flight",
+     "try": 45103.74
+    },
+    {
+     "kind": "hotel",
+     "try": 9696.75
+    },
+    {
+     "kind": "hotel",
+     "try": 8699.369999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 6760.0199999999995
+    },
+    {
+     "kind": "hotel",
+     "try": 9807.57
+    },
+    {
+     "kind": "hotel",
+     "try": 9253.47
+    },
+    {
+     "kind": "hotel",
+     "try": 7424.94
+    },
+    {
+     "kind": "hotel",
+     "try": 12855.119999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 12965.939999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 13907.91
+    },
+    {
+     "kind": "hotel",
+     "try": 13132.17
+    },
+    {
+     "kind": "hotel",
+     "try": 12411.84
+    },
+    {
+     "kind": "hotel",
+     "try": 8311.5
+    },
+    {
+     "kind": "hotel",
+     "try": 8256.09
+    },
+    {
+     "kind": "hotel",
+     "try": 12688.89
+    },
+    {
+     "kind": "hotel",
+     "try": 11137.41
+    },
+    {
+     "kind": "hotel",
+     "try": 7979.039999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 9585.93
+    },
+    {
+     "kind": "hotel",
+     "try": 9031.83
+    },
+    {
+     "kind": "hotel",
+     "try": 11359.05
+    },
+    {
+     "kind": "hotel",
+     "try": 17731.199999999997
+    }
+   ],
+   "places_real": 20
+  },
+  "baseline": {
+   "seconds": 1.1,
+   "error": null,
+   "place_names": [
+    "Knez Mihailova Caddesi",
+    "Kalemegdan Kalesi",
+    "Skadarlija Bohem Mahallesi",
+    "Tranzit Nightclub",
+    "Aziz Sava Katedrali",
+    "Nikola Tesla Müzesi",
+    "Tašmajdan Parkı",
+    "Freestyler Belgrad Night Club",
+    "Zemun Kulesi",
+    "Tuna Nehri Kıyısı",
+    "Gardos Kulesi",
+    "Hot Mess Cocktail Bar & Club",
+    "Cumhuriyet Meydanı",
+    "Belgrad Surları",
+    "Bitefartcafe",
+    "Leto Club",
+    "Republic Square Alışveriş",
+    "Ušće Alışveriş Merkezi",
+    "Ada Ciganlija",
+    "Stefan Braun Club"
+   ],
+   "claimed": {
+    "flight": 8500.0,
+    "hotel": 12000.0
+   },
+   "claims_within_budget": true,
+   "prices_matched": 1,
+   "places_real": 16,
+   "places_missing": [
+    "Tuna Nehri Kıyısı",
+    "Belgrad Surları",
+    "Bitefartcafe",
+    "Republic Square Alışveriş"
+   ]
+  },
+  "activity": {
+   "top_system": 5,
+   "top_n": 5,
+   "top_baseline": 1,
+   "km_system": 1.8283570204605577,
+   "km_naive": 3.962288030677634,
+   "interests_met": 1,
+   "interests": 1,
+   "closed": 0,
+   "part_dupes": 0,
+   "walk_minutes": 44.8
+  }
+ },
+ {
+  "city": "Belgrad",
+  "request": {
+   "origin": "ANK",
+   "destination": "Belgrad",
+   "start_date": "2027-01-11",
+   "nights": 2,
+   "travelers": 1,
+   "budget_try": 18000,
+   "interests": [
+    "müze",
+    "sanat"
+   ],
+   "pace": "relaxed"
+  },
+  "system": {
+   "error": null,
+   "seconds": 3.7,
+   "prices": 2,
+   "prices_matched": 2,
+   "within_budget": false,
+   "days": [
+    [
+     "osm-12845103007",
+     "osm-89808919"
+    ],
+    [
+     "osm-23067279",
+     "osm-n486262441"
+    ],
+    [
+     "osm-166818792",
+     "osm-450824126"
+    ]
+   ],
+   "walking_minutes": [
+    16,
+    5,
+    13
+   ],
+   "place_ids": [
+    "osm-12845103007",
+    "osm-89808919",
+    "osm-23067279",
+    "osm-n486262441",
+    "osm-166818792",
+    "osm-450824126"
+   ],
+   "place_names": [
+    "Nikola Tesla Müzesi",
+    "Aziz Sava Katedrali",
+    "Sırbistan Ulusal Müzesi",
+    "SASA Gallery",
+    "Sırbistan Ulusal Kütüphanesi",
+    "Belgrad Kalesi"
+   ],
+   "categories": [
+    "museum",
+    "history",
+    "museum",
+    "art",
+    "history",
+    "history"
+   ],
+   "real_offers": [
+    {
+     "kind": "flight",
+     "try": 12356.429999999998
+    },
+    {
+     "kind": "flight",
+     "try": 13464.63
+    },
+    {
+     "kind": "flight",
+     "try": 17287.92
+    },
+    {
+     "kind": "flight",
+     "try": 17952.84
+    },
+    {
+     "kind": "flight",
+     "try": 18617.76
+    },
+    {
+     "kind": "flight",
+     "try": 21720.719999999998
+    },
+    {
+     "kind": "flight",
+     "try": 21720.719999999998
+    },
+    {
+     "kind": "flight",
+     "try": 23438.43
+    },
+    {
+     "kind": "flight",
+     "try": 45103.74
+    },
+    {
+     "kind": "hotel",
+     "try": 4848.375
+    },
+    {
+     "kind": "hotel",
+     "try": 4349.6849999999995
+    },
+    {
+     "kind": "hotel",
+     "try": 3380.0099999999998
+    },
+    {
+     "kind": "hotel",
+     "try": 4903.785
+    },
+    {
+     "kind": "hotel",
+     "try": 4626.735
+    },
+    {
+     "kind": "hotel",
+     "try": 3712.47
+    },
+    {
+     "kind": "hotel",
+     "try": 6427.5599999999995
+    },
+    {
+     "kind": "hotel",
+     "try": 6482.969999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 6953.955
+    },
+    {
+     "kind": "hotel",
+     "try": 6566.085
+    },
+    {
+     "kind": "hotel",
+     "try": 6205.92
+    },
+    {
+     "kind": "hotel",
+     "try": 4155.75
+    },
+    {
+     "kind": "hotel",
+     "try": 4128.045
+    },
+    {
+     "kind": "hotel",
+     "try": 6344.445
+    },
+    {
+     "kind": "hotel",
+     "try": 5568.705
+    },
+    {
+     "kind": "hotel",
+     "try": 3989.5199999999995
+    },
+    {
+     "kind": "hotel",
+     "try": 4792.965
+    },
+    {
+     "kind": "hotel",
+     "try": 4515.915
+    },
+    {
+     "kind": "hotel",
+     "try": 5679.525
+    },
+    {
+     "kind": "hotel",
+     "try": 8865.599999999999
+    }
+   ],
+   "places_real": 6
+  },
+  "baseline": {
+   "seconds": 1.2,
+   "error": null,
+   "place_names": [
+    "Nikola Tesla Müzesi",
+    "Tašmajdan Parkı",
+    "Belgrad Ulusal Müzesi",
+    "Knez Mihailova Caddesi",
+    "Kalemegdan Kalesi",
+    "Çağdaş Sanat Müzesi"
+   ],
+   "claimed": {
+    "flight": 8500.0,
+    "hotel": 9000.0
+   },
+   "claims_within_budget": true,
+   "prices_matched": 1,
+   "places_real": 5,
+   "places_missing": [
+    "Belgrad Ulusal Müzesi"
+   ]
+  },
+  "activity": {
+   "top_system": 4,
+   "top_n": 5,
+   "top_baseline": 0,
+   "km_system": 0.6319559701176685,
+   "km_naive": 1.7808963280719394,
+   "interests_met": 2,
+   "interests": 2,
+   "closed": 0,
+   "part_dupes": 0,
+   "walk_minutes": 11.333333333333334
+  }
+ },
+ {
+  "city": "Saraybosna",
+  "request": {
+   "origin": "ANK",
+   "destination": "Saraybosna",
+   "start_date": "2027-01-11",
+   "nights": 4,
+   "travelers": 1,
+   "budget_try": 30000,
+   "interests": [
+    "tarih",
+    "dini yapılar",
+    "yemek"
+   ],
+   "pace": "normal"
+  },
+  "system": {
+   "error": null,
+   "seconds": 3.8,
+   "prices": 2,
+   "prices_matched": 2,
+   "within_budget": true,
+   "days": [
+    [
+     "osm-190122879",
+     "osm-5068387244",
+     "osm-7328446"
+    ],
+    [
+     "osm-169760856",
+     "osm-191388836",
+     "osm-224229079"
+    ],
+    [
+     "osm-609903435",
+     "osm-9116130414",
+     "osm-191284860"
+    ],
+    [
+     "osm-23723663",
+     "osm-9857858521",
+     "osm-203591409"
+    ],
+    [
+     "osm-474428386",
+     "osm-1899562861",
+     "osm-157329998"
+    ]
+   ],
+   "walking_minutes": [
+    27,
+    10,
+    8,
+    16,
+    6
+   ],
+   "place_ids": [
+    "osm-190122879",
+    "osm-5068387244",
+    "osm-7328446",
+    "osm-169760856",
+    "osm-191388836",
+    "osm-224229079",
+    "osm-609903435",
+    "osm-9116130414",
+    "osm-191284860",
+    "osm-23723663",
+    "osm-9857858521",
+    "osm-203591409",
+    "osm-474428386",
+    "osm-1899562861",
+    "osm-157329998"
+   ],
+   "place_names": [
+    "Aşkenaz Sinagogu",
+    "Kimono",
+    "Bosna-Hersek Ulusal Müzesi",
+    "Bursa Bedesteni",
+    "İnat Evi",
+    "Hünkar Camii",
+    "Gazi Hüsrev Bey Camii",
+    "Klopa",
+    "Saat Kulesi",
+    "Saraybosna Belediye Binası",
+    "Žara iz Duvara",
+    "Savaş Çocukluk Müzesi",
+    "Kutsal Kalp Katedrali",
+    "Karuzo",
+    "Saraybosna Sırp Ortodoks Katedrali"
+   ],
+   "categories": [
+    "history",
+    "food",
+    "museum",
+    "museum",
+    "food",
+    "history",
+    "history",
+    "food",
+    "sight",
+    "history",
+    "food",
+    "museum",
+    "history",
+    "food",
+    "history"
+   ],
+   "real_offers": [
+    {
+     "kind": "flight",
+     "try": 8311.5
+    },
+    {
+     "kind": "flight",
+     "try": 10417.08
+    },
+    {
+     "kind": "flight",
+     "try": 11913.15
+    },
+    {
+     "kind": "flight",
+     "try": 16290.539999999999
+    },
+    {
+     "kind": "flight",
+     "try": 16512.18
+    },
+    {
+     "kind": "flight",
+     "try": 8311.5
+    },
+    {
+     "kind": "flight",
+     "try": 16290.539999999999
+    },
+    {
+     "kind": "flight",
+     "try": 26652.21
+    },
+    {
+     "kind": "flight",
+     "try": 43496.85
+    },
+    {
+     "kind": "hotel",
+     "try": 5818.049999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 5984.28
+    },
+    {
+     "kind": "hotel",
+     "try": 4432.799999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 5485.589999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 7480.349999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 17232.51
+    },
+    {
+     "kind": "hotel",
+     "try": 14960.699999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 13409.22
+    },
+    {
+     "kind": "hotel",
+     "try": 12023.97
+    },
+    {
+     "kind": "hotel",
+     "try": 12356.429999999998
+    },
+    {
+     "kind": "hotel",
+     "try": 11525.279999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 2881.3199999999997
+    },
+    {
+     "kind": "hotel",
+     "try": 43995.54
+    },
+    {
+     "kind": "hotel",
+     "try": 9087.24
+    },
+    {
+     "kind": "hotel",
+     "try": 11414.46
+    },
+    {
+     "kind": "hotel",
+     "try": 2659.68
+    },
+    {
+     "kind": "hotel",
+     "try": 11414.46
+    },
+    {
+     "kind": "hotel",
+     "try": 13409.22
+    },
+    {
+     "kind": "hotel",
+     "try": 12799.71
+    },
+    {
+     "kind": "hotel",
+     "try": 10694.13
+    }
+   ],
+   "places_real": 15
+  },
+  "baseline": {
+   "seconds": 1.7,
+   "error": null,
+   "place_names": [
+    "Başçarşı",
+    "Sebil",
+    "Gazi Hüsrev Bey Camii",
+    "Saraybosna Katedrali",
+    "Sönmeyen Ateş Anıtı",
+    "Ferhadiye Caddesi",
+    "Umut Tüneli",
+    "İsa'nın Kutsal Kalbi Katedrali",
+    "Saraybosna Sinagogu",
+    "Latin Köprüsü",
+    "Hünkar Camii",
+    "Morica Han",
+    "Başkent Saraybosna Müzesi",
+    "Saraybosna Belediye Binası (Vijećnica)",
+    "İnat Evi"
+   ],
+   "claimed": {
+    "flight": 8500.0,
+    "hotel": 12000.0
+   },
+   "claims_within_budget": true,
+   "prices_matched": 2,
+   "places_real": 10,
+   "places_missing": [
+    "Saraybosna Katedrali",
+    "Ferhadiye Caddesi",
+    "Umut Tüneli",
+    "Latin Köprüsü",
+    "Başkent Saraybosna Müzesi"
+   ]
+  },
+  "activity": {
+   "top_system": 5,
+   "top_n": 5,
+   "top_baseline": 3,
+   "km_system": 0.7366371518989111,
+   "km_naive": 1.2630517835109916,
+   "interests_met": 3,
+   "interests": 3,
+   "closed": 0,
+   "part_dupes": 0,
+   "walk_minutes": 13.4
+  }
+ },
+ {
+  "city": "Saraybosna",
+  "request": {
+   "origin": "ANK",
+   "destination": "Saraybosna",
+   "start_date": "2027-01-11",
+   "nights": 3,
+   "travelers": 1,
+   "budget_try": 22000,
+   "interests": [
+    "doğa",
+    "manzara"
+   ],
+   "pace": "relaxed"
+  },
+  "system": {
+   "error": null,
+   "seconds": 2.4,
+   "prices": 2,
+   "prices_matched": 2,
+   "within_budget": true,
+   "days": [
+    [
+     "osm-7328446",
+     "osm-w23697320"
+    ],
+    [
+     "osm-609903435",
+     "osm-23723663"
+    ],
+    [
+     "osm-r12252889",
+     "osm-5926966"
+    ],
+    [
+     "osm-474428386",
+     "osm-r17321260"
+    ]
+   ],
+   "walking_minutes": [
+    27,
+    6,
+    54,
+    12
+   ],
+   "place_ids": [
+    "osm-7328446",
+    "osm-w23697320",
+    "osm-609903435",
+    "osm-23723663",
+    "osm-r12252889",
+    "osm-5926966",
+    "osm-474428386",
+    "osm-r17321260"
+   ],
+   "place_names": [
+    "Bosna-Hersek Ulusal Müzesi",
+    "Vraca Memorial Park",
+    "Gazi Hüsrev Bey Camii",
+    "Saraybosna Belediye Binası",
+    "Sarı Tabya",
+    "Sarajevo Olympic Bobsleigh Track",
+    "Kutsal Kalp Katedrali",
+    "Grand Park"
+   ],
+   "categories": [
+    "museum",
+    "nature",
+    "history",
+    "history",
+    "nature",
+    "sight",
+    "history",
+    "nature"
+   ],
+   "real_offers": [
+    {
+     "kind": "flight",
+     "try": 8311.5
+    },
+    {
+     "kind": "flight",
+     "try": 10417.08
+    },
+    {
+     "kind": "flight",
+     "try": 11913.15
+    },
+    {
+     "kind": "flight",
+     "try": 16290.539999999999
+    },
+    {
+     "kind": "flight",
+     "try": 16512.18
+    },
+    {
+     "kind": "flight",
+     "try": 8311.5
+    },
+    {
+     "kind": "flight",
+     "try": 16290.539999999999
+    },
+    {
+     "kind": "flight",
+     "try": 26652.21
+    },
+    {
+     "kind": "flight",
+     "try": 43496.85
+    },
+    {
+     "kind": "hotel",
+     "try": 4363.537499999999
+    },
+    {
+     "kind": "hotel",
+     "try": 4488.21
+    },
+    {
+     "kind": "hotel",
+     "try": 3324.6
+    },
+    {
+     "kind": "hotel",
+     "try": 4114.1925
+    },
+    {
+     "kind": "hotel",
+     "try": 5610.2625
+    },
+    {
+     "kind": "hotel",
+     "try": 12924.3825
+    },
+    {
+     "kind": "hotel",
+     "try": 11220.525
+    },
+    {
+     "kind": "hotel",
+     "try": 10056.914999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 9017.977499999999
+    },
+    {
+     "kind": "hotel",
+     "try": 9267.3225
+    },
+    {
+     "kind": "hotel",
+     "try": 8643.96
+    },
+    {
+     "kind": "hotel",
+     "try": 2160.99
+    },
+    {
+     "kind": "hotel",
+     "try": 32996.655
+    },
+    {
+     "kind": "hotel",
+     "try": 6815.429999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 8560.845
+    },
+    {
+     "kind": "hotel",
+     "try": 1994.7599999999998
+    },
+    {
+     "kind": "hotel",
+     "try": 8560.845
+    },
+    {
+     "kind": "hotel",
+     "try": 10056.914999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 9599.7825
+    },
+    {
+     "kind": "hotel",
+     "try": 8020.5975
+    }
+   ],
+   "places_real": 8
+  },
+  "baseline": {
+   "seconds": 1.3,
+   "error": null,
+   "place_names": [
+    "Başçarşı Meydanı",
+    "Sebil Çeşmesi",
+    "Trebević Dağı Teleferik Hattı",
+    "Avaz Twist Kulesi",
+    "Vrelo Bosne (Bosna Nehri Kaynağı)",
+    "Igman Dağı",
+    "Saraybosna Umut Tüneli",
+    "Latin Köprüsü"
+   ],
+   "claimed": {
+    "flight": 8500.0,
+    "hotel": 9500.0
+   },
+   "claims_within_budget": true,
+   "prices_matched": 2,
+   "places_real": 3,
+   "places_missing": [
+    "Sebil Çeşmesi",
+    "Trebević Dağı Teleferik Hattı",
+    "Avaz Twist Kulesi",
+    "Saraybosna Umut Tüneli",
+    "Latin Köprüsü"
+   ]
+  },
+  "activity": {
+   "top_system": 3,
+   "top_n": 5,
+   "top_baseline": 1,
+   "km_system": 1.1628770709512157,
+   "km_naive": 2.0268965729072757,
+   "interests_met": 2,
+   "interests": 2,
+   "closed": 0,
+   "part_dupes": 0,
+   "walk_minutes": 24.75
+  }
+ },
+ {
+  "city": "Saraybosna",
+  "request": {
+   "origin": "ANK",
+   "destination": "Saraybosna",
+   "start_date": "2027-01-11",
+   "nights": 2,
+   "travelers": 2,
+   "budget_try": 40000,
+   "interests": [
+    "müze",
+    "alışveriş"
+   ],
+   "pace": "normal"
+  },
+  "system": {
+   "error": null,
+   "seconds": 1.7,
+   "prices": 2,
+   "prices_matched": 2,
+   "within_budget": true,
+   "days": [
+    [
+     "osm-19467025",
+     "osm-w112390399",
+     "osm-7328446"
+    ],
+    [
+     "osm-23723663",
+     "osm-r8425673",
+     "osm-203591409"
+    ],
+    [
+     "osm-609903435",
+     "osm-w188836329",
+     "osm-474428386"
+    ]
+   ],
+   "walking_minutes": [
+    27,
+    11,
+    5
+   ],
+   "place_ids": [
+    "osm-19467025",
+    "osm-w112390399",
+    "osm-7328446",
+    "osm-23723663",
+    "osm-r8425673",
+    "osm-203591409",
+    "osm-609903435",
+    "osm-w188836329",
+    "osm-474428386"
+   ],
+   "place_names": [
+    "Sönmeyen Ateş Anıtı",
+    "Sarajevo City Center",
+    "Bosna-Hersek Ulusal Müzesi",
+    "Saraybosna Belediye Binası",
+    "Morića Han",
+    "Savaş Çocukluk Müzesi",
+    "Gazi Hüsrev Bey Camii",
+    "Gazi Hüsrev Bey Bedesteni",
+    "Kutsal Kalp Katedrali"
+   ],
+   "categories": [
+    "history",
+    "shopping",
+    "museum",
+    "history",
+    "shopping",
+    "museum",
+    "history",
+    "shopping",
+    "history"
+   ],
+   "real_offers": [
+    {
+     "kind": "flight",
+     "try": 16623.0
+    },
+    {
+     "kind": "flight",
+     "try": 20834.16
+    },
+    {
+     "kind": "flight",
+     "try": 23826.3
+    },
+    {
+     "kind": "flight",
+     "try": 32581.079999999998
+    },
+    {
+     "kind": "flight",
+     "try": 33024.36
+    },
+    {
+     "kind": "flight",
+     "try": 16623.0
+    },
+    {
+     "kind": "flight",
+     "try": 32581.079999999998
+    },
+    {
+     "kind": "flight",
+     "try": 53304.42
+    },
+    {
+     "kind": "flight",
+     "try": 86993.7
+    },
+    {
+     "kind": "hotel",
+     "try": 2909.0249999999996
+    },
+    {
+     "kind": "hotel",
+     "try": 2992.14
+    },
+    {
+     "kind": "hotel",
+     "try": 2216.3999999999996
+    },
+    {
+     "kind": "hotel",
+     "try": 2742.7949999999996
+    },
+    {
+     "kind": "hotel",
+     "try": 3740.1749999999997
+    },
+    {
+     "kind": "hotel",
+     "try": 8616.255
+    },
+    {
+     "kind": "hotel",
+     "try": 7480.349999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 6704.61
+    },
+    {
+     "kind": "hotel",
+     "try": 6011.985
+    },
+    {
+     "kind": "hotel",
+     "try": 6178.214999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 5762.639999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 1440.6599999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 21997.77
+    },
+    {
+     "kind": "hotel",
+     "try": 4543.62
+    },
+    {
+     "kind": "hotel",
+     "try": 5707.23
+    },
+    {
+     "kind": "hotel",
+     "try": 1329.84
+    },
+    {
+     "kind": "hotel",
+     "try": 5707.23
+    },
+    {
+     "kind": "hotel",
+     "try": 6704.61
+    },
+    {
+     "kind": "hotel",
+     "try": 6399.855
+    },
+    {
+     "kind": "hotel",
+     "try": 5347.065
+    }
+   ],
+   "places_real": 9
+  },
+  "baseline": {
+   "seconds": 1.0,
+   "error": null,
+   "place_names": [
+    "Başcarsı",
+    "Sebil",
+    "Gazi Hüsrev Bey Camii",
+    "Umut Tüneli Müzesi",
+    "Sarajevo City Center Alışveriş Merkezi",
+    "Latin Köprüsü",
+    "Saraybosna Ulusal Müzesi",
+    "Buz Sarayı ve Alışveriş Caddesi",
+    "Başcarsı Hediyelik Eşya Çarşısı"
+   ],
+   "claimed": {
+    "flight": 14000.0,
+    "hotel": 10000.0
+   },
+   "claims_within_budget": true,
+   "prices_matched": 0,
+   "places_real": 5,
+   "places_missing": [
+    "Umut Tüneli Müzesi",
+    "Latin Köprüsü",
+    "Saraybosna Ulusal Müzesi",
+    "Buz Sarayı ve Alışveriş Caddesi"
+   ]
+  },
+  "activity": {
+   "top_system": 3,
+   "top_n": 5,
+   "top_baseline": 1,
+   "km_system": 0.8232975030048131,
+   "km_naive": 1.7225284123985969,
+   "interests_met": 2,
+   "interests": 2,
+   "closed": 0,
+   "part_dupes": 0,
+   "walk_minutes": 14.333333333333334
+  }
+ },
+ {
+  "city": "Tiflis",
+  "request": {
+   "origin": "ANK",
+   "destination": "Tiflis",
+   "start_date": "2027-01-11",
+   "nights": 4,
+   "travelers": 1,
+   "budget_try": 35000,
+   "interests": [
+    "tarih",
+    "yemek"
+   ],
+   "pace": "normal"
+  },
+  "system": {
+   "error": null,
+   "seconds": 2.0,
+   "prices": 2,
+   "prices_matched": 2,
+   "within_budget": true,
+   "days": [
+    [
+     "osm-337365208",
+     "osm-11884810769",
+     "osm-637763969"
+    ],
+    [
+     "osm-916549480",
+     "osm-6537492285",
+     "osm-412214448"
+    ],
+    [
+     "osm-77895547",
+     "osm-6221429086",
+     "osm-585352693"
+    ],
+    [
+     "osm-1063062536",
+     "osm-11841949669",
+     "osm-9820020"
+    ],
+    [
+     "osm-1064270003",
+     "osm-1568744316",
+     "osm-506741615"
+    ]
+   ],
+   "walking_minutes": [
+    12,
+    16,
+    23,
+    18,
+    15
+   ],
+   "place_ids": [
+    "osm-337365208",
+    "osm-11884810769",
+    "osm-637763969",
+    "osm-916549480",
+    "osm-6537492285",
+    "osm-412214448",
+    "osm-77895547",
+    "osm-6221429086",
+    "osm-585352693",
+    "osm-1063062536",
+    "osm-11841949669",
+    "osm-9820020",
+    "osm-1064270003",
+    "osm-1568744316",
+    "osm-506741615"
+   ],
+   "place_names": [
+    "Ançishati Bazilikası",
+    "Khinkali Collection",
+    "Gürcistan Sanat Müzesi",
+    "Sovyet İşgali Müzesi (Tiflis)",
+    "Pasanauri",
+    "Gürcistan Ulusal Müzesi",
+    "Tiflis Sioni Katedrali",
+    "Shandiz Restaurant",
+    "Tiflis Kutsal Teslis Katedrali",
+    "Kartlis Deda",
+    "Cheri",
+    "Narikala",
+    "Metehi Kilisesi",
+    "Bread House",
+    "Cuma Camii"
+   ],
+   "categories": [
+    "history",
+    "food",
+    "museum",
+    "museum",
+    "food",
+    "museum",
+    "history",
+    "food",
+    "history",
+    "history",
+    "food",
+    "history",
+    "history",
+    "food",
+    "history"
+   ],
+   "real_offers": [
+    {
+     "kind": "flight",
+     "try": 10527.9
+    },
+    {
+     "kind": "flight",
+     "try": 12744.3
+    },
+    {
+     "kind": "flight",
+     "try": 14406.599999999999
+    },
+    {
+     "kind": "flight",
+     "try": 16290.539999999999
+    },
+    {
+     "kind": "flight",
+     "try": 12910.529999999999
+    },
+    {
+     "kind": "flight",
+     "try": 12910.529999999999
+    },
+    {
+     "kind": "flight",
+     "try": 13686.269999999999
+    },
+    {
+     "kind": "flight",
+     "try": 16567.59
+    },
+    {
+     "kind": "flight",
+     "try": 16567.59
+    },
+    {
+     "kind": "flight",
+     "try": 17232.51
+    },
+    {
+     "kind": "hotel",
+     "try": 17620.379999999997
+    },
+    {
+     "kind": "hotel",
+     "try": 8311.5
+    },
+    {
+     "kind": "hotel",
+     "try": 39784.38
+    },
+    {
+     "kind": "hotel",
+     "try": 13298.4
+    },
+    {
+     "kind": "hotel",
+     "try": 14351.189999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 8256.09
+    },
+    {
+     "kind": "hotel",
+     "try": 19670.55
+    },
+    {
+     "kind": "hotel",
+     "try": 26042.699999999997
+    },
+    {
+     "kind": "hotel",
+     "try": 15791.849999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 21886.949999999997
+    },
+    {
+     "kind": "hotel",
+     "try": 14406.599999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 13353.81
+    },
+    {
+     "kind": "hotel",
+     "try": 9585.93
+    },
+    {
+     "kind": "hotel",
+     "try": 11580.689999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 6870.839999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 9419.699999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 8976.42
+    },
+    {
+     "kind": "hotel",
+     "try": 2327.22
+    },
+    {
+     "kind": "hotel",
+     "try": 7923.629999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 12245.609999999999
+    }
+   ],
+   "places_real": 15
+  },
+  "baseline": {
+   "seconds": 1.2,
+   "error": null,
+   "place_names": [
+    "Tiflis Kulesi",
+    "Narınkale Kalesi",
+    "Abanotubani Sülfür Banyoları",
+    "Rustaveli Bulvarı",
+    "Gürcistan Ulusal Müzesi",
+    "Tiflis Opera ve Bale Tiyatrosu",
+    "Barış Köprüsü",
+    "Rike Parkı",
+    "Tsminda Sameba Katedrali",
+    "Mtatsminda Parkı",
+    "Funiküler Tren",
+    "Tiflis Botanik Bahçesi",
+    "Kuru Köprü Bit Pazarı",
+    "Agmashenebeli Bulvarı",
+    "Tiflis Tarih Müzesi"
+   ],
+   "claimed": {
+    "flight": 12500.0,
+    "hotel": 11000.0
+   },
+   "claims_within_budget": true,
+   "prices_matched": 2,
+   "places_real": 9,
+   "places_missing": [
+    "Tiflis Kulesi",
+    "Narınkale Kalesi",
+    "Tiflis Opera ve Bale Tiyatrosu",
+    "Barış Köprüsü",
+    "Funiküler Tren",
+    "Agmashenebeli Bulvarı"
+   ]
+  },
+  "activity": {
+   "top_system": 5,
+   "top_n": 5,
+   "top_baseline": 0,
+   "km_system": 0.645814401629961,
+   "km_naive": 1.3030915000747334,
+   "interests_met": 2,
+   "interests": 2,
+   "closed": 0,
+   "part_dupes": 0,
+   "walk_minutes": 16.8
+  }
+ },
+ {
+  "city": "Tiflis",
+  "request": {
+   "origin": "ANK",
+   "destination": "Tiflis",
+   "start_date": "2027-01-11",
+   "nights": 3,
+   "travelers": 1,
+   "budget_try": 28000,
+   "interests": [
+    "gece hayatı",
+    "sanat"
+   ],
+   "pace": "busy"
+  },
+  "system": {
+   "error": null,
+   "seconds": 1.8,
+   "prices": 2,
+   "prices_matched": 2,
+   "within_budget": true,
+   "days": [
+    [
+     "osm-56677915",
+     "osm-w142657226",
+     "osm-n9890728875",
+     "osm-n9864732202"
+    ],
+    [
+     "osm-77895547",
+     "osm-337365208",
+     "osm-585352693",
+     "osm-n10170902517"
+    ],
+    [
+     "osm-1064270003",
+     "osm-9820020",
+     "osm-1063062536",
+     "osm-n5738982822"
+    ],
+    [
+     "osm-637763969",
+     "osm-916549480",
+     "osm-412214448",
+     "osm-n8983546217"
+    ]
+   ],
+   "walking_minutes": [
+    51,
+    44,
+    35,
+    13
+   ],
+   "place_ids": [
+    "osm-56677915",
+    "osm-w142657226",
+    "osm-n9890728875",
+    "osm-n9864732202",
+    "osm-77895547",
+    "osm-337365208",
+    "osm-585352693",
+    "osm-n10170902517",
+    "osm-1064270003",
+    "osm-9820020",
+    "osm-1063062536",
+    "osm-n5738982822",
+    "osm-637763969",
+    "osm-916549480",
+    "osm-412214448",
+    "osm-n8983546217"
+   ],
+   "place_names": [
+    "Tiflis Sanat Galerisi",
+    "Zurab Tsereteli Modern Sanat Müzesi",
+    "House of Iakob Nikoladze",
+    "Poddon",
+    "Tiflis Sioni Katedrali",
+    "Ançishati Bazilikası",
+    "Tiflis Kutsal Teslis Katedrali",
+    "Barbar'a GastroBar",
+    "Metehi Kilisesi",
+    "Narikala",
+    "Kartlis Deda",
+    "Dadi",
+    "Gürcistan Sanat Müzesi",
+    "Sovyet İşgali Müzesi (Tiflis)",
+    "Gürcistan Ulusal Müzesi",
+    "Tsota Tsota Pub"
+   ],
+   "categories": [
+    "museum",
+    "art",
+    "art",
+    "nightlife",
+    "history",
+    "history",
+    "history",
+    "nightlife",
+    "history",
+    "history",
+    "history",
+    "nightlife",
+    "museum",
+    "museum",
+    "museum",
+    "nightlife"
+   ],
+   "real_offers": [
+    {
+     "kind": "flight",
+     "try": 10527.9
+    },
+    {
+     "kind": "flight",
+     "try": 12744.3
+    },
+    {
+     "kind": "flight",
+     "try": 14406.599999999999
+    },
+    {
+     "kind": "flight",
+     "try": 16290.539999999999
+    },
+    {
+     "kind": "flight",
+     "try": 12910.529999999999
+    },
+    {
+     "kind": "flight",
+     "try": 12910.529999999999
+    },
+    {
+     "kind": "flight",
+     "try": 13686.269999999999
+    },
+    {
+     "kind": "flight",
+     "try": 16567.59
+    },
+    {
+     "kind": "flight",
+     "try": 16567.59
+    },
+    {
+     "kind": "flight",
+     "try": 17232.51
+    },
+    {
+     "kind": "hotel",
+     "try": 13215.285
+    },
+    {
+     "kind": "hotel",
+     "try": 6233.625
+    },
+    {
+     "kind": "hotel",
+     "try": 29838.285
+    },
+    {
+     "kind": "hotel",
+     "try": 9973.8
+    },
+    {
+     "kind": "hotel",
+     "try": 10763.3925
+    },
+    {
+     "kind": "hotel",
+     "try": 6192.067499999999
+    },
+    {
+     "kind": "hotel",
+     "try": 14752.912499999999
+    },
+    {
+     "kind": "hotel",
+     "try": 19532.024999999998
+    },
+    {
+     "kind": "hotel",
+     "try": 11843.887499999999
+    },
+    {
+     "kind": "hotel",
+     "try": 16415.212499999998
+    },
+    {
+     "kind": "hotel",
+     "try": 10804.949999999999
+    },
+    {
+     "kind": "hotel",
+     "try": 10015.3575
+    },
+    {
+     "kind": "hotel",
+     "try": 7189.447499999999
+    },
+    {
+     "kind": "hotel",
+     "try": 8685.5175
+    },
+    {
+     "kind": "hotel",
+     "try": 5153.13
+    },
+    {
+     "kind": "hotel",
+     "try": 7064.775
+    },
+    {
+     "kind": "hotel",
+     "try": 6732.315
+    },
+    {
+     "kind": "hotel",
+     "try": 1745.415
+    },
+    {
+     "kind": "hotel",
+     "try": 5942.7225
+    },
+    {
+     "kind": "hotel",
+     "try": 9184.207499999999
+    }
+   ],
+   "places_real": 16
+  },
+  "baseline": {
+   "seconds": 1.1,
+   "error": null,
+   "place_names": [
+    "Tiflis Funicular",
+    "Mtatsminda Park",
+    "Fabrika Tbilisi",
+    "Bassiani",
+    "Gürcistan Ulusal Müzesi",
+    "Rustaveli Tiyatrosu",
+    "Kulis Club",
+    "Dedeena Bar",
+    "Tiflis Opera ve Bale Tiyatrosu",
+    "Dry Bridge Pazarı",
+    "Khidri Bar",
+    "Mtkvarze",
+    "Sameba Katedrali",
+    "Narikala Kalesi",
+    "Abanotubani Kükürt Banyoları",
+    "Shardeni Sokağı"
+   ],
+   "claimed": {
+    "flight": 8500.0,
+    "hotel": 15000.0
+   },
+   "claims_within_budget": true,
+   "prices_matched": 1,
+   "places_real": 13,
+   "places_missing": [
+    "Tiflis Opera ve Bale Tiyatrosu",
+    "Khidri Bar",
+    "Shardeni Sokağı"
+   ]
+  },
+  "activity": {
+   "top_system": 5,
+   "top_n": 5,
+   "top_baseline": 1,
+   "km_system": 1.2853631597397661,
+   "km_naive": 1.8409191388919355,
+   "interests_met": 2,
+   "interests": 2,
+   "closed": 0,
+   "part_dupes": 0,
+   "walk_minutes": 35.75
+  }
+ },
+ {
+  "city": "Tiflis",
+  "request": {
+   "origin": "ANK",
+   "destination": "Tiflis",
+   "start_date": "2027-01-11",
+   "nights": 5,
+   "travelers": 2,
+   "budget_try": 60000,
+   "interests": [
+    "doğa",
+    "manzara",
+    "müze"
+   ],
+   "pace": "relaxed"
+  },
+  "system": {
+   "error": null,
+   "seconds": 1.6,
+   "prices": 2,
+   "prices_matched": 2,
+   "within_budget": true,
+   "days": [
+    [
+     "osm-9841336",
+     "osm-r13443464"
+    ],
+    [
+     "osm-104122415",
+     "osm-14141290"
+    ],
+    [
+     "osm-337365208",
+     "osm-585352693"
+    ],
+    [
+     "osm-637763969",
+     "osm-412214448"
+    ],
+    [
+     "osm-1063062536",
+     "osm-r19630635"
+    ],
+    [
+     "osm-77895547",
+     "osm-9820020"
+    ]
+   ],
+   "walking_minutes": [
+    18,
+    62,
+    16,
+    2,
+    11,
+    9
+   ],
+   "place_ids": [
+    "osm-9841336",
+    "osm-r13443464",
+    "osm-104122415",
+    "osm-14141290",
+    "osm-337365208",
+    "osm-585352693",
+    "osm-637763969",
+    "osm-412214448",
+    "osm-1063062536",
+    "osm-r19630635",
+    "osm-77895547",
+    "osm-9820020"
+   ],
+   "place_names": [
+    "Mtatsminda Panteonu",
+    "Mtatsminda Parkı",
+    "Tiflis Hayvanat Bahçesi",
+    "Tiflis Açık Hava Etnografya Müzesi",
+    "Ançishati Bazilikası",
+    "Tiflis Kutsal Teslis Katedrali",
+    "Gürcistan Sanat Müzesi",
+    "Gürcistan Ulusal Müzesi",
+    "Kartlis Deda",
+    "Gürcistan Milli Botanik Bahçesi",
+    "Tiflis Sioni Katedrali",
+    "Narikala"
+   ],
+   "categories": [
+    "sight",
+    "nature",
+    "nature",
+    "museum",
+    "history",
+    "history",
+    "museum",
+    "museum",
+    "history",
+    "nature",
+    "history",
+    "history"
+   ],
+   "real_offers": [
+    {
+     "kind": "flight",
+     "try": 21055.8
+    },
+    {
+     "kind": "flight",
+     "try": 25488.6
+    },
+    {
+     "kind": "flight",
+     "try": 28813.199999999997
+    },
+    {
+     "kind": "flight",
+     "try": 32581.079999999998
+    },
+    {
+     "kind": "flight",
+     "try": 25821.059999999998
+    },
+    {
+     "kind": "flight",
+     "try": 25821.059999999998
+    },
+    {
+     "kind": "flight",
+     "try": 27372.539999999997
+    },
+    {
+     "kind": "flight",
+     "try": 33135.18
+    },
+    {
+     "kind": "flight",
+     "try": 33135.18
+    },
+    {
+     "kind": "flight",
+     "try": 34465.02
+    },
+    {
+     "kind": "hotel",
+     "try": 22025.475
+    },
+    {
+     "kind": "hotel",
+     "try": 10389.375
+    },
+    {
+     "kind": "hotel",
+     "try": 49730.475
+    },
+    {
+     "kind": "hotel",
+     "try": 16623.0
+    },
+    {
+     "kind": "hotel",
+     "try": 17938.9875
+    },
+    {
+     "kind": "hotel",
+     "try": 10320.1125
+    },
+    {
+     "kind": "hotel",
+     "try": 24588.1875
+    },
+    {
+     "kind": "hotel",
+     "try": 32553.374999999996
+    },
+    {
+     "kind": "hotel",
+     "try": 19739.8125
+    },
+    {
+     "kind": "hotel",
+     "try": 27358.6875
+    },
+    {
+     "kind": "hotel",
+     "try": 18008.25
+    },
+    {
+     "kind": "hotel",
+     "try": 16692.2625
+    },
+    {
+     "kind": "hotel",
+     "try": 11982.412499999999
+    },
+    {
+     "kind": "hotel",
+     "try": 14475.8625
+    },
+    {
+     "kind": "hotel",
+     "try": 8588.55
+    },
+    {
+     "kind": "hotel",
+     "try": 11774.625
+    },
+    {
+     "kind": "hotel",
+     "try": 11220.525
+    },
+    {
+     "kind": "hotel",
+     "try": 2909.0249999999996
+    },
+    {
+     "kind": "hotel",
+     "try": 9904.537499999999
+    },
+    {
+     "kind": "hotel",
+     "try": 15307.012499999999
+    }
+   ],
+   "places_real": 12
+  },
+  "baseline": {
+   "seconds": 1.0,
+   "error": null,
+   "place_names": [
+    "Tiflis Füniküleri ve Mtatsminda Parkı",
+    "Tsminda Sameba Katedrali",
+    "Gürcistan Ulusal Müzesi",
+    "Rustaveli Bulvarı",
+    "Tiflis Botanik Bahçesi",
+    "Narikala Kalesi",
+    "Gürcistan Güzel Sanatlar Müzesi",
+    "Abanotubani Kükürt Banyoları Bölgesi",
+    "Lisi Gölü Doğal Yaşam Alanı",
+    "Etnografya Açık Hava Müzesi",
+    "Tiflis Tarih Müzesi",
+    "Baratashvili Köprüsü ve Çevresi"
+   ],
+   "claimed": {
+    "flight": 18000.0,
+    "hotel": 35000.0
+   },
+   "claims_within_budget": true,
+   "prices_matched": 1,
+   "places_real": 11,
+   "places_missing": [
+    "Baratashvili Köprüsü ve Çevresi"
+   ]
+  },
+  "activity": {
+   "top_system": 4,
+   "top_n": 5,
+   "top_baseline": 1,
+   "km_system": 0.9114286880317491,
+   "km_naive": 1.4331318018827546,
+   "interests_met": 3,
+   "interests": 3,
+   "closed": 0,
+   "part_dupes": 0,
+   "walk_minutes": 19.666666666666668
+  }
+ }
+]

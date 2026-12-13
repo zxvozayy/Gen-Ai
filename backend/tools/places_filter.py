@@ -11,6 +11,10 @@ from backend.tools.route import distance_km
 MUSEUM_LIMIT = 10   # şehir başına en fazla müze
 SIGHT_LIMIT = 30    # müze dahil gezilecek yer toplamı
 FOOD_LIMIT = 10     # restoran
+EXTRA_LIMITS = {"nightlife": 8, "shopping": 6, "art": 8}   # ilgi alanı varsa kullanılır
+EXTRA_CATEGORIES = set(EXTRA_LIMITS)
+EXTRA_NEAR_KM = 4   # bundan uzak semt kültür merkezi ve AVM'ler sona kalır
+NIGHTLIFE = {"bar", "pub", "nightclub", "biergarten"}
 WIKIDATA_MATCH_KM = 15  # Wikidata koordinatı OSM kaydından bundan uzaksa etiket başka şeyi gösteriyor
 ACCOMMODATION = {"hotel", "hostel", "guest_house", "apartment", "motel",
                  "camp_site", "caravan_site", "chalet"}
@@ -20,7 +24,8 @@ SKIP_HISTORIC = {"district", "citywalls", "boundary_stone", "milestone"}
 SKIP_MEMORIAL = {"plaque", "blue_plaque", "stolperstein"}
 INDOOR_HISTORIC = {"building", "cistern", "palace", "mosque", "church", "monastery",
                    "tomb", "mausoleum", "manor", "synagogue", "bath"}
-CATEGORY_RANK = {"museum": 0, "history": 1, "sight": 2, "nature": 3}
+CATEGORY_RANK = {"museum": 0, "art": 1, "history": 2, "sight": 3, "nature": 4, "shopping": 5,
+                 "nightlife": 6}
 # Yalnızca bunları sunan yer öğün yemeği için uygun değil
 NOT_A_MEAL = {"coffee_shop", "cake", "ice_cream", "tea", "sandwich", "bubble_tea",
               "donut", "dessert", "juice", "crepe", "waffle", "breakfast"}
@@ -48,21 +53,29 @@ def _qid(tags: dict) -> str | None:
 
 
 def classify(tags: dict) -> str | None:
-    """OSM etiketlerinden kategori: museum, history, sight, nature, food ya da None (alma)."""
-    if tags.get("amenity") == "restaurant":
+    """OSM etiketlerinden kategori: museum, art, history, sight, nature, shopping, nightlife,
+    food ya da None (alma). Kapalıçarşı gibi ünlü çarşılar da alışveriştir; ajan ünlü olanı
+    alışveriş istemeyen kullanıcıya da gösterebilir."""
+    amenity, tourism = tags.get("amenity"), tags.get("tourism")
+    if amenity == "restaurant":
         return "food"
-    if tags.get("tourism") in ACCOMMODATION or "place" in tags:
+    if tourism in ACCOMMODATION or "place" in tags:
         return None
-    if tags.get("tourism") == "museum":
+    if amenity in NIGHTLIFE:
+        return "nightlife"
+    if tourism == "museum":
         return "museum"
-    if "historic" in tags or tags.get("amenity") == "place_of_worship":
-        if tags.get("historic") in SKIP_HISTORIC or tags.get("memorial") in SKIP_MEMORIAL:
-            return None
+    if tourism == "gallery" or amenity == "arts_centre":
+        return "art"
+    if amenity == "marketplace" or tags.get("shop") in ("mall", "department_store"):
+        return "shopping"
+    skip = tags.get("historic") in SKIP_HISTORIC or tags.get("memorial") in SKIP_MEMORIAL
+    if ("historic" in tags and not skip) or amenity == "place_of_worship":
         return "history"
     if tags.get("leisure") in ("park", "garden") or "natural" in tags:
         return "nature"
-    if tags.get("tourism") in ("attraction", "viewpoint") or tags.get("amenity") == "marketplace":
-        return "sight"
+    if tourism in ("attraction", "viewpoint"):
+        return "sight"          # "tarihi bölge" etiketli ama gezilecek yer olan kayıt da buraya
     return None
 
 
@@ -105,7 +118,8 @@ def build_places(raw: dict, mode: str) -> list[dict]:
     wikidata = raw["wikidata"]
 
     candidates = []
-    for element in raw["overpass"]["elements"]:
+    elements = raw["overpass"]["elements"] + (raw.get("extras") or {}).get("elements", [])
+    for element in elements:
         tags = element.get("tags", {})
         local = tags.get("name", "").strip()
         lat = element.get("lat", element.get("center", {}).get("lat"))
@@ -115,8 +129,11 @@ def build_places(raw: dict, mode: str) -> list[dict]:
             continue
         qid = _qid(tags)
         meta = wikidata.get(qid, {}) if qid else {}
-        if category != "food" and (meta.get("popularity", 0) < 1 or not meta.get("is_place")):
+        free = category == "food" or category in EXTRA_CATEGORIES   # bar, çarşı: çoğunun sayfası yok
+        if not free and (meta.get("popularity", 0) < 1 or not meta.get("is_place")):
             continue        # Wikipedia'da sayfası yok ya da kayıt bir kişi/olay
+        if free and category != "food" and tags.get("brand"):
+            continue        # zincir mağaza ya da bar
         if meta.get("lat") is not None and distance_km(lat, lon, meta["lat"], meta["lon"]) \
                 > WIKIDATA_MATCH_KM:
             continue        # wikidata etiketi başka bir yeri (bölge, ülke) gösteriyor
@@ -134,13 +151,17 @@ def build_places(raw: dict, mode: str) -> list[dict]:
             "wikidata": qid,
             "popularity": meta.get("popularity", 0),
             "description": meta.get("description"),
+            "part_of": meta.get("part_of", []),
             "indoor": is_indoor(tags, category),
             "cuisine": tags.get("cuisine") if category == "food" else None,
+            "opening_hours": tags.get("opening_hours"),
             "_score": _food_score(tags),
             "_km": distance_km(c_lat, c_lon, lat, lon),
             "_tags": len(tags),
         })
 
+    extras = [c for c in candidates if c["category"] in EXTRA_CATEGORIES]
+    candidates = [c for c in candidates if c["category"] not in EXTRA_CATEGORIES]
     sights = _dedupe([c for c in candidates if c["category"] != "food"],
                      key=lambda c: c["wikidata"],
                      better=lambda c: (-CATEGORY_RANK[c["category"]], c["_tags"]))
@@ -157,6 +178,13 @@ def build_places(raw: dict, mode: str) -> list[dict]:
                     better=lambda c: -c["_km"])
     foods.sort(key=lambda c: (-c["_score"], c["_km"]))
     chosen += foods[:FOOD_LIMIT]
+
+    # Gece hayatı, alışveriş, sanat: ünlüsü (Wikipedia) önce, sonra bilgisi zengin ve merkeze yakın
+    extras = _dedupe(extras, key=lambda c: _norm_name(c["local_name"]), better=lambda c: -c["_km"])
+    extras.sort(key=lambda c: (c["_km"] > EXTRA_NEAR_KM, -c["popularity"],
+                               -(c["_score"] + c["_tags"] / 10), c["_km"]))
+    for category, limit in EXTRA_LIMITS.items():
+        chosen += [c for c in extras if c["category"] == category][:limit]
 
     # Aynı OSM numarası node ve way'de olabilir; id benzersiz kalsın.
     chosen = _dedupe(chosen, key=lambda c: c["id"], better=lambda c: c["popularity"])

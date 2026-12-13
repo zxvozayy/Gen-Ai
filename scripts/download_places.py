@@ -3,6 +3,9 @@
     python -m scripts.download_places --all            # öncelikli + turistik şehirler + tüm başkentler
     python -m scripts.download_places Roma "New York"  # yalnızca bunlar
     python -m scripts.download_places --all --refresh  # önbelleği yok say, yeniden indir
+
+Dosyası (data/places/places_<şehir>.json) olan şehir yeniden indirilmez; eski sürümdeyse önbellekten
+yükseltilir (elle üretilmiş dosyanın mekanları korunur). Baştan üretmek için --refresh.
 """
 import json
 import re
@@ -14,8 +17,12 @@ from pathlib import Path
 from backend.tools.osm import (
     CACHE_DIR, MIN_PLACES, SNAPSHOT_DIR, WIKIDATA_SPARQL_URL, _read, _save_cache, _with_retry,
     build_index, cache_path, fetch_raw, fetch_wikidata, request_json, slug, snapshot_path,
+    upgrade_raw,
 )
-from backend.tools.places_filter import make_catalog
+from backend.tools.places_filter import EXTRA_CATEGORIES, make_catalog
+
+SCHEMA = 3   # 2: gece hayatı/alışveriş/sanat, part_of, opening_hours; 3: çarşılar alışveriş
+NEW_FIELDS = ("part_of", "opening_hours")
 
 # Önce inecekler (ölçümdeki şehirler)
 PRIORITY_CITIES = [
@@ -103,8 +110,7 @@ def save_snapshot(city: str, query: str | None = None, expect_qid: str | None = 
                   refresh: bool = False) -> Path:
     if cache_path(city).exists() and not refresh:
         raw = _read(cache_path(city))
-        if any("lat" not in v for v in raw["wikidata"].values()):   # eski biçimli önbellek
-            raw["wikidata"] = fetch_wikidata(list(raw["wikidata"]), attempts=4, wait=15)
+        if upgrade_raw(raw):                        # eski önbellek: eksik sorgular tamamlanır
             _save_cache(city, raw)
     else:
         raw = fetch_raw(city, query, expect_qid=expect_qid, fallback=fallback, attempts=6, wait=20)
@@ -125,9 +131,43 @@ def save_snapshot(city: str, query: str | None = None, expect_qid: str | None = 
     snapshot["summary"] = previous.get("summary") or wikivoyage.city_summary(city_qid, city)
     snapshot["license"] = ("© OpenStreetMap katkıcıları (ODbL); popülerlik, açıklama ve adlar: "
                            "Wikidata (CC0); özet: Wikivoyage (CC BY-SA)")
+    snapshot["schema"] = SCHEMA
     SNAPSHOT_DIR.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(snapshot, ensure_ascii=False), encoding="utf-8")
     return path
+
+
+def is_hand_made(snapshot: dict) -> bool:
+    """Bu betikle değil elle üretilmiş dosya (ör. Hasan'ın 6 ekip şehri): yeniden yazılmaz.
+    İlk yükseltmede "hand_made" işareti konur; sonraki sürümlerde de böyle tanınır."""
+    return snapshot.get("hand_made") or ("schema" not in snapshot and any(
+        p["category"] in EXTRA_CATEGORIES for p in snapshot["places"]))
+
+
+def upgrade_snapshot(city: str) -> str:
+    """Var olan dosyayı yeni sürüme getirir. Elle üretilmiş dosyanın mekanlarına dokunmaz,
+    yalnızca aynı OSM kaydının yeni alanlarını (part_of, opening_hours) ekler."""
+    path = snapshot_path(city)
+    current = _read(path)
+    if current.get("schema", 1) >= SCHEMA:
+        return "güncel"
+    if not cache_path(city).exists():
+        return "önbellek yok, yükseltilemedi"
+    if not is_hand_made(current):
+        save_snapshot(city)
+        return "yeni kategorilerle yeniden üretildi"
+    raw = _read(cache_path(city))
+    if upgrade_raw(raw):
+        _save_cache(city, raw)
+    fresh = {p["id"]: p for p in make_catalog(raw, "snapshot")["places"]}
+    for place in current["places"]:
+        for field in NEW_FIELDS:
+            if field in fresh.get(place["id"], {}):
+                place[field] = fresh[place["id"]][field]
+    current["schema"] = SCHEMA
+    current["hand_made"] = True
+    path.write_text(json.dumps(current, ensure_ascii=False), encoding="utf-8")
+    return "elle üretilmiş: mekanlar korundu, yeni alanlar eklendi"
 
 
 def _batch_entries(include_all: bool, names: list[str]) -> list[dict]:
@@ -158,6 +198,11 @@ def main(argv: list[str]) -> None:
 
     def work(entry: dict) -> str:
         city = entry["name"]
+        if snapshot_path(city).exists() and not refresh:
+            try:
+                return f"= {city}: {upgrade_snapshot(city)}"
+            except Exception as error:
+                return f"!! {city}: yükseltilemedi ({str(error)[:120]})"
         cached = cache_path(city).exists() and not refresh
         try:
             path = save_snapshot(city, entry.get("query"), entry.get("qid"),

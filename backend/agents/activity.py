@@ -9,10 +9,12 @@ import hashlib
 import json
 import os
 import re
+from datetime import date, datetime, timedelta
+from itertools import permutations
 from pathlib import Path
 
 from backend.contracts import DayPlan, Feedback, Place, TripRequest
-from backend.tools import osm, route, weather, wikivoyage
+from backend.tools import hours, osm, route, weather, wikivoyage
 
 SNAPSHOT = Path(__file__).resolve().parents[2] / "data" / "test_data" / "example.json"  # MODE=mock
 
@@ -20,6 +22,13 @@ PER_DAY = {"relaxed": 2, "normal": 3, "busy": 4}       # günde kaç mekan (rest
 SLOWER = {"busy": "normal", "normal": "relaxed", "relaxed": "relaxed"}
 MAX_LLM_PLACES = 60                                     # LLM'e gösterilecek en fazla mekan
 LONG_WALK_MINUTES = 60                                  # bunu aşan gün için toplu taşıma önerilir
+FAMOUS = 10            # bu kadar dilde Wikipedia sayfası olan çarşı (Kapalıçarşı) herkese önerilebilir
+MUST_SEE = 3           # şehrin en ünlü bu kadar yeri (Kolezyum, San Pietro) planda olur; üç mekana biri
+# Kaba ziyaret süreleri (dakika): günleri dengelemek için; LLM değil kural belirler.
+VISIT_MINUTES = {"museum": 120, "art": 60, "history": 60, "sight": 30, "nature": 60, "shopping": 60}
+BIG_MUSEUM = 100       # bu kadar dilde sayfası olan müze (Louvre, Vatikan) yarım gün sürer
+DAY_MINUTES = {"relaxed": 300, "normal": 420, "busy": 540}   # gezilecek yerlere ayrılan süre
+SWAP_KM = 1.5          # süre için takas, günleri bundan fazla dağıtıyorsa yapılmaz
 LLM_CACHE_DIR = osm.CACHE_DIR / "llm"                   # aynı soru Gemini'ye ikinci kez gitmez
 
 # Tercih Analisti ilgi alanını Türkçe ya da İngilizce yazabilir: kelime kökü -> kategori.
@@ -53,9 +62,12 @@ NOTES_PROMPT = """Sen bir seyahat planlayıcısısın. Her gün için kısa (en 
 samimi bir Türkçe not yaz: o günün temasını ve mekanları anlat.
 Mekanlar ziyaret sırasıyla verildi; bu sırayı koru ve adları aynen yaz.
 Yalnızca verilen mekan adlarını kullan. Hiç rakam, saat, fiyat ya da tarih yazma.
-Sana verilmeyen tarihî bilgi ya da üstünlük iddiası ("en eski", "en büyük", "en ünlü") yazma.
+Mekanın kısa açıklaması (description) verildiyse ondan bir bilgi kullanarak notu canlandır;
+açıklamada olmayan tarihî bilgi ya da üstünlük iddiası ("en eski", "en büyük", "en ünlü") yazma.
+Açıklamadaki yılı ya da sayıyı nota taşıma (rakam yazma kuralı geçerli).
 Yağmur bekleniyorsa bunu söyle; mekanlar uzaksa (long_distances_use_transit) toplu taşıma öner.
-Boş gün için dinlenme ya da serbest zaman öner.
+Boş gün için dinlenme ya da serbest zaman öner. travel_day "arrival" ise varış günüdür (yerleşme,
+kısa tur), "departure" ise dönüş günüdür (havalimanına zamanında gitmeyi hatırlat).
 Cevabın şu JSON olsun: {"notes": {"1": "...", "2": "..."}}"""
 
 
@@ -73,7 +85,11 @@ def review_hotel(places: list[Place], lat: float, lon: float) -> tuple[float, ro
 
 
 def run(request: TripRequest, feedback: Feedback | None,
-        hotel: route.Point | None = None) -> tuple[list[Place], list[DayPlan]]:
+        hotel: route.Point | None = None, arrive: str | datetime | None = None,
+        depart: str | datetime | None = None) -> tuple[list[Place], list[DayPlan]]:
+    """arrive: gidiş uçuşunun inişi, depart: dönüş uçuşunun kalkışı (yerel saat; uçuş teklifinin
+    details["arrive"] ve details["return_depart"] alanları, "2027-01-11 12:10"). Verilirse
+    varış ve dönüş günü hafifler; verilmezse her gün tam gün sayılır."""
     mode = os.environ.get("MODE", "live")
     use_llm = mode == "live" and bool(os.environ.get("LLM_MODEL"))
     catalog = load_catalog(request.destination, mode)
@@ -83,13 +99,17 @@ def run(request: TripRequest, feedback: Feedback | None,
         pace = SLOWER[pace]          # itiraz geldiyse programı hafiflet
     day_count = request.nights + 1
     categories = wanted_categories(request.interests)
+    catalog = {**catalog, "places": [p for p in catalog["places"]          # kalıcı olarak kapalı
+                                     if len(hours.closed_weekdays(p.get("opening_hours"))) < 7]}
 
     sights = [p for p in catalog["places"] if p["category"] not in ("food", "nightlife")
-              and (p["category"] != "shopping" or "shopping" in categories)]
+              and (p["category"] != "shopping" or "shopping" in categories
+                   or p.get("popularity", 0) >= FAMOUS)]
     foods = [p for p in catalog["places"] if p["category"] == "food"] if "food" in categories else []
     nights = [p for p in catalog["places"] if p["category"] == "nightlife"] if "nightlife" in categories else []
     per_day = max(1, PER_DAY[pace] - bool(foods) - bool(nights))   # yemek ve gece için yer ayrılır
-    count = min(per_day * day_count, len(sights))
+    factors = day_factors(day_count, request.start_date, arrive, depart)
+    count = min(round(per_day * sum(factors)), len(sights))
 
     chosen_ids = None
     if use_llm:
@@ -97,29 +117,38 @@ def run(request: TripRequest, feedback: Feedback | None,
     if not chosen_ids:
         chosen_ids = rule_select(sights, categories, count)
     by_id = {p["id"]: p for p in catalog["places"]}
+    chosen_ids = keep_famous(chosen_ids, sights, categories)
     if request.interests:
         chosen_ids = favour_interests(chosen_ids, sights, categories)
+        chosen_ids = cover_each_interest(chosen_ids, sights, request.interests)
+    chosen_ids = drop_parts(chosen_ids, sights, categories)
 
-    groups = split_days([by_id[i] for i in chosen_ids], day_count)
+    groups = split_days([by_id[i] for i in chosen_ids], day_count, factors)
+    groups = balance_durations(groups, DAY_MINUTES[pace])
     rainy = set()
     if mode == "live" and catalog.get("center"):
         rainy = weather.rainy_days(catalog["center"]["lat"], catalog["center"]["lon"],
                                    request.start_date, day_count) or set()
-    groups = arrange_for_rain(groups, rainy)
-    groups = [_order(group) for group in add_meals(groups, foods)]
+    groups = assign_days(groups, rainy, request.start_date)
+    groups = replace_closed(groups, sights, request.start_date)
+    groups = [_order(group) for group in groups]
     if hotel:                        # her güne otele yakın uçtan başla
         groups = [_start_near(group, hotel) for group in groups]
-    groups = [_meal_in_middle(group) for group in groups]     # gün restoranla başlamasın
-    groups = add_meals(groups, nights)                        # gece mekanı günün sonuna
+    groups = insert_meals(groups, foods, request.start_date)                      # yemek rotanın ortasına, az sapmayla
+    groups = add_meals(groups, nights, request.start_date)                        # gece mekanı günün sonuna
 
+    table = route.foot_table([pt for g in groups for pt in _points(g)]) if mode == "live" else None
     days = [DayPlan(day=i + 1, place_ids=[p["id"] for p in group],
-                    walking_minutes=route.walking_minutes(_points(group)) if group else None)
+                    walking_minutes=route.walking_minutes(_points(group), table) if group else None)
             for i, group in enumerate(groups)]
     long_days = {d.day for d in days if (d.walking_minutes or 0) > LONG_WALK_MINUTES}
-    notes = llm_notes(catalog, groups, rainy, long_days) if use_llm else None
+    travel_days = {i + 1: ("arrival" if i == 0 else "departure")
+                   for i, f in enumerate(factors) if f < 1 and i in (0, day_count - 1)}
+    notes = llm_notes(catalog, groups, rainy, long_days, travel_days) if use_llm else None
     for day, group in zip(days, groups):
         day.note = ((notes or {}).get(str(day.day))
-                    or rule_note(group, day.day in rainy, day.walking_minutes))
+                    or rule_note(group, day.day in rainy, day.walking_minutes,
+                                 travel_days.get(day.day)))
 
     used = [p for group in groups for p in group]
     return [Place(**p) for p in used], days
@@ -140,14 +169,16 @@ def load_catalog(city: str | None, mode: str) -> dict:
     return catalog
 
 
+def interest_categories(interest: str) -> set[str]:
+    """Tek bir ilgi alanının kategorileri; tanınmazsa boş küme."""
+    words = osm.slug(interest).split("-")
+    return {category for category, stems in INTEREST_WORDS.items()
+            if any(w.startswith(stem) for w in words for stem in stems)}
+
+
 def wanted_categories(interests: list[str]) -> set[str]:
     """İlgi alanı kelimelerini kategorilere çevirir; hiçbiri tanınmazsa yemek dışı hepsi."""
-    found = set()
-    for interest in interests:
-        words = osm.slug(interest).split("-")
-        for category, stems in INTEREST_WORDS.items():
-            if any(w.startswith(stem) for w in words for stem in stems):
-                found.add(category)
+    found = set().union(*(interest_categories(i) for i in interests)) if interests else set()
     return found or {"museum", "history", "sight", "nature"}
 
 
@@ -232,6 +263,72 @@ def favour_interests(chosen_ids: list[str], pool: list[dict], categories: set[st
     return [i for i in chosen_ids if i not in dropped] + [p["id"] for p in spare[:missing]]
 
 
+def keep_famous(chosen_ids: list[str], pool: list[dict], categories: set[str]) -> list[str]:
+    """Şehrin en ünlü birkaç yeri (Wikipedia dil sayısı) seçimde yoksa ekler: Roma'ya giden müze
+    meraklısı da San Pietro'yu görmek ister. Yerine ilgi alanı dışındaki, yoksa en az popüler
+    mekan çıkar. Üç mekana bir ünlü yer düşer (MUST_SEE'ye kadar)."""
+    by_id = {p["id"]: p for p in pool}
+    famous = sorted(pool, key=lambda p: -p.get("popularity", 0))[:min(MUST_SEE, len(chosen_ids) // 3)]
+    famous_ids = {p["id"] for p in famous}
+    chosen = list(chosen_ids)
+    for place in famous:
+        if place["id"] in chosen:
+            continue
+        others = [i for i in chosen if i not in famous_ids]
+        if not others:
+            break
+        victim = min(others, key=lambda i: (by_id[i]["category"] in categories,
+                                            by_id[i].get("popularity", 0)))
+        chosen[chosen.index(victim)] = place["id"]
+    return chosen
+
+
+def cover_each_interest(chosen_ids: list[str], pool: list[dict], interests: list[str]) -> list[str]:
+    """"tarih, sanat" isteyene en az bir sanat mekanı: karşılanmayan her ilgi alanı için en ünlü
+    uygun mekanı, başka bir ilgiyi açıkta bırakmayan en az popüler mekanın yerine koyar.
+    Yemek ve gece hayatı ayrıca eklendiği için burada sayılmaz."""
+    by_id = {p["id"]: p for p in pool}
+    wanted = [interest_categories(i) - {"food", "nightlife"} for i in interests]
+    wanted = [w for w in wanted if w]
+    chosen = list(chosen_ids)
+    for cats in wanted:
+        if any(by_id[i]["category"] in cats for i in chosen):
+            continue
+        spare = sorted((p for p in pool if p["category"] in cats and p["id"] not in chosen),
+                       key=lambda p: -p.get("popularity", 0))
+        if not spare:
+            continue
+
+        def needed(place_id: str) -> bool:      # çıkarılırsa başka bir ilgi açıkta kalır mı
+            rest = [by_id[i]["category"] for i in chosen if i != place_id]
+            return any(by_id[place_id]["category"] in w and not any(c in w for c in rest)
+                       for w in wanted)
+        removable = [i for i in chosen if not needed(i)]
+        if not removable:
+            continue
+        victim = min(removable, key=lambda i: by_id[i].get("popularity", 0))
+        chosen[chosen.index(victim)] = spare[0]["id"]
+    return chosen
+
+
+def drop_parts(chosen_ids: list[str], pool: list[dict], categories: set[str]) -> list[str]:
+    """Bütünü de seçilmiş bir parçayı çıkarır (Raffaello Odaları, Vatikan Müzeleri'nin içinde),
+    yerine kuralla sıradaki mekanı koyar. Bilgi Wikidata'dan gelir (part_of)."""
+    by_id = {p["id"]: p for p in pool}
+    chosen = list(chosen_ids)
+    banned: set[str] = set()
+    for _ in range(5):                                   # yeni gelen de bir parça olabilir
+        qids = {by_id[i].get("wikidata") for i in chosen if by_id[i].get("wikidata")}
+        parts = [i for i in chosen if set(by_id[i].get("part_of") or []) & (qids - {by_id[i].get("wikidata")})]
+        if not parts:
+            break
+        banned |= set(parts)
+        chosen = [i for i in chosen if i not in banned]
+        rest = [p for p in pool if p["id"] not in chosen and p["id"] not in banned]
+        chosen += rule_select(rest, categories, len(chosen_ids) - len(chosen))
+    return chosen
+
+
 def interest_report(places: list[Place], interests: list[str]) -> str:
     """Ajanın akışta söylediği cümle: hangi ilgi için kaç mekan koyduğu, neyi bulamadığı."""
     found, missing = [], []
@@ -258,11 +355,51 @@ def _centroid(places: list[dict]) -> route.Point:
             sum(p["lon"] for p in places) / len(places))
 
 
-def split_days(places: list[dict], day_count: int) -> list[list[dict]]:
+def _parse_time(value: str | datetime | None) -> datetime | None:
+    if isinstance(value, datetime) or value is None:
+        return value
+    try:
+        return datetime.strptime(value.strip()[:16], "%Y-%m-%d %H:%M")
+    except (ValueError, AttributeError):
+        return None
+
+
+def day_factors(day_count: int, start: date, arrive=None, depart=None) -> list[float]:
+    """Her günün ne kadarı gezilebilir: 1 tam gün, 0.5 yarım, 0 boş.
+    Akşam (17:00 sonrası) inilen ilk gün boş, öğleden sonra inilen yarım; öğleden önce
+    kalkan dönüş uçuşunun günü boş, 16:00'dan önce kalkanınki yarım (havalimanına erken gidilir)."""
+    factors = [1.0] * day_count
+    landing, leaving = _parse_time(arrive), _parse_time(depart)
+    if landing and landing.date() == start:
+        hour = landing.hour + landing.minute / 60
+        factors[0] = 0.0 if hour >= 17 else 0.5 if hour >= 12 else 1.0
+    if leaving and leaving.date() == start + timedelta(days=day_count - 1):
+        hour = leaving.hour + leaving.minute / 60
+        factors[-1] = min(factors[-1], 0.0 if hour <= 12 else 0.5 if hour <= 16 else 1.0)
+    return factors if sum(factors) > 0 else [1.0] * day_count
+
+
+def _sizes(count: int, factors: list[float]) -> list[int]:
+    """`count` mekanı günlere ağırlıkla dağıtır (en büyük kalan yöntemi); boş gün boş kalır."""
+    total = sum(factors)
+    ideal = [count * f / total for f in factors]
+    sizes = [int(x) for x in ideal]
+    order = sorted(range(len(factors)), key=lambda i: (-(ideal[i] - sizes[i]), -factors[i], i))
+    for i in order[:count - sum(sizes)]:
+        sizes[i] += 1
+    return sizes
+
+
+def split_days(places: list[dict], day_count: int,
+               factors: list[float] | None = None) -> list[list[dict]]:
     """Mekanları birbirine yakın gruplara böler. Önce en kenardaki mekan bir gün açar,
-    ona en yakın olanlar o güne eklenir. Mekan azsa son günler boş kalır (dönüş günü)."""
-    base, extra = divmod(len(places), day_count)
-    sizes = [base + (1 if i < extra else 0) for i in range(day_count)]
+    ona en yakın olanlar o güne eklenir. Mekan azsa son günler boş kalır (dönüş günü).
+    `factors` (day_factors) varsa yarım ve boş günlere ona göre daha az mekan düşer."""
+    if factors:
+        sizes = _sizes(len(places), factors)
+    else:
+        base, extra = divmod(len(places), day_count)
+        sizes = [base + (1 if i < extra else 0) for i in range(day_count)]
     left = list(places)
     groups = []
     for size in sizes:
@@ -310,6 +447,48 @@ def _improve_by_swaps(groups: list[list[dict]], rounds: int = 20) -> list[list[d
     return groups
 
 
+def visit_minutes(place: dict) -> int:
+    if place["category"] == "museum" and place.get("popularity", 0) >= BIG_MUSEUM:
+        return 180
+    return VISIT_MINUTES.get(place["category"], 60)
+
+
+def balance_durations(groups: list[list[dict]], budget: int, rounds: int = 10) -> list[list[dict]]:
+    """Süresi tempoya göre fazla olan günden bir mekanı başka günün mekanıyla takas eder
+    (Vatikan Müzeleri ile Louvre aynı güne yığılmasın). Gün başına mekan sayısı değişmez;
+    takas mekanları toplamda SWAP_KM'den fazla dağıtıyorsa yapılmaz."""
+    groups = [list(g) for g in groups]
+
+    def load(group: list[dict]) -> int:
+        return sum(visit_minutes(p) for p in group)
+
+    for _ in range(rounds):
+        heavy = max(range(len(groups)), key=lambda i: load(groups[i]))
+        if load(groups[heavy]) <= budget:
+            break
+        best = None
+        for other in range(len(groups)):
+            if other == heavy:
+                continue
+            for a in range(len(groups[heavy])):
+                for b in range(len(groups[other])):
+                    x, y = groups[heavy][a], groups[other][b]
+                    if visit_minutes(x) <= visit_minutes(y):
+                        continue
+                    new_heavy = groups[heavy][:a] + [y] + groups[heavy][a + 1:]
+                    new_other = groups[other][:b] + [x] + groups[other][b + 1:]
+                    peak = max(load(new_heavy), load(new_other))
+                    spread = (_spread(new_heavy) + _spread(new_other)
+                              - _spread(groups[heavy]) - _spread(groups[other]))
+                    if peak < load(groups[heavy]) and spread <= SWAP_KM and \
+                            (best is None or (peak, spread) < best[0]):
+                        best = ((peak, spread), other, new_heavy, new_other)
+        if best is None:
+            break
+        _, other, groups[heavy], groups[other] = best
+    return groups
+
+
 def arrange_for_rain(groups: list[list[dict]], rainy: set[int]) -> list[list[dict]]:
     """Yağmurlu günlere kapalı mekan oranı en yüksek grupları verir. Gruplar bölünmez,
     yalnızca günleri değişir; böylece aynı günün mekanları yine birbirine yakın kalır."""
@@ -332,17 +511,105 @@ def arrange_for_rain(groups: list[list[dict]], rainy: set[int]) -> list[list[dic
     return result
 
 
-def add_meals(groups: list[list[dict]], foods: list[dict]) -> list[list[dict]]:
-    """Her dolu güne, o günün mekanlarına en yakın (henüz kullanılmamış) restoranı ekler."""
+def _closed_on(place: dict, day: date) -> bool:
+    return day.weekday() in hours.closed_weekdays(place.get("opening_hours"))
+
+
+def assign_days(groups: list[list[dict]], rainy: set[int], start: date) -> list[list[dict]]:
+    """Gün gruplarını tarihlere dağıtır: kapalı olduğu güne düşen mekan ve yağmurlu güne düşen
+    açık hava mekanı en az olsun. Gruplar bölünmez; eşitlikte eski sıra korunur."""
+    filled = [i for i, group in enumerate(groups) if group]
+    if len(filled) < 2 or len(filled) > 7:              # 7'den fazlası için arama pahalı
+        return arrange_for_rain(groups, rainy)
+
+    def cost(group: list[dict], day_index: int) -> float:
+        when = start + timedelta(days=day_index)
+        closed = sum(_closed_on(p, when) for p in group)
+        wet = (day_index + 1 in rainy) * sum(not p.get("indoor") for p in group) / len(group)
+        return 10 * closed + wet
+
+    # Yalnızca aynı büyüklükteki gruplar yer değiştirir: yarım varış/dönüş günü yarım kalır.
+    orders = [o for o in permutations(filled)
+              if all(len(groups[g]) == len(groups[d]) for g, d in zip(o, filled))]
+    best = min(orders,
+               key=lambda order: (sum(cost(groups[g], d) for g, d in zip(order, filled)),
+                                  [abs(g - d) for g, d in zip(order, filled)]))
+    result = list(groups)
+    for group_index, day_index in zip(best, filled):
+        result[day_index] = groups[group_index]
+    return result
+
+
+def replace_closed(groups: list[list[dict]], pool: list[dict], start: date) -> list[list[dict]]:
+    """Kapalı olduğu güne düşen mekanı, o gün açık, kullanılmamış ve gruba en yakın mekanla
+    değiştirir (aynı türden olan önce). Uygun yer yoksa mekan kalır."""
+    used = {p["id"] for group in groups for p in group}
+    result = []
+    for day_index, group in enumerate(groups):
+        when = start + timedelta(days=day_index)
+        group = list(group)
+        for i, place in enumerate(group):
+            if not _closed_on(place, when):
+                continue
+            others = [p for p in group if p is not place] or group
+            center = _centroid(others)
+            spare = [p for p in pool if p["id"] not in used and not _closed_on(p, when)]
+            if not spare:
+                continue
+            new = min(spare, key=lambda p: (p["category"] != place["category"],
+                                             route.distance_km(*center, p["lat"], p["lon"])))
+            used.add(new["id"])
+            group[i] = new
+        result.append(group)
+    return result
+
+
+def _open_on(places: list[dict], start: date | None, index: int) -> list[dict]:
+    """O gün kapalı olmayanlar (start yoksa hepsi)."""
+    if start is None:
+        return places
+    return [p for p in places if not _closed_on(p, start + timedelta(days=index))]
+
+
+def add_meals(groups: list[list[dict]], foods: list[dict],
+              start: date | None = None) -> list[list[dict]]:
+    """Her dolu güne, o günün mekanlarına en yakın, o gün açık (henüz kullanılmamış) mekanı ekler."""
     left = list(foods)
     result = []
-    for group in groups:
-        if group and left:
+    for index, group in enumerate(groups):
+        open_ = _open_on(left, start, index)
+        if group and open_:
             center = _centroid(group)
-            meal = min(left, key=lambda p: route.distance_km(*center, p["lat"], p["lon"]))
+            meal = min(open_, key=lambda p: route.distance_km(*center, p["lat"], p["lon"]))
             left.remove(meal)
             group = group + [meal]
         result.append(group)
+    return result
+
+
+def insert_meals(groups: list[list[dict]], foods: list[dict],
+                 start: date | None = None) -> list[list[dict]]:
+    """Sıralanmış her güne, rotanın ortasına konduğunda en az yol uzatan (henüz kullanılmamış)
+    restoranı koyar: gün restoranla başlamaz, öğle yemeği için rotadan sapılmaz."""
+    left = list(foods)
+    result = []
+    for index, group in enumerate(groups):
+        open_ = _open_on(left, start, index)          # o gün kapalı restoran konmaz
+        if not group or not open_:
+            result.append(group)
+            continue
+        middle = (len(group) + 1) // 2
+        before, after = group[middle - 1], (group[middle] if middle < len(group) else None)
+
+        def detour(meal: dict) -> float:
+            extra = route.distance_km(before["lat"], before["lon"], meal["lat"], meal["lon"])
+            if after:
+                extra += (route.distance_km(meal["lat"], meal["lon"], after["lat"], after["lon"])
+                          - route.distance_km(before["lat"], before["lon"], after["lat"], after["lon"]))
+            return extra
+        meal = min(open_, key=detour)
+        left.remove(meal)
+        result.append(group[:middle] + [meal] + group[middle:])
     return result
 
 
@@ -370,10 +637,16 @@ def has_digit(text: str) -> bool:
     return bool(re.search(r"\d", text))
 
 
-def rule_note(group: list[dict], rainy: bool = False, minutes: int | None = None) -> str:
-    """LLM yokken kalıp not. Rakam içermez (rakamlı mekan adı nota yazılmaz)."""
+def rule_note(group: list[dict], rainy: bool = False, minutes: int | None = None,
+              travel: str | None = None) -> str:
+    """LLM yokken kalıp not. Rakam içermez (rakamlı mekan adı nota yazılmaz).
+    travel: "arrival" (varış günü) ya da "departure" (dönüş günü) ise program kısadır."""
     rain = " Yağmur bekleniyor; kapalı mekanlar bu güne alındı." if rainy else ""
     if not group:
+        if travel == "arrival":
+            return "Varış günü: yerleşip dinlenmen için program boş bırakıldı." + rain
+        if travel == "departure":
+            return "Dönüş günü: havalimanına zamanında gitmen için program boş bırakıldı." + rain
         return "Serbest gün: dinlenmek ya da kendi keşfin için boş bırakıldı." + rain
     kinds = []
     for place in group:
@@ -387,16 +660,20 @@ def rule_note(group: list[dict], rainy: bool = False, minutes: int | None = None
     if len(group) > 1:
         near = (" Mekanlar arası mesafe uzun; toplu taşıma daha rahat olur."
                 if (minutes or 0) > LONG_WALK_MINUTES else " Mekanlar birbirine yürüme mesafesinde.")
-    return f"{start}: {', '.join(kinds)}.{near}{rain}"
+    short = {"arrival": " Varış günü olduğu için program kısa tutuldu.",
+             "departure": " Dönüş günü olduğu için yalnızca sabah programı var."}.get(travel, "")
+    return f"{start}: {', '.join(kinds)}.{near}{short}{rain}"
 
 
 def llm_notes(catalog: dict, groups: list[list[dict]], rainy: set[int],
-              long_days: set[int]) -> dict[str, str] | None:
+              long_days: set[int], travel_days: dict[int, str] | None = None) -> dict[str, str] | None:
     """LLM'in yazdığı notlar; rakam içeren ya da bozuk not atılır (yerine kalıp gelir)."""
     user = {"city": catalog.get("city"),
             "days": [{"day": i + 1, "rain_expected": i + 1 in rainy,
+                      "travel_day": (travel_days or {}).get(i + 1),
                       "long_distances_use_transit": i + 1 in long_days,
-                      "places": [{"name": p["name"], "category": p["category"]} for p in group]}
+                      "places": [{"name": p["name"], "category": CATEGORY_TR.get(p["category"], p["category"]),
+                                  "description": p.get("description")} for p in group]}
                      for i, group in enumerate(groups)]}
     try:
         answer = ask_llm(NOTES_PROMPT, user)

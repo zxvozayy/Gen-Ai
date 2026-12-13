@@ -1,7 +1,7 @@
 """Aktivite & Rota ajanı. İnternete ve LLM'e gitmez: LLM ve hava taklit edilir,
 gerçek veri olarak git'teki snapshot kullanılır."""
 import json
-from datetime import date
+from datetime import date, timedelta
 import urllib.error
 from itertools import combinations
 
@@ -10,7 +10,7 @@ import pytest
 import backend.llm
 from backend.agents import activity
 from backend.contracts import Feedback, TripRequest
-from backend.tools import osm, places_filter, route, weather
+from backend.tools import hours, osm, places_filter, route, weather
 
 CITY = "İstanbul"
 
@@ -362,3 +362,258 @@ def test_interest_changes_the_plan(monkeypatch, interest, category):
     places, days = activity.run(request, None)
     assert sum(p.category == category for p in places) >= 3
     assert "mekan koydum" in activity.interest_report(places, [interest])
+
+
+def test_repository_file_wins_over_local_cache(monkeypatch, tmp_path):
+    """Depodaki dosya ekipte herkeste aynı; eski yerel önbellek onu gölgelememeli."""
+    monkeypatch.setattr(osm, "SNAPSHOT_DIR", tmp_path)
+    monkeypatch.setattr(osm, "CACHE_DIR", tmp_path / "cache")
+    _write_snapshot(tmp_path, "places_viyana.json", "Viyana", "Q1741", [])
+    osm.build_index()
+    (tmp_path / "cache").mkdir()
+    osm.cache_path("Viyana").write_text('{"bozuk": "eski önbellek"}', encoding="utf-8")
+    assert osm.load_catalog("Viyana")["city"] == "Viyana"
+
+
+def test_batch_download_keeps_existing_files(monkeypatch, tmp_path):
+    from scripts import download_places
+    monkeypatch.setattr(osm, "SNAPSHOT_DIR", tmp_path)
+    _write_snapshot(tmp_path, "places_roma.json", "Roma", "Q220", [])
+    before = (tmp_path / "places_roma.json").read_text(encoding="utf-8")
+
+    def must_not_rewrite(*args, **kwargs):
+        raise AssertionError("var olan dosya yeniden yazılmamalı")
+    monkeypatch.setattr(download_places, "save_snapshot", must_not_rewrite)
+    download_places.main(["Roma"])
+    assert (tmp_path / "places_roma.json").read_text(encoding="utf-8") == before
+
+
+def test_part_of_a_chosen_place_is_replaced():
+    """Raffaello Odaları Vatikan Müzeleri'nin içinde: ikisi birlikte seçilirse parça çıkar."""
+    def place(pid, qid, popularity, part_of=()):
+        return {"id": pid, "name": pid, "category": "museum", "lat": 41.9, "lon": 12.45,
+                "wikidata": qid, "popularity": popularity, "part_of": list(part_of)}
+    pool = [place("vatikan", "Q182955", 90), place("raffaello", "Q249449", 60, ["Q182955"]),
+            place("borghese", "Q2051", 50), place("sistina", "Q2943", 80, ["Q145093"])]
+    kept = activity.drop_parts(["vatikan", "raffaello", "sistina"], pool, {"museum"})
+    assert sorted(kept) == ["borghese", "sistina", "vatikan"]      # parça yerine sıradaki mekan
+    assert activity.drop_parts(["raffaello", "borghese"], pool, {"museum"}) == ["raffaello", "borghese"]
+
+
+def test_nightlife_shopping_and_art_are_classified():
+    classify = places_filter.classify
+    assert classify({"amenity": "bar"}) == "nightlife"
+    assert classify({"amenity": "nightclub"}) == "nightlife"
+    assert classify({"tourism": "gallery"}) == "art"
+    assert classify({"amenity": "arts_centre"}) == "art"
+    assert classify({"shop": "mall"}) == "shopping"
+    assert classify({"amenity": "marketplace"}) == "shopping"                    # mahalle pazarı
+    assert classify({"amenity": "marketplace", "wikidata": "Q668641"}) == "shopping"  # Mısır Çarşısı
+    # Kapalıçarşı "tarihi bölge" etiketli; eskiden bu yüzden listeden düşüyordu
+    assert classify({"amenity": "marketplace", "historic": "district", "tourism": "attraction",
+                     "wikidata": "Q505954"}) == "shopping"
+    assert classify({"historic": "district"}) is None
+
+
+def test_extra_places_need_no_wikipedia_page_but_chains_are_dropped():
+    def node(i, **tags):
+        return {"type": "node", "id": i, "lat": 41.01, "lon": 28.97, "tags": tags}
+    raw = {"geocode": {"lat": 41.0, "lon": 28.97, "display_name": "x", "wikidata": None},
+           "fetched_at": "2026-12-13T00:00:00",
+           "overpass": {"elements": []},
+           "extras": {"elements": [node(1, name="Pera Bar", amenity="bar", website="x"),
+                                   node(2, name="Zincir Bar", amenity="pub", brand="Zincir"),
+                                   node(3, name="SALT", amenity="arts_centre"),
+                                   node(4, name="Mahalle Pazarı", amenity="marketplace")]},
+           "wikidata": {}}
+    places = {p["name"]: p["category"] for p in places_filter.build_places(raw, "live")}
+    assert places == {"Pera Bar": "nightlife", "SALT": "art", "Mahalle Pazarı": "shopping"}
+
+
+def test_hand_made_city_file_keeps_its_places_when_upgraded(monkeypatch, tmp_path):
+    from scripts import download_places
+    monkeypatch.setattr(osm, "SNAPSHOT_DIR", tmp_path)
+    monkeypatch.setattr(osm, "CACHE_DIR", tmp_path / "cache")
+    hand_made = {"city": "Roma", "places": [
+        {"id": "osm-1", "name": "Kolezyum", "category": "history", "lat": 41.89, "lon": 12.49},
+        {"id": "osm-9", "name": "Elle eklenen bar", "category": "nightlife", "lat": 41.9, "lon": 12.48}]}
+    (tmp_path / "places_roma.json").write_text(json.dumps(hand_made), encoding="utf-8")
+    monkeypatch.setattr(download_places, "upgrade_raw", lambda raw: False)
+    monkeypatch.setattr(download_places, "_read", lambda path: (
+        json.loads(path.read_text(encoding="utf-8")) if path.name.startswith("places_") else {}))
+    fresh = {"places": [{"id": "osm-1", "part_of": ["Q1"], "opening_hours": "Mo-Su 09:00-19:00"}]}
+    monkeypatch.setattr(download_places, "make_catalog", lambda raw, mode: fresh)
+    (tmp_path / "cache").mkdir()
+    osm.cache_path("Roma").write_text("{}", encoding="utf-8")
+
+    assert "korundu" in download_places.upgrade_snapshot("Roma")
+    after = json.loads((tmp_path / "places_roma.json").read_text(encoding="utf-8"))
+    assert [p["name"] for p in after["places"]] == ["Kolezyum", "Elle eklenen bar"]
+    assert after["places"][0]["part_of"] == ["Q1"] and after["schema"] == download_places.SCHEMA
+    assert download_places.upgrade_snapshot("Roma") == "güncel"
+    # Sonraki bir sürümde de (schema artınca) elle üretilmiş sayılır, yeniden üretilmez
+    monkeypatch.setattr(download_places, "SCHEMA", download_places.SCHEMA + 1)
+    monkeypatch.setattr(download_places, "save_snapshot", lambda *a, **k: pytest.fail("yeniden üretildi"))
+    assert "korundu" in download_places.upgrade_snapshot("Roma")
+
+
+def test_opening_hours_reader():
+    from backend.tools.hours import closed_weekdays
+    assert closed_weekdays("Tu-Su 10:00-18:00") == {0}                     # pazartesi kapalı
+    assert closed_weekdays("Mo off; Tu-Su 10:00-18:00") == {0}
+    assert closed_weekdays("Sa,Su 10:30-18:00") == {0, 1, 2, 3, 4}
+    assert closed_weekdays("Fr-Mo 10:00-16:00") == {1, 2, 3}                # hafta sonunu saran aralık
+    assert closed_weekdays("closed") == set(range(7))                      # kalıcı olarak kapalı
+    assert closed_weekdays("Mo-Su,PH 09:00-18:00") == set()
+    assert closed_weekdays("Apr-Oct: Tu-Su 09:00-19:00") == set()          # mevsimlik: bilinmiyor
+    assert closed_weekdays("sunrise-sunset") == closed_weekdays(None) == set()
+
+
+def test_museum_is_not_planned_on_its_closed_day():
+    """11 Ocak 2027 pazartesi: pazartesi kapalı müze o güne konmaz."""
+    def place(pid, lat, spec=None, category="museum"):
+        return {"id": pid, "name": pid, "category": category, "lat": lat, "lon": 12.48,
+                "opening_hours": spec, "indoor": True}
+    closed_monday = place("muze", 41.90, "Tu-Su 09:00-18:00")
+    groups = [[closed_monday, place("a", 41.901)], [place("b", 41.95), place("c", 41.951)]]
+    monday = date(2027, 1, 11)
+    arranged = activity.assign_days(groups, set(), monday)
+    assert closed_monday not in arranged[0]                          # grup salıya kaydı
+
+    stuck = [[closed_monday, place("a", 41.901)]]                    # tek gün: başka yer konur
+    spare = [place("acik", 41.902, "Mo-Su 10:00-18:00"), place("uzak", 42.5)]
+    fixed = activity.replace_closed(stuck, spare + stuck[0], monday)
+    assert [p["id"] for p in fixed[0]] == ["acik", "a"]
+
+
+def test_permanently_closed_place_is_never_planned(live, monkeypatch):
+    catalog = snapshot_catalog()
+    first = max(catalog["places"], key=lambda p: p.get("popularity", 0))   # kural ilk onu seçerdi
+    first["opening_hours"] = "closed"
+    monkeypatch.setattr(activity, "load_catalog", lambda city, mode: catalog)
+    live([RuntimeError("LLM kapalı"), RuntimeError("LLM kapalı")])
+    places, _ = activity.run(make_request(nights=3), None)
+    assert first["id"] not in {p.id for p in places}
+
+
+def test_meal_goes_in_the_middle_with_least_detour():
+    def p(pid, lat, lon, category="history"):
+        return {"id": pid, "name": pid, "category": category, "lat": lat, "lon": lon}
+    day = [p("a", 41.90, 12.40), p("b", 41.90, 12.50)]                # rota batıdan doğuya
+    on_the_way = p("yolda", 41.901, 12.45, "food")
+    near_centre_but_off = p("sapma", 41.93, 12.45, "food")          # merkeze yakın ama yoldan uzak
+    [planned] = activity.insert_meals([day], [near_centre_but_off, on_the_way])
+    assert [x["id"] for x in planned] == ["a", "yolda", "b"]
+
+
+def test_real_walking_time_is_used_when_available():
+    a, b = (41.0256, 28.9741), (41.0086, 28.9802)
+    assert route.walking_minutes([a, b], {(a, b): 35.0}) == 35
+    assert route.walking_minutes([a, b]) == route.walking_minutes([a, b], {})   # tablo yoksa tahmin
+    assert route.foot_table([a, b]) is None                                     # testte internet yok
+
+
+def test_famous_bazaar_is_offered_even_without_shopping_interest(live, monkeypatch):
+    catalog = snapshot_catalog()
+    bazaar = {"id": "osm-kapali", "name": "Kapalı Çarşı", "category": "shopping", "lat": 41.0107,
+              "lon": 28.9681, "popularity": 999, "indoor": True,
+              "source": catalog["places"][0]["source"]}
+    mall = {**bazaar, "id": "osm-avm", "name": "Sıradan AVM", "popularity": 0}
+    catalog["places"] += [bazaar, mall]
+    monkeypatch.setattr(activity, "load_catalog", lambda city, mode: catalog)
+    live([RuntimeError("LLM kapalı"), RuntimeError("LLM kapalı")])
+    places, _ = activity.run(make_request(nights=2, interests=["tarih"]), None)
+    ids = {p.id for p in places}
+    assert "osm-kapali" in ids and "osm-avm" not in ids
+
+
+def test_notes_get_real_descriptions_to_work_with(live):
+    seen = []
+
+    def notes(data):
+        seen.append(data)
+        return {"notes": {str(d["day"]): "Güzel bir gün." for d in data["days"]}}
+    live([lambda data: {"place_ids": [p["id"] for p in data["places"][:data["count"]]]}, notes])
+    places, _ = activity.run(make_request(nights=1), None)
+    given = [p for d in seen[0]["days"] for p in d["places"]]
+    described = {p["name"]: p.get("description") for p in snapshot_catalog()["places"]}
+    assert all(p["description"] == described.get(p["name"]) for p in given)
+    assert any(p["description"] for p in given)                      # örnek veride açıklama var
+
+
+def test_two_half_day_museums_are_not_stacked_on_one_day():
+    def p(pid, category, popularity, lat):
+        return {"id": pid, "name": pid, "category": category, "popularity": popularity,
+                "lat": lat, "lon": 12.45}
+    louvre_like = [p("vatikan", "museum", 150, 41.900), p("louvre", "museum", 160, 41.901)]
+    small = [p("cesme", "sight", 20, 41.902), p("meydan", "sight", 15, 41.903)]
+    balanced = activity.balance_durations([louvre_like, small], activity.DAY_MINUTES["relaxed"])
+    assert all(len(day) == 2 for day in balanced)                        # sayı değişmez
+    assert [sum(x["category"] == "museum" for x in day) for day in balanced] == [1, 1]
+    far = [p("cesme", "sight", 20, 42.5), p("meydan", "sight", 15, 42.501)]   # 60 km öte
+    assert activity.balance_durations([louvre_like, far], 300) == [louvre_like, far]
+
+
+def test_late_arrival_and_early_flight_home_shorten_first_and_last_day(live):
+    live([RuntimeError("LLM kapalı"), RuntimeError("LLM kapalı")])
+    request = make_request(nights=3, start_date=date(2027, 3, 12), pace="normal", interests=["tarih"])
+    places, days = activity.run(request, None, arrive="2027-03-12 19:30", depart="2027-03-15 10:40")
+    sizes = [len(d.place_ids) for d in days]
+    assert sizes[0] == 0 and sizes[-1] == 0 and all(n == 3 for n in sizes[1:-1])
+    assert "Varış günü" in days[0].note and "Dönüş günü" in days[-1].note
+
+    _, half = activity.run(request, None, arrive="2027-03-12 13:00", depart="2027-03-15 15:00")
+    assert [len(d.place_ids) for d in half] in ([2, 3, 3, 1], [1, 3, 3, 2])  # yarım günler
+    _, normal = activity.run(request, None)
+    assert [len(d.place_ids) for d in normal] == [3, 3, 3, 3]                 # saat yoksa değişmez
+
+
+def test_day_factors():
+    start = date(2027, 1, 11)
+    assert activity.day_factors(3, start) == [1, 1, 1]
+    assert activity.day_factors(3, start, "2027-01-11 07:45", "2027-01-13 20:00") == [1, 1, 1]
+    assert activity.day_factors(3, start, "2027-01-11 12:10", "2027-01-13 11:40") == [0.5, 1, 0]
+    assert activity.day_factors(3, start, "bozuk", None) == [1, 1, 1]
+
+
+def test_opening_hours_with_comma_between_rules():
+    # Roma'daki bir restoran: pazartesi akşam, salı-cumartesi gün boyu açık, pazar kapalı
+    assert hours.closed_weekdays("Mo 19:00-23:00,Tu-Sa 12:00-23:00") == {6}
+    assert hours.closed_weekdays("Mo off, Tu-Su 09:00-17:00") == {0}
+    assert hours.closed_weekdays("Mo,We 10:00-12:00,14:00-18:00") == {1, 3, 4, 5, 6}
+
+
+def test_every_interest_gets_at_least_one_place():
+    def p(pid, category, popularity):
+        return {"id": pid, "name": pid, "category": category, "popularity": popularity}
+    pool = [p(f"h{i}", "history", 100 - i) for i in range(6)] + [p("galeri", "art", 5)]
+    chosen = [f"h{i}" for i in range(4)]
+    covered = activity.cover_each_interest(chosen, pool, ["tarih", "sanat"])
+    assert "galeri" in covered and len(covered) == 4 and "h0" in covered
+    assert activity.cover_each_interest(chosen, pool, ["tarih"]) == chosen
+
+
+def test_most_famous_places_are_kept():
+    def p(pid, category, popularity):
+        return {"id": pid, "name": pid, "category": category, "popularity": popularity}
+    pool = [p("kolezyum", "history", 148), p("sanpietro", "history", 133)] + \
+           [p(f"m{i}", "museum", 30 - i) for i in range(8)]
+    chosen = [f"m{i}" for i in range(6)]                    # LLM yalnızca müze seçmiş
+    kept = activity.keep_famous(chosen, pool, {"museum"})
+    assert {"kolezyum", "sanpietro"} <= set(kept) and len(kept) == 6
+    assert "m0" in kept                                     # en az popüler müzeler çıkar
+
+
+def test_restaurant_is_not_planned_on_its_closed_day():
+    def p(pid, lat, opening=None):
+        return {"id": pid, "name": pid, "category": "food", "lat": lat, "lon": 2.17,
+                "opening_hours": opening}
+    day = [{"id": "a", "name": "a", "category": "history", "lat": 41.38, "lon": 2.17},
+           {"id": "b", "name": "b", "category": "history", "lat": 41.39, "lon": 2.17}]
+    closed_monday = p("leopoldo", 41.385, "Tu-Fr 13:30-15:30,20:30-23:00; Sa-Su 13:30-16:00")
+    further = p("acik", 41.40)
+    monday = date(2027, 1, 11)
+    [planned] = activity.insert_meals([day], [closed_monday, further], monday)
+    assert "leopoldo" not in [x["id"] for x in planned] and "acik" in [x["id"] for x in planned]
+    [tuesday] = activity.insert_meals([day], [closed_monday, further], monday + timedelta(days=1))
+    assert "leopoldo" in [x["id"] for x in tuesday]
