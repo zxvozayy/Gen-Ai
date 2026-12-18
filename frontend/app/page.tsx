@@ -17,7 +17,7 @@ import type { Message, Result } from "@/lib/types";
 const Map = dynamic(() => import("@/components/Map"), { ssr: false });
 
 export default function Home() {
-  const [text, setText] = useState("Ankara'dan 4 gece Roma, 40.000 TL, müze ve yemek seviyorum.");
+  const [text, setText] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
   const [result, setResult] = useState<Result | null>(null);
   const [question, setQuestion] = useState("");
@@ -114,7 +114,7 @@ export default function Home() {
       }, current.signal, previous.current);
     } catch (problem) {
       if (current.signal.aborted) return;
-      setError(problem instanceof TypeError ? "Sunucuya ulaşılamadı. API çalışıyor mu?" : (problem as Error).message);
+      setError(problem instanceof TypeError ? "Could not reach the server. Is the API running?" : (problem as Error).message);
     }
     if (!current.signal.aborted) setRunning(false);
   }
@@ -140,24 +140,24 @@ export default function Home() {
 
   const talking = !empty && !question && !error && !seen;
 
-  const tabs = [["advice", "Öneri"], ["offers", "Uçuş ve otel"], ["trip", "Harita ve program"]] as const;
+  const tabs = [["advice", "Recommendation"], ["offers", "Flight and hotel"], ["trip", "Map and itinerary"]] as const;
   const slide = { advice: "", offers: "translate-x-full", trip: "translate-x-[200%]" }[tab];
 
   return (
     <main className={`mx-auto flex flex-col p-3 ${empty ? "min-h-dvh max-w-4xl justify-center gap-6" : "max-w-7xl gap-3 lg:h-dvh lg:min-h-[640px]"}`}>
       <header className={`flex flex-wrap items-center gap-3 ${empty ? "rise flex-col text-center" : ""}`}>
         <h1 className={`font-extrabold ${empty ? "text-4xl md:text-5xl" : "text-xl"}`}>
-          <button type="button" onClick={goHome} title="Ana ekrana dön">BütçeRota</button>
+          <button type="button" onClick={goHome} title="Back to home">BütçeRota</button>
         </h1>
-        <p className={`text-slate-600 ${empty ? "" : "hidden text-sm md:block"}`}>Ajanlar araştırır, birbirini denetler; her fiyatın kaynağı görünür.</p>
+        <p className={`text-slate-600 ${empty ? "" : "hidden text-sm md:block"}`}>Agents research and check each other; every price shows its source.</p>
         {ready && (mockPrices || mockPlaces) && (
           <p className="rise ml-auto border-b-4 border-[#ffd43b] text-sm font-bold">
-            {mockPrices ? "Örnek veri, fiyatlar gerçek değil" : "Gezilecek yerler örnek veridir"}
+            {mockPrices ? "Sample data, prices are not real" : "Places to visit are sample data"}
           </p>
         )}
       </header>
 
-      {empty && <h2 className="rise text-center text-2xl font-bold">Nasıl bir seyahat istiyorsun?</h2>}
+      {empty && <h2 className="rise text-center text-2xl font-bold">What kind of trip do you want?</h2>}
 
       <form
         className="flex flex-col gap-2 rounded-2xl bg-navy p-3 shadow-lg md:flex-row"
@@ -166,28 +166,28 @@ export default function Home() {
           if (text.trim()) plan(text.trim());
         }}
       >
-        <label htmlFor="request" className="sr-only">Nasıl bir seyahat istiyorsun?</label>
+        <label htmlFor="request" className="sr-only">What kind of trip do you want?</label>
         <input
           id="request"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Nasıl bir seyahat istiyorsun?"
-          className="min-w-0 flex-1 rounded-xl bg-white px-4 py-2.5"
+          placeholder="e.g. From Ankara on 2 January 2027, 4 nights in Rome, 45,000 TL, I like history and food"
+          className="min-w-0 flex-1 rounded-xl bg-white px-4 py-2.5 placeholder:text-slate-400"
         />
         <button disabled={busy || !text.trim()} className="rounded-xl bg-accent px-8 py-2.5 font-bold text-white transition hover:brightness-110 active:scale-95 disabled:opacity-50">
-          {busy ? "Planlanıyor…" : "Planla"}
+          {busy ? "Planning…" : "Plan"}
         </button>
         <button type="button" onClick={showSample} className="rounded-xl border border-white/40 px-4 py-2.5 font-bold text-white transition hover:bg-white/10">
-          Kayıtlı planı göster
+          Show saved plan
         </button>
       </form>
 
       {remembered && !busy && (
         <p className="flex flex-wrap items-center justify-between gap-2 px-1 text-sm text-slate-600">
-          <span>Bu planı değiştirebilirsin: “bütçe 80 bin olsun”, “müze yerine doğa”, “direkt uçuş istiyorum”.</span>
+          <span>You can change this plan: “make the budget 80,000”, “nature instead of museums”, “I want a direct flight”.</span>
           <button type="button" className="font-bold text-accent-dark underline"
             onClick={() => { goHome(); setText(""); }}>
-            Sıfırdan yeni plan
+            Start a new plan
           </button>
         </p>
       )}
@@ -206,7 +206,7 @@ export default function Home() {
           <label htmlFor="answer" className="font-bold">{question}</label>
           <div className="mt-2 flex gap-2">
             <input id="answer" value={answer} onChange={(e) => setAnswer(e.target.value)} className="min-w-0 flex-1 rounded-xl border border-slate-300 px-4 py-2" />
-            <button className="rounded-xl bg-accent px-6 font-bold text-white">Gönder</button>
+            <button className="rounded-xl bg-accent px-6 font-bold text-white">Send</button>
           </div>
         </form>
       )}
@@ -231,7 +231,7 @@ export default function Home() {
             </div>
           </aside>
           <button type="button" onClick={() => setPanel((open) => !open)} aria-expanded={panel}
-            aria-label={panel ? "Ajan akışını gizle" : "Ajan akışını göster"} title={panel ? "Ajan akışını gizle" : "Ajan akışını göster"}
+            aria-label={panel ? "Hide agent feed" : "Show agent feed"} title={panel ? "Hide agent feed" : "Show agent feed"}
             className="rounded-lg bg-white py-1 text-lg font-bold text-accent-dark shadow-sm transition-colors hover:bg-navy hover:text-white">
             {panel ? "‹" : "›"}
           </button>
@@ -250,7 +250,7 @@ export default function Home() {
                   ))}
                 </div>
                 <p className="text-sm font-semibold text-slate-600">
-                  {ready.request.destination} · {dateText(ready.request.start_date)} · {ready.request.nights} gece · {ready.request.travelers} kişi
+                  {ready.request.destination} · {dateText(ready.request.start_date)} · {ready.request.nights} {ready.request.nights === 1 ? "night" : "nights"} · {ready.request.travelers} {ready.request.travelers === 1 ? "traveler" : "travelers"}
                 </p>
               </div>
 

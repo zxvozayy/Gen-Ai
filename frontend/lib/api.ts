@@ -21,7 +21,7 @@ export async function streamPlan(
     body: JSON.stringify(previous ? { text, previous } : { text }),
     signal,
   });
-  if (!response.ok || !response.body) throw new Error(`Sunucu hatası (${response.status})`);
+  if (!response.ok || !response.body) throw new Error(`Server error (${response.status})`);
 
   const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
   let buffer = "";
@@ -40,5 +40,5 @@ export async function streamPlan(
       onEvent({ event, data: JSON.parse(data) } as PlanEvent);
     }
   }
-  if (!finished) throw new Error("Bağlantı yarıda kesildi");
+  if (!finished) throw new Error("Connection was cut off");
 }

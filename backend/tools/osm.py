@@ -104,7 +104,7 @@ def geocode(query: str, expect_qid: str | None = None,
         if fallback:
             return {"name": query.split(",")[0], "display_name": query, "lat": fallback[0],
                     "lon": fallback[1], "wikidata": expect_qid}
-        raise LookupError(f"'{query}' adlı bir şehir bulunamadı")
+        raise LookupError(f"No city named '{query}' was found")
     top = results[0]
     best = top
     for r in results:
@@ -320,6 +320,6 @@ def load_catalog(city: str) -> dict:
     try:
         raw = fetch_raw(city, place=place)
     except Exception as error:
-        raise RuntimeError(f"{city} için mekan verisi şu an indirilemedi: {error}") from error
+        raise RuntimeError(f"Place data for {city} could not be downloaded right now: {error}") from error
     _save_cache(city, raw)
     return make_catalog(raw, "live")

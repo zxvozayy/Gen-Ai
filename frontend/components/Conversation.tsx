@@ -5,12 +5,12 @@ import type { Message } from "@/lib/types";
 import { AGENTS, isObjection } from "./AgentFlow";
 
 const STYLE: Record<Message["agent"], { short: string; color: string }> = {
-  preference: { short: "TA", color: "#021f42" },
-  travel: { short: "UK", color: "#8f7e4f" },
+  preference: { short: "PA", color: "#021f42" },
+  travel: { short: "TS", color: "#8f7e4f" },
   activity: { short: "AR", color: "#4a93ad" },
-  budget: { short: "BD", color: "#524632" },
-  verifier: { short: "DA", color: "#6b7a4b" },
-  advisor: { short: "ÖA", color: "#5b7394" },
+  budget: { short: "BA", color: "#524632" },
+  verifier: { short: "VA", color: "#6b7a4b" },
+  advisor: { short: "AA", color: "#5b7394" },
 };
 const ORDER = Object.keys(STYLE) as Message["agent"][];
 
@@ -34,7 +34,7 @@ export default function Conversation({ messages, typing, ready, onContinue }: {
   return (
     <section className="rise mx-auto flex min-h-[420px] w-full max-w-3xl flex-1 flex-col overflow-hidden rounded-2xl bg-white shadow-lg shadow-slate-300/60 lg:min-h-0">
       <header className="border-b border-slate-200 p-4">
-        <h2 className="text-lg font-bold">{typing ? "Ajanlar planını konuşuyor" : "Ajanlar kararını verdi"}</h2>
+        <h2 className="text-lg font-bold">{typing ? "The agents are discussing the plan" : "The agents have decided"}</h2>
         <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
           {ORDER.map((agent) => (
             <li key={agent} className={`flex items-center gap-2 text-xs font-bold transition-opacity duration-500 ${messages.some((m) => m.agent === agent) ? "" : "opacity-35"} ${speaker === agent ? "border-b-2 border-navy" : "border-b-2 border-transparent"} pb-1`}>
@@ -60,7 +60,7 @@ export default function Conversation({ messages, typing, ready, onContinue }: {
                 </p>
                 <div className={`mt-1 rounded-2xl rounded-tl-none border p-3 text-sm ${objection ? "border-rose-300 bg-rose-50" : complaint ? "border-amber-300 bg-amber-50" : "border-slate-200 bg-white"}`}>
                   {(objection || complaint) && (
-                    <p className={`mb-1 text-xs font-bold uppercase tracking-wide ${objection ? "text-rose-700" : "text-amber-700"}`}>İtiraz ediyor</p>
+                    <p className={`mb-1 text-xs font-bold uppercase tracking-wide ${objection ? "text-rose-700" : "text-amber-700"}`}>Objecting</p>
                   )}
                   <p className="break-words">{first}</p>
                   {order && <p className="mt-1 font-bold text-rose-800">{order.replace(/^(travel|activity): /, "")}</p>}
@@ -70,16 +70,16 @@ export default function Conversation({ messages, typing, ready, onContinue }: {
           );
         })}
         {typing && (
-          <li className="flex items-center gap-1.5 pl-[52px]" aria-label="Ajanlar yazıyor">
+          <li className="flex items-center gap-1.5 pl-[52px]" aria-label="Agents are typing">
             {[0, 1, 2].map((i) => <span key={i} className="h-2 w-2 animate-bounce rounded-full bg-accent" style={{ animationDelay: `${i * 150}ms` }} />)}
           </li>
         )}
       </ol>
 
       <footer className="flex items-center justify-between gap-3 border-t border-slate-200 p-3">
-        <p className="text-sm text-slate-500">{messages.length} mesaj</p>
+        <p className="text-sm text-slate-500">{messages.length} {messages.length === 1 ? "message" : "messages"}</p>
         <button type="button" onClick={onContinue} disabled={!ready} className="rounded-xl bg-accent px-6 py-2 font-bold text-white transition hover:brightness-110 disabled:opacity-40">
-          Sonuçları göster
+          Show results
         </button>
       </footer>
     </section>

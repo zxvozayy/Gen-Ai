@@ -45,14 +45,14 @@ def test_over_budget_is_caught():
 
 def test_invented_id_is_caught():
     report, feedback = budget.run(_request(), OFFERS, ["F1", "H1", "F999"])
-    assert "Bilinmeyen teklif: F999" in report.problems
+    assert "Unknown offer: F999" in report.problems
     assert not report.within_budget and feedback is not None
 
 
 @pytest.mark.parametrize("selected, missing", [(["F1"], "hotel"), (["H1"], "flight")])
 def test_missing_offer_is_caught(selected, missing):
     report, feedback = budget.run(_request(), OFFERS, selected)
-    assert f"Seçilmiş {missing} yok" in report.problems
+    assert f"No {missing} selected" in report.problems
     assert not report.within_budget and feedback is not None
 
 

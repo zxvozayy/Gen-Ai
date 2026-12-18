@@ -11,7 +11,7 @@ def test_agent_crash_is_logged_not_raised(monkeypatch):
         raise ValueError("Overpass 502")
     monkeypatch.setattr(activity, "run", broken)
     result = build_graph().invoke({"text": "test", "log": []})
-    assert result["errors"] == ["activity: Hata: ValueError: Overpass 502"]
+    assert result["errors"] == ["activity: Error: ValueError: Overpass 502"]
     assert "report" not in result                     # yarım plan denetlenmedi
     assert any(m.agent == "activity" and "Overpass" in m.text for m in result["log"])
 
@@ -34,9 +34,9 @@ def test_question_reaches_caller(monkeypatch):
 
 def test_notes_go_to_log(monkeypatch):
     request, _ = preference.run("test")
-    monkeypatch.setattr(preference, "run", lambda text: (request, ["Şehir belirtilmedi, Roma önerildi"]))
+    monkeypatch.setattr(preference, "run", lambda text: (request, ["No city was given, Roma was suggested"]))
     result = build_graph().invoke({"text": "test", "log": []})
-    assert any("Roma önerildi" in m.text for m in result["log"])
+    assert any("Roma was suggested" in m.text for m in result["log"])
 
 
 def test_loop_stops_when_travel_repeats_rejected_choice(monkeypatch):
@@ -52,7 +52,7 @@ def test_loop_stops_when_travel_repeats_rejected_choice(monkeypatch):
     result = build_graph().invoke({"text": "test", "log": []})
     assert len(calls) == 2                      # ilk tur + tek itiraz; aynı seçim gelince durdu
     assert result["retries"] == 1 and not result["report"].within_budget
-    assert any("Daha ucuz uçuş ve otel bulunamadı" in m.text for m in result["log"] if m.agent == "budget")
+    assert any("No cheaper flight and hotel found" in m.text for m in result["log"] if m.agent == "budget")
 
 
 def test_travel_notes_and_titles_go_to_log(monkeypatch):
@@ -91,13 +91,13 @@ def test_mock_data_in_live_mode_is_flagged(monkeypatch):
     monkeypatch.setenv("MODE", "live")
     monkeypatch.setattr(activity, "run", lambda req, fb, hotel=None, **flight_times: mocked)
     result = build_graph().invoke({"text": "test", "log": []})
-    warned = {m.agent for m in result["log"] if m.text.startswith("Uyarı: bu ajan henüz gerçek veri")}
+    warned = {m.agent for m in result["log"] if m.text.startswith("Warning: this agent does not use real data yet")}
     assert warned == {"activity", "travel"}                 # ikisi de example.json'dan (mode=mock)
 
 
 def test_no_mock_warning_in_mock_mode():
     result = build_graph().invoke({"text": "test", "log": []})
-    assert not any(m.text.startswith("Uyarı") for m in result["log"])
+    assert not any(m.text.startswith("Warning") for m in result["log"])
 
 
 # ---------- ajanlar arası iletişim ----------
@@ -129,10 +129,10 @@ def test_activity_objects_to_far_hotel_and_travel_moves_it(monkeypatch):
     result = build_graph().invoke({"text": "test", "log": []})
     log = result["log"]
     complaint = next(m for m in log if (m.agent, m.to) == ("activity", "travel"))
-    assert "uzak" in complaint.text
-    assert any((m.agent, m.to) == ("travel", "activity") and "değiştirdim" in m.text for m in log)
+    assert "central hotel" in complaint.text
+    assert any((m.agent, m.to) == ("travel", "activity") and "changed the selection" in m.text for m in log)
     assert "H2" in result["selected_ids"] and "H1" not in result["selected_ids"]
-    assert not any("Otel gezilecek yerlere uzak" in c for c in result["recommendation"].cautions)
+    assert not any("The hotel is far from the places to visit" in c for c in result["recommendation"].cautions)
 
 
 def test_unsolved_objection_reaches_recommendation(monkeypatch):
@@ -143,8 +143,8 @@ def test_unsolved_objection_reaches_recommendation(monkeypatch):
     monkeypatch.setattr(travel, "load_offers", lambda req, notes=None: far_only)
     result = build_graph().invoke({"text": "test", "log": []})
     assert sum((m.agent, m.to) == ("activity", "travel") for m in result["log"]) == 1   # bir kez itiraz
-    assert any("daha merkezi" in m.text.lower() for m in result["log"] if m.agent == "travel")
-    assert any("Otel gezilecek yerlere uzak" in c for c in result["recommendation"].cautions)
+    assert any("more central" in m.text.lower() for m in result["log"] if m.agent == "travel")
+    assert any("The hotel is far from the places to visit" in c for c in result["recommendation"].cautions)
 
 
 def test_activity_gets_selected_flight_times():

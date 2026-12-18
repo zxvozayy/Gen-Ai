@@ -24,31 +24,31 @@ def run(request: TripRequest, offers: list[Offer], selected_ids: list[str]) -> V
     chosen = {o.kind: o for o in offers if o.id in selected_ids}
     flight, hotel = chosen.get("flight"), chosen.get("hotel")
     if not flight:
-        return Verification(status="unchecked", text="Doğrulanacak uçuş yok.")
+        return Verification(status="unchecked", text="There is no flight to verify.")
 
-    links = [Link(label="Skyscanner'da kontrol et", url=skyscanner_url(request, flight))]
+    links = [Link(label="Check on Skyscanner", url=skyscanner_url(request, flight))]
     if hotel and hotel.source.url:
-        links.append(Link(label="Otel sayfası", url=hotel.source.url))
+        links.append(Link(label="Hotel page", url=hotel.source.url))
     if os.environ.get("MODE", "live") != "live" or flight.source.mode not in ("live", "cache"):
         return Verification(status="unchecked", links=links,
-                            text="Fiyat canlı veriden gelmediği için doğrulanmadı; linkten kontrol et.")
+                            text="The price did not come from live data, so it was not verified; check it with the link.")
 
     from backend.tools import serpapi
     found = serpapi.seller_prices(request, flight)
     if found and found["url"]:
-        links.insert(0, Link(label="Google Flights'ta aç", url=found["url"]))
+        links.insert(0, Link(label="Open on Google Flights", url=found["url"]))
     if not found or not found["sellers"]:
         return Verification(status="unchecked", links=links,
-                            text="Satıcı fiyatı alınamadı; linkten kontrol et.")
+                            text="Seller price could not be fetched; check it with the link.")
 
     name, price = min(found["sellers"], key=lambda s: s[1])
     level = ""
     if found["typical"]:
         low, high = found["typical"]
-        level = (" Bu rota için ucuz bir fiyat." if price < low else
-                 " Bu rota için normalden pahalı." if price > high else " Bu rota için normal bir fiyat.")
+        level = (" A cheap price for this route." if price < low else
+                 " More expensive than usual for this route." if price > high else " A normal price for this route.")
     if abs(price - flight.price) <= flight.price * TOLERANCE:
-        text = f"Uçuş fiyatı doğrulandı: {name} sitesinde {price:,.0f} EUR.{level}"
+        text = f"Flight price verified: {price:,.0f} EUR on the {name} site.{level}"
         return Verification(status="ok", text=text, links=links)
-    text = (f"Dikkat: aramada {flight.price:,.0f} EUR görünen uçuş, satıcıda {price:,.0f} EUR ({name}).{level}")
+    text = (f"Warning: the flight shown at {flight.price:,.0f} EUR in the search is {price:,.0f} EUR at the seller ({name}).{level}")
     return Verification(status="differs", text=text, links=links)

@@ -125,7 +125,7 @@ def test_live_without_snapshot_fails_clearly(tmp_path, monkeypatch):
     monkeypatch.setenv("MODE", "live")
     monkeypatch.setattr(travel, "SNAPSHOT_DIR", tmp_path)
     monkeypatch.setattr(serpapi, "fetch_offers", lambda req: [])
-    with pytest.raises(RuntimeError, match="yedek verisi yok"):
+    with pytest.raises(RuntimeError, match="no recorded backup data"):
         travel.run(request(), None)
 
 
@@ -175,12 +175,12 @@ def test_snapshot_is_scaled_and_mismatch_is_noted(tmp_path, monkeypatch):
     req = request().model_copy(update={"origin": "IST", "nights": 2, "travelers": 2})
     offers, _, notes = travel.plan(req, None)
     by_id = {o.id: o for o in offers}
-    assert by_id["H1"].price == 240 and by_id["H1"].title.endswith("(2 gece)")   # 480 € / 4 gece × 2
+    assert by_id["H1"].price == 240 and by_id["H1"].title.endswith("(2 nights)")   # 480 € / 4 gece × 2
     assert by_id["F1"].price == 440                                                # 220 € × 2 kişi
     text = " ".join(notes)
-    assert "OSError: internet yok" in text and "ölçeklendi" in text
-    assert "Ankara çıkışlı; İstanbul için canlı veri gerekir" in text
-    assert "tarihleri kayıtlı veriye aittir" in text
+    assert "OSError: internet yok" in text and "scaled" in text
+    assert "Flights depart from Ankara; live data is needed for Istanbul" in text
+    assert "dates belong to the recorded data" in text
 
 
 def _live_llm(monkeypatch, answer):
@@ -199,7 +199,7 @@ def _live_llm(monkeypatch, answer):
 def test_llm_reason_is_noted_and_budget_guide_is_sent(monkeypatch):
     sent = _live_llm(monkeypatch, {"flight_id": "F2", "hotel_id": "H2", "reason": "Merkezi ve uygun."})
     _, selected, notes = travel.plan(request(), None)
-    assert selected == ["F2", "H2"] and notes == ["Gerekçe: Merkezi ve uygun."]
+    assert selected == ["F2", "H2"] and notes == ["Reason: Merkezi ve uygun."]
     assert sent[0]["flight_plus_hotel_budget_try"] > 0          # bütçe − günlük harcama
 
 
@@ -213,7 +213,7 @@ def test_reason_with_numbers_or_empty_is_hidden(monkeypatch, reason):
 def test_rule_fallback_is_noted(monkeypatch):
     _live_llm(monkeypatch, {"flight_id": "F9", "hotel_id": "H1"})
     _, _, notes = travel.plan(request(), None)
-    assert notes == ["LLM seçimi kullanılamadı (listede olmayan ya da yanlış türde id); kurala göre seçildi."]
+    assert notes == ["The LLM selection could not be used (an id that is not in the list or has the wrong type); chose by rule."]
 
 
 def test_reason_hidden_when_choice_exceeds_budget_guide(monkeypatch):
@@ -221,7 +221,7 @@ def test_reason_hidden_when_choice_exceeds_budget_guide(monkeypatch):
     tight = request().model_copy(update={"budget_try": 20_000})   # günlük ~16.6k düşünce ~3.4k kalır
     _, selected, notes = travel.plan(tight, None)
     assert selected == ["F1", "H1"]                                 # ilk tur: denetçi karar verir
-    assert notes == ["Seçilen uçuş ve otel, bütçeden günlük harcamalar düşülünce kalan tutarı aşıyor."]
+    assert notes == ["The chosen flight and hotel exceed what is left of the budget after daily spending."]
 
 
 # ---------- Mantıksız tekliflerin elenmesi ve dönüş uçuşu ----------
@@ -244,7 +244,7 @@ def test_flat_that_is_too_small_is_skipped():
     raw = {"search_parameters": {"adults": "4"}, "properties": [
         {"name": "Küçük daire", "essential_info": ["Sleeps 2"], "total_rate": {"extracted_lowest": 100}},
         {"name": "Büyük daire", "essential_info": ["Sleeps 5"], "total_rate": {"extracted_lowest": 200}}]}
-    assert [o.title for o in serpapi.parse_hotels(raw, 3, NOW, "live")] == ["Büyük daire (3 gece)"]
+    assert [o.title for o in serpapi.parse_hotels(raw, 3, NOW, "live")] == ["Büyük daire (3 nights)"]
 
 
 def test_return_flight_is_added_with_its_price(monkeypatch):
@@ -277,8 +277,8 @@ def test_bigger_budget_sees_better_options():
     assert max(o.price for o in tight[1]) <= 300                       # dar bütçe: ucuz oteller
     assert "H14" in [o.id for o in rich[1]] and "F14" in [o.id for o in rich[0]]
     req = request().model_copy(update={"budget_try": 200_000})
-    assert travel.spending_style(req, *rich, 5000, rates).startswith("Bütçe bol")
-    assert travel.spending_style(req, *tight, 250, rates).startswith("Bütçe dar")
+    assert travel.spending_style(req, *rich, 5000, rates).startswith("Budget is generous")
+    assert travel.spending_style(req, *tight, 250, rates).startswith("Budget is tight")
 
 
 def test_empty_flight_answer_is_retried_with_one_airport(monkeypatch):
@@ -358,7 +358,7 @@ def test_all_accounts_exhausted_error_hides_keys(monkeypatch, no_cache):
     with pytest.raises(RuntimeError) as error:
         serpapi.search(serpapi.hotel_params(request()))
     text = str(error.value)
-    assert "Tüm SerpApi hesapları kullanılamadı" in text and "run out of searches" in text
+    assert "All SerpApi accounts are unavailable" in text and "run out of searches" in text
     assert "gizli" not in text
 
 

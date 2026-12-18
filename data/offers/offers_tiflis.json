@@ -10,7 +10,7 @@
     {
       "id": "F1",
       "kind": "flight",
-      "title": "AJet ESB→TBS (direkt)",
+      "title": "AJet ESB→TBS (direct)",
       "price": 190.0,
       "currency": "EUR",
       "details": {
@@ -32,7 +32,7 @@
     {
       "id": "F2",
       "kind": "flight",
-      "title": "AJet ESB→TBS (1 aktarma)",
+      "title": "AJet ESB→TBS (1 stop)",
       "price": 230.0,
       "currency": "EUR",
       "details": {
@@ -54,7 +54,7 @@
     {
       "id": "F3",
       "kind": "flight",
-      "title": "Pegasus ESB→TBS (1 aktarma)",
+      "title": "Pegasus ESB→TBS (1 stop)",
       "price": 260.0,
       "currency": "EUR",
       "details": {
@@ -76,7 +76,7 @@
     {
       "id": "F4",
       "kind": "flight",
-      "title": "Turkish Airlines ESB→TBS (1 aktarma)",
+      "title": "Turkish Airlines ESB→TBS (1 stop)",
       "price": 294.0,
       "currency": "EUR",
       "details": {
@@ -98,7 +98,7 @@
     {
       "id": "F5",
       "kind": "flight",
-      "title": "Pegasus ESB→TBS (1 aktarma)",
+      "title": "Pegasus ESB→TBS (1 stop)",
       "price": 233.0,
       "currency": "EUR",
       "details": {
@@ -120,7 +120,7 @@
     {
       "id": "F6",
       "kind": "flight",
-      "title": "Pegasus ESB→TBS (1 aktarma)",
+      "title": "Pegasus ESB→TBS (1 stop)",
       "price": 233.0,
       "currency": "EUR",
       "details": {
@@ -142,7 +142,7 @@
     {
       "id": "F7",
       "kind": "flight",
-      "title": "Pegasus ESB→TBS (1 aktarma)",
+      "title": "Pegasus ESB→TBS (1 stop)",
       "price": 247.0,
       "currency": "EUR",
       "details": {
@@ -164,7 +164,7 @@
     {
       "id": "F8",
       "kind": "flight",
-      "title": "Turkish Airlines ESB→TBS (1 aktarma)",
+      "title": "Turkish Airlines ESB→TBS (1 stop)",
       "price": 299.0,
       "currency": "EUR",
       "details": {
@@ -186,7 +186,7 @@
     {
       "id": "F9",
       "kind": "flight",
-      "title": "Turkish Airlines ESB→TBS (1 aktarma)",
+      "title": "Turkish Airlines ESB→TBS (1 stop)",
       "price": 299.0,
       "currency": "EUR",
       "details": {
@@ -208,7 +208,7 @@
     {
       "id": "F10",
       "kind": "flight",
-      "title": "Turkish Airlines ESB→TBS (1 aktarma)",
+      "title": "Turkish Airlines ESB→TBS (1 stop)",
       "price": 311.0,
       "currency": "EUR",
       "details": {
@@ -230,7 +230,7 @@
     {
       "id": "H1",
       "kind": "hotel",
-      "title": "Hilton Garden Inn Tbilisi Riverview (4 gece)",
+      "title": "Hilton Garden Inn Tbilisi Riverview (4 nights)",
       "price": 318.0,
       "currency": "EUR",
       "details": {
@@ -251,7 +251,7 @@
     {
       "id": "H2",
       "kind": "hotel",
-      "title": "Margot Old Tbilisi (4 gece)",
+      "title": "Margot Old Tbilisi (4 nights)",
       "price": 150.0,
       "currency": "EUR",
       "details": {
@@ -272,7 +272,7 @@
     {
       "id": "H3",
       "kind": "hotel",
-      "title": "Radisson Blu Iveria Hotel, Tbilisi City Centre (4 gece)",
+      "title": "Radisson Blu Iveria Hotel, Tbilisi City Centre (4 nights)",
       "price": 718.0,
       "currency": "EUR",
       "details": {
@@ -293,7 +293,7 @@
     {
       "id": "H4",
       "kind": "hotel",
-      "title": "Amante Narikala by Old Tbilisi Hospitality (4 gece)",
+      "title": "Amante Narikala by Old Tbilisi Hospitality (4 nights)",
       "price": 240.0,
       "currency": "EUR",
       "details": {
@@ -314,7 +314,7 @@
     {
       "id": "H5",
       "kind": "hotel",
-      "title": "ibis Styles Tbilisi Center (4 gece)",
+      "title": "ibis Styles Tbilisi Center (4 nights)",
       "price": 259.0,
       "currency": "EUR",
       "details": {
@@ -335,7 +335,7 @@
     {
       "id": "H6",
       "kind": "hotel",
-      "title": "Hotel Wine Palace (4 gece)",
+      "title": "Hotel Wine Palace (4 nights)",
       "price": 149.0,
       "currency": "EUR",
       "details": {
@@ -356,7 +356,7 @@
     {
       "id": "H7",
       "kind": "hotel",
-      "title": "Rooms Tbilisi (4 gece)",
+      "title": "Rooms Tbilisi (4 nights)",
       "price": 355.0,
       "currency": "EUR",
       "details": {
@@ -377,7 +377,7 @@
     {
       "id": "H8",
       "kind": "hotel",
-      "title": "Pullman Tbilisi Axis Towers (4 gece)",
+      "title": "Pullman Tbilisi Axis Towers (4 nights)",
       "price": 470.0,
       "currency": "EUR",
       "details": {
@@ -398,7 +398,7 @@
     {
       "id": "H9",
       "kind": "hotel",
-      "title": "Mercure Tbilisi Old Town (4 gece)",
+      "title": "Mercure Tbilisi Old Town (4 nights)",
       "price": 285.0,
       "currency": "EUR",
       "details": {
@@ -419,7 +419,7 @@
     {
       "id": "H10",
       "kind": "hotel",
-      "title": "Holiday Inn Tbilisi (4 gece)",
+      "title": "Holiday Inn Tbilisi (4 nights)",
       "price": 395.0,
       "currency": "EUR",
       "details": {
@@ -440,7 +440,7 @@
     {
       "id": "H11",
       "kind": "hotel",
-      "title": "Communal Plekhanovi Hotel (4 gece)",
+      "title": "Communal Plekhanovi Hotel (4 nights)",
       "price": 260.0,
       "currency": "EUR",
       "details": {
@@ -461,7 +461,7 @@
     {
       "id": "H12",
       "kind": "hotel",
-      "title": "Shota @Rustaveli Boutique Hotel (4 gece)",
+      "title": "Shota @Rustaveli Boutique Hotel (4 nights)",
       "price": 241.0,
       "currency": "EUR",
       "details": {
@@ -482,7 +482,7 @@
     {
       "id": "H13",
       "kind": "hotel",
-      "title": "Hotel Sharden (4 gece)",
+      "title": "Hotel Sharden (4 nights)",
       "price": 173.0,
       "currency": "EUR",
       "details": {
@@ -503,7 +503,7 @@
     {
       "id": "H14",
       "kind": "hotel",
-      "title": "Blue Balcony Hotel (4 gece)",
+      "title": "Blue Balcony Hotel (4 nights)",
       "price": 209.0,
       "currency": "EUR",
       "details": {
@@ -524,7 +524,7 @@
     {
       "id": "H15",
       "kind": "hotel",
-      "title": "ibis budget Tbilisi Center (4 gece)",
+      "title": "ibis budget Tbilisi Center (4 nights)",
       "price": 124.0,
       "currency": "EUR",
       "details": {
@@ -545,7 +545,7 @@
     {
       "id": "H16",
       "kind": "hotel",
-      "title": "Epigraph Tbilisi Center (4 gece)",
+      "title": "Epigraph Tbilisi Center (4 nights)",
       "price": 170.0,
       "currency": "EUR",
       "details": {
@@ -566,7 +566,7 @@
     {
       "id": "H17",
       "kind": "hotel",
-      "title": "Episode Tbilisi (4 gece)",
+      "title": "Episode Tbilisi (4 nights)",
       "price": 162.0,
       "currency": "EUR",
       "details": {
@@ -587,7 +587,7 @@
     {
       "id": "H18",
       "kind": "hotel",
-      "title": "10 of Pushkin (4 gece)",
+      "title": "10 of Pushkin (4 nights)",
       "price": 42.0,
       "currency": "EUR",
       "details": {
@@ -608,7 +608,7 @@
     {
       "id": "H19",
       "kind": "hotel",
-      "title": "Cozy Home in Old Tbilisi. (4 gece)",
+      "title": "Cozy Home in Old Tbilisi. (4 nights)",
       "price": 143.0,
       "currency": "EUR",
       "details": {
@@ -629,7 +629,7 @@
     {
       "id": "H20",
       "kind": "hotel",
-      "title": "Town Center Rustaveli ApartHotel (4 gece)",
+      "title": "Town Center Rustaveli ApartHotel (4 nights)",
       "price": 221.0,
       "currency": "EUR",
       "details": {
