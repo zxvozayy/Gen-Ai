@@ -14,6 +14,7 @@ from itertools import permutations
 from pathlib import Path
 
 from backend.contracts import DayPlan, Feedback, Leg, Place, TripRequest
+from backend import cities
 from backend.tools import directions, hours, osm, route, weather, wikivoyage
 
 SNAPSHOT = Path(__file__).resolve().parents[2] / "data" / "test_data" / "example.json"  # MODE=mock
@@ -59,30 +60,30 @@ INTEREST_WORDS = {
     "nightlife": ["gece", "nightlife", "bar", "kulup", "club", "eglence"],
     "sight": ["manzara", "view", "simge", "landmark", "gezi", "sightseeing", "foto", "photo"],
 }
-CATEGORY_TR = {"museum": "müze", "art": "sanat galerisi", "history": "tarihi yer", "sight": "simge yapı",
-               "nature": "doğa", "food": "yemek", "shopping": "alışveriş", "nightlife": "gece hayatı"}
+CATEGORY_TR = {"museum": "museum", "art": "art gallery", "history": "historic site", "sight": "landmark",
+               "nature": "nature", "food": "food", "shopping": "shopping", "nightlife": "nightlife"}
 
-SELECT_PROMPT = """Sen deneyimli bir seyahat planlayıcısısın. Sana bir şehrin mekan listesi
-(popularity: mekanın kaç dilde Wikipedia sayfası olduğu), şehir özeti, kullanıcının ilgi alanları,
-temposu ve tam olarak kaç mekan gerektiği (count) verilecek. Seçerken:
-- En önemli ölçüt kullanıcının ilgi alanları: yeterli mekan varsa seçimlerin en az yarısı ilgi alanına uysun.
-- Kalanını şehrin mutlaka görülmesi gereken en ünlü yerlerinden al.
-- Çeşitlilik olsun: kullanıcı özellikle istemiyorsa aynı türden (ör. kilise) çok fazla seçme.
-- Birbirinin parçası olan iki kaydı (ör. bir saray ve içindeki müze) birlikte seçme.
-YALNIZCA listedeki id'leri kullan, listede olmayan mekan önerme. Sayı, saat ya da fiyat yazma.
-Cevabın şu JSON olsun: {"place_ids": ["..."], "reason": "kısa Türkçe gerekçe"}"""
+SELECT_PROMPT = """You are an experienced travel planner. You will be given a city's place list
+(popularity: in how many languages the place has a Wikipedia page), a city summary, the user's interests,
+their pace and exactly how many places are needed (count). When choosing:
+- The most important criterion is the user's interests: if there are enough places, at least half of your choices should match the interests.
+- Take the rest from the city's most famous must-see places.
+- Keep variety: unless the user asks for it, do not choose too many of the same type (e.g. churches).
+- Do not choose two records where one is part of the other (e.g. a palace and the museum inside it).
+Use ONLY ids from the list, do not suggest places that are not in the list. Do not write numbers, times or prices.
+Your answer must be this JSON: {"place_ids": ["..."], "reason": "short English reason"}"""
 
-NOTES_PROMPT = """Sen bir seyahat planlayıcısısın. Her gün için kısa (en fazla iki cümle),
-samimi bir Türkçe not yaz: o günün temasını ve mekanları anlat.
-Mekanlar ziyaret sırasıyla verildi; bu sırayı koru ve adları aynen yaz.
-Yalnızca verilen mekan adlarını kullan. Hiç rakam, saat, fiyat ya da tarih yazma.
-Mekanın kısa açıklaması (description) verildiyse ondan bir bilgi kullanarak notu canlandır;
-açıklamada olmayan tarihî bilgi ya da üstünlük iddiası ("en eski", "en büyük", "en ünlü") yazma.
-Açıklamadaki yılı ya da sayıyı nota taşıma (rakam yazma kuralı geçerli).
-Yağmur bekleniyorsa bunu söyle; mekanlar uzaksa (long_distances_use_transit) toplu taşıma öner.
-Boş gün için dinlenme ya da serbest zaman öner. travel_day "arrival" ise varış günüdür (yerleşme,
-kısa tur), "departure" ise dönüş günüdür (havalimanına zamanında gitmeyi hatırlat).
-Cevabın şu JSON olsun: {"notes": {"1": "...", "2": "..."}}"""
+NOTES_PROMPT = """You are a travel planner. For each day write a short (at most two sentences),
+friendly English note: describe the theme of the day and the places.
+The places are given in visiting order; keep this order and write the names exactly.
+Use only the given place names. Do not write any number, time, price or date.
+If a short description of the place is given, use one fact from it to liven up the note;
+do not write historical facts or superlative claims ("oldest", "biggest", "most famous") that are not in the description.
+Do not carry years or numbers from the description into the note (the no-numbers rule applies).
+If rain is expected, say so; if the places are far apart (long_distances_use_transit), suggest public transport.
+For an empty day suggest rest or free time. If travel_day is "arrival" it is the arrival day (settling in,
+a short tour), if "departure" it is the departure day (remind them to get to the airport on time).
+Your answer must be this JSON: {"notes": {"1": "...", "2": "..."}}"""
 
 
 FAR_HOTEL_KM = 3.0   # otel gezi merkezine bundan uzaksa ulaşım ajanına itiraz edilir
@@ -189,7 +190,7 @@ def plan_routes(days: list[DayPlan], places: list[Place], hotel: route.Point | N
     for day in days:
         chain = [(by_id[i].name, (by_id[i].lat, by_id[i].lon)) for i in day.place_ids if i in by_id]
         if chain and hotel:
-            chain.insert(0, (hotel_name or "Otel", hotel))
+            chain.insert(0, (hotel_name or "Hotel", hotel))
         stops.append(chain)
     points = [point for chain in stops for _, point in chain]
     table = route.foot_table(points) if live else None
@@ -219,31 +220,31 @@ def plan_routes(days: list[DayPlan], places: list[Place], hotel: route.Point | N
                             maps_url=directions.maps_url(start, end, "transit" if ride else "walking")))
             walked += (info.get("transit_walk_minutes") or 0) if ride else walk
             if ride:
-                rides.append(f"{day.day}. gün {from_name} → {to_name}: {', '.join(legs[-1].lines)}")
+                rides.append(f"Day {day.day} {from_name} → {to_name}: {', '.join(legs[-1].lines)}")
         result.append(day.model_copy(update={"legs": legs,
                                              "walking_minutes": walked if chain else None}))
 
     if rides:
-        text = f"Yolları çıkardım; {len(rides)} yerde yürümek yerine toplu taşıma öneriyorum. " + " | ".join(rides)
+        text = f"I worked out the routes; I suggest public transport instead of walking in {len(rides)} place(s). " + " | ".join(rides)
     else:
-        text = "Yolları çıkardım; duraklar yürüme mesafesinde."
+        text = "I worked out the routes; the stops are within walking distance."
     if failed or len(long) > MAX_ROUTE_SEARCHES:
-        text += " Bazı uzun yollar için hat bilgisi alınamadı; haritadaki linkten bakabilirsin."
+        text += " Line information could not be fetched for some long routes; check the map link."
     return result, text
 
 
 def weather_report(request: TripRequest, lat: float, lon: float) -> tuple[str, bool]:
     """(ajanın söylediği cümle, hava hesaba katılamadı mı) döner."""
     if not weather.in_forecast_range(request.start_date):
-        return ("Hava durumu hesaba katılmadı: tahmin yalnızca gidişe 16 günden az kala var. "
-                "Tarih yaklaşınca planı tekrar iste."), True
+        return ("The weather was not taken into account: the forecast is only available less than 16 days before departure. "
+                "Ask for the plan again when the date gets closer."), True
     rainy = weather.rainy_days(lat, lon, request.start_date, request.nights + 1)
     if rainy is None:
-        return "Hava durumu hesaba katılmadı: tahmin servisine ulaşılamadı.", True
+        return "The weather was not taken into account: the forecast service could not be reached.", True
     if not rainy:
-        return "Hava tahminine baktım: yağışlı gün görünmüyor.", False
-    listed = ", ".join(f"{d}." for d in sorted(rainy))
-    return f"Hava tahminine baktım: {listed} gün yağışlı; kapalı mekanları o günlere öncelikle koydum.", False
+        return "I checked the weather forecast: no rainy days expected.", False
+    listed = ", ".join(str(d) for d in sorted(rainy))
+    return f"I checked the weather forecast: rain is expected on day {listed}; I put indoor places on those days first.", False
 
 
 def load_catalog(city: str | None, mode: str) -> dict:
@@ -252,7 +253,7 @@ def load_catalog(city: str | None, mode: str) -> dict:
         raw = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
         return {"city": city, "summary": None, "places": raw["places"]}
     if not city:
-        raise ValueError("Aktivite ajanı için şehir (destination) gerekli")
+        raise ValueError("The activity agent needs a city (destination)")
     catalog = osm.load_catalog(city)
     if not catalog.get("summary"):
         catalog["summary"] = wikivoyage.city_summary(catalog.get("city_wikidata"), city)
@@ -310,7 +311,7 @@ def llm_select(request: TripRequest, catalog: dict, pool: list[dict], count: int
     focus = [p for p in ranked if p["category"] in categories][:MAX_LLM_PLACES // 2] if request.interests else []
     shown = (focus + [p for p in ranked if p not in focus])[:MAX_LLM_PLACES]
     user = {
-        "city": catalog.get("city"),
+        "city": cities.label(catalog.get("city")),
         "city_summary": (catalog.get("summary") or {}).get("text"),
         "interests": request.interests,
         "pace": request.pace,
@@ -426,10 +427,10 @@ def interest_report(places: list[Place], interests: list[str]) -> str:
         wanted = wanted_categories([interest])
         count = sum(p.category in wanted for p in places)
         name = CATEGORY_TR.get(interest, interest)
-        (found if count else missing).append(f"{name} için {count} mekan" if count else name)
-    text = ", ".join(found) + " koydum." if found else ""
+        (found if count else missing).append(f"{name} ({count})" if count else name)
+    text = "I placed places for " + ", ".join(found) + "." if found else ""
     if missing:
-        text += f" {', '.join(missing)} için bu şehirde verim yok."
+        text += f" There is no data for {', '.join(missing)} in this city."
     text = text.strip()
     return text[:1].upper() + text[1:]
 
@@ -760,13 +761,13 @@ def rule_note(group: list[dict], rainy: bool = False, minutes: int | None = None
               travel: str | None = None) -> str:
     """LLM yokken kalıp not. Rakam içermez (rakamlı mekan adı nota yazılmaz).
     travel: "arrival" (varış günü) ya da "departure" (dönüş günü) ise program kısadır."""
-    rain = " Yağmur bekleniyor; kapalı mekanlar bu güne alındı." if rainy else ""
+    rain = " Rain is expected; indoor places were moved to this day." if rainy else ""
     if not group:
         if travel == "arrival":
-            return "Varış günü: yerleşip dinlenmen için program boş bırakıldı." + rain
+            return "Arrival day: the schedule is left empty so you can settle in and rest." + rain
         if travel == "departure":
-            return "Dönüş günü: havalimanına zamanında gitmen için program boş bırakıldı." + rain
-        return "Serbest gün: dinlenmek ya da kendi keşfin için boş bırakıldı." + rain
+            return "Departure day: the schedule is left empty so you can get to the airport on time." + rain
+        return "Free day: left empty for resting or your own exploring." + rain
     kinds = []
     for place in group:
         word = CATEGORY_TR.get(place["category"], place["category"])
@@ -774,20 +775,20 @@ def rule_note(group: list[dict], rainy: bool = False, minutes: int | None = None
             kinds.append(word)
     named = next((p["name"] for p in group if p["category"] != "food" and not has_digit(p["name"])),
                  None)
-    start = f"{named} çevresi" if named else "Günün rotası"
+    start = f"Around {named}" if named else "Route of the day"
     near = ""
     if len(group) > 1:
-        near = (" Mekanlar arası mesafe uzun; toplu taşıma daha rahat olur."
-                if (minutes or 0) > LONG_WALK_MINUTES else " Mekanlar birbirine yürüme mesafesinde.")
-    short = {"arrival": " Varış günü olduğu için program kısa tutuldu.",
-             "departure": " Dönüş günü olduğu için yalnızca sabah programı var."}.get(travel, "")
+        near = (" The distances between places are long; public transport is more comfortable."
+                if (minutes or 0) > LONG_WALK_MINUTES else " The places are within walking distance of each other.")
+    short = {"arrival": " The program is kept short because it is the arrival day.",
+             "departure": " Only a morning program because it is the departure day."}.get(travel, "")
     return f"{start}: {', '.join(kinds)}.{near}{short}{rain}"
 
 
 def llm_notes(catalog: dict, groups: list[list[dict]], rainy: set[int],
               long_days: set[int], travel_days: dict[int, str] | None = None) -> dict[str, str] | None:
     """LLM'in yazdığı notlar; rakam içeren ya da bozuk not atılır (yerine kalıp gelir)."""
-    user = {"city": catalog.get("city"),
+    user = {"city": cities.label(catalog.get("city")),
             "days": [{"day": i + 1, "rain_expected": i + 1 in rainy,
                       "travel_day": (travel_days or {}).get(i + 1),
                       "long_distances_use_transit": i + 1 in long_days,

@@ -14,8 +14,8 @@ def _inputs(within=True):
 
 def test_over_budget_is_not_recommended():
     result = advisor.run(*_inputs(within=False))
-    assert "önermiyorum" in result.headline and result.remaining_try == -10_000
-    assert any("bütçeyi aşıyor" in c for c in result.cautions)
+    assert "do not recommend" in result.headline and result.remaining_try == -10_000
+    assert any("exceeds the budget" in c for c in result.cautions)
 
 
 def test_llm_text_with_numbers_is_rejected(monkeypatch):
@@ -25,7 +25,7 @@ def test_llm_text_with_numbers_is_rejected(monkeypatch):
     monkeypatch.setattr(llm, "ask_json",
                         lambda s, u: {"headline": "Toplam 500 euro tutar.", "reasons": ["Merkezi konum.", "3 müze var."]})
     result = advisor.run(*inputs)
-    assert "bütçene uyuyor" in result.headline and result.reasons == ["Merkezi konum."]
+    assert "fits your budget" in result.headline and result.reasons == ["Merkezi konum."]
 
 
 def test_llm_failure_keeps_rule_text(monkeypatch):

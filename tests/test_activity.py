@@ -250,9 +250,9 @@ def test_near_duplicates_are_dropped():
 
 def test_long_walk_note_suggests_transit():
     group = [{"name": "A", "category": "history"}, {"name": "B", "category": "museum"}]
-    assert "yürüme mesafesinde" in activity.rule_note(group, minutes=30)
-    assert "toplu taşıma" in activity.rule_note(group, minutes=104)
-    assert "Yağmur" in activity.rule_note(group, rainy=True, minutes=30)
+    assert "within walking distance" in activity.rule_note(group, minutes=30)
+    assert "public transport" in activity.rule_note(group, minutes=104)
+    assert "Rain" in activity.rule_note(group, rainy=True, minutes=30)
 
 
 def test_offline_falls_back_to_snapshot(monkeypatch, tmp_path):
@@ -291,7 +291,8 @@ def test_names_work_in_any_script():
     assert places_filter._norm_name("Ακρόπολη") != places_filter._norm_name("Παρθενώνας")
     assert osm.slug("東京").startswith("city-") and osm.slug("東京") != osm.slug("大阪")
     assert places_filter.display_name({"name": "Ακρόπολη"}, {"label_tr": "Akropolis"}) == "Akropolis"
-    assert places_filter.display_name({"name": "Colosseo", "name:tr": "Kolezyum"}, {}) == "Kolezyum"
+    assert places_filter.display_name({"name": "Colosseo", "name:tr": "Kolezyum"},
+                            {"label_en": "Colosseum"}) == "Colosseum"
     assert places_filter.display_name({"name": "ბარათაშვილის ხიდი", "name:en": "Baratashvili Bridge"},
                             {}) == "Baratashvili Bridge"
     assert places_filter.display_name({"name": "Pantheon"}, {}) == "Pantheon"
@@ -361,7 +362,7 @@ def test_interest_changes_the_plan(monkeypatch, interest, category):
     request = preference._mock().model_copy(update={"interests": [interest]})
     places, days = activity.run(request, None)
     assert sum(p.category == category for p in places) >= 3
-    assert "mekan koydum" in activity.interest_report(places, [interest])
+    assert "I placed places for" in activity.interest_report(places, [interest])
 
 
 def test_repository_file_wins_over_local_cache(monkeypatch, tmp_path):
@@ -560,7 +561,7 @@ def test_late_arrival_and_early_flight_home_shorten_first_and_last_day(live):
     places, days = activity.run(request, None, arrive="2027-03-12 19:30", depart="2027-03-15 10:40")
     sizes = [len(d.place_ids) for d in days]
     assert sizes[0] == 0 and sizes[-1] == 0 and all(n == 3 for n in sizes[1:-1])
-    assert "Varış günü" in days[0].note and "Dönüş günü" in days[-1].note
+    assert "Arrival day" in days[0].note and "Departure day" in days[-1].note
 
     _, half = activity.run(request, None, arrive="2027-03-12 13:00", depart="2027-03-15 15:00")
     assert [len(d.place_ids) for d in half] in ([2, 3, 3, 1], [1, 3, 3, 2])  # yarım günler

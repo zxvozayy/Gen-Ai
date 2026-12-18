@@ -46,7 +46,7 @@ def test_full_message_becomes_request(monkeypatch):
 def test_invented_budget_is_rejected(monkeypatch):
     invented = {**GOOD, "evidence": {**GOOD["evidence"], "budget_try": "50 bin TL"}}
     fake_llm(monkeypatch, invented)
-    with pytest.raises(NeedsInfo, match="bütçen"):
+    with pytest.raises(NeedsInfo, match="budget"):
         preference.run(TEXT, TODAY)
 
 
@@ -55,7 +55,7 @@ def test_missing_fields_are_asked_together(monkeypatch):
     fake_llm(monkeypatch, empty)
     with pytest.raises(NeedsInfo) as info:
         preference.run("Bir yere gitmek istiyorum", TODAY)
-    for part in ("nereden", "ne zaman", "kaç gece", "bütçen"):
+    for part in ("where you will depart", "when you want to go", "how many nights", "your total budget"):
         assert part in info.value.question
 
 
@@ -79,13 +79,13 @@ def test_city_is_suggested_when_missing(monkeypatch):
     fake_llm(monkeypatch, open_city)
     request, notes = preference.run(TEXT.replace(" Roma'ya", ""), TODAY)
     assert request.destination == "Budapeşte"
-    assert any("Budapeşte önerildi" in n for n in notes)
+    assert any("Budapest was suggested" in n for n in notes)
 
 
 def test_date_more_than_a_year_ahead_is_asked(monkeypatch):
     far = {**GOOD, "start_date": "2028-03-05"}
     fake_llm(monkeypatch, far)
-    with pytest.raises(NeedsInfo, match="tarih"):
+    with pytest.raises(NeedsInfo, match="date|when"):
         preference.run(TEXT, TODAY)
 
 
@@ -93,7 +93,7 @@ def test_bad_schema_is_retried_once(monkeypatch):
     calls = fake_llm(monkeypatch, {**GOOD, "nights": "dört"}, GOOD)
     request, _ = preference.run(TEXT, TODAY)
     assert request.nights == 4 and len(calls) == 2
-    assert "şemaya uymadı" in calls[1]
+    assert "did not match the schema" in calls[1]
 
 
 def test_turkish_letters_in_quote(monkeypatch):
@@ -134,13 +134,13 @@ def test_past_year_without_written_year_moves_forward(monkeypatch):
 def test_written_past_year_is_not_moved(monkeypatch):
     written = {**GOOD, "start_date": "2026-04-15", "evidence": {**GOOD["evidence"], "start_date": "15 Nisan 2026"}}
     fake_llm(monkeypatch, written)
-    with pytest.raises(NeedsInfo, match="tarih"):
+    with pytest.raises(NeedsInfo, match="date|when"):
         preference.run(TEXT.replace("martta", "15 Nisan 2026"), TODAY)
 
 
 def test_off_topic_message_is_refused_clearly(monkeypatch):
     fake_llm(monkeypatch, {"is_travel_request": False, "evidence": {}})
-    with pytest.raises(NeedsInfo, match="yalnızca seyahat"):
+    with pytest.raises(NeedsInfo, match="can only plan trips"):
         preference.run("bana menemen tarifi ver", TODAY)
 
 
@@ -171,7 +171,7 @@ def test_follow_up_changes_only_what_is_said(monkeypatch):
     request, notes = preference.run("bütçe 80 bin olsun", TODAY, _previous())
     assert request.budget_try == 80000
     assert (request.destination, request.nights, request.travelers, request.interests) == ("Roma", 4, 2, ["museum"])
-    assert "Kullanıcının önceki planı" in calls[0] and any("yalnızca bütçe değişti" in n for n in notes)
+    assert "The user's previous plan" in calls[0] and any("only budget changed" in n for n in notes)
 
 
 def test_complete_new_message_ignores_the_old_plan(monkeypatch):

@@ -51,7 +51,7 @@ def test_search_failure_keeps_walking_and_says_so(monkeypatch):
     days, text = activity.plan_routes([DayPlan(day=1, place_ids=["P1"]), DayPlan(day=2, place_ids=[])],
                                       places, HOTEL)
     assert days[0].legs[0].mode == "walk" and days[1].legs == [] and days[1].walking_minutes is None
-    assert "hat bilgisi alınamadı" in text
+    assert "Line information could not be fetched" in text
 
 
 def test_transit_answer_is_parsed():
@@ -73,12 +73,12 @@ def test_odd_flight_hours_are_warned():
     assert len(night) == 2 and "05:00" in night[1]
     assert travel.odd_hours(None) == []
     next_day = travel.odd_hours(flight(depart="2027-03-06 17:00", arrive="2027-03-07 11:55"))
-    assert len(next_day) == 1 and "ertesi gün" in next_day[0]
+    assert len(next_day) == 1 and "next day" in next_day[0]
 
 
 def test_weather_outside_forecast_range_is_admitted():
     text, missing = activity.weather_report(request(date.today() + timedelta(days=40)), 41.9, 12.5)
-    assert missing and "16 günden" in text
+    assert missing and "16 days" in text
 
 
 def test_known_closed_place_is_never_planned(monkeypatch):

@@ -25,7 +25,7 @@ export default function OfferCard({ offer, totalTry, nights, travelers }: { offe
   const d = offer.details;
   const { source } = offer;
   const flight = offer.kind === "flight";
-  const stops = d.stops == null ? "" : d.stops === 0 ? "Direkt" : `${d.stops} aktarma`;
+  const stops = d.stops == null ? "" : d.stops === 0 ? "Direct" : `${d.stops} ${d.stops === 1 ? "stop" : "stops"}`;
   return (
     <Card>
       <div className="flex h-full flex-col">
@@ -34,21 +34,21 @@ export default function OfferCard({ offer, totalTry, nights, travelers }: { offe
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor"><path d={ICONS[offer.kind]} /></svg>
           </span>
           <p className="flex-1 text-xs font-bold uppercase tracking-wide text-accent-dark">
-            {flight ? "Uçuş · gidiş-dönüş" : `Konaklama · ${nights} gece`}
+            {flight ? "Flight · round trip" : `Stay · ${nights} ${nights === 1 ? "night" : "nights"}`}
           </p>
           {source.mode === "mock" && (
-            <span className="border-b-2 border-[#ffd43b] text-xs font-bold uppercase">örnek veri</span>
+            <span className="border-b-2 border-[#ffd43b] text-xs font-bold uppercase">sample data</span>
           )}
         </div>
         <h3 className="mt-2 break-words text-base font-bold">{offer.title}</h3>
         <p>
           <span className="text-3xl font-extrabold"><CountUp value={totalTry} /></span>
-          <span className="text-sm text-slate-600"> {flight ? `${travelers} yolcu` : `${nights} gece`}</span>
+          <span className="text-sm text-slate-600"> {flight ? `${travelers} ${travelers === 1 ? "passenger" : "passengers"}` : `${nights} ${nights === 1 ? "night" : "nights"}`}</span>
         </p>
         <p className="text-sm text-slate-600">
           {[
             offer.currency !== "TRY" && money(offer.price, offer.currency),
-            d.rating != null && `${d.rating} / 5 puan`,
+            d.rating != null && `${d.rating} / 5 rating`,
             flight && stops,
           ].filter(Boolean).join(" · ")}
         </p>
@@ -56,27 +56,27 @@ export default function OfferCard({ offer, totalTry, nights, travelers }: { offe
           {flight ? (
             <>
               {d.airline && <p className="text-slate-600">{d.airline}</p>}
-              {d.depart && <Leg label="Gidiş" from={d.depart} to={d.arrive} />}
-              {d.return_depart && <Leg label="Dönüş" from={d.return_depart} to={d.return_arrive} />}
+              {d.depart && <Leg label="Outbound" from={d.depart} to={d.arrive} />}
+              {d.return_depart && <Leg label="Return" from={d.return_depart} to={d.return_arrive} />}
             </>
           ) : (
             <>
               {d.address && (
                 <div className="rounded-lg bg-slate-50 px-3 py-1.5">
-                  <p className="text-xs text-slate-500">Adres</p>
+                  <p className="text-xs text-slate-500">Address</p>
                   <p>{d.address}</p>
                 </div>
               )}
               {(d.checkin || d.checkout) && (
                 <p className="text-slate-600">
-                  {d.checkin && `Giriş ${dateText(d.checkin)}`} {d.checkout && `· Çıkış ${dateText(d.checkout)}`}
+                  {d.checkin && `Check-in ${dateText(d.checkin)}`} {d.checkout && `· Check-out ${dateText(d.checkout)}`}
                 </p>
               )}
             </>
           )}
         </div>
         <p className="mt-auto border-t border-dashed border-slate-300 pt-2 text-xs text-slate-500">
-          <strong className="text-navy">Kaynak:</strong>{" "}
+          <strong className="text-navy">Source:</strong>{" "}
           {source.url?.startsWith("http") ? (
             <a className="underline" href={source.url} target="_blank" rel="noreferrer">{source.provider}</a>
           ) : (

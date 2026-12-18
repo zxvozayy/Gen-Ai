@@ -45,7 +45,7 @@ export default function Map({ days, places, hotel, active }: { days: DayPlan[]; 
     >
       <FollowSize />
       <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · yaya rotası <a href="https://routing.openstreetmap.de/about.html">FOSSGIS</a>'
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · walking route <a href="https://routing.openstreetmap.de/about.html">FOSSGIS</a>'
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
       {days.filter((day) => active == null || day.day === active).map((day) => {
@@ -56,7 +56,7 @@ export default function Map({ days, places, hotel, active }: { days: DayPlan[]; 
             {stops.length > 1 && <Polyline positions={stops.map((p) => [p.lat, p.lon])} pathOptions={{ color, className: "route-line" }} />}
             {stops.map((p) => (
               <Marker key={p.id} position={[p.lat, p.lon]} icon={pin(day.day, color)}>
-                <Tooltip>{day.day}. gün: {p.name}</Tooltip>
+                <Tooltip>Day {day.day}: {p.name}</Tooltip>
               </Marker>
             ))}
           </span>
@@ -64,7 +64,7 @@ export default function Map({ days, places, hotel, active }: { days: DayPlan[]; 
       })}
       {hotel && lat != null && lon != null && (
         <Marker position={[lat, lon]} icon={pin("🛏", "#021f42")}>
-          <Tooltip>Otel: {hotel.title}</Tooltip>
+          <Tooltip>Hotel: {hotel.title}</Tooltip>
         </Marker>
       )}
     </MapContainer>

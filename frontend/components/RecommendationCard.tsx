@@ -6,10 +6,10 @@ import Card from "./Card";
 export default function RecommendationCard({ value }: { value: Recommendation }) {
   const ok = value.within_budget;
   return (
-    <Card label="Ajanların ortak önerisi">
+    <Card label="The agents' joint recommendation">
       <h2 className={`mt-1 border-l-4 pl-3 text-lg font-bold ${ok ? "border-accent" : "border-rose-500"}`}>{value.headline}</h2>
       <p className={`mt-2 text-sm font-bold ${ok ? "text-accent-dark" : "text-rose-700"}`}>
-        {money(value.total_try)} · {ok ? `${money(value.remaining_try)} artıyor` : `${money(-value.remaining_try)} aşım`}
+        {money(value.total_try)} · {ok ? `${money(value.remaining_try)} left` : `${money(-value.remaining_try)} over`}
       </p>
       <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700">
         {value.reasons.map((reason) => <li key={reason}>{reason}</li>)}

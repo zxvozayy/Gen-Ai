@@ -10,7 +10,7 @@
     {
       "id": "F1",
       "kind": "flight",
-      "title": "AJet ESB→FCO (1 aktarma)",
+      "title": "AJet ESB→FCO (1 stop)",
       "price": 301.0,
       "currency": "EUR",
       "details": {
@@ -32,7 +32,7 @@
     {
       "id": "F2",
       "kind": "flight",
-      "title": "Pegasus ESB→FCO (1 aktarma)",
+      "title": "Pegasus ESB→FCO (1 stop)",
       "price": 317.0,
       "currency": "EUR",
       "details": {
@@ -54,7 +54,7 @@
     {
       "id": "F3",
       "kind": "flight",
-      "title": "Pegasus ESB→FCO (1 aktarma)",
+      "title": "Pegasus ESB→FCO (1 stop)",
       "price": 344.0,
       "currency": "EUR",
       "details": {
@@ -76,7 +76,7 @@
     {
       "id": "F4",
       "kind": "flight",
-      "title": "AJet ESB→FCO (1 aktarma)",
+      "title": "AJet ESB→FCO (1 stop)",
       "price": 258.0,
       "currency": "EUR",
       "details": {
@@ -98,7 +98,7 @@
     {
       "id": "F5",
       "kind": "flight",
-      "title": "Pegasus ESB→FCO (1 aktarma)",
+      "title": "Pegasus ESB→FCO (1 stop)",
       "price": 285.0,
       "currency": "EUR",
       "details": {
@@ -120,7 +120,7 @@
     {
       "id": "F6",
       "kind": "flight",
-      "title": "Pegasus ESB→FCO (1 aktarma)",
+      "title": "Pegasus ESB→FCO (1 stop)",
       "price": 317.0,
       "currency": "EUR",
       "details": {
@@ -142,7 +142,7 @@
     {
       "id": "F7",
       "kind": "flight",
-      "title": "Pegasus ESB→FCO (1 aktarma)",
+      "title": "Pegasus ESB→FCO (1 stop)",
       "price": 344.0,
       "currency": "EUR",
       "details": {
@@ -164,7 +164,7 @@
     {
       "id": "F8",
       "kind": "flight",
-      "title": "Turkish Airlines ESB→FCO (1 aktarma)",
+      "title": "Turkish Airlines ESB→FCO (1 stop)",
       "price": 423.0,
       "currency": "EUR",
       "details": {
@@ -186,7 +186,7 @@
     {
       "id": "F9",
       "kind": "flight",
-      "title": "Turkish Airlines ESB→FCO (1 aktarma)",
+      "title": "Turkish Airlines ESB→FCO (1 stop)",
       "price": 560.0,
       "currency": "EUR",
       "details": {
@@ -208,7 +208,7 @@
     {
       "id": "F10",
       "kind": "flight",
-      "title": "Turkish Airlines ESB→FCO (1 aktarma)",
+      "title": "Turkish Airlines ESB→FCO (1 stop)",
       "price": 560.0,
       "currency": "EUR",
       "details": {
@@ -230,7 +230,7 @@
     {
       "id": "F11",
       "kind": "flight",
-      "title": "Turkish Airlines, Air Serbia ESB→FCO (2 aktarma)",
+      "title": "Turkish Airlines, Air Serbia ESB→FCO (2 stops)",
       "price": 597.0,
       "currency": "EUR",
       "details": {
@@ -252,7 +252,7 @@
     {
       "id": "F12",
       "kind": "flight",
-      "title": "SunExpress, Lufthansa ESB→FCO (1 aktarma)",
+      "title": "SunExpress, Lufthansa ESB→FCO (1 stop)",
       "price": 902.0,
       "currency": "EUR",
       "details": {
@@ -274,7 +274,7 @@
     {
       "id": "H1",
       "kind": "hotel",
-      "title": "Green House, a short walk from the Vatican Museums (4 gece)",
+      "title": "Green House, a short walk from the Vatican Museums (4 nights)",
       "price": 251.0,
       "currency": "EUR",
       "details": {
@@ -295,7 +295,7 @@
     {
       "id": "H2",
       "kind": "hotel",
-      "title": "Rome Piazza di Spagna Guesthouse - Deluxe Family Suite (4 gece)",
+      "title": "Rome Piazza di Spagna Guesthouse - Deluxe Family Suite (4 nights)",
       "price": 269.0,
       "currency": "EUR",
       "details": {
@@ -316,7 +316,7 @@
     {
       "id": "H3",
       "kind": "hotel",
-      "title": "Magnific Pincherle with external private bathroom (4 gece)",
+      "title": "Magnific Pincherle with external private bathroom (4 nights)",
       "price": 180.0,
       "currency": "EUR",
       "details": {
@@ -337,7 +337,7 @@
     {
       "id": "H4",
       "kind": "hotel",
-      "title": "Vatican Museums Rooms 1 Min Metro Cipro - Deluxe King Room (4 gece)",
+      "title": "Vatican Museums Rooms 1 Min Metro Cipro - Deluxe King Room (4 nights)",
       "price": 276.0,
       "currency": "EUR",
       "details": {
@@ -358,7 +358,7 @@
     {
       "id": "H5",
       "kind": "hotel",
-      "title": "Colosseum Imperial Guest House - Deluxe Room (4 gece)",
+      "title": "Colosseum Imperial Guest House - Deluxe Room (4 nights)",
       "price": 246.0,
       "currency": "EUR",
       "details": {
@@ -379,7 +379,7 @@
     {
       "id": "H6",
       "kind": "hotel",
-      "title": "Budget Rooms Des Arts Roma (4 gece)",
+      "title": "Budget Rooms Des Arts Roma (4 nights)",
       "price": 110.0,
       "currency": "EUR",
       "details": {
@@ -400,7 +400,7 @@
     {
       "id": "H7",
       "kind": "hotel",
-      "title": "Locanda del Parlamento (4 gece)",
+      "title": "Locanda del Parlamento (4 nights)",
       "price": 282.0,
       "currency": "EUR",
       "details": {
@@ -421,7 +421,7 @@
     {
       "id": "H8",
       "kind": "hotel",
-      "title": "ibis Roma Fiera (4 gece)",
+      "title": "ibis Roma Fiera (4 nights)",
       "price": 211.0,
       "currency": "EUR",
       "details": {
@@ -442,7 +442,7 @@
     {
       "id": "H9",
       "kind": "hotel",
-      "title": "Hotel Mosaic Rome (4 gece)",
+      "title": "Hotel Mosaic Rome (4 nights)",
       "price": 93.0,
       "currency": "EUR",
       "details": {
@@ -463,7 +463,7 @@
     {
       "id": "H10",
       "kind": "hotel",
-      "title": "Daplace - La Locanda di Piazza del Popolo (4 gece)",
+      "title": "Daplace - La Locanda di Piazza del Popolo (4 nights)",
       "price": 299.0,
       "currency": "EUR",
       "details": {
@@ -484,7 +484,7 @@
     {
       "id": "H11",
       "kind": "hotel",
-      "title": "Domus Ester (4 gece)",
+      "title": "Domus Ester (4 nights)",
       "price": 256.0,
       "currency": "EUR",
       "details": {
@@ -505,7 +505,7 @@
     {
       "id": "H12",
       "kind": "hotel",
-      "title": "Everest Inn Rome (4 gece)",
+      "title": "Everest Inn Rome (4 nights)",
       "price": 208.0,
       "currency": "EUR",
       "details": {
@@ -526,7 +526,7 @@
     {
       "id": "H13",
       "kind": "hotel",
-      "title": "Operà Suites Roma (4 gece)",
+      "title": "Operà Suites Roma (4 nights)",
       "price": 300.0,
       "currency": "EUR",
       "details": {
@@ -547,7 +547,7 @@
     {
       "id": "H14",
       "kind": "hotel",
-      "title": "Hotel Roma Tor Vergata (4 gece)",
+      "title": "Hotel Roma Tor Vergata (4 nights)",
       "price": 200.0,
       "currency": "EUR",
       "details": {
@@ -568,7 +568,7 @@
     {
       "id": "H15",
       "kind": "hotel",
-      "title": "HOTEL NARDIZZI AMERICANA, vicino a Fontana di Trevi (4 gece)",
+      "title": "HOTEL NARDIZZI AMERICANA, vicino a Fontana di Trevi (4 nights)",
       "price": 243.0,
       "currency": "EUR",
       "details": {
@@ -589,7 +589,7 @@
     {
       "id": "H16",
       "kind": "hotel",
-      "title": "Navona Residenza de Charme (4 gece)",
+      "title": "Navona Residenza de Charme (4 nights)",
       "price": 298.0,
       "currency": "EUR",
       "details": {
@@ -610,7 +610,7 @@
     {
       "id": "H17",
       "kind": "hotel",
-      "title": "Hotel Julia (4 gece)",
+      "title": "Hotel Julia (4 nights)",
       "price": 248.0,
       "currency": "EUR",
       "details": {
@@ -631,7 +631,7 @@
     {
       "id": "H18",
       "kind": "hotel",
-      "title": "Relais Vittoria Colonna (4 gece)",
+      "title": "Relais Vittoria Colonna (4 nights)",
       "price": 411.0,
       "currency": "EUR",
       "details": {
@@ -652,7 +652,7 @@
     {
       "id": "H19",
       "kind": "hotel",
-      "title": "The Hive Hotel (4 gece)",
+      "title": "The Hive Hotel (4 nights)",
       "price": 384.0,
       "currency": "EUR",
       "details": {
@@ -673,7 +673,7 @@
     {
       "id": "H20",
       "kind": "hotel",
-      "title": "GP Hotel (4 gece)",
+      "title": "GP Hotel (4 nights)",
       "price": 206.0,
       "currency": "EUR",
       "details": {

@@ -23,4 +23,4 @@ def test_invented_offer_id_is_caught():
     offers, _ = travel.run(request, None)
     report, feedback = budget.run(request, offers, ["YOK", "H2"])
     assert not report.within_budget and feedback is not None
-    assert "Bilinmeyen teklif: YOK" in report.problems
+    assert "Unknown offer: YOK" in report.problems

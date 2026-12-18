@@ -29,7 +29,8 @@ def test_plan_streams_messages_then_result():
     agents = {data["agent"] for name, data in events if name == "message"}
     assert agents == {"preference", "travel", "activity", "budget", "verifier", "advisor"}
     result = events[-1][1]
-    assert set(result) == set(RESULT_KEYS)
+    assert set(result) == set(RESULT_KEYS) | {"destination_name"}
+    assert result["destination_name"] == "Rome"
     assert result["selected_ids"] == ["F2", "H2"]
     assert result["report"]["within_budget"]
 

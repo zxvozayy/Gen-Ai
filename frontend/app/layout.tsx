@@ -7,14 +7,14 @@ const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin
 
 export const metadata: Metadata = {
   title: "BütçeRota",
-  description: "Multi-agent seyahat araştırma asistanı",
+  description: "Multi-agent travel research assistant",
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="tr" className={jakarta.variable}>
+    <html lang="en" className={jakarta.variable}>
       <body className="min-h-screen font-sans antialiased">{children}</body>
     </html>
   );

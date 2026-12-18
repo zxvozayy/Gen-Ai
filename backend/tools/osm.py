@@ -104,7 +104,7 @@ def geocode(query: str, expect_qid: str | None = None,
         if fallback:
             return {"name": query.split(",")[0], "display_name": query, "lat": fallback[0],
                     "lon": fallback[1], "wikidata": expect_qid}
-        raise LookupError(f"'{query}' adlı bir şehir bulunamadı")
+        raise LookupError(f"No city named '{query}' was found")
     top = results[0]
     best = top
     for r in results:
@@ -171,7 +171,7 @@ def _overpass(query: str, attempts: int, wait: int) -> dict:
     return _with_retry(fetch, "Overpass", attempts, wait)
 
 def fetch_wikidata(qids: list[str], attempts: int = 2, wait: int = 5) -> dict[str, dict]:
-    """Q-id -> {"popularity", "description" (Türkçe), "label_tr", "label_en", "lat", "lon",
+    """Q-id -> {"popularity", "description" (İngilizce), "label_tr", "label_en", "lat", "lon",
     "is_place", "part_of"}.
 
     part_of: kaydın parçası olduğu ya da içinde bulunduğu yerler (P361, P276). "Raffaello
@@ -187,7 +187,7 @@ def fetch_wikidata(qids: list[str], attempts: int = 2, wait: int = 5) -> dict[st
         query = """SELECT ?item ?links ?desc ?labelTr ?labelEn ?human ?event ?coord WHERE {
   VALUES ?item { %s }
   ?item wikibase:sitelinks ?links .
-  OPTIONAL { ?item schema:description ?desc . FILTER(LANG(?desc) = "tr") }
+  OPTIONAL { ?item schema:description ?desc . FILTER(LANG(?desc) = "en") }
   OPTIONAL { ?item rdfs:label ?labelTr . FILTER(LANG(?labelTr) = "tr") }
   OPTIONAL { ?item rdfs:label ?labelEn . FILTER(LANG(?labelEn) = "en") }
   OPTIONAL { ?item wdt:P625 ?coord }
@@ -320,6 +320,6 @@ def load_catalog(city: str) -> dict:
     try:
         raw = fetch_raw(city, place=place)
     except Exception as error:
-        raise RuntimeError(f"{city} için mekan verisi şu an indirilemedi: {error}") from error
+        raise RuntimeError(f"Place data for {city} could not be downloaded right now: {error}") from error
     _save_cache(city, raw)
     return make_catalog(raw, "live")

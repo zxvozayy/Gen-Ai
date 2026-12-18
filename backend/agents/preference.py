@@ -20,36 +20,36 @@ MIN_NIGHTS, MAX_NIGHTS = 2, 7
 MAX_DAYS_AHEAD = 365
 CHECKED_FIELDS = ["origin", "destination", "start_date", "nights", "budget_try"]
 
-SYSTEM = f"""Sen bir seyahat asistanının tercih analistisin. Kullanıcının mesajından seyahat isteğini çıkar ve yalnızca JSON döndür.
+SYSTEM = f"""You are the preference analyst of a travel assistant. Extract the travel request from the user's message and return JSON only.
 
-Alanlar:
-- is_travel_request: mesaj bir seyahatle ilgiliyse true; tarif, sohbet, ödev gibi konu dışıysa false
-- origin: "ANK" (Ankara), "IST" (İstanbul), başka bir şehir adı ya da null
-- destination: gidilecek şehrin Türkçe adı (ör. "Londra", "Viyana", "Tokyo") ya da null
-- start_date: "YYYY-MM-DD" ya da null. Bugünün tarihine göre çöz. Yalnızca ay verilmişse o ayın ilk cumasını al ve assumptions'a yaz.
-- nights: tam sayı ya da null. "hafta sonu" 2 gecedir.
-- travelers: tam sayı; söylenmemişse 1
-- budget_try: bütçe Türk lirasıysa sayı ("40 bin", "40.000", "40k" = 40000), değilse ya da yoksa null
-- budget_currency: "TRY" ya da kullanıcının yazdığı başka para birimi
-- interests: {INTERESTS} içinden. Mesajdaki TÜM ilgileri yaz. "tarih ve yemek", "tarih severim" gibi ifadelerde "tarih" ilgi alanıdır (history), takvim tarihi değil
-- pace: "relaxed", "normal" ya da "busy"
-- wishes: uçuş ya da otelle ilgili istekler ("lüks otel", "direkt uçuş", "merkezde kalayım"); yoksa boş metin
-- evidence: {CHECKED_FIELDS} alanlarının her biri için mesajdan BİREBİR kopyalanmış kısa alıntı ya da null
-- assumptions: yaptığın varsayımlar, kısa Türkçe cümleler
-- suggested_destination: destination null ise (ya da yalnızca ülke/bölge söylendiyse) isteğe en uygun şehir, değilse null
-- suggestion_reason: bu önerinin tek cümlelik Türkçe gerekçesi
+Fields:
+- is_travel_request: true if the message is about a trip; false if it is off topic (recipe, chat, homework)
+- origin: "ANK" (Ankara), "IST" (Istanbul), another city name, or null
+- destination: name of the city to visit (e.g. "Rome", "Vienna", "Tokyo") or null
+- start_date: "YYYY-MM-DD" or null. Resolve it relative to today's date. If only a month is given, take the first Friday of that month and note it in assumptions.
+- nights: integer or null. "weekend" means 2 nights.
+- travelers: integer; 1 if not stated
+- budget_try: the budget as a number if it is in Turkish lira ("40 bin", "40.000", "40,000", "40k" = 40000), otherwise or if missing null
+- budget_currency: "TRY" or the other currency the user wrote
+- interests: from {INTERESTS}. Write ALL interests in the message. In phrases like "history and food", "I love history", "history" is an interest (history), not a calendar date. The Turkish word "tarih" among the preferences ("70 bin TL tarih", "tarih ve yemek") also means the history interest, not a date
+- pace: "relaxed", "normal" or "busy"
+- wishes: requests about the flight or hotel ("luxury hotel", "direct flight", "stay in the center"); empty text if none
+- evidence: for each of {CHECKED_FIELDS}, a short quote copied VERBATIM from the message, or null
+- assumptions: the assumptions you made, as short English sentences
+- suggested_destination: if destination is null (or only a country/region was given), the most suitable city for the request, otherwise null
+- suggestion_reason: a one-sentence English reason for that suggestion
 
-Kullanıcı Türkçe karakter kullanmayabilir ("muze", "Istanbul", "butce"), hepsini büyük harfle yazabilir ya da
-yazım hatası yapabilir ("Tifilis", "direk ucus"); anlamı çıkar. evidence alıntılarını mesajdaki yazımıyla kopyala.
-Sayılar yazıyla da olabilir ("elli beş bin" = 55000).
-Aynı bilgi birden fazla kez farklı yazılmışsa EN SON yazılanı al.
-Mesajda olmayan bilgiyi uydurma; null bırak."""
+The user may write in English or Turkish. They may skip Turkish characters ("muze", "Istanbul", "butce"), write in capitals or
+make typos ("Tifilis", "direk ucus"); work out the meaning. Copy the evidence quotes exactly as spelled in the message.
+Numbers may be written in words ("fifty five thousand", "elli beş bin" = 55000).
+If the same information is written several times differently, take the LAST one.
+Do not invent information that is not in the message; leave it null."""
 
 FOLLOW_UP = """
-Kullanıcının önceki planı: {previous}
-Bu mesaj o plan için bir DEĞİŞİKLİK olabilir ("bütçe 80 bin olsun", "bir gece daha ekle", "müze yerine doğa").
-Yalnızca bu mesajda değişen alanları doldur, diğerlerini null bırak (travelers dahil; interests için boş liste).
-"artır", "azalt", "bir gece daha" gibi göreli isteklerde önceki değerden yeni değeri hesapla; alıntı olarak o ifadeyi ver."""
+The user's previous plan: {previous}
+This message may be a CHANGE to that plan ("make the budget 80,000", "add one more night", "nature instead of museums").
+Fill in only the fields changed in this message and leave the others null (including travelers; an empty list for interests).
+For relative requests such as "increase", "decrease", "one more night", compute the new value from the previous one; give that phrase as the quote."""
 
 
 class Extraction(BaseModel):
@@ -71,14 +71,14 @@ class Extraction(BaseModel):
 
 
 def _extract(text: str, today: date, previous: TripRequest | None = None) -> Extraction:
-    user = f"Bugünün tarihi: {today.isoformat()}\nMesaj: {text}"
+    user = f"Today's date: {today.isoformat()}\nMessage: {text}"
     if previous:
         user += FOLLOW_UP.format(previous=previous.model_dump_json())
     raw = llm.ask_json(SYSTEM, user)
     try:
         return Extraction.model_validate(raw)
     except ValidationError as error:
-        retry = f"{user}\n\nÖnceki cevabın şemaya uymadı:\n{error}\nÖnceki cevap: {json.dumps(raw, ensure_ascii=False)}"
+        retry = f"{user}\n\nYour previous answer did not match the schema:\n{error}\nPrevious answer: {json.dumps(raw, ensure_ascii=False)}"
         return Extraction.model_validate(llm.ask_json(SYSTEM, retry))
 
 
@@ -137,10 +137,10 @@ def _inherit(data: Extraction, previous: TripRequest, notes: list[str]) -> None:
     data.pace = data.pace or previous.pace
     data.wishes = data.wishes or previous.wishes
     changed = [f for f in CHECKED_FIELDS if f not in kept]
-    names = {"origin": "kalkış", "destination": "şehir", "start_date": "tarih", "nights": "gece sayısı",
-             "budget_try": "bütçe"}
-    text = ", ".join(names[f] for f in changed) or "tercihler"
-    notes.append(f"Önceki planını hatırlıyorum; yalnızca {text} değişti.")
+    names = {"origin": "departure", "destination": "city", "start_date": "date", "nights": "number of nights",
+             "budget_try": "budget"}
+    text = ", ".join(names[f] for f in changed) or "preferences"
+    notes.append(f"I remember your previous plan; only {text} changed.")
 
 
 def run(text: str, today: date | None = None,
@@ -152,34 +152,34 @@ def run(text: str, today: date | None = None,
     today = today or date.today()
     data = _extract(text, today, previous)
     if not data.is_travel_request and not previous and not any((data.destination, data.start_date, data.nights, data.budget_try)):
-        raise NeedsInfo("Ben yalnızca seyahat planlayabiliyorum. Nereden, ne zaman, kaç gece ve hangi "
-                        "bütçeyle gitmek istediğini yazar mısın?")
+        raise NeedsInfo("I can only plan trips. Could you tell me where from, when, how many nights and "
+                        "with what budget you want to go?")
     data.origin = _origin_code(data.origin)
     data.destination = _city_name(data.destination)
-    notes = [f"Alıntısı bulunmadığı için yok sayıldı: {field}" for field in _drop_unsupported(data, text)]
+    notes = [f"Ignored because no supporting quote was found: {field}" for field in _drop_unsupported(data, text)]
     if previous:
         _inherit(data, previous, notes)
 
     if data.origin and data.origin not in ORIGINS:
-        raise NeedsInfo("Şimdilik yalnızca Ankara ya da İstanbul çıkışlı planlıyorum. Hangisinden çıkacaksın?")
+        raise NeedsInfo("For now I only plan trips departing from Ankara or Istanbul. Which one will you leave from?")
     if data.destination and data.destination not in cities.all_cities():
-        raise NeedsInfo(f"{data.destination} için veri bulamadım. Bir şehir adı yazar mısın? (ör. Roma, Paris, Tokyo)")
+        raise NeedsInfo(f"I could not find data for {data.destination}. Could you write a city name? (e.g. Rome, Paris, Tokyo)")
     if data.destination and data.origin and fold(data.destination) == {"ANK": "ankara", "IST": "istanbul"}[data.origin]:
-        raise NeedsInfo("Kalkış ve varış aynı şehir görünüyor. Nereye gitmek istiyorsun?")
+        raise NeedsInfo("Departure and arrival look like the same city. Where do you want to go?")
     if data.budget_try is None and data.budget_currency not in (None, "TRY"):
-        raise NeedsInfo("Bütçeni Türk lirası olarak yazar mısın?")
+        raise NeedsInfo("Could you write your budget in Turkish lira?")
 
     missing = []
     if data.origin is None:
-        missing.append("nereden çıkacağın (Ankara ya da İstanbul)")
+        missing.append("where you will depart from (Ankara or Istanbul)")
     if data.start_date is None:
-        missing.append("ne zaman gideceğin")
+        missing.append("when you want to go")
     if data.nights is None:
-        missing.append("kaç gece kalacağın")
+        missing.append("how many nights you will stay")
     if data.budget_try is None or data.budget_try <= 0:
-        missing.append("toplam bütçen (TL)")
+        missing.append("your total budget (TL)")
     if missing:
-        raise NeedsInfo("Planı çıkarmam için şunlar eksik: " + ", ".join(missing) + ".")
+        raise NeedsInfo("To make the plan I am missing: " + ", ".join(missing) + ".")
 
     year_written = re.search(r"\b20\d\d\b", data.evidence.get("start_date") or "")
     if data.start_date <= today and not year_written:
@@ -189,20 +189,20 @@ def run(text: str, today: date | None = None,
         except ValueError:  # 29 Şubat
             moved = data.start_date + timedelta(days=365)
         if today < moved:
-            notes.append(f"Yıl belirtilmediği için tarih {moved.isoformat()} alındı.")
+            notes.append(f"No year was given, so the date was set to {moved.isoformat()}.")
             data.start_date = moved
     if not today < data.start_date <= today + timedelta(days=MAX_DAYS_AHEAD):
-        raise NeedsInfo("Gidiş tarihi bugünden sonra ve en fazla bir yıl içinde olmalı. Ne zaman gideceksin?")
+        raise NeedsInfo("The departure date must be after today and within one year. When will you go?")
     if not MIN_NIGHTS <= data.nights <= MAX_NIGHTS:
-        raise NeedsInfo(f"Şimdilik {MIN_NIGHTS}-{MAX_NIGHTS} gecelik geziler planlayabiliyorum. Kaç gece olsun?")
+        raise NeedsInfo(f"For now I can plan trips of {MIN_NIGHTS}-{MAX_NIGHTS} nights. How many nights do you want?")
 
     interests = [i for i in data.interests if i in INTERESTS]
     destination = data.destination
     if destination is None:
         suggested = cities.find(data.suggested_destination)
         destination = suggested or CITIES[0]
-        reason = data.suggestion_reason if suggested else "Varsayılan şehir."
-        notes.append(f"Şehir belirtilmedi, {destination} önerildi: {reason}")
+        reason = data.suggestion_reason if suggested else "Default city."
+        notes.append(f"No city was given, {cities.label(destination)} was suggested: {reason}")
 
     request = TripRequest(
         origin=data.origin,

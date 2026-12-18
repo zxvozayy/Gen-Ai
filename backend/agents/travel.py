@@ -24,18 +24,21 @@ CITY_SLUG = {
     "Roma": "roma", "Barselona": "barselona", "Belgrad": "belgrad",
     "Saraybosna": "saraybosna", "Budapeşte": "budapeste", "Tiflis": "tiflis",
 }
-ORIGIN_NAMES = {"ANK": "Ankara", "IST": "İstanbul"}
+ORIGIN_NAMES = {"ANK": "Ankara", "IST": "Istanbul"}
+# Kullanıcı isteğinde aranan kökler (Türkçe ve İngilizce, fold() sonrası yazımla)
+DIRECT_WORDS = ("direk", "aktarmasiz", "direct", "nonstop", "non stop")
+LUXURY_WORDS = ("luks", "luxur", "konforlu", "comfortable", "yildiz", "star hotel", "stars")
 
-SYSTEM_PROMPT = """Sen bir seyahat ajanının ulaşım ve konaklama seçicisisin.
-Sana gezi bilgisi ve uçuş/otel teklifleri verilecek. Tam olarak bir uçuş ve bir otel seç.
-- YALNIZCA listedeki id'leri kullan.
-- "spending_style" nasıl harcayacağını söyler, ona uy. "user_wishes" kullanıcının isteğidir, mümkünse yerine getir.
-- Gerekçede yalnızca verilen bilgiye dayan: "direkt" demek için stops 0, "merkezi" demek için km_to_center 2 ya da daha az olmalı.
-- Fiyat yakınsa daha kısa süren ve gece yarısı varmayan uçuşu seç.
-- Uçuş + otel toplamı (total_try) "flight_plus_hotel_budget_try" ya da "max_flight_plus_hotel_try" verildiyse onun altında kalsın; sığan seçenekler arasında puanı yüksek, aktarması az ve ilgi alanlarına uygun konumda olanı tercih et.
-- "auditor_instruction" varsa bütçe denetçisinin talimatıdır, ona uy.
-- Gerekçede fiyat, tutar ya da başka bir sayı yazma.
-Cevabın şu JSON olsun: {"flight_id": "...", "hotel_id": "...", "reason": "kısa Türkçe gerekçe"}"""
+SYSTEM_PROMPT = """You are the flight and hotel selector of a travel agent.
+You will be given trip information and flight/hotel offers. Choose exactly one flight and one hotel.
+- Use ONLY ids from the list.
+- "spending_style" tells you how to spend; follow it. "user_wishes" is the user's request; fulfil it if possible.
+- In the reason, rely only on the given data: to say "direct" stops must be 0, to say "central" km_to_center must be 2 or less.
+- If prices are close, choose the flight that is shorter and does not arrive at midnight.
+- The flight + hotel total (total_try) must stay below "flight_plus_hotel_budget_try" or "max_flight_plus_hotel_try" if given; among the options that fit, prefer a high rating, few stops and a location that suits the interests.
+- If "auditor_instruction" is present, it is the budget auditor's instruction; follow it.
+- Do not write prices, amounts or any other number in the reason.
+Your answer must be this JSON: {"flight_id": "...", "hotel_id": "...", "reason": "short English reason"}"""
 
 
 def run(request: TripRequest, feedback: Feedback | None) -> tuple[list[Offer], list[str]]:
@@ -54,10 +57,10 @@ def plan(request: TripRequest, feedback: Feedback | None) -> tuple[list[Offer], 
         if near:
             pool = [o for o in offers if o.kind == "flight"] + near
         else:
-            notes.append("Bütçeye sığan daha merkezi bir otel bulamadım.")
-    wishes_direct = any(word in fold(request.wishes) for word in ("direk", "aktarmasiz"))
+            notes.append("I could not find a more central hotel that fits the budget.")
+    wishes_direct = any(word in fold(request.wishes) for word in DIRECT_WORDS)
     if wishes_direct and not any(o.kind == "flight" and o.details.get("stops") == 0 for o in pool):
-        notes.append("Bu tarih ve rotada direkt uçuş bulamadım; en kısa aktarmalıyı seçtim.")
+        notes.append("I could not find a direct flight for this date and route; I chose the shortest one with a stop.")
     selected = select(request, sensible(pool, notes), feedback, notes)
     return add_return(request, offers, selected, notes), selected, notes
 
@@ -81,13 +84,13 @@ def sensible(offers: list[Offer], notes: list[str]) -> list[Offer]:
     if known:
         good = [o for o in flights if not times[o.id] or times[o.id] <= min(known) + EXTRA_MINUTES]
         if len(good) < len(flights):
-            notes.append("Çok uzun aktarmalı uçuşları eledim.")
+            notes.append("I removed flights with very long layovers.")
         flights = good
     if len(hotels) >= 5:
         floor = median(o.price for o in hotels) * CHEAP_OUTLIER
         good = [o for o in hotels if o.price >= floor]
         if len(good) < len(hotels):
-            notes.append("Fiyatı gerçek olamayacak kadar düşük görünen konaklamaları eledim.")
+            notes.append("I removed stays whose price looks too low to be real.")
         hotels = good
     return flights + hotels
 
@@ -101,13 +104,13 @@ def add_return(request: TripRequest, offers: list[Offer], selected: list[str], n
         from backend.tools import serpapi
         full = serpapi.with_return(request, chosen)
     except Exception as error:
-        notes.append(f"Dönüş uçuşu alınamadı ({type(error).__name__}); gidiş-dönüş fiyatı geçerli.")
+        notes.append(f"Could not get the return flight ({type(error).__name__}); the round-trip price still applies.")
         return offers
     back = full.details.get("return_depart")
     if back:
-        notes.append(f"Dönüş uçuşu: {back[8:10]}.{back[5:7]} {back[11:16]} kalkış.")
+        notes.append(f"Return flight departs {back[8:10]}.{back[5:7]} at {back[11:16]}.")
     else:
-        notes.append("Dönüş uçuşunun saati kaynakta bulunamadı.")
+        notes.append("The return flight time was not found in the source.")
     return [full if o.id == chosen.id else o for o in offers]
 
 
@@ -120,12 +123,12 @@ def odd_hours(flight: Offer | None) -> list[str]:
     warnings = []
     start, end = ((flight.details.get(k) or "")[:10] for k in ("depart", "arrive")) if flight else ("", "")
     if start and end > start:
-        warnings.append("Gidiş uçuşu ertesi gün iniyor: ilk gece yolda geçiyor, otel giriş tarihini buna göre ayarla.")
+        warnings.append("The outbound flight lands the next day: the first night is spent traveling, adjust the hotel check-in date.")
     landing, back = hour("arrive"), hour("return_depart")
     if landing and (landing[0] >= 23 or landing[0] < 6):
-        warnings.append(f"Gidiş uçuşu gece iniyor ({landing[1]}): şehre ulaşımı ve otele giriş saatini kontrol et.")
+        warnings.append(f"The outbound flight lands at night ({landing[1]}): check transport to the city and hotel check-in time.")
     if back and back[0] < 8:
-        warnings.append(f"Dönüş uçuşu sabah erken ({back[1]}): gece havalimanına gitmen gerekecek.")
+        warnings.append(f"The return flight is early in the morning ({back[1]}): you will need to go to the airport at night.")
     return warnings
 
 
@@ -158,10 +161,10 @@ def load_offers(request: TripRequest, notes: list[str] | None = None) -> list[Of
         offers = serpapi.fetch_offers(request)   # önce önbellek, yoksa canlı API
         if {o.kind for o in offers} == {"flight", "hotel"}:
             return offers
-        notes.append("Canlı aramada uçuş ya da otel bulunamadı; kayıtlı veri kullanıldı.")
+        notes.append("No flight or hotel found in the live search; recorded data was used.")
     except Exception as error:   # sebebi sessizce yutma: akışta görünsün
-        notes.append(f"Canlı fiyat alınamadı ({type(error).__name__}: {str(error)[:120]}); "
-                     "kayıtlı veri kullanıldı.")
+        notes.append(f"Live prices could not be fetched ({type(error).__name__}: {str(error)[:120]}); "
+                     "recorded data was used.")
     return load_snapshot(request, notes)
 
 
@@ -170,7 +173,7 @@ def load_snapshot(request: TripRequest, notes: list[str] | None = None) -> list[
     city = request.destination
     path = SNAPSHOT_DIR / f"offers_{CITY_SLUG.get(city, city)}.json"
     if not path.exists():
-        raise RuntimeError(f"{city} için şu an uçuş ve otel sonucu alınamadı; bu şehrin kayıtlı yedek verisi yok")
+        raise RuntimeError(f"Could not get flight and hotel results for {cities.label(city)} right now; this city has no recorded backup data")
     raw = json.loads(path.read_text(encoding="utf-8"))
     meta = raw.get("_meta") or {}
     nights_factor = request.nights / meta["nights"] if meta.get("nights") else 1
@@ -181,22 +184,22 @@ def load_snapshot(request: TripRequest, notes: list[str] | None = None) -> list[
         update = {"source": offer.source.model_copy(update={"mode": "snapshot"})}
         if offer.kind == "hotel" and nights_factor != 1:   # otel fiyatı tüm geceler için toplam
             update["price"] = round(offer.price * nights_factor, 2)
-            update["title"] = re.sub(r"\(\d+ gece\)", f"({request.nights} gece)", offer.title)
+            update["title"] = re.sub(r"\(\d+ (?:gece|nights?)\)", f"({request.nights} nights)", offer.title)
         if offer.kind == "flight" and travelers_factor != 1:   # uçuş fiyatı tüm yolcular için toplam
             update["price"] = round(offer.price * travelers_factor, 2)
         offers.append(offer.model_copy(update=update))
 
     if meta and notes is not None:
         origin = meta.get("origin")
-        text = (f"Kayıtlı veri: {ORIGIN_NAMES.get(origin, origin)} çıkışlı, {meta.get('start_date')}, "
-                f"{meta.get('nights')} gece, {meta.get('travelers')} kişi.")
+        text = (f"Recorded data: departing from {ORIGIN_NAMES.get(origin, origin)}, {meta.get('start_date')}, "
+                f"{meta.get('nights')} nights, {meta.get('travelers')} traveler(s).")
         if nights_factor != 1 or travelers_factor != 1:
-            text += " Fiyatlar istenen gece ve kişi sayısına göre ölçeklendi, tahminidir."
+            text += " Prices were scaled to the requested nights and travelers and are estimates."
         if origin and origin != request.origin:
-            text += (f" Uçuşlar {ORIGIN_NAMES.get(origin, origin)} çıkışlı; "
-                     f"{ORIGIN_NAMES.get(request.origin, request.origin)} için canlı veri gerekir.")
+            text += (f" Flights depart from {ORIGIN_NAMES.get(origin, origin)}; "
+                     f"live data is needed for {ORIGIN_NAMES.get(request.origin, request.origin)}.")
         if meta.get("start_date") and meta["start_date"] != request.start_date.isoformat():
-            text += " Uçuş tarihleri kayıtlı veriye aittir."
+            text += " Flight dates belong to the recorded data."
         notes.append(text)
     return offers
 
@@ -217,7 +220,7 @@ def select(request: TripRequest, offers: list[Offer], feedback: Feedback | None,
     money = limit if limit is not None else flight_hotel_budget(request, config)
     flights, hotels = candidates(offers, money, rates)
     if not flights or not hotels:
-        raise RuntimeError("Uçuş ya da otel teklifi yok")
+        raise RuntimeError("No flight or hotel offer")
 
     if os.environ.get("MODE", "live") == "live" and os.environ.get("LLM_MODEL"):
         guide = None if feedback else flight_hotel_budget(request, config)
@@ -227,11 +230,11 @@ def select(request: TripRequest, offers: list[Offer], feedback: Feedback | None,
             total = sum(to_try(o, rates) for o in offers if o.id in chosen)
             if guide is not None and total > guide:
                 # LLM'in "bütçeye uygun" gibi gerekçesi yanlış olur; doğrusunu kod yazar.
-                notes.append("Seçilen uçuş ve otel, bütçeden günlük harcamalar düşülünce kalan tutarı aşıyor.")
+                notes.append("The chosen flight and hotel exceed what is left of the budget after daily spending.")
             elif reason and true_claims(reason, request, [o for o in offers if o.id in chosen]):
-                notes.append(f"Gerekçe: {reason}")
+                notes.append(f"Reason: {reason}")
             return chosen
-        notes.append(f"LLM seçimi kullanılamadı ({problem}); kurala göre seçildi.")
+        notes.append(f"The LLM selection could not be used ({problem}); chose by rule.")
     return rule_select(flights, hotels, feedback, rates, limit)
 
 
@@ -239,9 +242,9 @@ def true_claims(text: str, request: TripRequest, chosen: list[Offer]) -> bool:
     """LLM'in "direkt uçuş" ve "merkezi otel" iddiaları verilerle tutuyor mu?"""
     lower = text.lower()
     for offer in chosen:
-        if offer.kind == "flight" and re.search(r"\bdirekt\b", lower) and offer.details.get("stops") != 0:
+        if offer.kind == "flight" and re.search(r"\b(?:direct|direkt)\b", lower) and offer.details.get("stops") != 0:
             return False
-        if offer.kind == "hotel" and "merkez" in lower and "uzak" not in lower:
+        if offer.kind == "hotel" and ("central" in lower or "center" in lower or "merkez" in lower) and not re.search(r"\bfar\b", lower) and "uzak" not in lower:
             km = center_km(request.destination, offer)
             if km is not None and km > 2.5:   # konum bilinmiyorsa çürütülemez
                 return False
@@ -292,14 +295,14 @@ def spending_style(request: TripRequest, flights: list[Offer], hotels: list[Offe
     """LLM'e nasıl harcayacağını söyler; aynı şehirde farklı bütçe farklı plan vermeli."""
     wishes = fold(request.wishes)
     if money is None:
-        return "Bütçe dar: en uygun fiyatlı seçenekleri tercih et."
+        return "Budget is tight: prefer the best-priced options."
     cheapest = to_try(min(flights, key=lambda o: o.price), rates) + to_try(min(hotels, key=lambda o: o.price), rates)
-    if any(w in wishes for w in ("luks", "luxury", "konforlu", "yildiz")) or money >= 2.5 * cheapest:
-        return ("Bütçe bol: en ucuzu SEÇME. Para yettiği sürece en yüksek puanlı, merkezi ve kaliteli (daha pahalı) "
-                "oteli ve direkt ya da en kısa uçuşu seç.")
+    if any(w in wishes for w in LUXURY_WORDS) or money >= 2.5 * cheapest:
+        return ("Budget is generous: do NOT pick the cheapest. As long as the money lasts, pick the highest-rated, central, "
+                "good-quality (more expensive) hotel and a direct or the shortest flight.")
     if money >= 1.4 * cheapest:
-        return "Bütçe orta: fiyatı makul, puanı yüksek ve merkezi oteli, kısa uçuşu seç; en ucuza mecbur değilsin."
-    return "Bütçe dar: en uygun fiyatlı seçenekleri tercih et."
+        return "Budget is medium: pick a reasonably priced, highly rated, central hotel and a short flight; you do not have to take the cheapest."
+    return "Budget is tight: prefer the best-priced options."
 
 
 def to_try(offer: Offer, rates: dict) -> float:
@@ -342,7 +345,7 @@ def _llm_select(request, flights, hotels, feedback, rates, limit, guide=None, st
         return data
 
     user = {
-        "trip": {"origin": request.origin, "destination": request.destination,
+        "trip": {"origin": request.origin, "destination": cities.label(request.destination),
                  "nights": request.nights, "travelers": request.travelers,
                  "budget_try": request.budget_try, "interests": request.interests,
                  "user_wishes": request.wishes},
@@ -360,13 +363,13 @@ def _llm_select(request, flights, hotels, feedback, rates, limit, guide=None, st
         from backend.llm import ask_json
         answer = ask_json(SYSTEM_PROMPT, json.dumps(user, ensure_ascii=False))
     except Exception:
-        return None, None, "yapay zekâ servisi cevap vermedi"
+        return None, None, "the AI service did not respond"
     by_id = {o.id: o for o in flights + hotels}
     f, h = by_id.get(answer.get("flight_id")), by_id.get(answer.get("hotel_id"))
     if not f or not h or f.kind != "flight" or h.kind != "hotel":
-        return None, None, "listede olmayan ya da yanlış türde id"
+        return None, None, "an id that is not in the list or has the wrong type"
     if limit is not None and to_try(f, rates) + to_try(h, rates) > limit:
-        return None, None, "denetçinin sınırını aştı"
+        return None, None, "it exceeded the auditor's limit"
     reason = answer.get("reason")
     if not isinstance(reason, str) or not reason.strip() or len(reason) > 200 \
             or any(c.isdigit() for c in reason):   # LLM sayı üretmez

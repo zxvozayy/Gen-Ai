@@ -23,7 +23,7 @@ def _models() -> list[str]:
 def _post(body: dict, timeout: int) -> dict:
     for name in ("LLM_BASE_URL", "LLM_API_KEY", "LLM_MODEL"):
         if not os.environ.get(name):
-            raise RuntimeError(f"{name} tanımlı değil (.env dosyasına bakın)")
+            raise RuntimeError(f"{name} is not set (see the .env file)")
     request = urllib.request.Request(
         os.environ["LLM_BASE_URL"].rstrip("/") + "/chat/completions",
         data=json.dumps(body).encode(),
@@ -84,11 +84,11 @@ def _send(body: dict, timeout: int) -> dict:
             if error.code == 429 and "PerDay" in full:
                 _used_up.add(body["model"])
             if error.code == 429 and len(_models()) > 0 and "googleapis" in os.environ.get("LLM_BASE_URL", ""):
-                raise QuotaError(f"LLM kotası doldu ({body['model']})") from error
+                raise QuotaError(f"LLM quota exhausted ({body['model']})") from error
             if attempt == 2 and error.code in RETRY_STATUSES and error.code != 429:
-                raise SlowError(f"LLM sunucusu meşgul ({error.code})") from error   # sıradaki model denenir
+                raise SlowError(f"LLM server is busy ({error.code})") from error   # sıradaki model denenir
             if attempt == 2 or error.code not in RETRY_STATUSES:
-                raise RuntimeError(f"LLM isteği başarısız ({error.code}): {detail}") from error
+                raise RuntimeError(f"LLM request failed ({error.code}): {detail}") from error
             wait = error.headers.get("Retry-After", "")
             time.sleep(float(wait) if wait.isdigit() else DEFAULT_WAIT_SECONDS)
         except (TimeoutError, urllib.error.URLError) as error:  # sunucu cevap vermedi

@@ -55,11 +55,11 @@ def _mock_warning(agent: str, items) -> list[AgentMessage]:
     """Gerçek modda bir ajan örnek veri döndürürse bunu akışta saklama."""
     if os.environ.get("MODE", "live") == "mock" or not any(i.source.mode == "mock" for i in items):
         return []
-    return _msg(agent, "Uyarı: bu ajan henüz gerçek veri kullanmıyor; sonuçları örnek veridir.")
+    return _msg(agent, "Warning: this agent does not use real data yet; its results are sample data.")
 
 
 def _failed(agent: str, error: Exception) -> dict:
-    text = f"Hata: {type(error).__name__}: {error}"
+    text = f"Error: {type(error).__name__}: {error}"
     return {"errors": [f"{agent}: {text}"], "log": _msg(agent, text)}
 
 
@@ -83,9 +83,9 @@ def preference_node(state: State):
         raise  # kullanıcıya soru; API bunu `question` olayına çevirir
     except Exception as error:
         return _failed("preference", error)
-    interests = ", ".join(request.interests) or "belirtilmedi"
-    summary = (f"{request.destination}, {request.nights} gece, {request.travelers} kişi, "
-               f"{request.budget_try:,.0f} TL. İlgi: {interests}.")
+    interests = ", ".join(request.interests) or "not specified"
+    summary = (f"{cities.label(request.destination)}, {request.nights} nights, {request.travelers} traveler(s), "
+               f"{request.budget_try:,.0f} TL. Interests: {interests}.")
     log = _msg("preference", summary, "travel")
     for note in notes:
         log += _msg("preference", note)
@@ -104,12 +104,12 @@ def travel_node(state: State):
     chosen = " + ".join(titles.get(i, i) for i in selected)
 
     if feedback is None:
-        log = _msg("travel", f"{len(offers)} teklif arasından seçtim: {chosen}. Günleri otele göre planla.",
+        log = _msg("travel", f"I picked from {len(offers)} offers: {chosen}. Plan the days around the hotel.",
                    "activity")
     else:
         asker = "activity" if feedback.near_lat is not None else "budget"
-        answer = (f"Seçimi değiştirdim: {chosen}." if selected != before
-                  else f"Daha uygununu bulamadım, seçim aynı kalıyor: {chosen}.")
+        answer = (f"I changed the selection: {chosen}." if selected != before
+                  else f"I could not find a better one, the selection stays the same: {chosen}.")
         log = _msg("travel", answer, asker)
     log += _mock_warning("travel", offers)
     seen = {m.text for m in state.get("log", []) if m.agent == "travel"}   # aynı not her turda tekrarlanmasın
@@ -143,17 +143,17 @@ def activity_node(state: State):
 
     if far and not state.get("hotel_objection"):
         km, center = far
-        text = (f"{hotel.title} gezilecek yerlerin merkezine yaklaşık {km:.1f} km uzak. "
-                "Daha merkezi bir otel bul.")
+        text = (f"{hotel.title} is about {km:.1f} km from the center of the places to visit. "
+                "Find a more central hotel.")
         guide = travel.flight_hotel_budget(state["request"], json.loads(travel.COSTS.read_text(encoding="utf-8")))
         feedback = Feedback(target="travel", instruction=text, max_total_try=guide,
                             near_lat=center[0], near_lon=center[1])
         return {"places": places, "days": days, "feedback": feedback, "hotel_objection": text,
                 "log": log + _msg("activity", text, "travel")}
 
-    text = f"Program hazır: {len(days)} gün, {len(places)} mekan."
+    text = f"Itinerary ready: {len(days)} days, {len(places)} places."
     if hotel and location:
-        text += " Günler otele yakın uçtan başlıyor."
+        text += " Each day starts from the end closest to the hotel."
     return {"places": places, "days": days, "feedback": None,
             "log": log + _msg("activity", text, "budget")}
 
@@ -166,7 +166,7 @@ def routes_node(state: State):
         days, text = activity.plan_routes(state["days"], state["places"], _location(hotel),
                                           hotel.title if hotel else None)
     except Exception as error:   # yol tarifi çıkmaması planı bozmaz
-        return {"log": _msg("activity", f"Yol tarifi çıkarılamadı ({type(error).__name__}).", "advisor")}
+        return {"log": _msg("activity", f"Could not get directions ({type(error).__name__}).", "advisor")}
     log = _msg("activity", text, "advisor")
     warning = ""
     if os.environ.get("MODE", "live") == "live":
@@ -185,16 +185,16 @@ def budget_node(state: State):
         return {"feedback": None, **_failed("budget", error)}
     retries = state["retries"]
     rejected = state.get("rejected", [])
-    text = f"Toplam {report.total_try:,.0f} TL. "
-    text += "Bütçeye uygun." if report.within_budget else "; ".join(report.problems)
+    text = f"Total {report.total_try:,.0f} TL. "
+    text += "Within budget." if report.within_budget else "; ".join(report.problems)
     if not feedback:
-        text += " (Müze bileti, havalimanı ulaşımı ve bagaj ücreti bu hesaba dahil değil.)"
+        text += " (Museum tickets, airport transport and baggage fees are not included.)"
         if cities.estimated_costs(state["request"].destination):
-            text += " Bu şehirde günlük harcama ülke fiyat düzeyinden tahmin edildi."
+            text += " Daily spending in this city is estimated from the country price level."
     if feedback and state["selected_ids"] in rejected:
         feedback = None  # ulaşım ajanı reddedilen seçimi tekrar getirdi: daha ucuzu yok
-        text += (". Daha ucuz uçuş ve otel bulunamadı; bütçeyi artırmak, geceyi kısaltmak"
-                 " ya da başka bir şehir seçmek gerekiyor.")
+        text += (". No cheaper flight and hotel found; increase the budget, shorten the stay"
+                 " or pick another city.")
     elif feedback and retries >= MAX_RETRIES:
         feedback = None  # pes et, aşımı dürüstçe raporla
     if feedback:
@@ -209,7 +209,7 @@ def verifier_node(state: State):
     try:
         check = verifier.run(state["request"], state["offers"], state["selected_ids"])
     except Exception as error:   # doğrulama yapılamaması planı bozmaz
-        check = Verification(status="unchecked", text=f"Fiyat doğrulanamadı ({type(error).__name__}).")
+        check = Verification(status="unchecked", text=f"Price could not be verified ({type(error).__name__}).")
     return {"check": check, "log": _msg("verifier", check.text, "advisor")}
 
 
@@ -218,11 +218,11 @@ def advisor_node(state: State):
     location = _location(hotel)
     issues = []
     if location and activity.review_hotel(state["places"], *location):
-        issues.append("Otel gezilecek yerlere uzak; bütçeye uyan daha merkezi bir seçenek çıkmadı.")
+        issues.append("The hotel is far from the places to visit; no more central option fit the budget.")
     chosen = state.get("selected_ids") or []
     issues += travel.odd_hours(next((o for o in state["offers"] if o.id in chosen and o.kind == "flight"), None))
     if cities.estimated_costs(state["request"].destination):
-        issues.append("Günlük harcama bu şehir için ülke fiyat düzeyinden tahmindir; gerçek fiyatlar farklı olabilir.")
+        issues.append("Daily spending for this city is estimated from the country price level; real prices may differ.")
     if state.get("weather_warning"):
         issues.append(state["weather_warning"])
     try:
@@ -270,16 +270,16 @@ def build_graph():
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    text = " ".join(sys.argv[1:]) or "Ankara'dan 4 gece Roma, 40.000 TL"
+    text = " ".join(sys.argv[1:]) or "From Ankara, 4 nights in Rome, 40,000 TL"
     try:
         result = build_graph().invoke({"text": text, "log": []})
     except NeedsInfo as question:
-        print(f"[soru] {question.question}")
+        print(f"[question] {question.question}")
         sys.exit(0)
     for message in result["log"]:
         print(f"[{message.agent}{' -> ' + message.to if message.to else ''}] {message.text}")
     if recommendation := result.get("recommendation"):
-        print("\nÖNERİ:", recommendation.headline)
+        print("\nRECOMMENDATION:", recommendation.headline)
         for reason in recommendation.reasons:
             print("  +", reason)
         for caution in recommendation.cautions:
