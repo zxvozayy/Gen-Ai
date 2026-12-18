@@ -64,7 +64,7 @@ export default function Map({ days, places, hotel, active }: { days: DayPlan[]; 
       })}
       {hotel && lat != null && lon != null && (
         <Marker position={[lat, lon]} icon={pin("🛏", "#021f42")}>
-          <Tooltip>Otel: {hotel.title}</Tooltip>
+          <Tooltip>Hotel: {hotel.title}</Tooltip>
         </Marker>
       )}
     </MapContainer>

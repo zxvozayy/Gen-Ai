@@ -84,7 +84,7 @@ def preference_node(state: State):
     except Exception as error:
         return _failed("preference", error)
     interests = ", ".join(request.interests) or "not specified"
-    summary = (f"{request.destination}, {request.nights} nights, {request.travelers} traveler(s), "
+    summary = (f"{cities.label(request.destination)}, {request.nights} nights, {request.travelers} traveler(s), "
                f"{request.budget_try:,.0f} TL. Interests: {interests}.")
     log = _msg("preference", summary, "travel")
     for note in notes:

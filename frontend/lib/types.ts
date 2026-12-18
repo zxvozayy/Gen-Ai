@@ -66,6 +66,7 @@ export type Recommendation = {
 };
 
 export type Result = {
+  destination_name?: string; // şehrin İngilizce adı
   request: { origin: string; destination: string; nights: number; travelers: number; budget_try: number; start_date: string };
   offers: Offer[];
   selected_ids: string[];

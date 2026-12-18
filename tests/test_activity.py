@@ -291,7 +291,8 @@ def test_names_work_in_any_script():
     assert places_filter._norm_name("Ακρόπολη") != places_filter._norm_name("Παρθενώνας")
     assert osm.slug("東京").startswith("city-") and osm.slug("東京") != osm.slug("大阪")
     assert places_filter.display_name({"name": "Ακρόπολη"}, {"label_tr": "Akropolis"}) == "Akropolis"
-    assert places_filter.display_name({"name": "Colosseo", "name:tr": "Kolezyum"}, {}) == "Kolezyum"
+    assert places_filter.display_name({"name": "Colosseo", "name:tr": "Kolezyum"},
+                            {"label_en": "Colosseum"}) == "Colosseum"
     assert places_filter.display_name({"name": "ბარათაშვილის ხიდი", "name:en": "Baratashvili Bridge"},
                             {}) == "Baratashvili Bridge"
     assert places_filter.display_name({"name": "Pantheon"}, {}) == "Pantheon"

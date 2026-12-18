@@ -88,14 +88,10 @@ def is_indoor(tags: dict, category: str) -> bool:
 
 
 def display_name(tags: dict, meta: dict) -> str:
-    """Türkçe ad varsa o; yoksa Latin alfabesindeki yerel ad; o da değilse İngilizce ad."""
+    """İngilizce ad varsa o (arayüz İngilizce); yoksa Latin alfabesindeki yerel ad."""
     local = tags.get("name", "").strip()
-    for candidate in (tags.get("name:tr"), meta.get("label_tr")):
-        if candidate and candidate.strip() and is_latin(candidate):
-            return candidate.strip()
-    if is_latin(local):
-        return local
-    for candidate in (tags.get("name:en"), meta.get("label_en")):
+    for candidate in (tags.get("name:en"), meta.get("label_en"), local,
+                      tags.get("name:tr"), meta.get("label_tr")):
         if candidate and candidate.strip() and is_latin(candidate):
             return candidate.strip()
     return local

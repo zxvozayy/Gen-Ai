@@ -377,3 +377,13 @@ def test_server_error_does_not_try_other_accounts(monkeypatch, no_cache):
     with pytest.raises(RuntimeError, match="HTTP 503"):
         serpapi.search(serpapi.hotel_params(request()))
     assert used == ["anahtar1"]
+
+
+@pytest.mark.parametrize("wish", ["direct flight", "nonstop please", "direkt uçuş", "aktarmasız olsun"])
+def test_missing_direct_flight_is_said_in_both_languages(monkeypatch, wish):
+    """İngilizce istek de Türkçe istek gibi "direkt uçuş yok" notunu çıkarmalı."""
+    offers = [o.model_copy(update={"details": {**o.details, "stops": 1}}) if o.kind == "flight" else o
+              for o in travel.load_snapshot(request())]
+    monkeypatch.setattr(travel, "load_offers", lambda req, notes=None: offers)
+    _, _, notes = travel.plan(request().model_copy(update={"wishes": wish}), None)
+    assert any("could not find a direct flight" in note for note in notes)

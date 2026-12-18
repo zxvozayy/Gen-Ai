@@ -5,7 +5,7 @@ Rakamlar ve uyarılar kodda üretilir; LLM yalnızca başlık ve gerekçeleri (r
 import json
 import os
 
-from backend import llm
+from backend import cities, llm
 from backend.agents import travel
 from backend.contracts import (
     AgentMessage, BudgetReport, DayPlan, Offer, Place, Recommendation, TripRequest, Verification,
@@ -50,14 +50,14 @@ def run(request: TripRequest, offers: list[Offer], selected_ids: list[str], plac
         open_issues: list[str] | None = None, check: Verification | None = None) -> Recommendation:
     chosen = [o for o in offers if o.id in selected_ids]
     if report.within_budget:
-        headline = f"The {request.destination} plan fits your budget; I recommend it as it is."
+        headline = f"The {cities.label(request.destination)} plan fits your budget; I recommend it as it is."
     else:
-        headline = f"The {request.destination} plan exceeds your budget; I do not recommend it as it is."
+        headline = f"The {cities.label(request.destination)} plan exceeds your budget; I do not recommend it as it is."
     reasons = [o.title for o in chosen]
 
     if os.environ.get("MODE", "live") == "live" and os.environ.get("LLM_MODEL"):
         user = {
-            "trip": {"destination": request.destination, "interests": request.interests, "pace": request.pace},
+            "trip": {"destination": cities.label(request.destination), "interests": request.interests, "pace": request.pace},
             "within_budget": report.within_budget,
             "problems": report.problems,
             "selected": [o.title for o in chosen],

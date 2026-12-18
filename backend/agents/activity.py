@@ -14,6 +14,7 @@ from itertools import permutations
 from pathlib import Path
 
 from backend.contracts import DayPlan, Feedback, Leg, Place, TripRequest
+from backend import cities
 from backend.tools import directions, hours, osm, route, weather, wikivoyage
 
 SNAPSHOT = Path(__file__).resolve().parents[2] / "data" / "test_data" / "example.json"  # MODE=mock
@@ -189,7 +190,7 @@ def plan_routes(days: list[DayPlan], places: list[Place], hotel: route.Point | N
     for day in days:
         chain = [(by_id[i].name, (by_id[i].lat, by_id[i].lon)) for i in day.place_ids if i in by_id]
         if chain and hotel:
-            chain.insert(0, (hotel_name or "Otel", hotel))
+            chain.insert(0, (hotel_name or "Hotel", hotel))
         stops.append(chain)
     points = [point for chain in stops for _, point in chain]
     table = route.foot_table(points) if live else None
@@ -310,7 +311,7 @@ def llm_select(request: TripRequest, catalog: dict, pool: list[dict], count: int
     focus = [p for p in ranked if p["category"] in categories][:MAX_LLM_PLACES // 2] if request.interests else []
     shown = (focus + [p for p in ranked if p not in focus])[:MAX_LLM_PLACES]
     user = {
-        "city": catalog.get("city"),
+        "city": cities.label(catalog.get("city")),
         "city_summary": (catalog.get("summary") or {}).get("text"),
         "interests": request.interests,
         "pace": request.pace,
@@ -787,7 +788,7 @@ def rule_note(group: list[dict], rainy: bool = False, minutes: int | None = None
 def llm_notes(catalog: dict, groups: list[list[dict]], rainy: set[int],
               long_days: set[int], travel_days: dict[int, str] | None = None) -> dict[str, str] | None:
     """LLM'in yazdığı notlar; rakam içeren ya da bozuk not atılır (yerine kalıp gelir)."""
-    user = {"city": catalog.get("city"),
+    user = {"city": cities.label(catalog.get("city")),
             "days": [{"day": i + 1, "rain_expected": i + 1 in rainy,
                       "travel_day": (travel_days or {}).get(i + 1),
                       "long_distances_use_transit": i + 1 in long_days,

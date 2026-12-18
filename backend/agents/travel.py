@@ -25,6 +25,9 @@ CITY_SLUG = {
     "Saraybosna": "saraybosna", "Budapeşte": "budapeste", "Tiflis": "tiflis",
 }
 ORIGIN_NAMES = {"ANK": "Ankara", "IST": "Istanbul"}
+# Kullanıcı isteğinde aranan kökler (Türkçe ve İngilizce, fold() sonrası yazımla)
+DIRECT_WORDS = ("direk", "aktarmasiz", "direct", "nonstop", "non stop")
+LUXURY_WORDS = ("luks", "luxur", "konforlu", "comfortable", "yildiz", "star hotel", "stars")
 
 SYSTEM_PROMPT = """You are the flight and hotel selector of a travel agent.
 You will be given trip information and flight/hotel offers. Choose exactly one flight and one hotel.
@@ -55,7 +58,7 @@ def plan(request: TripRequest, feedback: Feedback | None) -> tuple[list[Offer], 
             pool = [o for o in offers if o.kind == "flight"] + near
         else:
             notes.append("I could not find a more central hotel that fits the budget.")
-    wishes_direct = any(word in fold(request.wishes) for word in ("direk", "aktarmasiz"))
+    wishes_direct = any(word in fold(request.wishes) for word in DIRECT_WORDS)
     if wishes_direct and not any(o.kind == "flight" and o.details.get("stops") == 0 for o in pool):
         notes.append("I could not find a direct flight for this date and route; I chose the shortest one with a stop.")
     selected = select(request, sensible(pool, notes), feedback, notes)
@@ -170,7 +173,7 @@ def load_snapshot(request: TripRequest, notes: list[str] | None = None) -> list[
     city = request.destination
     path = SNAPSHOT_DIR / f"offers_{CITY_SLUG.get(city, city)}.json"
     if not path.exists():
-        raise RuntimeError(f"Could not get flight and hotel results for {city} right now; this city has no recorded backup data")
+        raise RuntimeError(f"Could not get flight and hotel results for {cities.label(city)} right now; this city has no recorded backup data")
     raw = json.loads(path.read_text(encoding="utf-8"))
     meta = raw.get("_meta") or {}
     nights_factor = request.nights / meta["nights"] if meta.get("nights") else 1
@@ -294,7 +297,7 @@ def spending_style(request: TripRequest, flights: list[Offer], hotels: list[Offe
     if money is None:
         return "Budget is tight: prefer the best-priced options."
     cheapest = to_try(min(flights, key=lambda o: o.price), rates) + to_try(min(hotels, key=lambda o: o.price), rates)
-    if any(w in wishes for w in ("luks", "luxury", "konforlu", "yildiz")) or money >= 2.5 * cheapest:
+    if any(w in wishes for w in LUXURY_WORDS) or money >= 2.5 * cheapest:
         return ("Budget is generous: do NOT pick the cheapest. As long as the money lasts, pick the highest-rated, central, "
                 "good-quality (more expensive) hotel and a direct or the shortest flight.")
     if money >= 1.4 * cheapest:
@@ -342,7 +345,7 @@ def _llm_select(request, flights, hotels, feedback, rates, limit, guide=None, st
         return data
 
     user = {
-        "trip": {"origin": request.origin, "destination": request.destination,
+        "trip": {"origin": request.origin, "destination": cities.label(request.destination),
                  "nights": request.nights, "travelers": request.travelers,
                  "budget_try": request.budget_try, "interests": request.interests,
                  "user_wishes": request.wishes},

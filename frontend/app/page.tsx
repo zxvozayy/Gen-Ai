@@ -250,7 +250,7 @@ export default function Home() {
                   ))}
                 </div>
                 <p className="text-sm font-semibold text-slate-600">
-                  {ready.request.destination} · {dateText(ready.request.start_date)} · {ready.request.nights} {ready.request.nights === 1 ? "night" : "nights"} · {ready.request.travelers} {ready.request.travelers === 1 ? "traveler" : "travelers"}
+                  {ready.destination_name ?? ready.request.destination} · {dateText(ready.request.start_date)} · {ready.request.nights} {ready.request.nights === 1 ? "night" : "nights"} · {ready.request.travelers} {ready.request.travelers === 1 ? "traveler" : "travelers"}
                 </p>
               </div>
 

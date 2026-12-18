@@ -5,6 +5,10 @@ Kullanıcı ne istediğini yazar; **altı ajan** birlikte uçuş, otel ve gezile
 > "Ankara'dan 11 Ocak'ta 4 gece Roma, 60 bin TL, müze ve yemek."
 > Sonra: "bütçe 80 bin olsun", "müze yerine doğa", "bir gece daha ekle".
 
+Arayüz ve ajan mesajları **İngilizce**. İstek İngilizce ya da Türkçe (Türkçe karaktersiz de) yazılabilir:
+
+> "From Ankara on 11 January, 4 nights in Rome, 60,000 TL, museums and food."
+
 ## Ajanlar
 
 | Ajan | Ne yapar | Sorumlu |
@@ -62,7 +66,7 @@ python -m eval.run           # ölçüm: sistemimiz ile araçsız tek LLM karş�
 | Veri | Kaynak |
 |---|---|
 | Uçuş, otel | SerpApi (Google Flights / Hotels); yedek: `data/offers/` |
-| Mekanlar | OpenStreetMap (ODbL), Wikidata, Wikivoyage: `data/places/` |
+| Mekanlar | OpenStreetMap (ODbL), Wikidata, Wikivoyage: `data/places/` (İngilizce adlar: `python -m scripts.english_names`) |
 | Yol tarifi | FOSSGIS yaya rotası; otobüs/metro ve araba: SerpApi (Google Maps) |
 | Hava | Open-Meteo (yalnızca 16 gün içindeki tarihler) |
 | Döviz | Frankfurter |

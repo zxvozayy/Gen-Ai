@@ -171,7 +171,7 @@ def _overpass(query: str, attempts: int, wait: int) -> dict:
     return _with_retry(fetch, "Overpass", attempts, wait)
 
 def fetch_wikidata(qids: list[str], attempts: int = 2, wait: int = 5) -> dict[str, dict]:
-    """Q-id -> {"popularity", "description" (Türkçe), "label_tr", "label_en", "lat", "lon",
+    """Q-id -> {"popularity", "description" (İngilizce), "label_tr", "label_en", "lat", "lon",
     "is_place", "part_of"}.
 
     part_of: kaydın parçası olduğu ya da içinde bulunduğu yerler (P361, P276). "Raffaello
@@ -187,7 +187,7 @@ def fetch_wikidata(qids: list[str], attempts: int = 2, wait: int = 5) -> dict[st
         query = """SELECT ?item ?links ?desc ?labelTr ?labelEn ?human ?event ?coord WHERE {
   VALUES ?item { %s }
   ?item wikibase:sitelinks ?links .
-  OPTIONAL { ?item schema:description ?desc . FILTER(LANG(?desc) = "tr") }
+  OPTIONAL { ?item schema:description ?desc . FILTER(LANG(?desc) = "en") }
   OPTIONAL { ?item rdfs:label ?labelTr . FILTER(LANG(?labelTr) = "tr") }
   OPTIONAL { ?item rdfs:label ?labelEn . FILTER(LANG(?labelEn) = "en") }
   OPTIONAL { ?item wdt:P625 ?coord }

@@ -85,7 +85,7 @@ def check(where: str, p: Plan) -> None:
     r = p.request
     for offer in (p.flight, p.hotel):
         if offer.source.mode not in ("live", "cache"):
-            why = next((m.text for m in p.log if "Canlı fiyat alınamadı" in m.text), "")
+            why = next((m.text for m in p.log if "Live prices could not be fetched" in m.text), "")
             fail(where, f"{offer.kind} canlı değil ({offer.source.mode}) {why[:150]}")
     origin = p.flight.title.split("→")[0].split()[-1]
     if origin not in {"ANK": {"ESB"}, "IST": {"IST", "SAW"}}[r.origin]:
@@ -94,7 +94,7 @@ def check(where: str, p: Plan) -> None:
         fail(where, f"uçuş tarihi {p.flight.details.get('depart')}, istenen {r.start_date}")
     if not p.flight.details.get("return_depart"):
         fail(where, "dönüş uçuşu saati yok")
-    if f"({r.nights} gece)" not in p.hotel.title:
+    if f"({r.nights} nights)" not in p.hotel.title:
         fail(where, "otel gece sayısı uyuşmuyor")
     free = activity.day_factors(len(p.days), r.start_date, p.flight.details.get("arrive"),
                                 p.flight.details.get("return_depart"))
@@ -106,14 +106,14 @@ def check(where: str, p: Plan) -> None:
     km = travel.center_km(r.destination, p.hotel)
     stops = p.flight.details.get("stops")
     said = " ".join([p.advice.headline, *p.advice.reasons,
-                     *[m.text for m in p.log if m.text.startswith("Gerekçe")]]).lower()
-    if re.search(r"\bdirekt\b", said) and stops != 0:
+                     *[m.text for m in p.log if m.text.startswith("Reason")]]).lower()
+    if re.search(r"\b(?:direct|direkt)\b", said) and stops != 0:
         fail(where, f"aktarmalı uçuşa 'direkt' dedi: {said[:120]}")
-    if "merkez" in said and "uzak" not in said and km is not None and km > 2.5:
+    if re.search(r"\bcentral\b|\bcity cent|merkez", said) and not re.search(r"\bfar\b|uzak", said) and km is not None and km > 2.5:
         fail(where, f"{km} km uzaktaki otele 'merkezi' dedi")
-    if not p.report.within_budget and "önerilmez" not in said and "öneril" in said and "aş" not in said:
+    if not p.report.within_budget and "not recommend" not in said and "recommend" in said and "exceed" not in said:
         fail(where, f"bütçe aşılırken öneriyor: {p.advice.headline[:120]}")
-    fallback = [m.text for m in p.log if "kullanılamadı" in m.text and "denetçinin sınırını" not in m.text]
+    fallback = [m.text for m in p.log if "could not be used" in m.text and "auditor's limit" not in m.text]
     if fallback:
         fail(where, f"LLM yedek kurala düştü: {fallback[0][:120]}")
 
@@ -192,12 +192,12 @@ def takip() -> None:
 
 def uc() -> None:
     for text, expected in [
-        ("merhaba", "seyahat"), ("bana menemen tarifi ver", "seyahat"), ("Roma'ya gitmek istiyorum", "bütçe"),
-        ("İzmir'den 11 Ocak'ta 4 gece Roma, 60 bin TL", "İstanbul"),
+        ("merhaba", "plan trips"), ("bana menemen tarifi ver", "plan trips"), ("Roma'ya gitmek istiyorum", "budget"),
+        ("İzmir'den 11 Ocak'ta 4 gece Roma, 60 bin TL", "Istanbul"),
         ("Ankara'dan 11 Ocak'ta 4 gece Atlantis, 60 bin TL", "Atlantis"),
-        ("Ankara'dan 11 Ocak'ta 4 gece Roma, 900 euro", "Türk lirası"),
-        ("Ankara'dan 11 Ocak'ta 1 gece Roma, 30 bin TL", "gecelik"),
-        ("Ankara'dan 3 Mart 2026'da 4 gece Roma, 60 bin TL", "tarih"),
+        ("Ankara'dan 11 Ocak'ta 4 gece Roma, 900 euro", "Turkish lira"),
+        ("Ankara'dan 11 Ocak'ta 1 gece Roma, 30 bin TL", "nights"),
+        ("Ankara'dan 3 Mart 2026'da 4 gece Roma, 60 bin TL", "date"),
     ]:
         result = ask(text)
         answer = result.get("question") or str(result.get("errors") or "plan çıkardı")
@@ -217,6 +217,10 @@ def turkce() -> None:
          ("ANK", "Saraybosna", 5, 40_000, ["nature"])),
         ("Ankaradan Tifilis'e 15 Ocakta üç gece gidicem, otuz bin liram var, gece hayati",
          ("ANK", "Tiflis", 3, 30_000, ["nightlife"])),
+        ("From Ankara on 11 January, 4 nights in Rome, 60,000 TL, museums and food",
+         ("ANK", "Roma", 4, 60_000, ["museum", "food"])),
+        ("leaving Istanbul 20 February for three nights in Vienna, budget seventy thousand lira, history",
+         ("IST", "Viyana", 3, 70_000, ["history"])),
     ]
     for text, (origin, city, nights, budget, interests) in cases:
         time.sleep(PAUSE)

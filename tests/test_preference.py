@@ -79,7 +79,7 @@ def test_city_is_suggested_when_missing(monkeypatch):
     fake_llm(monkeypatch, open_city)
     request, notes = preference.run(TEXT.replace(" Roma'ya", ""), TODAY)
     assert request.destination == "Budapeşte"
-    assert any("Budapeşte was suggested" in n for n in notes)
+    assert any("Budapest was suggested" in n for n in notes)
 
 
 def test_date_more_than_a_year_ahead_is_asked(monkeypatch):

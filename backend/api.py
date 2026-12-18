@@ -10,6 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
+from backend import cities
 from backend.contracts import NeedsInfo, TripRequest
 from backend.graph import build_graph
 
@@ -57,7 +58,10 @@ def plan_events(text: str, previous: TripRequest | None = None):
         if state.get("errors"):   # ajan hataları fırlatılmaz, state'te toplanır
             yield _event("error", {"message": "; ".join(state["errors"])})
         else:
-            yield _event("result", {key: _dump(state.get(key)) for key in RESULT_KEYS})
+            result = {key: _dump(state.get(key)) for key in RESULT_KEYS}
+            if request := state.get("request"):   # arayüz şehrin İngilizce adını yazar
+                result["destination_name"] = cities.label(request.destination)
+            yield _event("result", result)
     except NeedsInfo as exc:
         yield _event("question", {"question": exc.question})
     except Exception as exc:   # sunucu çökmesin, arayüz hatayı görsün

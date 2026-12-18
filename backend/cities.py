@@ -41,6 +41,11 @@ def find(name: str | None) -> str | None:
     return city if city in all_cities() else None
 
 
+def label(city: str) -> str:
+    """Kullanıcıya gösterilen İngilizce ad ("Roma" -> "Rome"). İçeride anahtar yine Türkçe addır."""
+    return all_cities().get(city, {}).get("en", city)
+
+
 def center(city: str) -> tuple[float, float]:
     return all_cities()[city]["lat"], all_cities()[city]["lon"]
 

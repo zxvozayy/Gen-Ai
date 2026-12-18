@@ -31,7 +31,7 @@ Fields:
 - travelers: integer; 1 if not stated
 - budget_try: the budget as a number if it is in Turkish lira ("40 bin", "40.000", "40,000", "40k" = 40000), otherwise or if missing null
 - budget_currency: "TRY" or the other currency the user wrote
-- interests: from {INTERESTS}. Write ALL interests in the message. In phrases like "history and food", "I love history", "history" is an interest (history), not a calendar date
+- interests: from {INTERESTS}. Write ALL interests in the message. In phrases like "history and food", "I love history", "history" is an interest (history), not a calendar date. The Turkish word "tarih" among the preferences ("70 bin TL tarih", "tarih ve yemek") also means the history interest, not a date
 - pace: "relaxed", "normal" or "busy"
 - wishes: requests about the flight or hotel ("luxury hotel", "direct flight", "stay in the center"); empty text if none
 - evidence: for each of {CHECKED_FIELDS}, a short quote copied VERBATIM from the message, or null
@@ -202,7 +202,7 @@ def run(text: str, today: date | None = None,
         suggested = cities.find(data.suggested_destination)
         destination = suggested or CITIES[0]
         reason = data.suggestion_reason if suggested else "Default city."
-        notes.append(f"No city was given, {destination} was suggested: {reason}")
+        notes.append(f"No city was given, {cities.label(destination)} was suggested: {reason}")
 
     request = TripRequest(
         origin=data.origin,
