@@ -9,8 +9,8 @@ from datetime import datetime, time, timedelta, timezone
 
 from backend.tools import cache, serpapi
 
-VEHICLES = {"metro": "Metro", "subway": "Metro", "tram": "Tramvay", "bus": "Otobüs",
-            "rail": "Tren", "train": "Tren", "funicular": "Füniküler", "ferry": "Vapur"}
+VEHICLES = {"metro": "Metro", "subway": "Metro", "tram": "Tram", "bus": "Bus",
+            "rail": "Train", "train": "Train", "funicular": "Funicular", "ferry": "Ferry"}
 
 
 def _minutes(seconds) -> int:
@@ -51,7 +51,7 @@ ROUTE_AGE = timedelta(days=30)    # hatlar fiyatlar gibi sık değişmez
 
 def transit(start: tuple[float, float], end: tuple[float, float]) -> dict:
     """Aynı yol ROUTE_AGE içinde sorulduysa kayıttan, yoksa canlı arama. Hata olursa istisna fırlatır."""
-    key = {"start": f"{start[0]:.5f},{start[1]:.5f}", "end": f"{end[0]:.5f},{end[1]:.5f}"}
+    key = {"start": f"{start[0]:.5f},{start[1]:.5f}", "end": f"{end[0]:.5f},{end[1]:.5f}", "lang": "en"}   # dil değişince eski kayıtlar kullanılmaz
     if saved := cache.get("rota", key, ROUTE_AGE):
         return saved[0]
     tomorrow = datetime.now(timezone.utc).date() + timedelta(days=1)
@@ -64,7 +64,7 @@ def transit(start: tuple[float, float], end: tuple[float, float]) -> dict:
         "travel_mode": "3",
         "time": f"depart_at:{int(daytime.timestamp())}",
         "distance_unit": "0",
-        "hl": "tr",
+        "hl": "en",
     })
     found = parse(raw)
     cache.put("rota", key, found)

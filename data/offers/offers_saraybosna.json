@@ -10,7 +10,7 @@
     {
       "id": "F1",
       "kind": "flight",
-      "title": "AJet ESB→SJJ (1 aktarma)",
+      "title": "AJet ESB→SJJ (1 stop)",
       "price": 150.0,
       "currency": "EUR",
       "details": {
@@ -32,7 +32,7 @@
     {
       "id": "F2",
       "kind": "flight",
-      "title": "Pegasus ESB→SJJ (1 aktarma)",
+      "title": "Pegasus ESB→SJJ (1 stop)",
       "price": 188.0,
       "currency": "EUR",
       "details": {
@@ -54,7 +54,7 @@
     {
       "id": "F3",
       "kind": "flight",
-      "title": "Pegasus ESB→SJJ (1 aktarma)",
+      "title": "Pegasus ESB→SJJ (1 stop)",
       "price": 215.0,
       "currency": "EUR",
       "details": {
@@ -76,7 +76,7 @@
     {
       "id": "F4",
       "kind": "flight",
-      "title": "Turkish Airlines ESB→SJJ (1 aktarma)",
+      "title": "Turkish Airlines ESB→SJJ (1 stop)",
       "price": 294.0,
       "currency": "EUR",
       "details": {
@@ -98,7 +98,7 @@
     {
       "id": "F5",
       "kind": "flight",
-      "title": "Turkish Airlines ESB→SJJ (1 aktarma)",
+      "title": "Turkish Airlines ESB→SJJ (1 stop)",
       "price": 298.0,
       "currency": "EUR",
       "details": {
@@ -120,7 +120,7 @@
     {
       "id": "F6",
       "kind": "flight",
-      "title": "AJet ESB→SJJ (1 aktarma)",
+      "title": "AJet ESB→SJJ (1 stop)",
       "price": 150.0,
       "currency": "EUR",
       "details": {
@@ -142,7 +142,7 @@
     {
       "id": "F7",
       "kind": "flight",
-      "title": "Turkish Airlines ESB→SJJ (1 aktarma)",
+      "title": "Turkish Airlines ESB→SJJ (1 stop)",
       "price": 294.0,
       "currency": "EUR",
       "details": {
@@ -164,7 +164,7 @@
     {
       "id": "F8",
       "kind": "flight",
-      "title": "Turkish Airlines, Air Serbia ESB→SJJ (2 aktarma)",
+      "title": "Turkish Airlines, Air Serbia ESB→SJJ (2 stops)",
       "price": 481.0,
       "currency": "EUR",
       "details": {
@@ -186,7 +186,7 @@
     {
       "id": "F9",
       "kind": "flight",
-      "title": "SunExpress, Lufthansa ESB→SJJ (1 aktarma)",
+      "title": "SunExpress, Lufthansa ESB→SJJ (1 stop)",
       "price": 785.0,
       "currency": "EUR",
       "details": {
@@ -208,7 +208,7 @@
     {
       "id": "H1",
       "kind": "hotel",
-      "title": "Apartman Amer - One-Bedroom Apartment (4 gece)",
+      "title": "Apartman Amer - One-Bedroom Apartment (4 nights)",
       "price": 105.0,
       "currency": "EUR",
       "details": {
@@ -229,7 +229,7 @@
     {
       "id": "H2",
       "kind": "hotel",
-      "title": "Beautiful View Of Sarajevo Center (4 gece)",
+      "title": "Beautiful View Of Sarajevo Center (4 nights)",
       "price": 108.0,
       "currency": "EUR",
       "details": {
@@ -250,7 +250,7 @@
     {
       "id": "H3",
       "kind": "hotel",
-      "title": "SARAJEVO-ADI APARTMENTS - Apartment (4 gece)",
+      "title": "SARAJEVO-ADI APARTMENTS - Apartment (4 nights)",
       "price": 80.0,
       "currency": "EUR",
       "details": {
@@ -271,7 +271,7 @@
     {
       "id": "H4",
       "kind": "hotel",
-      "title": "COZY City Nook - Walk Everywhere - Parking at Extra Cost (4 gece)",
+      "title": "COZY City Nook - Walk Everywhere - Parking at Extra Cost (4 nights)",
       "price": 99.0,
       "currency": "EUR",
       "details": {
@@ -292,7 +292,7 @@
     {
       "id": "H5",
       "kind": "hotel",
-      "title": "Marshall (4 gece)",
+      "title": "Marshall (4 nights)",
       "price": 135.0,
       "currency": "EUR",
       "details": {
@@ -313,7 +313,7 @@
     {
       "id": "H6",
       "kind": "hotel",
-      "title": "Residence Inn by Marriott Sarajevo (4 gece)",
+      "title": "Residence Inn by Marriott Sarajevo (4 nights)",
       "price": 311.0,
       "currency": "EUR",
       "details": {
@@ -334,7 +334,7 @@
     {
       "id": "H7",
       "kind": "hotel",
-      "title": "Hotel Old Sarajevo (4 gece)",
+      "title": "Hotel Old Sarajevo (4 nights)",
       "price": 270.0,
       "currency": "EUR",
       "details": {
@@ -355,7 +355,7 @@
     {
       "id": "H8",
       "kind": "hotel",
-      "title": "Hotel Boutique 36 (4 gece)",
+      "title": "Hotel Boutique 36 (4 nights)",
       "price": 242.0,
       "currency": "EUR",
       "details": {
@@ -376,7 +376,7 @@
     {
       "id": "H9",
       "kind": "hotel",
-      "title": "Hotel Baškuća Sarajevo (4 gece)",
+      "title": "Hotel Baškuća Sarajevo (4 nights)",
       "price": 217.0,
       "currency": "EUR",
       "details": {
@@ -397,7 +397,7 @@
     {
       "id": "H10",
       "kind": "hotel",
-      "title": "Hotel Aziza Sarajevo (4 gece)",
+      "title": "Hotel Aziza Sarajevo (4 nights)",
       "price": 223.0,
       "currency": "EUR",
       "details": {
@@ -418,7 +418,7 @@
     {
       "id": "H11",
       "kind": "hotel",
-      "title": "Hollywood Hotel (4 gece)",
+      "title": "Hollywood Hotel (4 nights)",
       "price": 208.0,
       "currency": "EUR",
       "details": {
@@ -439,7 +439,7 @@
     {
       "id": "H12",
       "kind": "hotel",
-      "title": "HOSTEL ONE LOVE (4 gece)",
+      "title": "HOSTEL ONE LOVE (4 nights)",
       "price": 52.0,
       "currency": "EUR",
       "details": {
@@ -460,7 +460,7 @@
     {
       "id": "H13",
       "kind": "hotel",
-      "title": "Hotel Swissôtel Sarajevo (4 gece)",
+      "title": "Hotel Swissôtel Sarajevo (4 nights)",
       "price": 794.0,
       "currency": "EUR",
       "details": {
@@ -481,7 +481,7 @@
     {
       "id": "H14",
       "kind": "hotel",
-      "title": "Villa Basamak - Luxury aparthotel (4 gece)",
+      "title": "Villa Basamak - Luxury aparthotel (4 nights)",
       "price": 164.0,
       "currency": "EUR",
       "details": {
@@ -502,7 +502,7 @@
     {
       "id": "H15",
       "kind": "hotel",
-      "title": "Hotel Vamos (4 gece)",
+      "title": "Hotel Vamos (4 nights)",
       "price": 206.0,
       "currency": "EUR",
       "details": {
@@ -523,7 +523,7 @@
     {
       "id": "H16",
       "kind": "hotel",
-      "title": "HOSTEL ONE LOVE 2 (4 gece)",
+      "title": "HOSTEL ONE LOVE 2 (4 nights)",
       "price": 48.0,
       "currency": "EUR",
       "details": {
@@ -544,7 +544,7 @@
     {
       "id": "H17",
       "kind": "hotel",
-      "title": "Hotel Pansion Stari Grad (4 gece)",
+      "title": "Hotel Pansion Stari Grad (4 nights)",
       "price": 206.0,
       "currency": "EUR",
       "details": {
@@ -565,7 +565,7 @@
     {
       "id": "H18",
       "kind": "hotel",
-      "title": "Hotel Hecco Deluxe (4 gece)",
+      "title": "Hotel Hecco Deluxe (4 nights)",
       "price": 242.0,
       "currency": "EUR",
       "details": {
@@ -586,7 +586,7 @@
     {
       "id": "H19",
       "kind": "hotel",
-      "title": "Heritage Hotel Petrakija (4 gece)",
+      "title": "Heritage Hotel Petrakija (4 nights)",
       "price": 231.0,
       "currency": "EUR",
       "details": {
@@ -607,7 +607,7 @@
     {
       "id": "H20",
       "kind": "hotel",
-      "title": "Hotel Sokak (4 gece)",
+      "title": "Hotel Sokak (4 nights)",
       "price": 193.0,
       "currency": "EUR",
       "details": {

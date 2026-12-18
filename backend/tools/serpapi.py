@@ -75,7 +75,7 @@ def _request_with_fallback_keys(params: dict, timeout: int) -> dict:
     """Anahtarları sırayla dener. Hata mesajlarına anahtar yazılmaz."""
     keys = api_keys()
     if not keys:
-        raise RuntimeError("SERPAPI_KEY tanımlı değil")
+        raise RuntimeError("SERPAPI_KEY is not set")
     problems = []
     for number, key in enumerate(keys, start=1):
         url = ENDPOINT + "?" + urllib.parse.urlencode({**params, "api_key": key})
@@ -86,12 +86,12 @@ def _request_with_fallback_keys(params: dict, timeout: int) -> dict:
         except urllib.error.HTTPError as error:
             if error.code not in SWITCH_KEY_STATUSES:
                 raise RuntimeError(f"SerpApi HTTP {error.code}") from None
-            problems.append(f"hesap {number}: HTTP {error.code} {_error_text(error)}".strip())
+            problems.append(f"account {number}: HTTP {error.code} {_error_text(error)}".strip())
             continue   # sıradaki hesaba geç
         if "error" in response:   # ör. "sonuç yok": başka hesap da aynı cevabı alır
-            raise RuntimeError(f"SerpApi hatası: {response['error']}")
+            raise RuntimeError(f"SerpApi error: {response['error']}")
         return response
-    raise RuntimeError("Tüm SerpApi hesapları kullanılamadı (" + "; ".join(problems) + ")")
+    raise RuntimeError("All SerpApi accounts are unavailable (" + "; ".join(problems) + ")")
 
 
 def _error_text(error: urllib.error.HTTPError) -> str:
@@ -137,7 +137,7 @@ def parse_flights(raw: dict, fetched_at: datetime, mode: str) -> list[Offer]:
         offers.append(Offer(
             id=f"F{len(offers) + 1}",
             kind="flight",
-            title=f"{', '.join(airlines)} {route} ({'direkt' if stops == 0 else f'{stops} aktarma'})",
+            title=f"{', '.join(airlines)} {route} ({'direct' if stops == 0 else f'{stops} stop' + ('s' if stops > 1 else '')})",
             price=float(price),   # gidiş-dönüş, tüm yolcular (doğrulandı)
             currency=CURRENCY,
             details={
@@ -181,7 +181,7 @@ def parse_hotels(raw: dict, nights: int, fetched_at: datetime, mode: str) -> lis
         offers.append(Offer(
             id=f"H{len(offers) + 1}",
             kind="hotel",
-            title=f"{item.get('name', 'Otel')} ({nights} gece)",
+            title=f"{item.get('name', 'Hotel')} ({nights} nights)",
             price=float(total),   # tüm geceler (doğrulandı)
             currency=CURRENCY,
             details={

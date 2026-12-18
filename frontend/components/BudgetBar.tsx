@@ -12,19 +12,19 @@ export default function BudgetBar({ report, budget }: { report: Report; budget: 
   }, []);
   const scale = Math.max(budget, report.total_try);
   const parts = [
-    { label: "Uçuş", value: report.flights_try, color: "bg-accent" },
-    { label: "Otel", value: report.hotel_try, color: "bg-navy" },
-    { label: "Günlük harcama (tahmini)", value: report.daily_try, color: "bg-sage" },
+    { label: "Flight", value: report.flights_try, color: "bg-accent" },
+    { label: "Hotel", value: report.hotel_try, color: "bg-navy" },
+    { label: "Daily spending (estimate)", value: report.daily_try, color: "bg-sage" },
   ];
   return (
-    <Card label="Bütçe">
+    <Card label="Budget">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p>
           <span className="text-3xl font-extrabold"><CountUp value={report.total_try} /></span>
           <span className="text-slate-600"> / {money(budget)}</span>
         </p>
         <span className={`text-sm font-bold uppercase tracking-wide ${report.within_budget ? "text-accent-dark" : "text-rose-600"}`}>
-          {report.within_budget ? "Bütçeye uygun" : "Bütçeye uygun değil"}
+          {report.within_budget ? "Within budget" : "Over budget"}
         </span>
       </div>
       <div className="relative mt-2 flex h-2 overflow-hidden bg-slate-200">
@@ -43,7 +43,7 @@ export default function BudgetBar({ report, budget }: { report: Report; budget: 
           </li>
         ))}
       </ul>
-      <p className="mt-2 text-xs text-slate-500">Dahil değil: müze biletleri, havalimanı ulaşımı, bagaj ücreti.</p>
+      <p className="mt-2 text-xs text-slate-500">Not included: museum tickets, airport transport, baggage fees.</p>
       {report.problems.length > 0 && (
         <ul className="mt-3 list-disc pl-5 text-sm text-rose-700">
           {report.problems.map((problem) => <li key={problem}>{problem}</li>)}

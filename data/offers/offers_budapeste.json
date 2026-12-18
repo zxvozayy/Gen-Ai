@@ -10,7 +10,7 @@
     {
       "id": "F1",
       "kind": "flight",
-      "title": "Pegasus ESB→BUD (1 aktarma)",
+      "title": "Pegasus ESB→BUD (1 stop)",
       "price": 226.0,
       "currency": "EUR",
       "details": {
@@ -32,7 +32,7 @@
     {
       "id": "F2",
       "kind": "flight",
-      "title": "Pegasus ESB→BUD (1 aktarma)",
+      "title": "Pegasus ESB→BUD (1 stop)",
       "price": 253.0,
       "currency": "EUR",
       "details": {
@@ -54,7 +54,7 @@
     {
       "id": "F3",
       "kind": "flight",
-      "title": "Turkish Airlines ESB→BUD (1 aktarma)",
+      "title": "Turkish Airlines ESB→BUD (1 stop)",
       "price": 364.0,
       "currency": "EUR",
       "details": {
@@ -76,7 +76,7 @@
     {
       "id": "F4",
       "kind": "flight",
-      "title": "Turkish Airlines ESB→BUD (1 aktarma)",
+      "title": "Turkish Airlines ESB→BUD (1 stop)",
       "price": 301.0,
       "currency": "EUR",
       "details": {
@@ -98,7 +98,7 @@
     {
       "id": "F5",
       "kind": "flight",
-      "title": "Turkish Airlines ESB→BUD (1 aktarma)",
+      "title": "Turkish Airlines ESB→BUD (1 stop)",
       "price": 352.0,
       "currency": "EUR",
       "details": {
@@ -120,7 +120,7 @@
     {
       "id": "F6",
       "kind": "flight",
-      "title": "Turkish Airlines ESB→BUD (1 aktarma)",
+      "title": "Turkish Airlines ESB→BUD (1 stop)",
       "price": 383.0,
       "currency": "EUR",
       "details": {
@@ -142,7 +142,7 @@
     {
       "id": "F7",
       "kind": "flight",
-      "title": "Turkish Airlines ESB→BUD (1 aktarma)",
+      "title": "Turkish Airlines ESB→BUD (1 stop)",
       "price": 383.0,
       "currency": "EUR",
       "details": {
@@ -164,7 +164,7 @@
     {
       "id": "F8",
       "kind": "flight",
-      "title": "Turkish Airlines, Air Serbia ESB→BUD (2 aktarma)",
+      "title": "Turkish Airlines, Air Serbia ESB→BUD (2 stops)",
       "price": 498.0,
       "currency": "EUR",
       "details": {
@@ -186,7 +186,7 @@
     {
       "id": "F9",
       "kind": "flight",
-      "title": "SunExpress, Lufthansa ESB→BUD (1 aktarma)",
+      "title": "SunExpress, Lufthansa ESB→BUD (1 stop)",
       "price": 776.0,
       "currency": "EUR",
       "details": {
@@ -208,7 +208,7 @@
     {
       "id": "F10",
       "kind": "flight",
-      "title": "SunExpress, Lufthansa ESB→BUD (1 aktarma)",
+      "title": "SunExpress, Lufthansa ESB→BUD (1 stop)",
       "price": 1470.0,
       "currency": "EUR",
       "details": {
@@ -230,7 +230,7 @@
     {
       "id": "F11",
       "kind": "flight",
-      "title": "Turkish Airlines, Lufthansa ESB→BUD (2 aktarma)",
+      "title": "Turkish Airlines, Lufthansa ESB→BUD (2 stops)",
       "price": 2354.0,
       "currency": "EUR",
       "details": {
@@ -252,7 +252,7 @@
     {
       "id": "H1",
       "kind": "hotel",
-      "title": "Luxurious Apartment in the heart of Budapest (4 gece)",
+      "title": "Luxurious Apartment in the heart of Budapest (4 nights)",
       "price": 178.0,
       "currency": "EUR",
       "details": {
@@ -273,7 +273,7 @@
     {
       "id": "H2",
       "kind": "hotel",
-      "title": "City Centre Loft Next to Synagogue - One-Bedroom Apartment (4 gece)",
+      "title": "City Centre Loft Next to Synagogue - One-Bedroom Apartment (4 nights)",
       "price": 120.0,
       "currency": "EUR",
       "details": {
@@ -294,7 +294,7 @@
     {
       "id": "H3",
       "kind": "hotel",
-      "title": "Riverside City - Studio (4 gece)",
+      "title": "Riverside City - Studio (4 nights)",
       "price": 163.0,
       "currency": "EUR",
       "details": {
@@ -315,7 +315,7 @@
     {
       "id": "H4",
       "kind": "hotel",
-      "title": "L1 City Centre Loft (4 gece)",
+      "title": "L1 City Centre Loft (4 nights)",
       "price": 119.0,
       "currency": "EUR",
       "details": {
@@ -336,7 +336,7 @@
     {
       "id": "H5",
       "kind": "hotel",
-      "title": "Top Central Location - Modern Luxury - Apartment (4 gece)",
+      "title": "Top Central Location - Modern Luxury - Apartment (4 nights)",
       "price": 159.0,
       "currency": "EUR",
       "details": {
@@ -357,7 +357,7 @@
     {
       "id": "H6",
       "kind": "hotel",
-      "title": "Prestige Hotel Budapest (4 gece)",
+      "title": "Prestige Hotel Budapest (4 nights)",
       "price": 422.0,
       "currency": "EUR",
       "details": {
@@ -378,7 +378,7 @@
     {
       "id": "H7",
       "kind": "hotel",
-      "title": "MEININGER Budapest Great Market Hall (4 gece)",
+      "title": "MEININGER Budapest Great Market Hall (4 nights)",
       "price": 42.0,
       "currency": "EUR",
       "details": {
@@ -399,7 +399,7 @@
     {
       "id": "H8",
       "kind": "hotel",
-      "title": "Novotel Budapest Danube (4 gece)",
+      "title": "Novotel Budapest Danube (4 nights)",
       "price": 301.0,
       "currency": "EUR",
       "details": {
@@ -420,7 +420,7 @@
     {
       "id": "H9",
       "kind": "hotel",
-      "title": "Eurostars Ambassador (4 gece)",
+      "title": "Eurostars Ambassador (4 nights)",
       "price": 247.0,
       "currency": "EUR",
       "details": {
@@ -441,7 +441,7 @@
     {
       "id": "H10",
       "kind": "hotel",
-      "title": "B&B Hotel Budapest City (4 gece)",
+      "title": "B&B Hotel Budapest City (4 nights)",
       "price": 219.0,
       "currency": "EUR",
       "details": {
@@ -462,7 +462,7 @@
     {
       "id": "H11",
       "kind": "hotel",
-      "title": "Monastery Boutique Hotel Budapest (4 gece)",
+      "title": "Monastery Boutique Hotel Budapest (4 nights)",
       "price": 277.0,
       "currency": "EUR",
       "details": {
@@ -483,7 +483,7 @@
     {
       "id": "H12",
       "kind": "hotel",
-      "title": "Rumor Rooms (4 gece)",
+      "title": "Rumor Rooms (4 nights)",
       "price": 347.0,
       "currency": "EUR",
       "details": {
@@ -504,7 +504,7 @@
     {
       "id": "H13",
       "kind": "hotel",
-      "title": "Radisson Blu Beke Hotel, Budapest (4 gece)",
+      "title": "Radisson Blu Beke Hotel, Budapest (4 nights)",
       "price": 316.0,
       "currency": "EUR",
       "details": {
@@ -525,7 +525,7 @@
     {
       "id": "H14",
       "kind": "hotel",
-      "title": "Nova City Apartments (4 gece)",
+      "title": "Nova City Apartments (4 nights)",
       "price": 176.0,
       "currency": "EUR",
       "details": {
@@ -546,7 +546,7 @@
     {
       "id": "H15",
       "kind": "hotel",
-      "title": "Radisson Hotel Budapest BudaPart (4 gece)",
+      "title": "Radisson Hotel Budapest BudaPart (4 nights)",
       "price": 274.0,
       "currency": "EUR",
       "details": {
@@ -567,7 +567,7 @@
     {
       "id": "H16",
       "kind": "hotel",
-      "title": "Hotel Rum Budapest (4 gece)",
+      "title": "Hotel Rum Budapest (4 nights)",
       "price": 280.0,
       "currency": "EUR",
       "details": {
@@ -588,7 +588,7 @@
     {
       "id": "H17",
       "kind": "hotel",
-      "title": "Danubius Hotel Astoria (4 gece)",
+      "title": "Danubius Hotel Astoria (4 nights)",
       "price": 264.0,
       "currency": "EUR",
       "details": {
@@ -609,7 +609,7 @@
     {
       "id": "H18",
       "kind": "hotel",
-      "title": "Eurostars Palazzo Zichy (4 gece)",
+      "title": "Eurostars Palazzo Zichy (4 nights)",
       "price": 198.0,
       "currency": "EUR",
       "details": {
@@ -630,7 +630,7 @@
     {
       "id": "H19",
       "kind": "hotel",
-      "title": "Boutique Hotel Budapest (4 gece)",
+      "title": "Boutique Hotel Budapest (4 nights)",
       "price": 287.0,
       "currency": "EUR",
       "details": {
@@ -651,7 +651,7 @@
     {
       "id": "H20",
       "kind": "hotel",
-      "title": "Ikonik Parlament (4 gece)",
+      "title": "Ikonik Parlament (4 nights)",
       "price": 243.0,
       "currency": "EUR",
       "details": {

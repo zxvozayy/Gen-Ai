@@ -10,7 +10,7 @@
     {
       "id": "F1",
       "kind": "flight",
-      "title": "Pegasus ESB→BCN (1 aktarma)",
+      "title": "Pegasus ESB→BCN (1 stop)",
       "price": 323.0,
       "currency": "EUR",
       "details": {
@@ -32,7 +32,7 @@
     {
       "id": "F2",
       "kind": "flight",
-      "title": "Pegasus ESB→BCN (1 aktarma)",
+      "title": "Pegasus ESB→BCN (1 stop)",
       "price": 350.0,
       "currency": "EUR",
       "details": {
@@ -54,7 +54,7 @@
     {
       "id": "F3",
       "kind": "flight",
-      "title": "Pegasus ESB→BCN (1 aktarma)",
+      "title": "Pegasus ESB→BCN (1 stop)",
       "price": 354.0,
       "currency": "EUR",
       "details": {
@@ -76,7 +76,7 @@
     {
       "id": "F4",
       "kind": "flight",
-      "title": "Turkish Airlines ESB→BCN (1 aktarma)",
+      "title": "Turkish Airlines ESB→BCN (1 stop)",
       "price": 409.0,
       "currency": "EUR",
       "details": {
@@ -98,7 +98,7 @@
     {
       "id": "F5",
       "kind": "flight",
-      "title": "Pegasus ESB→BCN (1 aktarma)",
+      "title": "Pegasus ESB→BCN (1 stop)",
       "price": 295.0,
       "currency": "EUR",
       "details": {
@@ -120,7 +120,7 @@
     {
       "id": "F6",
       "kind": "flight",
-      "title": "Turkish Airlines ESB→BCN (1 aktarma)",
+      "title": "Turkish Airlines ESB→BCN (1 stop)",
       "price": 428.0,
       "currency": "EUR",
       "details": {
@@ -142,7 +142,7 @@
     {
       "id": "F7",
       "kind": "flight",
-      "title": "Turkish Airlines ESB→BCN (1 aktarma)",
+      "title": "Turkish Airlines ESB→BCN (1 stop)",
       "price": 428.0,
       "currency": "EUR",
       "details": {
@@ -164,7 +164,7 @@
     {
       "id": "F8",
       "kind": "flight",
-      "title": "Turkish Airlines ESB→BCN (1 aktarma)",
+      "title": "Turkish Airlines ESB→BCN (1 stop)",
       "price": 511.0,
       "currency": "EUR",
       "details": {
@@ -186,7 +186,7 @@
     {
       "id": "F9",
       "kind": "flight",
-      "title": "SunExpress, Lufthansa ESB→BCN (1 aktarma)",
+      "title": "SunExpress, Lufthansa ESB→BCN (1 stop)",
       "price": 673.0,
       "currency": "EUR",
       "details": {
@@ -208,7 +208,7 @@
     {
       "id": "F10",
       "kind": "flight",
-      "title": "SunExpress, Lufthansa ESB→BCN (1 aktarma)",
+      "title": "SunExpress, Lufthansa ESB→BCN (1 stop)",
       "price": 753.0,
       "currency": "EUR",
       "details": {
@@ -230,7 +230,7 @@
     {
       "id": "F11",
       "kind": "flight",
-      "title": "Pegasus, Iberia ESB→BCN (2 aktarma)",
+      "title": "Pegasus, Iberia ESB→BCN (2 stops)",
       "price": 809.0,
       "currency": "EUR",
       "details": {
@@ -252,7 +252,7 @@
     {
       "id": "F12",
       "kind": "flight",
-      "title": "Pegasus, Iberia ESB→BCN (2 aktarma)",
+      "title": "Pegasus, Iberia ESB→BCN (2 stops)",
       "price": 1309.0,
       "currency": "EUR",
       "details": {
@@ -274,7 +274,7 @@
     {
       "id": "H1",
       "kind": "hotel",
-      "title": "Room in Plaza España (4 gece)",
+      "title": "Room in Plaza España (4 nights)",
       "price": 164.0,
       "currency": "EUR",
       "details": {
@@ -295,7 +295,7 @@
     {
       "id": "H2",
       "kind": "hotel",
-      "title": "Nice room in the center (4 gece)",
+      "title": "Nice room in the center (4 nights)",
       "price": 144.0,
       "currency": "EUR",
       "details": {
@@ -316,7 +316,7 @@
     {
       "id": "H3",
       "kind": "hotel",
-      "title": "Double Room Rambla (4 gece)",
+      "title": "Double Room Rambla (4 nights)",
       "price": 144.0,
       "currency": "EUR",
       "details": {
@@ -337,7 +337,7 @@
     {
       "id": "H4",
       "kind": "hotel",
-      "title": "Double Room (4 gece)",
+      "title": "Double Room (4 nights)",
       "price": 157.0,
       "currency": "EUR",
       "details": {
@@ -358,7 +358,7 @@
     {
       "id": "H5",
       "kind": "hotel",
-      "title": "Double room (4 gece)",
+      "title": "Double room (4 nights)",
       "price": 175.0,
       "currency": "EUR",
       "details": {
@@ -379,7 +379,7 @@
     {
       "id": "H6",
       "kind": "hotel",
-      "title": "Generator Barcelona (4 gece)",
+      "title": "Generator Barcelona (4 nights)",
       "price": 85.0,
       "currency": "EUR",
       "details": {
@@ -400,7 +400,7 @@
     {
       "id": "H7",
       "kind": "hotel",
-      "title": "Hotel Arc La Rambla (4 gece)",
+      "title": "Hotel Arc La Rambla (4 nights)",
       "price": 337.0,
       "currency": "EUR",
       "details": {
@@ -421,7 +421,7 @@
     {
       "id": "H8",
       "kind": "hotel",
-      "title": "Casa Gràcia (4 gece)",
+      "title": "Casa Gràcia (4 nights)",
       "price": 67.0,
       "currency": "EUR",
       "details": {
@@ -442,7 +442,7 @@
     {
       "id": "H9",
       "kind": "hotel",
-      "title": "The Central House Barcelona Gracia (4 gece)",
+      "title": "The Central House Barcelona Gracia (4 nights)",
       "price": 60.0,
       "currency": "EUR",
       "details": {
@@ -463,7 +463,7 @@
     {
       "id": "H10",
       "kind": "hotel",
-      "title": "Hotel BESTPRICE Diagonal (4 gece)",
+      "title": "Hotel BESTPRICE Diagonal (4 nights)",
       "price": 251.0,
       "currency": "EUR",
       "details": {
@@ -484,7 +484,7 @@
     {
       "id": "H11",
       "kind": "hotel",
-      "title": "Petit Palace Aston (4 gece)",
+      "title": "Petit Palace Aston (4 nights)",
       "price": 266.0,
       "currency": "EUR",
       "details": {
@@ -505,7 +505,7 @@
     {
       "id": "H12",
       "kind": "hotel",
-      "title": "B Hotel (4 gece)",
+      "title": "B Hotel (4 nights)",
       "price": 327.0,
       "currency": "EUR",
       "details": {
@@ -526,7 +526,7 @@
     {
       "id": "H13",
       "kind": "hotel",
-      "title": "Hotel Barcelona Universal (4 gece)",
+      "title": "Hotel Barcelona Universal (4 nights)",
       "price": 326.0,
       "currency": "EUR",
       "details": {
@@ -547,7 +547,7 @@
     {
       "id": "H14",
       "kind": "hotel",
-      "title": "ibis Styles Barcelona Sant Joan Despi (4 gece)",
+      "title": "ibis Styles Barcelona Sant Joan Despi (4 nights)",
       "price": 276.0,
       "currency": "EUR",
       "details": {
@@ -568,7 +568,7 @@
     {
       "id": "H15",
       "kind": "hotel",
-      "title": "Hotel Lloret Ramblas Barcelona by Room00 (4 gece)",
+      "title": "Hotel Lloret Ramblas Barcelona by Room00 (4 nights)",
       "price": 269.0,
       "currency": "EUR",
       "details": {
@@ -589,7 +589,7 @@
     {
       "id": "H16",
       "kind": "hotel",
-      "title": "Hotel Market Barcelona. (4 gece)",
+      "title": "Hotel Market Barcelona. (4 nights)",
       "price": 244.0,
       "currency": "EUR",
       "details": {
@@ -610,7 +610,7 @@
     {
       "id": "H17",
       "kind": "hotel",
-      "title": "Hotel Duquesa de Cardona Barcelona (4 gece)",
+      "title": "Hotel Duquesa de Cardona Barcelona (4 nights)",
       "price": 440.0,
       "currency": "EUR",
       "details": {
@@ -631,7 +631,7 @@
     {
       "id": "H18",
       "kind": "hotel",
-      "title": "Travelodge Barcelona Poblenou (4 gece)",
+      "title": "Travelodge Barcelona Poblenou (4 nights)",
       "price": 211.0,
       "currency": "EUR",
       "details": {
@@ -652,7 +652,7 @@
     {
       "id": "H19",
       "kind": "hotel",
-      "title": "Hotel 1898 (4 gece)",
+      "title": "Hotel 1898 (4 nights)",
       "price": 524.0,
       "currency": "EUR",
       "details": {
@@ -673,7 +673,7 @@
     {
       "id": "H20",
       "kind": "hotel",
-      "title": "Andante (4 gece)",
+      "title": "Andante (4 nights)",
       "price": 334.0,
       "currency": "EUR",
       "details": {

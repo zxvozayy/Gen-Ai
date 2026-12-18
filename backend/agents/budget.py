@@ -32,12 +32,12 @@ def _eur_try(fallback: float) -> float:
             return fallback
 
 
-DEFAULT_INSTRUCTION = "Daha ucuz uçuş ve otel seç"
+DEFAULT_INSTRUCTION = "Choose a cheaper flight and hotel"
 
-SYSTEM_PROMPT = """Sen bir seyahat planının bütçe denetçisisin. Plan reddedildi.
-Ulaşım ve konaklama ajanına ne yapması gerektiğini tek, kısa bir Türkçe cümleyle yaz.
-Rakam, fiyat ya da tutar yazma.
-Cevabın şu JSON olsun: {"instruction": "..."}"""
+SYSTEM_PROMPT = """You are the budget auditor of a travel plan. The plan was rejected.
+Write, in one short English sentence, what the travel and accommodation agent should do.
+Do not write numbers, prices or amounts.
+Your answer must be this JSON: {"instruction": "..."}"""
 
 
 def _instruction(request: TripRequest, offers: list[Offer], selected_ids: list[str],
@@ -73,12 +73,12 @@ def run(
     for offer_id in selected_ids:
         offer = by_id.get(offer_id)
         if offer is None:  # uydurulmuş id
-            problems.append(f"Bilinmeyen teklif: {offer_id}")
+            problems.append(f"Unknown offer: {offer_id}")
             continue
         totals[offer.kind] += offer.price * rates[offer.currency]
     for kind, value in totals.items():
         if value == 0:
-            problems.append(f"Seçilmiş {kind} yok")
+            problems.append(f"No {kind} selected")
 
     amount, currency = cities.daily_cost(request.destination, config)
     daily = amount * rates[currency]
@@ -87,7 +87,7 @@ def run(
     total = totals["flight"] + totals["hotel"] + daily
     over = total - request.budget_try
     if over > 0:
-        problems.append(f"Bütçe {over:,.0f} TL aşıldı")
+        problems.append(f"Budget exceeded by {over:,.0f} TL")
 
     report = BudgetReport(
         flights_try=round(totals["flight"], 2),
