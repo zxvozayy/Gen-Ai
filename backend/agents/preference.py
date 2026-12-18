@@ -26,7 +26,7 @@ Fields:
 - is_travel_request: true if the message is about a trip; false if it is off topic (recipe, chat, homework)
 - origin: "ANK" (Ankara), "IST" (Istanbul), another city name, or null
 - destination: name of the city to visit (e.g. "Rome", "Vienna", "Tokyo") or null
-- start_date: "YYYY-MM-DD" or null. Resolve it relative to today's date. If only a month is given, take the first Friday of that month and note it in assumptions.
+- start_date: "YYYY-MM-DD" or null. Resolve it relative to today's date. Only if NO day number is written (just a month), take the first Friday of that month and note it in assumptions.
 - nights: integer or null. "weekend" means 2 nights.
 - travelers: integer; 1 if not stated
 - budget_try: the budget as a number if it is in Turkish lira ("40 bin", "40.000", "40,000", "40k" = 40000), otherwise or if missing null
@@ -80,6 +80,29 @@ def _extract(text: str, today: date, previous: TripRequest | None = None) -> Ext
     except ValidationError as error:
         retry = f"{user}\n\nYour previous answer did not match the schema:\n{error}\nPrevious answer: {json.dumps(raw, ensure_ascii=False)}"
         return Extraction.model_validate(llm.ask_json(SYSTEM, retry))
+
+
+# Ay adları fold() yazımıyla. Türkçede ek alır ("ocakta"), İngilizcede tam kelime aranır ("may", "maybe" değil)
+_TR_MONTHS = "ocak subat mart nisan mayis haziran temmuz agustos eylul ekim kasim aralik".split()
+_EN_MONTHS = "january february march april may june july august september october november december".split()
+_MONTH = "(?:" + "|".join([f"{m}\\w*" for m in _TR_MONTHS] + [f"{m}\\b" for m in _EN_MONTHS]) + ")"
+_DAY = r"(\d{1,2})(?:st|nd|rd|th|s?[iu]nd[ae]|[dt][ae])?"   # "11th", "5inde", "3unde", "20de"
+DATE_PATTERNS = [   # (desen, gün grubu, ay grubu); ilk uyan alınır
+    (rf"\b{_DAY}\s+(?:(?:to|and|ile|ve)\s+)?\d{{1,2}}(?:st|nd|rd|th)?\s+({_MONTH})", 1, 2),   # "11-15 ocak"
+    (rf"\b{_DAY}\s+(?:of\s+)?({_MONTH})", 1, 2),                                            # "11 January"
+    (rf"\b({_MONTH})\s+{_DAY}\b(?!\s*(?:night|gece|day|gun|people|person|kisi|travel))", 2, 1),  # "January 11"
+]
+
+
+def _written_day(text: str | None) -> tuple[int, int] | None:
+    """Metinde açıkça yazılmış (gün, ay). Model günü atlayıp ayın ilk cumasını seçebiliyor."""
+    message = fold(text or "")
+    for pattern, day_group, month_group in DATE_PATTERNS:
+        if found := re.search(pattern, message):
+            word = found.group(month_group)
+            month = next(i % 12 + 1 for i, name in enumerate(_TR_MONTHS + _EN_MONTHS) if word.startswith(name))
+            return int(found.group(day_group)), month
+    return None
 
 
 def _drop_unsupported(data: Extraction, text: str) -> list[str]:
@@ -157,6 +180,12 @@ def run(text: str, today: date | None = None,
     data.origin = _origin_code(data.origin)
     data.destination = _city_name(data.destination)
     notes = [f"Ignored because no supporting quote was found: {field}" for field in _drop_unsupported(data, text)]
+    if written := _written_day(data.evidence.get("start_date")) or _written_day(text):
+        day, month = written
+        try:   # yıl modelden; model tarih vermediyse bu yıl (geçmişse aşağıda bir yıl ileri alınır)
+            data.start_date = date(data.start_date.year if data.start_date else today.year, month, day)
+        except ValueError:   # "30 Şubat"
+            pass
     if previous:
         _inherit(data, previous, notes)
 

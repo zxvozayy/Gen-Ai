@@ -28,7 +28,7 @@ INDEX_NAME = "places_index.json"
 NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
 OVERPASS_URL = "https://overpass-api.de/api/interpreter"
 WIKIDATA_SPARQL_URL = "https://query.wikidata.org/sparql"
-USER_AGENT = "butcerota/0.1 (university project)"
+USER_AGENT = "budgetroute/0.1 (university project)"
 
 SIGHT_KM = 8        # gezilecek yerler: merkezden bu kadar km'lik kare (Dubai, Tokyo gibi yayvan şehirler)
 FOOD_KM = 3         # restoranlar: daha dar kare (cevap küçük kalsın)

@@ -645,3 +645,14 @@ def test_rome_vatican_is_one_visit(monkeypatch, interests, pace):
                    if n in ("Vatikan Müzeleri", "San Pietro Bazilikası")}
         if len(set(vatican.values())) > 1:          # yalnızca günde tek mekan varken ayrılabilir
             assert max(len(day) for day in by_day) <= 2, by_day
+
+
+def test_lunch_does_not_split_two_places_next_to_each_other():
+    """San Pietro ile Vatikan Müzeleri yan yana: yemek aralarına girip aynı yolu iki kez yürütmez."""
+    def place(name, lat, lon, category="history"):
+        return {"id": name, "name": name, "category": category, "lat": lat, "lon": lon}
+
+    group = [place("St. Peter's", 41.9022, 12.4537), place("Vatican Museums", 41.9065, 12.4536)]
+    meal = place("Trattoria", 41.8890, 12.4700, "food")
+    assert [p["name"] for p in activity.insert_meals([group], [meal])[0]] == \
+        ["St. Peter's", "Vatican Museums", "Trattoria"]

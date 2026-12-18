@@ -147,7 +147,7 @@ export default function Home() {
     <main className={`mx-auto flex flex-col p-3 ${empty ? "min-h-dvh max-w-4xl justify-center gap-6" : "max-w-7xl gap-3 lg:h-dvh lg:min-h-[640px]"}`}>
       <header className={`flex flex-wrap items-center gap-3 ${empty ? "rise flex-col text-center" : ""}`}>
         <h1 className={`font-extrabold ${empty ? "text-4xl md:text-5xl" : "text-xl"}`}>
-          <button type="button" onClick={goHome} title="Back to home">BütçeRota</button>
+          <button type="button" onClick={goHome} title="Back to home">BudgetRoute</button>
         </h1>
         <p className={`text-slate-600 ${empty ? "" : "hidden text-sm md:block"}`}>Agents research and check each other; every price shows its source.</p>
         {ready && (mockPrices || mockPlaces) && (
@@ -171,7 +171,7 @@ export default function Home() {
           id="request"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="e.g. From Ankara on 2 January 2027, 4 nights in Rome, 45,000 TL, I like history and food"
+          placeholder="e.g. From Ankara on 15 March, 4 nights in Rome, 45,000 TL, I like history and food"
           className="min-w-0 flex-1 rounded-xl bg-white px-4 py-2.5 placeholder:text-slate-400"
         />
         <button disabled={busy || !text.trim()} className="rounded-xl bg-accent px-8 py-2.5 font-bold text-white transition hover:brightness-110 active:scale-95 disabled:opacity-50">

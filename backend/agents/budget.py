@@ -19,7 +19,7 @@ def _eur_try(fallback: float) -> float:
     if os.environ.get("MODE", "live") != "live":
         return fallback
     try:
-        request = urllib.request.Request(RATE_URL, headers={"User-Agent": "butcerota/0.1"})
+        request = urllib.request.Request(RATE_URL, headers={"User-Agent": "budgetroute/0.1"})
         with urllib.request.urlopen(request, timeout=10) as response:
             rate = float(json.load(response)["rate"])
         RATE_CACHE.parent.mkdir(parents=True, exist_ok=True)

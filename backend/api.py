@@ -16,7 +16,7 @@ from backend.graph import build_graph
 
 load_dotenv()   # mevcut ortam değişkenlerini ezmez (testlerdeki MODE=mock korunur)
 
-app = FastAPI(title="BütçeRota")
+app = FastAPI(title="BudgetRoute")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000"],

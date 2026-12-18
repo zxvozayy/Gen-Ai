@@ -11,7 +11,7 @@ from pathlib import Path
 from backend.tools import osm
 
 DATA = Path(__file__).resolve().parents[1] / "data" / "cities.json"
-REGIONS = {"kapadokya": "Göreme", "cappadocia": "Göreme"}    # sık söylenen bölge adları
+REGIONS = {"kapadokya": "Göreme", "cappadocia": "Göreme", "marrakesh": "Marakeş"}   # bölge adları, farklı yazımlar
 
 
 @lru_cache(maxsize=1)

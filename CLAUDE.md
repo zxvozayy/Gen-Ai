@@ -1,4 +1,4 @@
-# BütçeRota — Claude için çalışma talimatı
+# BudgetRoute — Claude için çalışma talimatı
 
 Multi-agent seyahat araştırma asistanı. 4 kişilik üniversite ders projesi. Kullanıcıyla Türkçe konuş; kodda isimler İngilizce, yorumlar Türkçe.
 

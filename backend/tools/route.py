@@ -21,7 +21,7 @@ EXACT_LIMIT = 7     # bu kadar mekana kadar tüm sıralamalar denenir (7! = 5040
 Point = tuple[float, float]   # (enlem, boylam)
 
 FOOT_TABLE_URL = "https://routing.openstreetmap.de/routed-foot/table/v1/driving/"
-USER_AGENT = "butcerota/0.1 (universite ders projesi)"
+USER_AGENT = "budgetroute/0.1 (universite ders projesi)"
 CACHE_DIR = Path(__file__).resolve().parents[2] / "data" / "cache"
 _lock = threading.Lock()
 _last_request = [0.0]

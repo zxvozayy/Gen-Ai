@@ -22,7 +22,7 @@ from backend.tools.route import distance_km
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 OUT = DATA / "cities.json"
-USER_AGENT = "butcerota/0.1 (universite ders projesi)"
+USER_AGENT = "budgetroute/0.1 (universite ders projesi)"
 AIRPORTS_URL = "https://davidmegginson.github.io/ourairports-data/airports.csv"
 # Fiyat düzeyi = tüketimde satın alma gücü paritesi / döviz kuru (en son yayımlanan yıl)
 BANK_URL = "https://api.worldbank.org/v2/country/all/indicator/{}?format=json&date=2018:2026&per_page=4000"
