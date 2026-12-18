@@ -227,6 +227,7 @@ def select(request: TripRequest, offers: list[Offer], feedback: Feedback | None,
         style = spending_style(request, flights, hotels, money, rates)
         chosen, reason, problem = _llm_select(request, flights, hotels, feedback, rates, limit, guide, style)
         if chosen:
+            chosen = cheaper_twin(request, chosen, flights, notes)
             total = sum(to_try(o, rates) for o in offers if o.id in chosen)
             if guide is not None and total > guide:
                 # LLM'in "bütçeye uygun" gibi gerekçesi yanlış olur; doğrusunu kod yazar.
@@ -236,6 +237,24 @@ def select(request: TripRequest, offers: list[Offer], feedback: Feedback | None,
             return chosen
         notes.append(f"The LLM selection could not be used ({problem}); chose by rule.")
     return rule_select(flights, hotels, feedback, rates, limit)
+
+
+def cheaper_twin(request: TripRequest, chosen: list[str], flights: list[Offer], notes: list[str]) -> list[str]:
+    """Seçilen uçuştan daha ucuz olup aktarması, süresi ve saatleri daha kötü olmayan uçuş varsa onu alır.
+    Kullanıcı bir havayolu istediyse karışmaz."""
+    picked = next((o for o in flights if o.id in chosen), None)
+    wishes = fold(request.wishes)
+    airlines = {fold(part) for o in flights for part in (o.details.get("airline") or "").split(",") if part.strip()}
+    if not picked or not flight_minutes(picked) or any(name in wishes for name in airlines | {"thy"}):
+        return chosen
+    better = [o for o in flights
+              if o.price < picked.price and (o.details.get("stops") or 0) <= (picked.details.get("stops") or 0)
+              and (flight_minutes(o) or 1e9) <= flight_minutes(picked) and len(odd_hours(o)) <= len(odd_hours(picked))]
+    if not better:
+        return chosen
+    best = min(better, key=lambda o: o.price)
+    notes.append("I switched to a cheaper flight that is just as good: no more stops and not longer.")
+    return [best.id if i == picked.id else i for i in chosen]
 
 
 def true_claims(text: str, request: TripRequest, chosen: list[Offer]) -> bool:

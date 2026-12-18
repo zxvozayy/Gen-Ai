@@ -30,7 +30,7 @@ def _post(body: dict, timeout: int) -> dict:
         headers={
             "Authorization": f"Bearer {os.environ['LLM_API_KEY']}",
             "Content-Type": "application/json",
-            "User-Agent": "butcerota/0.1",
+            "User-Agent": "budgetroute/0.1",
         },
     )
     with urllib.request.urlopen(request, timeout=timeout) as response:
@@ -47,7 +47,7 @@ def _parse(content: str) -> dict:
 
 
 def ask_json(system: str, user: str, timeout: int = 30) -> dict:
-    """LLM'den JSON cevap alır. Kota/sunucu hatası ya da zaman aşımında bir kez tekrar dener."""
+    """LLM'den JSON cevap alır. Kota/sunucu hatası, zaman aşımı ya da okunamayan cevapta tekrar dener."""
     body = {
         "temperature": 0.2,
         "response_format": {"type": "json_object"},
@@ -59,14 +59,31 @@ def ask_json(system: str, user: str, timeout: int = 30) -> dict:
     models = _models()
     for index, model in enumerate(models):
         try:
-            return _parse(_send({**body, "model": model}, timeout)["choices"][0]["message"]["content"])
-        except (QuotaError, SlowError):
+            return _ask({**body, "model": model}, timeout)
+        except (QuotaError, SlowError, BadAnswer):
             if index == len(models) - 1:
                 raise
 
 
+def _ask(body: dict, timeout: int) -> dict:
+    """Cevap JSON nesnesi değilse aynı modelden bir kez daha ister."""
+    for attempt in (1, 2):
+        reply = _send(body, timeout)
+        try:
+            answer = _parse(reply["choices"][0]["message"]["content"])
+            if isinstance(answer, dict):
+                return answer
+        except (ValueError, KeyError, IndexError, TypeError, AttributeError):
+            pass
+    raise BadAnswer("The AI service returned an unreadable answer")
+
+
 class QuotaError(RuntimeError):
     """429: bu modelin ücretsiz kotası şimdilik doldu."""
+
+
+class BadAnswer(RuntimeError):
+    """Model iki denemede de okunabilir JSON vermedi."""
 
 
 class SlowError(RuntimeError):

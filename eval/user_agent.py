@@ -170,7 +170,8 @@ def tercih() -> None:
             o.kind == "flight" and o.details.get("stops") == 0 for o in direct.offers):
         fail("istek", "direkt uçuş varken aktarmalı seçildi")
     lux = plan("istek", BASE.replace("60 bin", "200 bin") + ", lüks bir otel istiyorum")
-    if lux and base and lux.hotel.price <= base.hotel.price:
+    best = max((o.details.get("rating") or 0 for o in lux.offers if o.kind == "hotel"), default=0) if lux else 0
+    if lux and base and lux.hotel.price <= base.hotel.price and (lux.hotel.details.get("rating") or 0) < best:
         fail("istek", "lüks otel istendi ama daha pahalı/iyi otel seçilmedi")
 
 

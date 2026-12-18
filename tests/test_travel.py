@@ -387,3 +387,19 @@ def test_missing_direct_flight_is_said_in_both_languages(monkeypatch, wish):
     monkeypatch.setattr(travel, "load_offers", lambda req, notes=None: offers)
     _, _, notes = travel.plan(request().model_copy(update={"wishes": wish}), None)
     assert any("could not find a direct flight" in note for note in notes)
+
+
+def _flight(offer_id, price, stops, minutes, airline="AJet"):
+    base = next(o for o in travel.load_snapshot(request()) if o.kind == "flight")
+    details = {**base.details, "stops": stops, "duration_min": minutes, "airline": airline,
+               "depart": "2027-01-11 08:00", "arrive": "2027-01-11 12:00", "return_depart": None}
+    return base.model_copy(update={"id": offer_id, "price": price, "details": details})
+
+
+def test_cheaper_flight_that_is_as_good_wins():
+    flights = [_flight("F1", 600, 1, 500, "Turkish Airlines"), _flight("F2", 300, 1, 400, "Pegasus"),
+               _flight("F3", 200, 2, 300)]                     # daha ucuz ama daha çok aktarmalı
+    notes = []
+    assert travel.cheaper_twin(request(), ["F1", "H1"], flights, notes) == ["F2", "H1"] and notes
+    thy = request().model_copy(update={"wishes": "THY ile gitmek istiyorum"})
+    assert travel.cheaper_twin(thy, ["F1", "H1"], flights, []) == ["F1", "H1"]

@@ -214,3 +214,24 @@ def test_model_with_daily_quota_used_up_is_skipped(monkeypatch):
     real.ask_json("s", "u")
     real.ask_json("s", "u")
     assert used == ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.1-flash-lite"]
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("From Ankara on 11 January, 4 nights", (11, 1)), ("January 11th from Istanbul", (11, 1)),
+    ("ISTANBUL'DAN 20 SUBAT 3 GECE", (20, 2)), ("martin 5inde 5 gece", (5, 3)), ("15 Ocakta üç gece", (15, 1)),
+    ("11-15 ocak arası", (11, 1)), ("in January 4 nights", None), ("ocak ayında 4 gece", None),
+])
+def test_written_day_is_read_by_code(text, expected):
+    assert preference._written_day(text) == expected
+
+
+def test_model_cannot_replace_the_written_day(monkeypatch):
+    """Model "11 January" için ayın ilk cumasını (1 Ocak) döndürürse kod cümledeki günü kullanır."""
+    text = "From Ankara on 11 January, 4 nights in Rome, 60,000 TL"
+    wrong = preference.Extraction(origin="ANK", destination="Rome", start_date=date(2027, 1, 1), nights=4,
+                                  budget_try=60000, evidence={"origin": "Ankara", "destination": "Rome",
+                                  "start_date": "11 January", "nights": "4 nights", "budget_try": "60,000 TL"})
+    monkeypatch.setenv("MODE", "live")
+    monkeypatch.setattr(preference, "_extract", lambda *a: wrong)
+    request, _ = preference.run(text, today=date(2026, 12, 18))
+    assert request.start_date == date(2027, 1, 11)

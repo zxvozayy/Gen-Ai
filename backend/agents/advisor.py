@@ -41,7 +41,7 @@ def cautions_for(offers: list[Offer], selected_ids: list[str], places: list[Plac
     if any(x.source.mode == "mock" for x in [*chosen, *places]):
         cautions.append("This plan contains sample data; do not treat it as real prices.")
     if any((d.walking_minutes or 0) > LONG_WALK_MINUTES for d in days):
-        cautions.append("On some days the places are far apart; use public transport.")
+        cautions.append("Some days add up to more than an hour of walking; take a bus or taxi for part of it.")
     return cautions
 
 

@@ -30,6 +30,7 @@ MAX_ROUTE_SEARCHES = 6      # plan başına en fazla rota araması (SerpApi kota
 # (Sistina Şapeli orada Apostolik Saray'ın parçası, oysa yalnızca Vatikan Müzeleri turuyla giriliyor).
 SAME_VISIT = {"Q2943": "Q182955", "Q145093": "Q182955"}     # Sistina ve Apostolik Saray
 SAME_DAY = [("Q182955", "Q12512")]       # yan yana büyük duraklar: Vatikan Müzeleri + San Pietro
+NEXT_DOOR_KM = 0.6                       # bundan yakın iki durağın arasına yemek konmaz
 # Restoran seçimi: zincir tarzı hızlı yemek önerilmez, şehrin mutfağı öne alınır (puan verisi yok).
 FAST_FOOD = {"burger", "hot_dog", "sandwich", "chicken", "fast_food"}
 LOCAL_FOOD = {"Roma": {"italian", "roman"}, "Barselona": {"spanish", "catalan", "tapas", "mediterranean"},
@@ -227,7 +228,7 @@ def plan_routes(days: list[DayPlan], places: list[Place], hotel: route.Point | N
     if rides:
         text = f"I worked out the routes; I suggest public transport instead of walking in {len(rides)} place(s). " + " | ".join(rides)
     else:
-        text = "I worked out the routes; the stops are within walking distance."
+        text = "I worked out the routes; no single leg needs public transport."
     if failed or len(long) > MAX_ROUTE_SEARCHES:
         text += " Line information could not be fetched for some long routes; check the map link."
     return result, text
@@ -719,6 +720,10 @@ def insert_meals(groups: list[list[dict]], foods: list[dict], start: date | None
             result.append(group)
             continue
         middle = (len(group) + 1) // 2
+        while middle < len(group) and route.distance_km(   # yan yana iki durak bölünmez, yemek sonraya
+                group[middle - 1]["lat"], group[middle - 1]["lon"],
+                group[middle]["lat"], group[middle]["lon"]) < NEXT_DOOR_KM:
+            middle += 1
         before, after = group[middle - 1], (group[middle] if middle < len(group) else None)
 
         def detour(meal: dict) -> float:
@@ -778,7 +783,7 @@ def rule_note(group: list[dict], rainy: bool = False, minutes: int | None = None
     start = f"Around {named}" if named else "Route of the day"
     near = ""
     if len(group) > 1:
-        near = (" The distances between places are long; public transport is more comfortable."
+        near = (" There is a lot of walking on this day; public transport or a taxi helps."
                 if (minutes or 0) > LONG_WALK_MINUTES else " The places are within walking distance of each other.")
     short = {"arrival": " The program is kept short because it is the arrival day.",
              "departure": " Only a morning program because it is the departure day."}.get(travel, "")

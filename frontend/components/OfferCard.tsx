@@ -48,7 +48,7 @@ export default function OfferCard({ offer, totalTry, nights, travelers }: { offe
         <p className="text-sm text-slate-600">
           {[
             offer.currency !== "TRY" && money(offer.price, offer.currency),
-            d.rating != null && `${d.rating} / 5 rating`,
+            d.rating != null && `${Math.round(Number(d.rating) * 10) / 10} / 5 rating`,
             flight && stops,
           ].filter(Boolean).join(" · ")}
         </p>

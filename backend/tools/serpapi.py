@@ -79,7 +79,7 @@ def _request_with_fallback_keys(params: dict, timeout: int) -> dict:
     problems = []
     for number, key in enumerate(keys, start=1):
         url = ENDPOINT + "?" + urllib.parse.urlencode({**params, "api_key": key})
-        req = urllib.request.Request(url, headers={"User-Agent": "butcerota/0.1"})
+        req = urllib.request.Request(url, headers={"User-Agent": "budgetroute/0.1"})
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 response = json.load(resp)

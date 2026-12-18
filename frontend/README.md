@@ -1,4 +1,4 @@
-# BütçeRota arayüzü
+# BudgetRoute arayüzü
 
 En kolayı: proje kökündeki `baslat.bat` dosyasına çift tıkla. Elle açmak istersen iki terminal gerekir.
 

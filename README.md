@@ -1,4 +1,4 @@
-# BütçeRota: Multi-Agent Seyahat Araştırma Asistanı
+# BudgetRoute: Multi-Agent Seyahat Araştırma Asistanı
 
 Kullanıcı ne istediğini yazar; **altı ajan** birlikte uçuş, otel ve gezilecek yerleri araştırır, birbirini denetler ve her fiyatın kaynağı görünen bir öneri çıkarır.
 

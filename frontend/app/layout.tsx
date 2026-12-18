@@ -6,7 +6,7 @@ import "./globals.css";
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin", "latin-ext"] });
 
 export const metadata: Metadata = {
-  title: "BütçeRota",
+  title: "BudgetRoute",
   description: "Multi-agent travel research assistant",
 };
 
