@@ -8,7 +8,7 @@ export type Source = {
 
 export type Offer = {
   id: string;
-  kind: "flight" | "hotel";
+  kind: "flight" | "road" | "transfer" | "hotel";
   title: string;
   price: number;
   currency: "EUR" | "TRY";
@@ -25,6 +25,23 @@ export type Offer = {
     checkout?: string | null;
     lat?: number | null;
     lon?: number | null;
+    duration_min?: number | null;
+    logo?: string | null;
+    from_code?: string | null;
+    to_code?: string | null;
+    via?: string[];
+    return_from?: string | null;
+    return_to?: string | null;
+    return_via?: string[];
+    return_duration_min?: number | null;
+    image?: string | null;
+    reviews?: number | null;
+    stars?: number | null;
+    drive_minutes?: number | null;
+    transit_minutes?: number | null;
+    lines?: string[];
+    maps_url?: string | null;
+    bus_url?: string | null;
   };
   source: Source;
 };

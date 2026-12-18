@@ -8,7 +8,7 @@ AgentName = Literal["preference", "travel", "activity", "budget", "verifier", "a
 
 
 class TripRequest(BaseModel):
-    origin: str                      # "ANK" | "IST"
+    origin: str                      # "ANK" | "IST" ya da başka bir Türkiye şehri ("İzmir")
     destination: str | None          # None: Tercih Analisti önerir
     start_date: date
     nights: int
@@ -28,7 +28,7 @@ class Source(BaseModel):
 
 class Offer(BaseModel):
     id: str
-    kind: Literal["flight", "hotel"]
+    kind: Literal["flight", "road", "transfer", "hotel"]   # road/transfer: karayolu, bilet fiyatı yok
     title: str
     price: float                     # tüm yolcular ve geceler için toplam
     currency: str                    # "EUR", "TRY"
@@ -114,7 +114,6 @@ class Recommendation(BaseModel):
     links: list[Link] = []
 
 
-ORIGINS = ["ANK", "IST"]
 # Numbeo verisi ve kayıtlı uçuş/otel yedeği olan 6 şehir. Planlanabilen bütün şehirler: backend/cities.py
 CITIES = ["Roma", "Barselona", "Belgrad", "Saraybosna", "Budapeşte", "Tiflis"]
 

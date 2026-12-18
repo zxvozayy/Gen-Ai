@@ -194,8 +194,8 @@ def takip() -> None:
 def uc() -> None:
     for text, expected in [
         ("merhaba", "plan trips"), ("bana menemen tarifi ver", "plan trips"), ("Roma'ya gitmek istiyorum", "budget"),
-        ("İzmir'den 11 Ocak'ta 4 gece Roma, 60 bin TL", "Istanbul"),
-        ("Ankara'dan 11 Ocak'ta 4 gece Atlantis, 60 bin TL", "Atlantis"),
+        ("Berlin'den 11 Ocak'ta 4 gece Roma, 60 bin TL", "start in Turkey"),
+        ("Ankara'dan 11 Ocak'ta 4 gece Qwzxville, 60 bin TL", "Qwzxville"),
         ("Ankara'dan 11 Ocak'ta 4 gece Roma, 900 euro", "Turkish lira"),
         ("Ankara'dan 11 Ocak'ta 1 gece Roma, 30 bin TL", "nights"),
         ("Ankara'dan 3 Mart 2026'da 4 gece Roma, 60 bin TL", "date"),

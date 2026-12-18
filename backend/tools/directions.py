@@ -57,7 +57,7 @@ def transit(start: tuple[float, float], end: tuple[float, float]) -> dict:
     tomorrow = datetime.now(timezone.utc).date() + timedelta(days=1)
     local_offset = round(start[1] / 15)          # boylamdan yaklaşık saat farkı
     daytime = datetime.combine(tomorrow, time(11, 0), tzinfo=timezone.utc) - timedelta(hours=local_offset)
-    raw, _, _ = serpapi.search({
+    params = {
         "engine": "google_maps_directions",
         "start_coords": f"{start[0]:.5f},{start[1]:.5f}",
         "end_coords": f"{end[0]:.5f},{end[1]:.5f}",
@@ -65,7 +65,14 @@ def transit(start: tuple[float, float], end: tuple[float, float]) -> dict:
         "time": f"depart_at:{int(daytime.timestamp())}",
         "distance_unit": "0",
         "hl": "en",
-    })
+    }
+    try:
+        raw, _, _ = serpapi.search(params)
+    except RuntimeError as error:
+        if "any results" not in str(error):
+            raise
+        # toplu taşıma verisi yok (küçük ilçeler): en azından araç süresi alınır
+        raw, _, _ = serpapi.search({**{k: v for k, v in params.items() if k != "time"}, "travel_mode": "0"})
     found = parse(raw)
     cache.put("rota", key, found)
     return found

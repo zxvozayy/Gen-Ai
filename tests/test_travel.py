@@ -74,11 +74,13 @@ def test_parse_flights_and_hotels():
     assert flights[0].details["airline"] == "AJet, Turkish"
     assert flights[0].details["arrive"] == "2027-03-12 12:00"
     assert set(flights[0].details) == {"airline", "depart", "arrive", "return_depart",
-                                       "return_arrive", "stops", "rating", "duration_min"}
+                                       "return_arrive", "stops", "rating", "duration_min",
+                                       "logo", "from_code", "to_code", "via"}
     hotels = serpapi.parse_hotels(FAKE_HOTELS, 4, NOW, "cache")
     assert [h.price for h in hotels] == [400, 200]
     assert hotels[0].details["lat"] == 41.9
-    assert set(hotels[0].details) == {"rating", "address", "checkin", "checkout", "lat", "lon"}
+    assert set(hotels[0].details) == {"rating", "address", "checkin", "checkout", "lat", "lon",
+                                      "image", "reviews", "stars"}
     assert all(o.source.provider == "serpapi" and o.currency == "EUR" for o in flights + hotels)
     assert hotels[1].source.mode == "cache"
 

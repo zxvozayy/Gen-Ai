@@ -68,7 +68,7 @@ def run(
     rates["EUR"] = _eur_try(rates["EUR"])
     by_id = {o.id: o for o in offers}
 
-    totals = {"flight": 0.0, "hotel": 0.0}
+    totals = {"flight": 0.0, "road": 0.0, "transfer": 0.0, "hotel": 0.0}
     problems = []
     for offer_id in selected_ids:
         offer = by_id.get(offer_id)
@@ -76,8 +76,9 @@ def run(
             problems.append(f"Unknown offer: {offer_id}")
             continue
         totals[offer.kind] += offer.price * rates[offer.currency]
+    road = any(by_id[i].kind == "road" for i in selected_ids if i in by_id)
     for kind, value in totals.items():
-        if value == 0:
+        if value == 0 and kind not in ("road", "transfer") and not (road and kind == "flight"):
             problems.append(f"No {kind} selected")
 
     amount, currency = cities.daily_cost(request.destination, config)
