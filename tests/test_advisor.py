@@ -36,3 +36,14 @@ def test_llm_failure_keeps_rule_text(monkeypatch):
         raise RuntimeError("kota")
     monkeypatch.setattr(llm, "ask_json", broken)
     assert advisor.run(*inputs).reasons
+
+
+def test_impossible_budget_says_the_cheapest_price_and_what_to_do(monkeypatch):
+    """10.000 TL ile Roma: en ucuz plan, eksik tutar ve yapılacak şey rakamla söylenir; LLM'e sorulmaz."""
+    inputs = _inputs(within=False)
+    monkeypatch.setenv("MODE", "live")
+    monkeypatch.setenv("LLM_MODEL", "test")
+    monkeypatch.setattr(llm, "ask_json", lambda *a: pytest.fail("LLM'e sorulmamalı"))
+    result = advisor.run(*inputs)
+    assert "is not enough" in result.headline and "cheapest plan" in result.headline
+    assert any("TL more" in r for r in result.reasons) and any("make the budget" in r for r in result.reasons)

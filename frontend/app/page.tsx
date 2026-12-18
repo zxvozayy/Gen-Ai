@@ -7,7 +7,7 @@ import BudgetBar from "@/components/BudgetBar";
 import Conversation from "@/components/Conversation";
 import DayProgram from "@/components/DayProgram";
 import FlightPath from "@/components/FlightPath";
-import OfferCard from "@/components/OfferCard";
+import Offers from "@/components/Offers";
 import RecommendationCard from "@/components/RecommendationCard";
 import { streamPlan } from "@/lib/api";
 import { dateText } from "@/lib/format";
@@ -140,7 +140,7 @@ export default function Home() {
 
   const talking = !empty && !question && !error && !seen;
 
-  const tabs = [["advice", "Recommendation"], ["offers", "Flight and hotel"], ["trip", "Map and itinerary"]] as const;
+  const tabs = [["advice", "Recommendation"], ["offers", selected.some((o) => o.kind === "road") ? "Road and hotel" : "Flight and hotel"], ["trip", "Map and itinerary"]] as const;
   const slide = { advice: "", offers: "translate-x-full", trip: "translate-x-[200%]" }[tab];
 
   return (
@@ -259,19 +259,10 @@ export default function Home() {
                   {ready.recommendation && <RecommendationCard value={ready.recommendation} />}
                 </div>
               ) : tab === "offers" ? (
-                <div key="offers" className="grid min-h-0 flex-1 gap-3 overflow-y-auto md:grid-cols-2">
-                  {selected.map((offer, index) => (
-                    <div key={offer.id} className="rise" style={{ animationDelay: `${index * 140}ms` }}>
-                      <div className="lift h-full rounded-2xl">
-                        <OfferCard
-                          offer={offer}
-                          totalTry={offer.kind === "flight" ? ready.report.flights_try : ready.report.hotel_try}
-                          nights={ready.request.nights}
-                          travelers={ready.request.travelers}
-                        />
-                      </div>
-                    </div>
-                  ))}
+                <div key="offers" className="min-h-0 flex-1 overflow-y-auto">
+                  <Offers offers={ready.offers} selectedIds={ready.selected_ids} report={ready.report}
+                    nights={ready.request.nights} travelers={ready.request.travelers}
+                    links={ready.recommendation?.links ?? []} />
                 </div>
               ) : (
                 <div key="trip" className="rise grid min-h-0 flex-1 gap-3 md:grid-cols-2 md:grid-rows-[minmax(0,1fr)]">

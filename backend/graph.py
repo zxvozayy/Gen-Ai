@@ -188,7 +188,9 @@ def budget_node(state: State):
     text = f"Total {report.total_try:,.0f} TL. "
     text += "Within budget." if report.within_budget else "; ".join(report.problems)
     if not feedback:
-        text += " (Museum tickets, airport transport and baggage fees are not included.)"
+        by_road = any(o.kind == "road" and o.id in state["selected_ids"] for o in state["offers"])
+        text += (" (Museum tickets and the bus or car fare are not included.)" if by_road else
+                 " (Museum tickets, airport transport and baggage fees are not included.)")
         if cities.estimated_costs(state["request"].destination):
             text += " Daily spending in this city is estimated from the country price level."
     if feedback and state["selected_ids"] in rejected:

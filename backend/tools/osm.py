@@ -318,7 +318,7 @@ def load_catalog(city: str) -> dict:
     if found:
         return _read(found)
     try:
-        raw = fetch_raw(city, place=place)
+        raw = fetch_raw(city, place=place, attempts=3, wait=8)   # harita sunucuları sık meşgul
     except Exception as error:
         raise RuntimeError(f"Place data for {city} could not be downloaded right now: {error}") from error
     _save_cache(city, raw)

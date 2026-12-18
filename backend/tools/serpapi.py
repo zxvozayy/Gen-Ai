@@ -24,15 +24,12 @@ from backend.tools import cache
 ENDPOINT = "https://serpapi.com/search"
 CURRENCY = "EUR"
 
-# Kalkış kodlarımız -> havalimanı IATA kodları (SerpApi virgülle çoklu kabul eder)
-ORIGIN_AIRPORTS = {"ANK": "ESB", "IST": "IST,SAW"}
-
 
 def flight_params(request: TripRequest) -> dict:
     return_date = request.start_date + timedelta(days=request.nights)
     return {
         "engine": "google_flights",
-        "departure_id": ORIGIN_AIRPORTS[request.origin],
+        "departure_id": cities.origin_airports(request.origin),
         "arrival_id": ",".join(cities.airports(request.destination)),
         "outbound_date": request.start_date.isoformat(),
         "return_date": return_date.isoformat(),
@@ -150,10 +147,19 @@ def parse_flights(raw: dict, fetched_at: datetime, mode: str) -> list[Offer]:
                 "stops": stops,
                 "rating": None,   # Google Flights uçuş puanı vermiyor
                 "duration_min": item.get("total_duration"),
+                **_route(legs, item),
             },
             source=source,
         ))
     return offers
+
+
+def _route(legs: list[dict], item: dict) -> dict:
+    """Arayüzün uçuş kartı için: havayolu logosu, kalkış/varış kodu, aktarma yapılan havalimanları."""
+    return {"logo": item.get("airline_logo") or legs[0].get("airline_logo"),
+            "from_code": legs[0]["departure_airport"].get("id"),
+            "to_code": legs[-1]["arrival_airport"].get("id"),
+            "via": [leg["arrival_airport"].get("id") for leg in legs[:-1]]}
 
 
 def _clean(text: str | None) -> str | None:
@@ -191,6 +197,9 @@ def parse_hotels(raw: dict, nights: int, fetched_at: datetime, mode: str) -> lis
                 "checkout": _clean(item.get("check_out_time")),
                 "lat": gps.get("latitude"),
                 "lon": gps.get("longitude"),
+                "image": (item.get("images") or [{}])[0].get("thumbnail"),
+                "reviews": item.get("reviews"),
+                "stars": item.get("extracted_hotel_class"),
             },
             source=Source(**{**source.model_dump(), "url": item.get("link") or source.url}),
         ))
@@ -206,6 +215,9 @@ def flight_search(request: TripRequest) -> tuple[dict, datetime, str, dict]:
     single = {**params, "departure_id": params["departure_id"].split(",")[0],
               "arrival_id": params["arrival_id"].split(",")[0]}
     attempts = [params, single, {**params, "deep_search": "true"}]
+    hub = cities.hub_airports(request.origin)
+    if hub != params["departure_id"]:          # küçük havalimanından uçuş yoksa en yakın büyüğü
+        attempts.append({**params, "departure_id": hub})
     error = None
     for attempt in attempts:
         try:
@@ -235,9 +247,12 @@ def with_return(request: TripRequest, offer: Offer) -> Offer:
     best = min((i for i in options if (i.get("total_duration") or 0) <= shortest + 300),
                key=lambda i: (i["price"], i.get("total_duration") or 0))
     legs = best["flights"]
+    back_route = _route(legs, best)
     details = {**offer.details,
                "return_depart": legs[0]["departure_airport"].get("time"),
-               "return_arrive": legs[-1]["arrival_airport"].get("time")}
+               "return_arrive": legs[-1]["arrival_airport"].get("time"),
+               "return_from": back_route["from_code"], "return_to": back_route["to_code"],
+               "return_via": back_route["via"], "return_duration_min": best.get("total_duration")}
     return offer.model_copy(update={"price": float(best["price"]), "details": details})
 
 
@@ -265,6 +280,12 @@ def seller_prices(request: TripRequest, offer: Offer) -> dict | None:
     typical = result.get("price_insights", {}).get("typical_price_range")
     return {"sellers": sellers, "typical": tuple(typical) if typical else None,
             "url": result.get("search_metadata", {}).get("google_flights_url")}
+
+
+def fetch_hotels(request: TripRequest) -> list[Offer]:
+    """Yalnızca otel teklifleri (karayoluyla gidilen gezi)."""
+    raw, fetched_at, mode = search(hotel_params(request))
+    return parse_hotels(raw, request.nights, fetched_at, mode)
 
 
 def fetch_offers(request: TripRequest) -> list[Offer]:

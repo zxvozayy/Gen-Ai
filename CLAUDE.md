@@ -65,12 +65,12 @@ preference -> travel -> activity -> budget -> verifier -> advisor -> son
 
 ## Sabit değerler
 
-- Kalkış `ANK` / `IST`. Şehir adları `contracts.CITIES` içindeki yazımla birebir aynı.
+- Kalkış: `ANK` / `IST` ya da `data/origins.json` içindeki bir Türkiye şehri. Varış adları `data/cities.json` yazımıyla.
 - `Offer.currency`: yalnızca `EUR` ya da `TRY`.
 - `Offer.id`: uçuş `F...`, otel `H...`, benzersiz. `Place.id`: `osm-<osm id>` (örnek veride `P...`).
 - `Offer.details` anahtarları (arayüz bunları okur, bilinmeyeni koyma):
-  - uçuş: `airline, depart, arrive, return_depart, return_arrive, stops, rating, duration_min`
-  - otel: `rating, address, checkin, checkout, lat, lon`
+  - uçuş: `airline, depart, arrive, return_depart, return_arrive, stops, rating, duration_min, logo, from_code, to_code, via, return_from, return_to, return_via, return_duration_min`
+  - otel: `rating, address, checkin, checkout, lat, lon, image, reviews, stars`
 
 ## API sözleşmesi (Yiğithan yazar, Fatmanur kullanır)
 

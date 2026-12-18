@@ -28,7 +28,13 @@
     "return_arrive": null,
     "stops": 1,
     "rating": null,
-    "duration_min": 385
+    "duration_min": 385,
+    "logo": "https://www.gstatic.com/flights/airline_logos/70px/VF.png",
+    "from_code": "ESB",
+    "to_code": "FCO",
+    "via": [
+     "SAW"
+    ]
    },
    "source": {
     "provider": "serpapi",
@@ -51,7 +57,19 @@
     "return_arrive": "2027-01-15 18:35",
     "stops": 1,
     "rating": null,
-    "duration_min": 340
+    "duration_min": 340,
+    "logo": "https://www.gstatic.com/flights/airline_logos/70px/PC.png",
+    "from_code": "ESB",
+    "to_code": "FCO",
+    "via": [
+     "SAW"
+    ],
+    "return_from": "FCO",
+    "return_to": "ESB",
+    "return_via": [
+     "SAW"
+    ],
+    "return_duration_min": 295
    },
    "source": {
     "provider": "serpapi",
@@ -74,7 +92,13 @@
     "return_arrive": null,
     "stops": 1,
     "rating": null,
-    "duration_min": 395
+    "duration_min": 395,
+    "logo": "https://www.gstatic.com/flights/airline_logos/70px/PC.png",
+    "from_code": "ESB",
+    "to_code": "FCO",
+    "via": [
+     "SAW"
+    ]
    },
    "source": {
     "provider": "serpapi",
@@ -97,7 +121,13 @@
     "return_arrive": null,
     "stops": 1,
     "rating": null,
-    "duration_min": 320
+    "duration_min": 320,
+    "logo": "https://www.gstatic.com/flights/airline_logos/70px/TK.png",
+    "from_code": "ESB",
+    "to_code": "FCO",
+    "via": [
+     "IST"
+    ]
    },
    "source": {
     "provider": "serpapi",
@@ -120,7 +150,13 @@
     "return_arrive": null,
     "stops": 1,
     "rating": null,
-    "duration_min": 1085
+    "duration_min": 1085,
+    "logo": "https://www.gstatic.com/flights/airline_logos/70px/VF.png",
+    "from_code": "ESB",
+    "to_code": "FCO",
+    "via": [
+     "SAW"
+    ]
    },
    "source": {
     "provider": "serpapi",
@@ -143,7 +179,13 @@
     "return_arrive": null,
     "stops": 1,
     "rating": null,
-    "duration_min": 900
+    "duration_min": 900,
+    "logo": "https://www.gstatic.com/flights/airline_logos/70px/PC.png",
+    "from_code": "ESB",
+    "to_code": "FCO",
+    "via": [
+     "SAW"
+    ]
    },
    "source": {
     "provider": "serpapi",
@@ -166,7 +208,13 @@
     "return_arrive": null,
     "stops": 1,
     "rating": null,
-    "duration_min": 825
+    "duration_min": 825,
+    "logo": "https://www.gstatic.com/flights/airline_logos/70px/PC.png",
+    "from_code": "ESB",
+    "to_code": "FCO",
+    "via": [
+     "SAW"
+    ]
    },
    "source": {
     "provider": "serpapi",
@@ -189,7 +237,13 @@
     "return_arrive": null,
     "stops": 1,
     "rating": null,
-    "duration_min": 370
+    "duration_min": 370,
+    "logo": "https://www.gstatic.com/flights/airline_logos/70px/PC.png",
+    "from_code": "ESB",
+    "to_code": "FCO",
+    "via": [
+     "SAW"
+    ]
    },
    "source": {
     "provider": "serpapi",
@@ -212,7 +266,13 @@
     "return_arrive": null,
     "stops": 1,
     "rating": null,
-    "duration_min": 1440
+    "duration_min": 1440,
+    "logo": "https://www.gstatic.com/flights/airline_logos/70px/TK.png",
+    "from_code": "ESB",
+    "to_code": "FCO",
+    "via": [
+     "IST"
+    ]
    },
    "source": {
     "provider": "serpapi",
@@ -235,7 +295,14 @@
     "return_arrive": null,
     "stops": 2,
     "rating": null,
-    "duration_min": 620
+    "duration_min": 620,
+    "logo": "https://www.gstatic.com/flights/airline_logos/70px/multi.png",
+    "from_code": "ESB",
+    "to_code": "FCO",
+    "via": [
+     "IST",
+     "BEG"
+    ]
    },
    "source": {
     "provider": "serpapi",
@@ -258,7 +325,13 @@
     "return_arrive": null,
     "stops": 1,
     "rating": null,
-    "duration_min": 310
+    "duration_min": 310,
+    "logo": "https://www.gstatic.com/flights/airline_logos/70px/TK.png",
+    "from_code": "ESB",
+    "to_code": "FCO",
+    "via": [
+     "IST"
+    ]
    },
    "source": {
     "provider": "serpapi",
@@ -281,7 +354,13 @@
     "return_arrive": null,
     "stops": 1,
     "rating": null,
-    "duration_min": 395
+    "duration_min": 395,
+    "logo": "https://www.gstatic.com/flights/airline_logos/70px/multi.png",
+    "from_code": "ESB",
+    "to_code": "FCO",
+    "via": [
+     "MUC"
+    ]
    },
    "source": {
     "provider": "serpapi",
@@ -302,7 +381,10 @@
     "checkin": null,
     "checkout": null,
     "lat": 41.90821838378906,
-    "lon": 12.479390144348145
+    "lon": 12.479390144348145,
+    "image": "https://lh3.googleusercontent.com/grass-proxy/AJKnRABB2cqv-m18TsgdqOFTNnIXNh1JPET3HpMUAFT-9ChEUoCtQzINPO13EQij4FJnae-q9b6tnf2M8wqQqCHXmKuq8lwtSzB_Yn68S-tlEU2M-27SncK0xeTFwRf5BcPusUq8AWTUyroiKAT6_Ne_p4nHp73i4qBlItIrcZ9VyKXsa-99YvgNYWL_IA=s287-w287-h192-n-k-no-v1",
+    "reviews": null,
+    "stars": null
    },
    "source": {
     "provider": "serpapi",
@@ -323,7 +405,10 @@
     "checkin": "3:00 PM",
     "checkout": "11:00 AM",
     "lat": 41.898529052734375,
-    "lon": 12.499489784240723
+    "lon": 12.499489784240723,
+    "image": "https://lh3.googleusercontent.com/grass-proxy/AJKnRAAd0Fzx4Mr8Vq3h8ye_IH10rbHaHLGNU7e7wQsJqrOfqZKAsUME4BZyCRAbM26jbt3PktsldBXAS9pK4YSmhwHDdsUYg9ynaA5Be52QElW6fAHxlORKHBYCoo9rmpb4vuRhJcpfJEVPFObBC8MQrilrzfWeTPEOn9oKLzrOBwPlVE0I6pjYEuBy=s287-w287-h192-n-k-no-v1",
+    "reviews": 93,
+    "stars": null
    },
    "source": {
     "provider": "serpapi",
@@ -344,7 +429,10 @@
     "checkin": "3:00 PM",
     "checkout": "10:00 AM",
     "lat": 41.91168975830078,
-    "lon": 12.449357986450195
+    "lon": 12.449357986450195,
+    "image": "https://lh3.googleusercontent.com/grass-proxy/AJKnRADAn34xzkW6hJJIuaANl9FiOcsWMGFdb2DllqXNhQ88vbG9tcI7b26IpOh07BqpURXScfqjoYqBv37Y6lMtUImc0l5C_bNol06YovOJUnrwlF4ihk3upJzoLDn6SrHa8M2y7s2vjWPZYrcwLEVlTjRXAqeQTelcqbnSiSiexGyFnsaRmxkUFNtkcA=s287-w287-h192-n-k-no-v1",
+    "reviews": 18,
+    "stars": null
    },
    "source": {
     "provider": "serpapi",
@@ -365,7 +453,10 @@
     "checkin": "4:00 PM",
     "checkout": "11:00 AM",
     "lat": 41.896358489990234,
-    "lon": 12.493151664733887
+    "lon": 12.493151664733887,
+    "image": "https://lh3.googleusercontent.com/grass-proxy/AJKnRABxL3H_0fk9poK1puonRwQIWVN7nS_MNxlxPuU2yB9UC9p8L_Km17Xm-f9urpvpYyJLADOou2zmi8nq0QkmGwod5SkL8mEpRlo1_OC0f6WSTEPiYe2RvI-w7AiT0Apjda9dTbqT4nkfHsyJVH0GcFt62yWHWAr2jVVzhCOjVqzF2bYr7q0v-bwVMg=s287-w287-h192-n-k-no-v1",
+    "reviews": 104,
+    "stars": null
    },
    "source": {
     "provider": "serpapi",
@@ -386,7 +477,10 @@
     "checkin": null,
     "checkout": null,
     "lat": 41.90589904785156,
-    "lon": 12.447199821472168
+    "lon": 12.447199821472168,
+    "image": "https://lh3.googleusercontent.com/grass-proxy/AJKnRAARL0MinhldAK8JIkmDvpy5-Jc2vh8fxaIXc1VgiXLLG_go9owGzhHyz-2RCm_xG9-4z6URhFU7venKjtcaupQqYAXrG1axE6tREbl5yww0YRBT5W3ewZlhuHMpp9TbGiIRjhgTk1mGImv3yOMi5Whk4ESLoMPs0Wkl7JPGl9NUG7VX95ZXtW-I=s287-w287-h192-n-k-no-v1",
+    "reviews": null,
+    "stars": null
    },
    "source": {
     "provider": "serpapi",
@@ -407,7 +501,10 @@
     "checkin": "2:00 PM",
     "checkout": "11:00 AM",
     "lat": 41.893847699999995,
-    "lon": 12.4881546
+    "lon": 12.4881546,
+    "image": "https://lh3.googleusercontent.com/grass-proxy/AJKnRAAU-dyemVViXREIsov4ieNczYhikLgDwUgFUHrsmlzEMkdx4f6MwwGJ2wdW2j21wTkP-MoPd2GwSACyHLgTiZhTdfsT7QXSHa3hZp09W7z8QWhx8OBAWM46rVBJhPg7DSViSaBC73BLv2zrsxxlWWpMhwIV47wfM4AmEkIBVNGHWrzbcI4Okuyq=s287-w287-h192-n-k-no-v1",
+    "reviews": 551,
+    "stars": 4
    },
    "source": {
     "provider": "serpapi",
@@ -428,7 +525,10 @@
     "checkin": "3:00 PM",
     "checkout": "12:00 PM",
     "lat": 41.899924299999995,
-    "lon": 12.479954099999999
+    "lon": 12.479954099999999,
+    "image": "https://lh3.googleusercontent.com/grass-proxy/AJKnRAAGwyiIP0ntCGUiRCAd0ZKXBptu0K0jdeuue4jpEpLmQnBGY1Q03oKD2u7emao4u5SpEK4ux564Y2N9PK7EUiOO4af-EEzm7n-1tzI5DcvnlBq5TBwy2RSmUFBoOxUMGFp0EVtmfkBlS90fGseNHusYNDJVtwTRGI8x9r1uH9gbYwZ1Pj0zzt-V=s287-w287-h192-n-k-no-v1",
+    "reviews": 957,
+    "stars": 4
    },
    "source": {
     "provider": "serpapi",
@@ -449,7 +549,10 @@
     "checkin": null,
     "checkout": null,
     "lat": 41.918261199999996,
-    "lon": 12.4974987
+    "lon": 12.4974987,
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wg7mdfs2zb3e7OLHEia0_HcoeilMyivaRfDi3cwxR3o9PuNoAZKSc1aYxexDT4f4N8z36E6EM2Cz97Wwml9fOwpt5pOY9AebovH021sGpKFoabkFVnpn1258yLpXQcoOpNY02o=s287-w287-h192-n-k-no-v1",
+    "reviews": 1590,
+    "stars": 4
    },
    "source": {
     "provider": "serpapi",
@@ -470,7 +573,10 @@
     "checkin": "2:00 PM",
     "checkout": "10:00 AM",
     "lat": 41.9050502,
-    "lon": 12.471717799999999
+    "lon": 12.471717799999999,
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wj2ME9kMZX6fNBVOfR1Fi_hm6EgXK6IAplQemCgxxbY3I0AKV-DRaHB9WRzQ_hDheU9xKCH5mRUL6j_UrDIn0fZRvX3PzGXwaT9GA5_B-F_4OfWwqqeOIR08mkkskR-XR7NrE7Aow=s287-w287-h192-n-k-no-v1",
+    "reviews": 274,
+    "stars": null
    },
    "source": {
     "provider": "serpapi",
@@ -491,7 +597,10 @@
     "checkin": "2:00 PM",
     "checkout": "11:00 AM",
     "lat": 41.8955753,
-    "lon": 12.5168897
+    "lon": 12.5168897,
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wjfg8YdX8rswXPoX9Q1BsFRw4cYVC05o9wsZW29nKqHrUQbyXty8tefVmDc_Hsl1KZhMf3pj8uc23G07klNmuWgMZ7BoWR-7d6NLYs7SjR72Qdr1K7pKpAD64FVH4PH9TbhkYc=s287-w287-h192-n-k-no-v1",
+    "reviews": 1094,
+    "stars": 3
    },
    "source": {
     "provider": "serpapi",
@@ -512,7 +621,10 @@
     "checkin": "2:00 PM",
     "checkout": "12:00 PM",
     "lat": 41.876102499999995,
-    "lon": 12.4661381
+    "lon": 12.4661381,
+    "image": "https://lh3.googleusercontent.com/grass-proxy/AJKnRADwXpV-lDSGngaG-a0oSZfo6d4YB9dxB9kLRayc0KihZzFRfQERRL5_GHM9I1hUg9VZtZjTIONBZR10hRLwjiyt712HPQ6xcb63XS2UX4DsvpCnLGAlWxo1qyEkA_ezpe7L_jshvUXMt8x86SC250fIZu-wLvVf71_aGyfDZXbpwU8x8BAgL9GY=s287-w287-h192-n-k-no-v1",
+    "reviews": 4409,
+    "stars": 3
    },
    "source": {
     "provider": "serpapi",
@@ -533,7 +645,10 @@
     "checkin": "3:00 PM",
     "checkout": "10:00 AM",
     "lat": 41.894158499999996,
-    "lon": 12.4524876
+    "lon": 12.4524876,
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WiF0WLBmIYy6O2vCoto2ZdP5qmCz92zoJUEq0_VRGPT38-lQ1vYUl6fCi6r7_-30kNNmmieAeuCcrQJ2kWY8nPJCZpyD4bfvheoTBE_10OVH7iCAXm4FX0JSeS8LXFjdbxU-ztS=s287-w287-h192-n-k-no-v1",
+    "reviews": 2109,
+    "stars": 3
    },
    "source": {
     "provider": "serpapi",
@@ -554,7 +669,10 @@
     "checkin": "2:00 PM",
     "checkout": "11:00 AM",
     "lat": 41.903236199999995,
-    "lon": 12.4931836
+    "lon": 12.4931836,
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WipwrNXU4Fi5dOArN3nffqayFzl8Ci14lxrYE5UNLCqmb3XeB4C0lFV-1T88bcmULj-bBwOuUPXu_YHZIjS221truKSGw8F5a4ET8nasZ649aPOKkndIJG3aFG8cjgJ7XT3VhRI=s287-w287-h192-n-k-no-v1",
+    "reviews": 680,
+    "stars": 2
    },
    "source": {
     "provider": "serpapi",
@@ -575,7 +693,10 @@
     "checkin": "2:00 PM",
     "checkout": "10:00 AM",
     "lat": 41.911654299999995,
-    "lon": 12.4738771
+    "lon": 12.4738771,
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wj-JVabjbuUFAhzQHEGffKlCPswEADafp0p57KpuhpJ4n1uzDYvlXGI-tYY2ZkVuGDwm1Rk0a2kC0lBl7kK6ADuOzjn2_xTjcIdQkA-YoyLHpe6kJtpcRfASio5MGaHQIwe0wd1SDR1-JBM=s287-w287-h192-n-k-no-v1",
+    "reviews": 329,
+    "stars": 4
    },
    "source": {
     "provider": "serpapi",
@@ -596,7 +717,10 @@
     "checkin": "2:00 PM",
     "checkout": "11:00 AM",
     "lat": 41.8996539,
-    "lon": 12.4967215
+    "lon": 12.4967215,
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhSfrac-2zA3uIagA-PtQFFvJdYjqtMrUDWIUbqmhhfrMn9RRMResRLwAX-PtiMD6G6zKQaqLXYKu0j8WjA1FSgFzpyTSwZrbh45bIoN_Ytbj3TFyZhhBdT1vZxwdLZzKSDIxlCMA=s287-w287-h192-n-k-no-v1",
+    "reviews": 2729,
+    "stars": 4
    },
    "source": {
     "provider": "serpapi",
@@ -617,7 +741,10 @@
     "checkin": "2:00 PM",
     "checkout": "11:00 AM",
     "lat": 41.905184999999996,
-    "lon": 12.502675
+    "lon": 12.502675,
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgBU1pMyg_i4HYZr0n4hEaEtqpTyUtVzk0ImnxuUZdw0EBeHrZ9_nkbxQP8lXdIGA7CKKLjb2KrmUXo1zqNBRrw14H1tOqqd7yDMox7Gb8lFHSoO1wxVAFDxjKLKui3VDC8q-UBkg=s287-w287-h192-n-k-no-v1",
+    "reviews": 859,
+    "stars": 4
    },
    "source": {
     "provider": "serpapi",
@@ -638,7 +765,10 @@
     "checkin": "2:00 PM",
     "checkout": "10:00 AM",
     "lat": 41.892207,
-    "lon": 12.4132856
+    "lon": 12.4132856,
+    "image": "https://lh3.googleusercontent.com/grass-proxy/AJKnRADEnFhGXmH9z9FNcpL5a37yUxTqLlpJEKRuo9I09v4ZphGXH0OGoeN8gBjqAwI0-p6ynysIpbQp0ozX1dg01gH4g5OcjzOxIyn9ZgoCnBmPvE_rdc0BTpDkzL3mlWr6eWPisMbqaFNdS0CqGzNyFnVPeT5lwpu0iDNZDL3wkWM8szbKb2MgSXDXdA=s287-w287-h192-n-k-no-v1",
+    "reviews": 837,
+    "stars": 4
    },
    "source": {
     "provider": "serpapi",
@@ -659,7 +789,10 @@
     "checkin": "2:00 PM",
     "checkout": "10:00 AM",
     "lat": 41.90248,
-    "lon": 12.487967
+    "lon": 12.487967,
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhBu1BIVNxyBDscje9NHdY-se5Lg2CZOBwdooSRLOV2HgEOVfhoJ9Pdq-dMGtQxhYFl_05v5jNTKwfpD8_tJFoT2IBY0gOpugluO4VIpEIrr_3zBCq181j6uLyLGHnSkwuxntB4lg=s287-w287-h192-n-k-no-v1",
+    "reviews": 527,
+    "stars": 3
    },
    "source": {
     "provider": "serpapi",
@@ -680,7 +813,10 @@
     "checkin": "2:00 PM",
     "checkout": "11:00 AM",
     "lat": 41.907363600000004,
-    "lon": 12.477979699999999
+    "lon": 12.477979699999999,
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgL7SayOF7rHvVmLhk_LOaCEBLQVYfLfG2fCxtK5kR6_n6j4HHp-GGH--ySFA22sGwmuiHX4liWy2IoQu5BwIuy76QBPl-805DbeZIQGxvcal4DLPEsjfTzuTMKnpCh_2Y13c3dX9HISts=s287-w287-h192-n-k-no-v1",
+    "reviews": 1151,
+    "stars": 4
    },
    "source": {
     "provider": "serpapi",
@@ -701,7 +837,10 @@
     "checkin": "2:00 PM",
     "checkout": "11:00 AM",
     "lat": 41.9057983,
-    "lon": 12.500839100000002
+    "lon": 12.500839100000002,
+    "image": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wi9Mld95mSjAqEtwbkaTB97ShcK8EFBqwvD_-lDiexvmBGzS6Fusg5TyTP4yzksoA5DWD9aOjNvLbgikZQHsH4VEgLM66Uk1hOrdHI7rMh1mKdZYZYvjopxOfDIzezlRNuqJbYT=s287-w287-h192-n-k-no-v1",
+    "reviews": 889,
+    "stars": 3
    },
    "source": {
     "provider": "serpapi",
@@ -713,7 +852,7 @@
  ],
  "selected_ids": [
   "F2",
-  "H4"
+  "H6"
  ],
  "places": [
   {
@@ -756,19 +895,6 @@
    }
   },
   {
-   "id": "osm-2138753806",
-   "name": "Cencio la Parolaccia",
-   "category": "food",
-   "lat": 41.8904532,
-   "lon": 12.4688935,
-   "source": {
-    "provider": "osm",
-    "url": "https://www.openstreetmap.org/node/2138753806",
-    "fetched_at": "2026-12-12T15:02:39",
-    "mode": "snapshot"
-   }
-  },
-  {
    "id": "osm-255959482",
    "name": "Vatican Museums",
    "category": "museum",
@@ -777,6 +903,19 @@
    "source": {
     "provider": "osm",
     "url": "https://www.openstreetmap.org/way/255959482",
+    "fetched_at": "2026-12-12T15:02:39",
+    "mode": "snapshot"
+   }
+  },
+  {
+   "id": "osm-2138753806",
+   "name": "Cencio la Parolaccia",
+   "category": "food",
+   "lat": 41.8904532,
+   "lon": 12.4688935,
+   "source": {
+    "provider": "osm",
+    "url": "https://www.openstreetmap.org/node/2138753806",
     "fetched_at": "2026-12-12T15:02:39",
     "mode": "snapshot"
    }
@@ -821,14 +960,14 @@
    }
   },
   {
-   "id": "osm-1834818",
-   "name": "Colosseum",
-   "category": "history",
-   "lat": 41.8902602,
-   "lon": 12.4923737,
+   "id": "osm-9909127",
+   "name": "Capitoline Museums",
+   "category": "museum",
+   "lat": 41.892888,
+   "lon": 12.4827602,
    "source": {
     "provider": "osm",
-    "url": "https://www.openstreetmap.org/relation/1834818",
+    "url": "https://www.openstreetmap.org/relation/9909127",
     "fetched_at": "2026-12-12T15:02:39",
     "mode": "snapshot"
    }
@@ -847,14 +986,14 @@
    }
   },
   {
-   "id": "osm-9909127",
-   "name": "Capitoline Museums",
-   "category": "museum",
-   "lat": 41.892888,
-   "lon": 12.4827602,
+   "id": "osm-1834818",
+   "name": "Colosseum",
+   "category": "history",
+   "lat": 41.8902602,
+   "lon": 12.4923737,
    "source": {
     "provider": "osm",
-    "url": "https://www.openstreetmap.org/relation/9909127",
+    "url": "https://www.openstreetmap.org/relation/1834818",
     "fetched_at": "2026-12-12T15:02:39",
     "mode": "snapshot"
    }
@@ -867,18 +1006,18 @@
     "osm-7012887885",
     "osm-1997317558"
    ],
-   "walking_minutes": 27,
-   "note": "Welcome to Rome for your arrival day as you settle in and enjoy a short tour. Visit the Accademia di San Luca associated with artists in Rome before dining at Terre e Domus.",
+   "walking_minutes": 25,
+   "note": "Welcome to your arrival day as you settle in and take a short tour. Enjoy exploring the Accademia di San Luca and grab a bite at Terre e Domus.",
    "legs": [
     {
-     "from_name": "2 Bedroom LOFT - Private Terrace - Colosseum (4 nights)",
+     "from_name": "Residenze Argileto (4 nights)",
      "to_name": "Accademia di San Luca",
      "mode": "walk",
-     "walk_minutes": 17,
+     "walk_minutes": 15,
      "transit_minutes": null,
      "drive_minutes": null,
      "lines": [],
-     "maps_url": "https://www.google.com/maps/dir/?api=1&origin=41.89636,12.49315&destination=41.90162,12.48368&travelmode=walking"
+     "maps_url": "https://www.google.com/maps/dir/?api=1&origin=41.89385,12.48815&destination=41.90162,12.48368&travelmode=walking"
     },
     {
      "from_name": "Accademia di San Luca",
@@ -896,43 +1035,43 @@
    "day": 2,
    "place_ids": [
     "osm-244159210",
-    "osm-2138753806",
-    "osm-255959482"
+    "osm-255959482",
+    "osm-2138753806"
    ],
-   "walking_minutes": 71,
-   "note": "Enjoy a wonderful day exploring religious and cultural landmarks starting at St. Peter's Basilica, a church in Vatican City. Later, dine at Cencio la Parolaccia and explore the Vatican Museums.",
+   "walking_minutes": 52,
+   "note": "Immerse yourself in Vatican City with a visit to St. Peter's Basilica and the Vatican Museums. Afterwards, enjoy a lovely meal at Cencio la Parolaccia.",
    "legs": [
     {
-     "from_name": "2 Bedroom LOFT - Private Terrace - Colosseum (4 nights)",
+     "from_name": "Residenze Argileto (4 nights)",
      "to_name": "St. Peter's Basilica",
      "mode": "transit",
-     "walk_minutes": 53,
-     "transit_minutes": 32,
-     "drive_minutes": 20,
+     "walk_minutes": 48,
+     "transit_minutes": 30,
+     "drive_minutes": 26,
      "lines": [
-      "Bus 64 P.Za Stazione S. Pietro (Fl) (Nazionale/Palazzo Esposizioni → Cavalleggeri/S. Pietro)"
+      "Bus 64 P.Za Stazione S. Pietro (Fl) (Nazionale/Quirinale → Cavalleggeri/S. Pietro)"
      ],
-     "maps_url": "https://www.google.com/maps/dir/?api=1&origin=41.89636,12.49315&destination=41.90216,12.45371&travelmode=transit"
+     "maps_url": "https://www.google.com/maps/dir/?api=1&origin=41.89385,12.48815&destination=41.90216,12.45371&travelmode=transit"
     },
     {
      "from_name": "St. Peter's Basilica",
+     "to_name": "Vatican Museums",
+     "mode": "walk",
+     "walk_minutes": 10,
+     "transit_minutes": null,
+     "drive_minutes": null,
+     "lines": [],
+     "maps_url": "https://www.google.com/maps/dir/?api=1&origin=41.90216,12.45371&destination=41.90493,12.45462&travelmode=walking"
+    },
+    {
+     "from_name": "Vatican Museums",
      "to_name": "Cencio la Parolaccia",
      "mode": "walk",
      "walk_minutes": 29,
-     "transit_minutes": 22,
-     "drive_minutes": 9,
+     "transit_minutes": 20,
+     "drive_minutes": 12,
      "lines": [],
-     "maps_url": "https://www.google.com/maps/dir/?api=1&origin=41.90216,12.45371&destination=41.89045,12.46889&travelmode=walking"
-    },
-    {
-     "from_name": "Cencio la Parolaccia",
-     "to_name": "Vatican Museums",
-     "mode": "walk",
-     "walk_minutes": 29,
-     "transit_minutes": 26,
-     "drive_minutes": 18,
-     "lines": [],
-     "maps_url": "https://www.google.com/maps/dir/?api=1&origin=41.89045,12.46889&destination=41.90493,12.45462&travelmode=walking"
+     "maps_url": "https://www.google.com/maps/dir/?api=1&origin=41.90493,12.45462&destination=41.89045,12.46889&travelmode=walking"
     }
    ]
   },
@@ -943,18 +1082,18 @@
     "osm-4664809889",
     "osm-3374342"
    ],
-   "walking_minutes": 44,
-   "note": "Immerse yourself in art and history by visiting the Galleria Nazionale d'Arte Antica, an art museum in Rome, Italy. Afterward, enjoy a meal at Madre Rome before seeing the Pantheon, an ancient Roman temple in Rome, Italy.",
+   "walking_minutes": 46,
+   "note": "Discover wonderful art at the Galleria Nazionale d'Arte Antica before dining at Madre Rome. End your day by visiting the ancient Roman temple at the Pantheon.",
    "legs": [
     {
-     "from_name": "2 Bedroom LOFT - Private Terrace - Colosseum (4 nights)",
+     "from_name": "Residenze Argileto (4 nights)",
      "to_name": "Galleria Nazionale d'Arte Antica",
      "mode": "walk",
-     "walk_minutes": 15,
+     "walk_minutes": 17,
      "transit_minutes": null,
      "drive_minutes": null,
      "lines": [],
-     "maps_url": "https://www.google.com/maps/dir/?api=1&origin=41.89636,12.49315&destination=41.90333,12.48987&travelmode=walking"
+     "maps_url": "https://www.google.com/maps/dir/?api=1&origin=41.89385,12.48815&destination=41.90333,12.48987&travelmode=walking"
     },
     {
      "from_name": "Galleria Nazionale d'Arte Antica",
@@ -981,42 +1120,42 @@
   {
    "day": 4,
    "place_ids": [
-    "osm-1834818",
+    "osm-9909127",
     "osm-5506371673",
-    "osm-9909127"
+    "osm-1834818"
    ],
-   "walking_minutes": 36,
-   "note": "Discover ancient history at the Colosseum, an ancient Roman amphitheatre and landmark of Rome, Italy. Grab a bite at Le Terme del Colosseo before heading to the Capitoline Museums.",
+   "walking_minutes": 30,
+   "note": "Explore the municipal history at the Capitoline Museums and stop by Le Terme del Colosseo for food. Wrap up at the iconic Colosseum, an ancient Roman amphitheatre.",
    "legs": [
     {
-     "from_name": "2 Bedroom LOFT - Private Terrace - Colosseum (4 nights)",
-     "to_name": "Colosseum",
-     "mode": "walk",
-     "walk_minutes": 16,
-     "transit_minutes": null,
-     "drive_minutes": null,
-     "lines": [],
-     "maps_url": "https://www.google.com/maps/dir/?api=1&origin=41.89636,12.49315&destination=41.89026,12.49237&travelmode=walking"
-    },
-    {
-     "from_name": "Colosseum",
-     "to_name": "Le Terme del Colosseo",
-     "mode": "walk",
-     "walk_minutes": 9,
-     "transit_minutes": null,
-     "drive_minutes": null,
-     "lines": [],
-     "maps_url": "https://www.google.com/maps/dir/?api=1&origin=41.89026,12.49237&destination=41.89313,12.49000&travelmode=walking"
-    },
-    {
-     "from_name": "Le Terme del Colosseo",
+     "from_name": "Residenze Argileto (4 nights)",
      "to_name": "Capitoline Museums",
+     "mode": "walk",
+     "walk_minutes": 10,
+     "transit_minutes": null,
+     "drive_minutes": null,
+     "lines": [],
+     "maps_url": "https://www.google.com/maps/dir/?api=1&origin=41.89385,12.48815&destination=41.89289,12.48276&travelmode=walking"
+    },
+    {
+     "from_name": "Capitoline Museums",
+     "to_name": "Le Terme del Colosseo",
      "mode": "walk",
      "walk_minutes": 11,
      "transit_minutes": null,
      "drive_minutes": null,
      "lines": [],
-     "maps_url": "https://www.google.com/maps/dir/?api=1&origin=41.89313,12.49000&destination=41.89289,12.48276&travelmode=walking"
+     "maps_url": "https://www.google.com/maps/dir/?api=1&origin=41.89289,12.48276&destination=41.89313,12.49000&travelmode=walking"
+    },
+    {
+     "from_name": "Le Terme del Colosseo",
+     "to_name": "Colosseum",
+     "mode": "walk",
+     "walk_minutes": 9,
+     "transit_minutes": null,
+     "drive_minutes": null,
+     "lines": [],
+     "maps_url": "https://www.google.com/maps/dir/?api=1&origin=41.89313,12.49000&destination=41.89026,12.49237&travelmode=walking"
     }
    ]
   },
@@ -1024,32 +1163,31 @@
    "day": 5,
    "place_ids": [],
    "walking_minutes": null,
-   "note": "It is your departure day, so remember to get to the airport on time!",
+   "note": "This is your departure day, so take it easy and make sure to get to the airport on time!",
    "legs": []
   }
  ],
  "report": {
-  "flights_try": 16765.55,
-  "hotel_try": 23636.67,
-  "daily_try": 16490.7,
-  "total_try": 56892.92,
+  "flights_try": 16771.95,
+  "hotel_try": 22215.96,
+  "daily_try": 16497.0,
+  "total_try": 55484.91,
   "within_budget": true,
   "problems": []
  },
  "recommendation": {
-  "headline": "This trip to Rome is recommended because it stays within budget and perfectly matches your museum and food interests.",
+  "headline": "This Rome trip plan is recommended because it fits your budget, features a central hotel, and matches your interests in museums and food.",
   "reasons": [
-   "The selected hotel is central and close to the center.",
-   "The itinerary features well-planned routes for museums and dining.",
-   "The travel plan fits comfortably within your financial limit."
+   "The flight includes one stop and the central hotel is located close to the center.",
+   "The itinerary is tailored to your interests by including multiple museum and food spots.",
+   "The total cost stays within the approved budget limit."
   ],
   "cautions": [
-   "The weather was not taken into account: the forecast is only available less than 16 days before departure. Ask for the plan again when the date gets closer.",
-   "On some days the places are far apart; use public transport."
+   "The weather was not taken into account: the forecast is only available less than 16 days before departure. Ask for the plan again when the date gets closer."
   ],
   "within_budget": true,
-  "total_try": 56892.92,
-  "remaining_try": 3107.08,
+  "total_try": 55484.91,
+  "remaining_try": 4515.09,
   "price_check": "Flight price verified: 306 EUR on the Pegasus site. A normal price for this route.",
   "links": [
    {
@@ -1062,7 +1200,7 @@
    },
    {
     "label": "Hotel page",
-    "url": "https://www.google.com/travel/search?q=Rome+hotels&hl=en&gl=tr"
+    "url": "http://www.argileto.it/"
    }
   ]
  },
@@ -1075,12 +1213,12 @@
   },
   {
    "agent": "preference",
-   "text": "The start date year is 2027 based on today's date.",
+   "text": "Assumed the year for January 11 is 2027 since today's date is December 18, 2026.",
    "to": null
   },
   {
    "agent": "travel",
-   "text": "I picked from 32 offers: Pegasus ESB→FCO (1 stop) + 2 Bedroom LOFT - Private Terrace - Colosseum (4 nights). Plan the days around the hotel.",
+   "text": "I picked from 32 offers: Turkish Airlines ESB→FCO (1 stop) + Residenze Argileto (4 nights). Plan the days around the hotel.",
    "to": "activity"
   },
   {
@@ -1090,12 +1228,17 @@
   },
   {
    "agent": "travel",
-   "text": "Reason: Selected a reasonably priced short flight and a highly rated, central hotel close to the center for museum and food interests.",
+   "text": "The chosen flight and hotel exceed what is left of the budget after daily spending.",
    "to": null
   },
   {
    "agent": "travel",
-   "text": "Return flight departs 15.01 at 11:40.",
+   "text": "Return flight departs 15.01 at 06:55.",
+   "to": null
+  },
+  {
+   "agent": "travel",
+   "text": "The return flight is early in the morning (06:55): you will need to go to the airport at night.",
    "to": null
   },
   {
@@ -1110,12 +1253,37 @@
   },
   {
    "agent": "budget",
-   "text": "Total 56,893 TL. Within budget. (Museum tickets, airport transport and baggage fees are not included.)",
+   "text": "Total 72,422 TL. Budget exceeded by 12,422 TL -> travel: Please find cheaper flight and hotel options to fit within the approved budget limit.",
+   "to": "travel"
+  },
+  {
+   "agent": "travel",
+   "text": "I changed the selection: Pegasus ESB→FCO (1 stop) + Residenze Argileto (4 nights).",
+   "to": "budget"
+  },
+  {
+   "agent": "travel",
+   "text": "Reason: Selected a reasonably priced flight with a short duration and a central, highly rated hotel close to museums and food spots while staying within budget.",
+   "to": null
+  },
+  {
+   "agent": "travel",
+   "text": "Return flight departs 15.01 at 11:40.",
+   "to": null
+  },
+  {
+   "agent": "activity",
+   "text": "Itinerary ready: 5 days, 11 places. Each day starts from the end closest to the hotel.",
+   "to": "budget"
+  },
+  {
+   "agent": "budget",
+   "text": "Total 55,485 TL. Within budget. (Museum tickets, airport transport and baggage fees are not included.)",
    "to": "activity"
   },
   {
    "agent": "activity",
-   "text": "I worked out the routes; I suggest public transport instead of walking in 1 place(s). Day 2 2 Bedroom LOFT - Private Terrace - Colosseum (4 nights) → St. Peter's Basilica: Bus 64 P.Za Stazione S. Pietro (Fl) (Nazionale/Palazzo Esposizioni → Cavalleggeri/S. Pietro)",
+   "text": "I worked out the routes; I suggest public transport instead of walking in 1 place(s). Day 2 Residenze Argileto (4 nights) → St. Peter's Basilica: Bus 64 P.Za Stazione S. Pietro (Fl) (Nazionale/Quirinale → Cavalleggeri/S. Pietro)",
    "to": "advisor"
   },
   {
@@ -1130,7 +1298,7 @@
   },
   {
    "agent": "advisor",
-   "text": "This trip to Rome is recommended because it stays within budget and perfectly matches your museum and food interests.",
+   "text": "This Rome trip plan is recommended because it fits your budget, features a central hotel, and matches your interests in museums and food.",
    "to": null
   }
  ]

@@ -75,7 +75,10 @@ python -m eval.run           # ölçüm: sistemimiz ile araçsız tek LLM karş�
 
 ## Kapsam ve sınırlar
 
-- Kalkış Ankara/İstanbul; varış `data/cities.json` içindeki 291 şehir; 2-7 gece.
+- Kalkış Türkiye'nin 81 ili ve ilçeleri (`data/origins.json`, `python -m scripts.build_origins`); 2-7 gece.
+- Varış: `data/cities.json` içindeki 291 şehir; listede olmayan yer ilk sorulduğunda haritadan eklenir (mekan indirmek birkaç dakika sürebilir).
+- Yakın yurt içi geziler (400 km altı) karayoluyla planlanır. Havalimanı uzaksa oraya gidiş plana ayrı bir adım olarak eklenir.
+- Otobüs/araç ücreti bütçeye dahil değildir (ücretsiz ve gerçek bir fiyat kaynağı yok); bilet araması için link verilir.
 - Roma, Barselona, Belgrad, Saraybosna, Budapeşte, Tiflis: günlük harcama Numbeo verisi, kayıtlı uçuş/otel yedeği var. Diğer şehirlerde günlük harcama ülke fiyat düzeyinden tahmindir ve uçuş/otel için canlı arama gerekir.
 - Rezervasyon yapmaz, plan ve kaynak linki verir.
 - Günlük harcama tahmindir; müze bileti, havalimanı ulaşımı ve bagaj dahil değildir.

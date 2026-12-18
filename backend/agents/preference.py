@@ -13,7 +13,7 @@ from pydantic import BaseModel, ValidationError
 
 from backend import cities, llm
 from backend.text import fold
-from backend.contracts import CITIES, ORIGINS, NeedsInfo, TripRequest
+from backend.contracts import CITIES, NeedsInfo, TripRequest
 
 INTERESTS = ["museum", "history", "art", "food", "nightlife", "nature", "shopping"]
 MIN_NIGHTS, MAX_NIGHTS = 2, 7
@@ -24,8 +24,8 @@ SYSTEM = f"""You are the preference analyst of a travel assistant. Extract the t
 
 Fields:
 - is_travel_request: true if the message is about a trip; false if it is off topic (recipe, chat, homework)
-- origin: "ANK" (Ankara), "IST" (Istanbul), another city name, or null
-- destination: name of the city to visit (e.g. "Rome", "Vienna", "Tokyo") or null
+- origin: the city the user leaves from: "ANK" (Ankara), "IST" (Istanbul), any other city name, or null
+- destination: name of the city or town to visit (e.g. "Rome", "Vienna", "Tokyo"); null if only a country or a continent is named
 - start_date: "YYYY-MM-DD" or null. Resolve it relative to today's date. Only if NO day number is written (just a month), take the first Friday of that month and note it in assumptions.
 - nights: integer or null. "weekend" means 2 nights.
 - travelers: integer; 1 if not stated
@@ -33,7 +33,7 @@ Fields:
 - budget_currency: "TRY" or the other currency the user wrote
 - interests: from {INTERESTS}. Write ALL interests in the message. In phrases like "history and food", "I love history", "history" is an interest (history), not a calendar date. The Turkish word "tarih" among the preferences ("70 bin TL tarih", "tarih ve yemek") also means the history interest, not a date
 - pace: "relaxed", "normal" or "busy"
-- wishes: requests about the flight or hotel ("luxury hotel", "direct flight", "stay in the center"); empty text if none
+- wishes: requests about transport or the hotel ("luxury hotel", "direct flight", "by bus", "stay in the center"); empty text if none
 - evidence: for each of {CHECKED_FIELDS}, a short quote copied VERBATIM from the message, or null
 - assumptions: the assumptions you made, as short English sentences
 - suggested_destination: if destination is null (or only a country/region was given), the most suitable city for the request, otherwise null
@@ -118,7 +118,7 @@ def _drop_unsupported(data: Extraction, text: str) -> list[str]:
 
 
 def _origin_code(origin: str | None) -> str | None:
-    """Model bazen "ANK" yerine "Ankara" yazar; kodlara çevirir. Diğer şehirleri olduğu gibi bırakır."""
+    """Model "Ankara", "IST" ya da "izmir" yazabilir; kalkış değerine çevirir. Türkiye dışını olduğu gibi bırakır."""
     if origin is None:
         return None
     name = fold(origin)
@@ -126,7 +126,7 @@ def _origin_code(origin: str | None) -> str | None:
         return "ANK"
     if name in ("ist", "saw") or name.startswith("istanbul"):
         return "IST"
-    return origin
+    return cities.find_origin(origin) or origin
 
 
 def _city_name(city: str | None) -> str | None:
@@ -189,18 +189,22 @@ def run(text: str, today: date | None = None,
     if previous:
         _inherit(data, previous, notes)
 
-    if data.origin and data.origin not in ORIGINS:
-        raise NeedsInfo("For now I only plan trips departing from Ankara or Istanbul. Which one will you leave from?")
+    if data.origin and data.origin not in cities.CODES and data.origin not in cities.origins():
+        raise NeedsInfo("For now I only plan trips that start in Turkey. Which Turkish city will you leave from?")
+    if data.destination and data.destination not in cities.all_cities():
+        if found := cities.discover(data.destination):
+            data.destination = found
+            data.assumptions.append(f"{found} is new to me; I am collecting its places, which can take a minute.")
     if data.destination and data.destination not in cities.all_cities():
         raise NeedsInfo(f"I could not find data for {data.destination}. Could you write a city name? (e.g. Rome, Paris, Tokyo)")
-    if data.destination and data.origin and fold(data.destination) == {"ANK": "ankara", "IST": "istanbul"}[data.origin]:
+    if data.destination and data.origin and fold(data.destination) == fold(cities.origin_label(data.origin)):
         raise NeedsInfo("Departure and arrival look like the same city. Where do you want to go?")
     if data.budget_try is None and data.budget_currency not in (None, "TRY"):
         raise NeedsInfo("Could you write your budget in Turkish lira?")
 
     missing = []
     if data.origin is None:
-        missing.append("where you will depart from (Ankara or Istanbul)")
+        missing.append("where you will depart from (a city in Turkey)")
     if data.start_date is None:
         missing.append("when you want to go")
     if data.nights is None:

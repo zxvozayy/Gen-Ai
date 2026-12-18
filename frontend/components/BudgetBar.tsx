@@ -15,7 +15,7 @@ export default function BudgetBar({ report, budget }: { report: Report; budget: 
     { label: "Flight", value: report.flights_try, color: "bg-accent" },
     { label: "Hotel", value: report.hotel_try, color: "bg-navy" },
     { label: "Daily spending (estimate)", value: report.daily_try, color: "bg-sage" },
-  ];
+  ].filter((part) => part.value > 0); // karayoluyla gidişte uçuş yoktur
   return (
     <Card label="Budget">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -43,7 +43,7 @@ export default function BudgetBar({ report, budget }: { report: Report; budget: 
           </li>
         ))}
       </ul>
-      <p className="mt-2 text-xs text-slate-500">Not included: museum tickets, airport transport, baggage fees.</p>
+      <p className="mt-2 text-xs text-slate-500">{report.flights_try > 0 ? "Not included: museum tickets, airport transport, baggage fees." : "Not included: bus or car fare, museum tickets."}</p>
       {report.problems.length > 0 && (
         <ul className="mt-3 list-disc pl-5 text-sm text-rose-700">
           {report.problems.map((problem) => <li key={problem}>{problem}</li>)}
