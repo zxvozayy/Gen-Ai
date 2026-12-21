@@ -140,8 +140,10 @@ def activity_node(state: State):
     log = _mock_warning("activity", places)
     if state["request"].interests and not state.get("feedback"):
         log += _msg("activity", activity.interest_report(places, state["request"].interests))
+    if venues := activity.venue_report(places):
+        log += _msg("activity", venues)
 
-    if far and not state.get("hotel_objection"):
+    if far and not state.get("hotel_objection") and not cities.lavish(state["request"]):   # lüks tesis uzakta olabilir
         km, center = far
         text = (f"{hotel.title} is about {km:.1f} km from the center of the places to visit. "
                 "Find a more central hotel.")

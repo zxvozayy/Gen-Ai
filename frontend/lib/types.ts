@@ -39,6 +39,8 @@ export type Offer = {
     stars?: number | null;
     drive_minutes?: number | null;
     transit_minutes?: number | null;
+    transit_walk_minutes?: number | null;
+    cabin?: string | null;
     lines?: string[];
     maps_url?: string | null;
     bus_url?: string | null;
@@ -63,6 +65,7 @@ export type Report = {
   flights_try: number;
   hotel_try: number;
   daily_try: number;
+  daily_luxury?: boolean;
   total_try: number;
   within_budget: boolean;
   problems: string[];

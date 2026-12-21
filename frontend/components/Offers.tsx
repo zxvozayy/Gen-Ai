@@ -78,7 +78,7 @@ function Ticket({ offer, price, travelers, links }: { offer: Offer; price: numbe
       <div className="space-y-3 p-4">
         <div className="flex items-center gap-3">
           <Logo src={d.logo} name={name} />
-          <p className="flex-1 font-bold">{name}</p>
+          <p className="flex-1 font-bold">{name}{d.cabin === "business" && " · Business class"}</p>
           <span className="bg-emerald-50 px-2 py-1 text-xs font-bold uppercase text-emerald-800">Chosen by the agents</span>
         </div>
         {d.depart && <Way label="Outbound" depart={d.depart} arrive={d.arrive} from={d.from_code} to={d.to_code}

@@ -66,6 +66,9 @@ export default function OfferCard({ offer, totalTry, nights, travelers }: { offe
             <>
               {d.drive_minutes != null && <p>Car/taxi about {duration(Number(d.drive_minutes))} each way</p>}
               {d.transit_minutes != null && <p>Public transport about {duration(Number(d.transit_minutes))} each way</p>}
+              {Number(d.transit_walk_minutes) > 30 && (
+                <p>{duration(Number(d.transit_walk_minutes))} of that is walking, a taxi for the last part is easier</p>
+              )}
               {(d.lines as string[] | undefined)?.map((line) => <p key={line} className="text-slate-600">{line}</p>)}
               <p className="flex flex-wrap gap-4 pt-1 font-bold text-accent-dark">
                 {d.maps_url && <a className="underline" href={String(d.maps_url)} target="_blank" rel="noreferrer">Route on Google Maps ↗</a>}

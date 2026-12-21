@@ -128,6 +128,14 @@ def hub_airports(origin: str) -> str:
     return ",".join(origins()[hub]["airports"])
 
 
+def nearby_airports(city: str) -> str:
+    """Varışın kendi havalimanına uçuş yoksa denenecek, 250 km içindeki en yakın iki büyük havalimanı."""
+    lat, lon = center(city)
+    near = sorted((distance_km(lat, lon, a["lat"], a["lon"]), a["iata"]) for a in airports_list()
+                  if a["large"] and a["iata"] not in airports(city))
+    return ",".join(code for km, code in near[:2] if km <= 250)
+
+
 def airport_point(code: str) -> tuple[float, float] | None:
     return next(((a["lat"], a["lon"]) for a in airports_list() if a["iata"] == code), None)
 
@@ -143,7 +151,20 @@ def bus_link(start: str, end: str) -> str:
     return f"https://www.enuygun.com/otobus-bileti/{osm.slug(start)}-{osm.slug(end)}/"
 
 
-def by_road(origin: str, destination: str, wishes: str = "") -> bool:
+LAVISH_PER_DAY_TRY = 25_000   # kişi başı günlük bütçe bunu geçerse en iyi seçenekler aranır
+LUXURY_DAILY = 5              # o zaman günlük harcama tahmini ortalamanın bu katı
+LAVISH_ROAD_KM = 300          # büyük bütçede bundan uzağa (Antalya) uçulur
+
+
+def lavish(request) -> bool:
+    return request.budget_try / ((request.nights + 1) * request.travelers) >= LAVISH_PER_DAY_TRY
+
+
+def daily_factor(request) -> int:
+    return LUXURY_DAILY if lavish(request) else 1
+
+
+def by_road(origin: str, destination: str, wishes: str = "", road_km: float = ROAD_KM) -> bool:
     """Yurt içinde yakın gezi karayoluyla gidilir; kullanıcı uçak ya da otobüs/araba derse o geçerli."""
     entry = all_cities()[destination]
     if entry.get("country") != "TR":
@@ -154,7 +175,7 @@ def by_road(origin: str, destination: str, wishes: str = "") -> bool:
     if any(w.startswith(("bus", "car", "road", "drive", "otobus", "araba", "karayolu")) for w in words):
         return True
     start = origin_entry(origin)
-    return distance_km(start["lat"], start["lon"], entry["lat"], entry["lon"]) < ROAD_KM
+    return distance_km(start["lat"], start["lon"], entry["lat"], entry["lon"]) < road_km
 
 
 def label(city: str) -> str:

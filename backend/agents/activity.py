@@ -15,7 +15,7 @@ from pathlib import Path
 
 from backend.contracts import DayPlan, Feedback, Leg, Place, TripRequest
 from backend import cities
-from backend.tools import directions, hours, osm, route, weather, wikivoyage
+from backend.tools import directions, hours, osm, route, serpapi, weather, wikivoyage
 
 SNAPSHOT = Path(__file__).resolve().parents[2] / "data" / "test_data" / "example.json"  # MODE=mock
 
@@ -129,6 +129,10 @@ def run(request: TripRequest, feedback: Feedback | None,
     foods = [p for p in catalog["places"] if p["category"] == "food"
              and not cuisines(p) & FAST_FOOD] if "food" in categories else []
     nights = [p for p in catalog["places"] if p["category"] == "nightlife"] if "nightlife" in categories else []
+    if mode == "live" and catalog.get("center"):
+        foods = _upscale("food", request, catalog, foods)
+        nights = _upscale("nightlife", request, catalog, nights)
+        catalog["places"] += [p for p in foods + nights if p["id"].startswith("gm-")]
     per_day = max(1, PER_DAY[pace] - bool(foods) - bool(nights))   # yemek ve gece için yer ayrılır
     factors = day_factors(day_count, request.start_date, arrive, depart)
     count = min(round(per_day * sum(factors)), len(sights))
@@ -176,6 +180,26 @@ def run(request: TripRequest, feedback: Feedback | None,
 
     used = [p for group in groups for p in group]
     return [Place(**p) for p in used], days
+
+
+def _upscale(category: str, request: TripRequest, catalog: dict, known: list[dict]) -> list[dict]:
+    """Gece hayatı istendiyse ya da bütçe çok büyükse (restoran) haritadan puanı yüksek mekanlar;
+    bulunamazsa ya da arama olmazsa rehberdekiler kalır."""
+    rich = cities.lavish(request)
+    wanted = category in wanted_categories(request.interests) if category == "nightlife" else rich
+    if not wanted:
+        return known
+    query = "fine dining restaurant" if category == "food" else "night club"
+    try:
+        return serpapi.venues(category, query, catalog["center"]["lat"], catalog["center"]["lon"]) or known
+    except Exception:
+        return known
+
+
+def venue_report(places: list[Place]) -> str:
+    """Haritadan eklenen mekanları akışta söyler (yoksa boş)."""
+    names = [p.name for p in places if p.id.startswith("gm-")]
+    return f"I used top rated places from Google Maps: {', '.join(names)}." if names else ""
 
 
 # ---------- Veri ----------
