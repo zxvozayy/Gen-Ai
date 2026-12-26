@@ -18,10 +18,10 @@ Tarih: 2026-12-13 00:38 · Model: `gemini-3.5-flash-lite` · İstek: 20 (`eval/r
 |---|---|---|
 | Şehrin en ünlü 5 yerinden planda olan | 78/100 (%78) | tek LLM: 35/100 (%35) |
 | Gün başına yürüyüş (kuş uçuşu) | 1.6 km | aynı mekanlar popülerliğe göre düz bölünse: 2.7 km |
-| Gün başına yürüme süresi (gerçek yol) | 33.5 dk | — |
-| İlgi alanı karşılanan | 41/41 (%100) | — |
-| Kapalı olduğu güne konan mekan | 0 | — |
-| Planda bir başkasının parçası olan mekan | 0 | — |
+| Gün başına yürüme süresi (gerçek yol) | 33.5 dk | - |
+| İlgi alanı karşılanan | 41/41 (%100) | - |
+| Kapalı olduğu güne konan mekan | 0 | - |
+| Planda bir başkasının parçası olan mekan | 0 | - |
 
 ## İstek bazında
 

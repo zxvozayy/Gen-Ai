@@ -1,4 +1,4 @@
-"""YİĞİTHAN — Ulaşım & Konaklama: teklif arar, birer uçuş ve otel seçer."""
+"""YİĞİTHAN - Ulaşım & Konaklama: teklif arar, birer uçuş ve otel seçer."""
 import json
 import os
 import re

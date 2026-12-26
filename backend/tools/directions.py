@@ -1,4 +1,4 @@
-"""AKTİVİTE & ROTA ajanının aracı — iki nokta arasında toplu taşıma ve araba (SerpApi, Google Maps).
+"""AKTİVİTE & ROTA ajanının aracı - iki nokta arasında toplu taşıma ve araba (SerpApi, Google Maps).
 
 Doküman: https://serpapi.com/google-maps-directions-api
 Gerçek cevapla doğrulandı (Roma, Kolezyum -> Vatikan, 13 Aralık 2026): `travel_mode=3` isteğinde

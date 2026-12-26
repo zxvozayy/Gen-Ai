@@ -1,4 +1,4 @@
-"""YİĞİTHAN — 6 şehrin uçuş/otel teklifini kaydeder (yedek veri). SERPAPI_KEY gerekir, 12 arama harcar.
+"""YİĞİTHAN - 6 şehrin uçuş/otel teklifini kaydeder (yedek veri). SERPAPI_KEY gerekir, 12 arama harcar.
 
     python -m scripts.save_offers
 """

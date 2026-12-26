@@ -4,3 +4,5 @@ __pycache__/
 node_modules/
 .next/
 data/cache/
+CLAUDE.md
+.claude/

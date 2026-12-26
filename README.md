@@ -87,4 +87,4 @@ python -m eval.run           # ölçüm: sistemimiz ile araçsız tek LLM karş�
 
 ## Ekip çalışma kuralları
 
-Claude ile çalışanlar için talimat: [CLAUDE.md](CLAUDE.md). Görev dosyaları: [docs/gorevler/](docs/gorevler/).
+Görev dosyaları: [docs/gorevler/](docs/gorevler/).

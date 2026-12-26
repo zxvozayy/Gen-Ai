@@ -1,4 +1,4 @@
-"""MEHMET AKİF — OSM `opening_hours` etiketinden mekanın hangi haftanın günü kapalı olduğunu okur.
+"""MEHMET AKİF - OSM `opening_hours` etiketinden mekanın hangi haftanın günü kapalı olduğunu okur.
 
 Temkinli: yalnızca kesin anlaşılan kapalı günler döner. Mevsime, tarihe ya da resmî tatile bağlı
 kurallar ("Jul-Aug ...", "Dec 25 off", "PH off") yok sayılır; anlaşılmayan yazım "bilinmiyor"

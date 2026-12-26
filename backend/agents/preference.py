@@ -1,4 +1,4 @@
-"""HASAN — Tercih Analisti: serbest metni TripRequest'e çevirir.
+"""HASAN - Tercih Analisti: serbest metni TripRequest'e çevirir.
 
 LLM alanları çıkarır, ama her kritik alan için mesajdan birebir alıntı (evidence) vermek zorundadır.
 Alıntı mesajda yoksa alan uydurulmuş sayılır ve kullanıcıya sorulur.

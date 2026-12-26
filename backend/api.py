@@ -1,4 +1,4 @@
-"""YİĞİTHAN — HTTP API: POST /plan, ajan akışını SSE (text/event-stream) olarak yayınlar.
+"""YİĞİTHAN - HTTP API: POST /plan, ajan akışını SSE (text/event-stream) olarak yayınlar.
 
 Çalıştırma: python -m backend.api   (ya da: uvicorn backend.api:app --reload --port 8000)
 """

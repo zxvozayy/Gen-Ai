@@ -1,4 +1,4 @@
-"""YİĞİTHAN — SerpApi istemcisi (Google Flights, Google Hotels) ve Offer dönüştürücüleri.
+"""YİĞİTHAN - SerpApi istemcisi (Google Flights, Google Hotels) ve Offer dönüştürücüleri.
 
 Doküman: https://serpapi.com/google-flights-api , https://serpapi.com/google-hotels-api
 Gerçek cevapla doğrulandı (ESB->Roma, 15-19 Ocak 2027, 12 Aralık 2026):

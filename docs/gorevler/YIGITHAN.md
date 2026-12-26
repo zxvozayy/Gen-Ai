@@ -6,7 +6,7 @@ Senin dosyaların: `backend/agents/travel.py`, `backend/tools/serpapi.py`, `back
 **Önce API'yi yaz:** Fatmanur'un arayüzü ona bağlanacak.
 
 ## API
-- [x] A1. `backend/api.py`: FastAPI ile `POST /plan`, `CLAUDE.md`'deki SSE olayları. Mevcut mock akışla çalışsın (`build_graph().stream`). `graph.py` Hasan'ın dosyası; yalnızca import et.
+- [x] A1. `backend/api.py`: FastAPI ile `POST /plan`, `docs/MIMARI.md`'deki SSE olayları. Mevcut mock akışla çalışsın (`build_graph().stream`). `graph.py` Hasan'ın dosyası; yalnızca import et.
 - [x] A2. `NeedsInfo` -> `question` olayı, diğer hatalar -> `error` olayı; sunucu çökmesin. CORS açık, `.env` okunsun.
 - [x] A3. `fastapi`, `uvicorn`, `python-dotenv`'i `requirements.txt`'e ekle; `tests/test_api.py` yaz.
 
@@ -19,7 +19,7 @@ Orkestratör `plan(request, feedback) -> (offers, selected_ids, notes)` çağır
 - [x] 1. SerpApi hesabı, `SERPAPI_KEY` `.env`'e. Ayda 250 arama var.
 - [x] 2. Google Flights ve Google Hotels dokümanını oku; her birinden **bir** cevap al, `data/cache/`'e kaydet, kodu o dosyaya karşı yaz. Gidiş-dönüş fiyatının nasıl döndüğünü ve otel fiyatının gecelik mi toplam mı olduğunu cevapta doğrula.
 - [x] 3. `cache.py`: aynı sorgu ikinci kez API'ye gitmesin.
-- [x] 4. Cevabı `Offer`'a çevir (`details` anahtarları `CLAUDE.md`'de), `source` dolu.
+- [x] 4. Cevabı `Offer`'a çevir (`details` anahtarları `backend/contracts.py`'de), `source` dolu.
 - [x] 5. Yedek zinciri: canlı → cache → snapshot.
 - [x] 6. 6 şehir için snapshot al. (Tekrar almak için: `python -m scripts.save_offers`, 12 arama.)
 - [x] 7. LLM seçimi: en fazla 10 uçuş ve 10 otel ver, `{"flight_id","hotel_id","reason"}` iste. Geçersiz `id` ya da LLM hatasında kuralla seç.

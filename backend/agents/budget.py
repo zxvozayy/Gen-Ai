@@ -1,4 +1,4 @@
-"""FATMANUR — Bütçe Denetçisi: hesabı kod yapar, aşım varsa ilgili ajana itiraz eder."""
+"""FATMANUR - Bütçe Denetçisi: hesabı kod yapar, aşım varsa ilgili ajana itiraz eder."""
 import json
 import os
 import urllib.request

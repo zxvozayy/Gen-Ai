@@ -11,6 +11,16 @@ type Props = { days: DayPlan[]; places: Place[]; start: string; active: number |
 
 export default function DayProgram({ days, places, start, active, onSelect }: Props) {
   const byId = new Map(places.map((place) => [place.id, place]));
+  if (days.length === 0) {
+    return (
+      <Card label="Itinerary">
+        <p className="mt-2 text-sm text-slate-600">
+          No day-by-day itinerary this time: the map servers did not answer. Your flight, hotel and budget above
+          are still checked. Ask for the plan again in a few minutes.
+        </p>
+      </Card>
+    );
+  }
   return (
     <Card label={`${days.length}-day itinerary · click a day for the map and directions`}>
       <ol className="mt-2 max-h-[calc(100%-1.5rem)] space-y-1 overflow-y-auto">

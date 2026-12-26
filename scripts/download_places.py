@@ -1,4 +1,4 @@
-"""MEHMET AKİF — Gezilecek yer dosyalarını toplu indirir (internet ister, kaldığı yerden devam eder).
+"""MEHMET AKİF - Gezilecek yer dosyalarını toplu indirir (internet ister, kaldığı yerden devam eder).
 
     python -m scripts.download_places --all            # öncelikli + turistik şehirler + tüm başkentler
     python -m scripts.download_places Roma "New York"  # yalnızca bunlar

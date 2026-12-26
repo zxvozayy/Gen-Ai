@@ -1,4 +1,4 @@
-"""HASAN — OpenAI uyumlu herhangi bir servise (Gemini, Groq...) istek atar."""
+"""HASAN - OpenAI uyumlu herhangi bir servise (Gemini, Groq...) istek atar."""
 import json
 import os
 import time

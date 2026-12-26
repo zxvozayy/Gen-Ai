@@ -1,4 +1,4 @@
-"""MEHMET AKİF — Aktivite & Rota: mekan bulur, günlere dağıtır.
+"""MEHMET AKİF - Aktivite & Rota: mekan bulur, günlere dağıtır.
 
 Akış: mekan kataloğu (OSM + Wikivoyage özeti) -> seçim (LLM, olmazsa kural) ->
 yakınlığa göre günlere bölme -> yağmurlu güne kapalı mekan grubu (Open-Meteo) ->
