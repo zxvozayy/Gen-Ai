@@ -5,7 +5,7 @@ import pytest
 
 from backend import cities
 from backend.agents import budget, preference, travel, verifier
-from backend.contracts import NeedsInfo, Offer, Source, TripRequest
+from backend.contracts import Feedback, NeedsInfo, Offer, Source, TripRequest
 from backend.tools import directions, serpapi
 
 
@@ -77,6 +77,7 @@ def test_small_airport_without_flights_falls_back_to_the_nearest_big_one(monkeyp
             raise RuntimeError("Google Flights hasn't returned any results for this query.")
         return {}, datetime.now(), "live"
 
+    monkeypatch.setattr(serpapi.cache, "get", lambda *a, **k: None)
     monkeypatch.setattr(serpapi, "search", search)
     params = serpapi.flight_search(request("Bolu", "Budapeşte"))[3]
     assert params["departure_id"] == "ESB" and asked[0] == "ONQ"
@@ -92,6 +93,32 @@ def test_small_airport_without_flights_falls_back_to_the_nearest_big_one(monkeyp
     assert "no flight was found" in note and "2 h 00 min" in note and "not included" in note
     # havalimanlı şehirden kalkışta aktarma kartı yok
     assert travel.transfers(request("ANK", "Budapeşte"), flight) == []
+
+
+def test_destination_airport_without_flights_falls_back_to_a_nearby_big_one(monkeypatch):
+    """Pattaya'nın en yakın havalimanına (UTP) uçuş yok: Bangkok'a uçulur ve oradan gidiş eklenir."""
+    monkeypatch.setattr(cities.osm, "geocode", lambda name: {"lat": 12.937, "lon": 100.887})
+    assert discover("Pattaya") == "Pattaya" and cities.airports("Pattaya") == ["UTP"]
+    assert cities.nearby_airports("Pattaya").split(",")[0] == "BKK"
+
+    def search(params, timeout=30):
+        if "UTP" in params["arrival_id"]:
+            raise RuntimeError("Google Flights hasn't returned any results for this query.")
+        return {}, datetime.now(), "live"
+
+    monkeypatch.setattr(serpapi.cache, "get", lambda *a, **k: None)
+    monkeypatch.setattr(serpapi, "search", search)
+    assert serpapi.flight_search(request("ANK", "Pattaya"))[3]["arrival_id"].startswith("BKK")
+
+    flight = Offer(id="F1", kind="flight", title="Qatar ESB→BKK (1 stop)", price=700, currency="EUR",
+                   details={}, source=Source(provider="serpapi", fetched_at=datetime.now(), mode="live"))
+    monkeypatch.setenv("MODE", "live")
+    monkeypatch.setattr(directions, "transit", lambda a, b: {"drive_minutes": 100, "transit_minutes": 268,
+                                                             "transit_walk_minutes": 118, "lines": ["Bus RRC"]})
+    extra = travel.transfers(request("ANK", "Pattaya"), flight)
+    assert [o.id for o in extra] == ["T2"] and "no flight was found" in extra[0].details["why"]
+    note = travel.transfer_note(request("ANK", "Pattaya"), extra[0])
+    assert "Bus RRC" in note and "4 h 28 min" in note and "walking" in note
 
 
 def test_no_public_transport_data_still_gives_the_drive_time(monkeypatch):
@@ -121,3 +148,50 @@ def test_unlisted_destination_is_added_with_its_nearest_airport(monkeypatch):
 def test_district_list_has_clean_names():
     assert not [name for name in cities.origins() if "(" in name or "lçe" in name]
     assert cities.find_origin("Cesme") == "Çeşme" and len(cities.origins()) > 1000
+
+
+def test_very_large_budget_gets_the_upscale_stay():
+    offer = lambda i, price, rating, reviews: Offer(id=i, kind="hotel" if i[0] == "H" else "flight", title=i,
+                                                    price=price, currency="EUR", source=Source(
+        provider="serpapi", fetched_at=datetime.now(), mode="live"), details={"rating": rating, "reviews": reviews})
+    offers = [offer("F1", 100, None, None), offer("H1", 200, 4.9, 900), offer("H2", 2000, 4.7, 200), offer("H3", 3000, 5.0, 3)]
+    rich = request("ANK", "Roma").model_copy(update={"budget_try": 1_000_000})
+    assert cities.lavish(rich) and not cities.lavish(request("ANK", "Roma"))
+    assert not cities.by_road("ANK", "Antalya", "", cities.LAVISH_ROAD_KM) and cities.by_road("ANK", "Antalya")
+    assert cities.by_road("ANK", "Antalya", "by bus", cities.LAVISH_ROAD_KM)
+    assert serpapi.flight_params(rich)["travel_class"] == "3"
+    assert travel.select(rich, offers, None) == ["F1", "H2"]          # pahalı ve gerçekten beğenilen
+    late, early = (offers[0].model_copy(update={"id": i, "details": {"arrive": f"2027-01-15 {t}", "duration_min": d}})
+                   for i, t, d in (("F1", "21:35", 200), ("F9", "10:30", 240)))
+    assert travel.select(rich, [late, early, *offers[1:]], None) == ["F9", "H2"]
+
+
+def test_venues_keep_only_well_rated_nearby_places(monkeypatch):
+    def item(name, kind, rating=4.6, reviews=300, lat=38.643):
+        return {"title": name, "type": kind, "rating": rating, "reviews": reviews, "data_id": name,
+                "gps_coordinates": {"latitude": lat, "longitude": 34.829}}
+    results = [item("Reyna Club", "Bar"), item("Depe", "Night club"), item("Far", "Night club", lat=39.5),
+               item("Low", "Pub", rating=3.1), item("Lady Strip", "Night club"), item("Cafe", "Coffee shop"),
+               item("Grill", "Barbecue restaurant")]
+    monkeypatch.setattr(serpapi, "search", lambda p, timeout=30: ({"local_results": results}, datetime.now(), "live"))
+    assert {v["name"] for v in serpapi.venues("nightlife", "night club", 38.643, 34.829)} == {"Reyna Club", "Depe"}
+
+
+def test_budget_that_is_too_small_ends_with_the_cheapest_plan():
+    offer = lambda i, price, rating: Offer(id=i, kind="hotel" if i[0] == "H" else "flight", title=i, price=price,
+                                           currency="EUR", details={"rating": rating},
+                                           source=Source(provider="serpapi", fetched_at=datetime.now(), mode="live"))
+    offers = [offer("F1", 300, None), offer("F2", 90, None), offer("H1", 900, 5.0), offer("H2", 120, 3.9)]
+    poor = request("ANK", "Roma").model_copy(update={"budget_try": 5_000})
+    rejected = Feedback(target="travel", instruction="cheaper", max_total_try=-1000)   # denetçinin itirazı
+    assert travel.select(poor, offers, rejected) == ["F2", "H2"]
+
+
+def test_upscale_search_runs_only_for_very_large_budgets(monkeypatch):
+    monkeypatch.setenv("MODE", "live")
+    asked = []
+    monkeypatch.setattr(serpapi, "premium_hotels", lambda req, offers, night_eur: asked.append(night_eur) or [])
+    travel.more_hotels(request().model_copy(update={"budget_try": 10_000}), [], [])
+    assert asked == []                                  # kısıtlı bütçede lüks arama yok, hak harcanmaz
+    travel.more_hotels(request().model_copy(update={"budget_try": 1_000_000}), [], [])
+    assert asked and asked[0] > 500                     # büyük bütçede gecelik eşik yüksek

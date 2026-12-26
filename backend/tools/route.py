@@ -1,4 +1,4 @@
-"""MEHMET AKİF — Gün içi sıralama ve yürüme süresi.
+"""MEHMET AKİF - Gün içi sıralama ve yürüme süresi.
 
 Yürüme süresi gerçek yaya rotasından gelir (FOSSGIS OSRM, OpenStreetMap verisi; plan başına tek
 istek, saniyede en fazla bir istek). Servis cevap vermezse kuş uçuşu mesafeden tahmin edilir:

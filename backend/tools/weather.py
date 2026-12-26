@@ -1,4 +1,4 @@
-"""MEHMET AKİF — Open-Meteo yağış tahmini (anahtarsız).
+"""MEHMET AKİF - Open-Meteo yağış tahmini (anahtarsız).
 
 Tahmin yalnızca bugünden itibaren 16 gün için var; daha uzak tarihlerde hava kullanılmaz.
 Yağmurlu gün: yağış en az RAIN_MM, ya da en az LIGHT_RAIN_MM ve olasılık en az RAIN_PROBABILITY.

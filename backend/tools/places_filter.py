@@ -1,4 +1,4 @@
-"""MEHMET AKİF — Ham OpenStreetMap kayıtlarından gezilecek yer listesi çıkarır (ağ yok, saf kurallar).
+"""MEHMET AKİF - Ham OpenStreetMap kayıtlarından gezilecek yer listesi çıkarır (ağ yok, saf kurallar).
 
 Kurallar: kişi ve olay kayıtları, konaklama yerleri ve tek noktası olmayan tarihi kayıtlar elenir;
 aynı yerin iki kaydı birleştirilir; her kategoriden en popüler olanlar kalır.

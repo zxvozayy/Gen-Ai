@@ -45,7 +45,7 @@ python -m pip install -r requirements.txt
 |---|---|---|
 | `LLM_API_KEY` | aistudio.google.com → Get API key (ücretsiz) | Ajanlar metni anlayamaz |
 | `SERPAPI_KEY` | serpapi.com (ücretsiz, ayda 250 arama) | Kayıtlı uçuş/otel verisi kullanılır, akışta yazar |
-| `SERPAPI_KEY_2`, `_3` | isteğe bağlı | İlk hesabın arama hakkı bitince sırayla denenir |
+| `SERPAPI_KEY_2` … `_10` | isteğe bağlı | İlk hesabın arama hakkı bitince sırayla denenir |
 
 Sonra `baslat.bat` dosyasına çift tıklayın (arayüz: http://localhost:3000). Arayüzsüz denemek için:
 
@@ -87,4 +87,4 @@ python -m eval.run           # ölçüm: sistemimiz ile araçsız tek LLM karş�
 
 ## Ekip çalışma kuralları
 
-Claude ile çalışanlar için talimat: [CLAUDE.md](CLAUDE.md). Görev dosyaları: [docs/gorevler/](docs/gorevler/).
+Görev dosyaları: [docs/gorevler/](docs/gorevler/).

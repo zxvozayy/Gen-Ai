@@ -69,6 +69,7 @@ class BudgetReport(BaseModel):
     flights_try: float
     hotel_try: float
     daily_try: float
+    daily_luxury: bool = False       # büyük bütçe: günlük tahmin ortalamanın katı
     total_try: float
     within_budget: bool
     problems: list[str] = []

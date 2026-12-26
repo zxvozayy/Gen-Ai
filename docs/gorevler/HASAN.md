@@ -16,4 +16,4 @@ Gerçek LLM denemesi: `python -m eval.user_agent turkce` (10 cümle, 12 Aralık 
 `mock` modda `preference.run` şimdiki sabit sonucu dönmeye devam eder.
 
 ## Bitti sayılır
-10 farklı cümlenin her birinde doğru `TripRequest` ya da doğru soru. ✅
+10 farklı cümlenin her birinde doğru `TripRequest` ya da doğru soru.

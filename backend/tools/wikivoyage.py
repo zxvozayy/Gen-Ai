@@ -1,4 +1,4 @@
-"""MEHMET AKİF — Wikivoyage'dan şehir özeti.
+"""MEHMET AKİF - Wikivoyage'dan şehir özeti.
 
 Özet LLM'e mekan seçerken bağlam olarak verilir. Sayfa adı şehrin Wikidata kaydından bulunur;
 Türkçe sayfa çoğu zaman kısa olduğundan yeterince uzun değilse İngilizcesi kullanılır.

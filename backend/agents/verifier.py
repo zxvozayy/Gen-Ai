@@ -1,4 +1,4 @@
-"""HASAN — Doğrulama ajanı: seçilen fiyatı satıcıların fiyatıyla karşılaştırır, kontrol linkleri verir.
+"""HASAN - Doğrulama ajanı: seçilen fiyatı satıcıların fiyatıyla karşılaştırır, kontrol linkleri verir.
 
 Kaynak SerpApi'nin satıcı seçenekleridir. Skyscanner gibi siteler otomatik taranmaz (kullanım
 koşulları ve bot koruması); onlar için kullanıcıya hazır doldurulmuş link verilir.

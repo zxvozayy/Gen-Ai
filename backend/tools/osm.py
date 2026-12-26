@@ -1,4 +1,4 @@
-"""MEHMET AKİF — Gezilecek yer verisi: ajanın `load_catalog` ile kullandığı kısım.
+"""MEHMET AKİF - Gezilecek yer verisi: ajanın `load_catalog` ile kullandığı kısım.
 
 Sıra: önbellek (data/cache/) -> hazır dosya (data/places/) -> canlı indirme
 (Nominatim: şehrin koordinatı, Overpass: OpenStreetMap kayıtları, Wikidata: popülerlik ve Türkçe ad).
@@ -27,6 +27,9 @@ INDEX_NAME = "places_index.json"
 
 NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
 OVERPASS_URL = "https://overpass-api.de/api/interpreter"
+# Ana sunucu 502/504 verirse sırayla yedekler denenir (herkese açık Overpass sunucuları sık meşgul olur).
+OVERPASS_URLS = [OVERPASS_URL, "https://overpass.private.coffee/api/interpreter",
+                 "https://overpass.kumi.systems/api/interpreter"]
 WIKIDATA_SPARQL_URL = "https://query.wikidata.org/sparql"
 USER_AGENT = "budgetroute/0.1 (university project)"
 
@@ -37,6 +40,13 @@ PLACE_NODE_KM = 30  # idari sınır yerine bu kadar yakındaki şehir merkezi no
 NOT_A_CITY = {"country", "continent", "state", "province", "region", "state_district"}
 MIN_PLACES = 5      # bundan az mekanı olan şehir için snapshot yazılmaz (yanlış yer bulunmuştur)
 
+class PlaceDataError(RuntimeError):
+    """Şehrin mekan verisi ne dosyada ne önbellekte, indirme de olmadı. Plan çökmez: program atlanır."""
+
+
+RETRY_AFTER = 120   # saniye: indirilemeyen şehir bu süre içinde yeniden denenmez (ajan döngüsü her turda sormasın)
+_failed_downloads: dict[str, float] = {}
+_good_server = [0]   # OVERPASS_URLS içinde en son cevap veren sunucunun sırası
 _nominatim_lock = threading.Lock()
 _nominatim_last = [0.0]
 
@@ -150,22 +160,26 @@ def extras_query(lat: float, lon: float) -> str:
 out center tags;"""
 
 
-def fetch_extras(lat: float, lon: float, attempts: int, wait: int) -> dict:
-    return _overpass(extras_query(lat, lon), attempts, wait)
+def fetch_extras(lat: float, lon: float, attempts: int, wait: int, timeout: int = 330) -> dict:
+    return _overpass(extras_query(lat, lon), attempts, wait, timeout)
 
 
-def fetch_overpass(lat: float, lon: float, attempts: int, wait: int) -> dict:
-    return _overpass(overpass_query(lat, lon), attempts, wait)
+def fetch_overpass(lat: float, lon: float, attempts: int, wait: int, timeout: int = 330) -> dict:
+    return _overpass(overpass_query(lat, lon), attempts, wait, timeout)
 
 
-def _overpass(query: str, attempts: int, wait: int) -> dict:
+def _overpass(query: str, attempts: int, wait: int, timeout: int = 330) -> dict:
     body = urllib.parse.urlencode({"data": query}).encode()
+    tried = [0]
 
     def fetch():
-        data = request_json(OVERPASS_URL, data=body, timeout=330)
+        number = (_good_server[0] + tried[0]) % len(OVERPASS_URLS)   # son çalışan sunucudan başla, olmazsa sıradaki
+        tried[0] += 1
+        data = request_json(OVERPASS_URLS[number], data=body, timeout=timeout)
         remark = data.get("remark") or ""
         if "error" in remark.lower():          # 200 dönüp yarım sonuç verebiliyor
             raise RuntimeError(remark)
+        _good_server[0] = number               # sonraki sorgular bu sunucuyla başlasın
         return data
 
     return _with_retry(fetch, "Overpass", attempts, wait)
@@ -231,12 +245,12 @@ def fetch_wikidata(qids: list[str], attempts: int = 2, wait: int = 5) -> dict[st
 
 def fetch_raw(city: str, query: str | None = None, place: dict | None = None,
               expect_qid: str | None = None, fallback: tuple[float, float] | None = None,
-              attempts: int = 2, wait: int = 5) -> dict:
+              attempts: int = 2, wait: int = 5, timeout: int = 330) -> dict:
     """Canlı indirme: Nominatim + Overpass + Wikidata. Ajan kısa, toplu indirme uzun bekler."""
     started = time.time()
     place = place or geocode(query or city, expect_qid, fallback)
-    overpass = fetch_overpass(place["lat"], place["lon"], attempts, wait)
-    extras = fetch_extras(place["lat"], place["lon"], attempts, wait)
+    overpass = fetch_overpass(place["lat"], place["lon"], attempts, wait, timeout)
+    extras = fetch_extras(place["lat"], place["lon"], attempts, wait, timeout)
     elements = overpass["elements"] + extras["elements"]
     qids = [q for q in (_qid(e.get("tags", {})) for e in elements) if q]
     wikidata = fetch_wikidata(qids, attempts, wait)
@@ -317,9 +331,12 @@ def load_catalog(city: str) -> dict:
     found = find_snapshot(qid=place["wikidata"])  # "Wien" yazıldıysa Viyana snapshot'ı
     if found:
         return _read(found)
+    if time.time() - _failed_downloads.get(city, 0) < RETRY_AFTER:   # az önce denendi, olmadı: bekletme
+        raise PlaceDataError(f"Place data for {city} could not be downloaded right now: map servers are busy")
     try:
-        raw = fetch_raw(city, place=place, attempts=3, wait=8)   # harita sunucuları sık meşgul
+        raw = fetch_raw(city, place=place, attempts=3, wait=3, timeout=40)   # 3 deneme = 3 sunucu
     except Exception as error:
-        raise RuntimeError(f"Place data for {city} could not be downloaded right now: {error}") from error
+        _failed_downloads[city] = time.time()
+        raise PlaceDataError(f"Place data for {city} could not be downloaded right now: {error}") from error
     _save_cache(city, raw)
     return make_catalog(raw, "live")

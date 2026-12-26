@@ -1,4 +1,4 @@
-"""YİĞİTHAN — Basit dosya önbelleği: aynı sorgu ikinci kez API'ye gitmesin."""
+"""YİĞİTHAN - Basit dosya önbelleği: aynı sorgu ikinci kez API'ye gitmesin."""
 import hashlib
 import json
 from datetime import datetime, timedelta

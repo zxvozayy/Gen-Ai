@@ -1,4 +1,4 @@
-"""FATMANUR — Bütçe Denetçisi: hesabı kod yapar, aşım varsa ilgili ajana itiraz eder."""
+"""FATMANUR - Bütçe Denetçisi: hesabı kod yapar, aşım varsa ilgili ajana itiraz eder."""
 import json
 import os
 import urllib.request
@@ -83,7 +83,7 @@ def run(
 
     amount, currency = cities.daily_cost(request.destination, config)
     daily = amount * rates[currency]
-    daily *= (request.nights + 1) * request.travelers
+    daily *= cities.daily_factor(request) * (request.nights + 1) * request.travelers
 
     total = totals["flight"] + totals["hotel"] + daily
     over = total - request.budget_try
@@ -94,6 +94,7 @@ def run(
         flights_try=round(totals["flight"], 2),
         hotel_try=round(totals["hotel"], 2),
         daily_try=round(daily, 2),
+        daily_luxury=cities.lavish(request),
         total_try=round(total, 2),
         within_budget=not problems,
         problems=problems,

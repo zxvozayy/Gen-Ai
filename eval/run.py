@@ -1,4 +1,4 @@
-"""MEHMET AKİF — Ölçüm: sistemimiz ile araçsız tek bir LLM'i 20 sabit istekte karşılaştırır.
+"""MEHMET AKİF - Ölçüm: sistemimiz ile araçsız tek bir LLM'i 20 sabit istekte karşılaştırır.
 
 Çalıştır (Gemini anahtarı .env'de olmalı; MODE=live'a kendisi geçer):
     python -m eval.run                  # hepsi; uçuş/otel kayıtlı SerpApi verisinden (kota harcamaz)
@@ -389,7 +389,7 @@ def activity_metrics(system: dict, baseline: dict | None, request: TripRequest,
 # ---------- Rapor ----------
 
 def pct(part: int, whole: int) -> str:
-    return f"{part}/{whole} (%{100 * part / whole:.0f})" if whole else "—"
+    return f"{part}/{whole} (%{100 * part / whole:.0f})" if whole else "-"
 
 
 def mean(values: list) -> float | None:
@@ -425,8 +425,8 @@ def write_report(rows: list[dict], model: str, prices_source: str) -> None:
         l_time.append(llm["seconds"])
         invented += [f"{n} ({r['city']})" for n in llm["places_missing"]]
     n, n_llm = len(rows), len(l_time)
-    avg = lambda xs: f"{sum(xs) / len(xs):.1f} sn" if xs else "—"
-    fmt = lambda v, unit: f"{v:.1f} {unit}" if v is not None else "—"
+    avg = lambda xs: f"{sum(xs) / len(xs):.1f} sn" if xs else "-"
+    fmt = lambda v, unit: f"{v:.1f} {unit}" if v is not None else "-"
     a = [r["activity"] for r in rows]
     top_s, top_l, top_n = (sum(x.get(k, 0) for x in a) for k in ("top_system", "top_baseline", "top_n"))
     lines = [
@@ -452,14 +452,14 @@ def write_report(rows: list[dict], model: str, prices_source: str) -> None:
         "| Ölçüt | Sistemimiz | Karşılaştırma |",
         "|---|---|---|",
         f"| Şehrin en ünlü {TOP_N} yerinden planda olan | {pct(top_s, top_n)} | "
-        f"tek LLM: {pct(top_l, top_n) if n_llm else '—'} |",
+        f"tek LLM: {pct(top_l, top_n) if n_llm else '-'} |",
         f"| Gün başına yürüyüş (kuş uçuşu) | {fmt(mean([x['km_system'] for x in a]), 'km')} | "
         f"aynı mekanlar popülerliğe göre düz bölünse: {fmt(mean([x['km_naive'] for x in a]), 'km')} |",
-        f"| Gün başına yürüme süresi (gerçek yol) | {fmt(mean([x['walk_minutes'] for x in a]), 'dk')} | — |",
+        f"| Gün başına yürüme süresi (gerçek yol) | {fmt(mean([x['walk_minutes'] for x in a]), 'dk')} | - |",
         f"| İlgi alanı karşılanan | "
-        f"{pct(sum(x['interests_met'] for x in a), sum(x['interests'] for x in a))} | — |",
-        f"| Kapalı olduğu güne konan mekan | {sum(x['closed'] for x in a)} | — |",
-        f"| Planda bir başkasının parçası olan mekan | {sum(x['part_dupes'] for x in a)} | — |",
+        f"{pct(sum(x['interests_met'] for x in a), sum(x['interests'] for x in a))} | - |",
+        f"| Kapalı olduğu güne konan mekan | {sum(x['closed'] for x in a)} | - |",
+        f"| Planda bir başkasının parçası olan mekan | {sum(x['part_dupes'] for x in a)} | - |",
         "",
         "## İstek bazında",
         "",
@@ -469,9 +469,9 @@ def write_report(rows: list[dict], model: str, prices_source: str) -> None:
     ]
     for i, r in enumerate(rows, 1):
         sys_, llm, act = r["system"], r["baseline"], r["activity"]
-        budget = {True: "uyar", False: "aşar", None: "—"}[sys_["within_budget"]]
+        budget = {True: "uyar", False: "aşar", None: "-"}[sys_["within_budget"]]
         km = (f"{act['km_system']:.1f} ({act['km_naive']:.1f})"
-              if act["km_system"] is not None else "—")
+              if act["km_system"] is not None else "-")
         row = (f"| {i} | {r['city']} | {sys_['prices_matched']}/{sys_['prices']} | {budget} | "
                f"{sys_['places_real']}/{len(sys_['place_names'])} | {act['top_system']}/{act['top_n']} | "
                f"{km} | {sys_['seconds']} | ")
@@ -480,7 +480,7 @@ def write_report(rows: list[dict], model: str, prices_source: str) -> None:
                     f"{llm['places_real']}/{len(llm['place_names'])} | "
                     f"{act.get('top_baseline', 0)}/{act['top_n']} | {llm['seconds']} |")
         else:
-            row += "— | — | — | — | — |"
+            row += "- | - | - | - | - |"
         lines.append(row)
     lines += ["", "## Tanımlar", "", __doc__.split("Ölçütler", 1)[1].strip(), ""]
     errors = [(r["city"], r["system"]["error"]) for r in rows if r["system"]["error"]]

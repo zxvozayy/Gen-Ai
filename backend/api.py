@@ -1,8 +1,9 @@
-"""YİĞİTHAN — HTTP API: POST /plan, ajan akışını SSE (text/event-stream) olarak yayınlar.
+"""YİĞİTHAN - HTTP API: POST /plan, ajan akışını SSE (text/event-stream) olarak yayınlar.
 
 Çalıştırma: python -m backend.api   (ya da: uvicorn backend.api:app --reload --port 8000)
 """
 import json
+import os
 
 from dotenv import load_dotenv
 from fastapi import FastAPI
@@ -76,4 +77,6 @@ def plan(body: PlanRequest):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+    # reload: backend kodu değişince sunucu kendisi yeniden başlar, elle kapatıp açmak gerekmez.
+    # (.env değişirse yine bir kez kapatıp açmak gerekir.)
+    uvicorn.run("backend.api:app", host="127.0.0.1", port=8000, reload=True, reload_dirs=[os.path.dirname(__file__)])

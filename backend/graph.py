@@ -1,4 +1,4 @@
-"""HASAN — Orkestratör: ajanları LangGraph ile bağlar ve aralarındaki mesajları taşır.
+"""HASAN - Orkestratör: ajanları LangGraph ile bağlar ve aralarındaki mesajları taşır.
 
 preference -> travel -> activity -> budget -> routes -> verifier -> advisor
                 ^          |           |
@@ -16,6 +16,7 @@ from langgraph.graph import END, START, StateGraph
 
 from backend import cities
 from backend.agents import activity, advisor, budget, preference, travel, verifier
+from backend.tools import osm
 from backend.contracts import (
     AgentMessage, BudgetReport, DayPlan, Feedback, NeedsInfo, Offer, Place, Recommendation, TripRequest,
     Verification,
@@ -39,6 +40,7 @@ class State(TypedDict, total=False):
     recommendation: Recommendation
     check: Verification
     weather_warning: str                        # hava hesaba katılamadıysa nedeni
+    places_warning: str                         # mekan verisi indirilemediyse: program yok, nedeni
     feedback: Feedback | None
     retries: int
     rejected: list[list[str]]                   # denetçinin reddettiği uçuş+otel seçimleri
@@ -135,13 +137,20 @@ def activity_node(state: State):
         places, days = activity.run(state["request"], state.get("feedback"), hotel=location,
                                     **_flight_times(state))
         far = activity.review_hotel(places, *location) if location else None
+    except osm.PlaceDataError as error:   # harita sunucuları cevap vermedi: uçuş, otel ve bütçe yine de çıkar
+        text = (f"The map servers did not answer, so I could not build a day-by-day itinerary "
+                f"({str(error).split(': ')[0]}). Flights, stay and budget are still checked.")
+        return {"places": [], "days": [], "feedback": None, "places_warning": text,
+                "log": _msg("activity", text, "budget")}
     except Exception as error:
         return _failed("activity", error)
     log = _mock_warning("activity", places)
     if state["request"].interests and not state.get("feedback"):
         log += _msg("activity", activity.interest_report(places, state["request"].interests))
+    if venues := activity.venue_report(places):
+        log += _msg("activity", venues)
 
-    if far and not state.get("hotel_objection"):
+    if far and not state.get("hotel_objection") and not cities.lavish(state["request"]):   # lüks tesis uzakta olabilir
         km, center = far
         text = (f"{hotel.title} is about {km:.1f} km from the center of the places to visit. "
                 "Find a more central hotel.")
@@ -160,6 +169,8 @@ def activity_node(state: State):
 
 def routes_node(state: State):
     """Bütçe onaylandıktan sonra aktivite ajanı yolları çıkarır (kesinleşen plan için bir kez)."""
+    if state.get("places_warning"):   # program yok, yol da yok
+        return {}
     hotel = _hotel(state)
     request = state["request"]
     try:
@@ -227,6 +238,8 @@ def advisor_node(state: State):
         issues.append("Daily spending for this city is estimated from the country price level; real prices may differ.")
     if state.get("weather_warning"):
         issues.append(state["weather_warning"])
+    if state.get("places_warning"):
+        issues.append("There is no day-by-day itinerary: the map servers did not answer. Ask again in a few minutes.")
     try:
         result = advisor.run(state["request"], state["offers"], state["selected_ids"], state["places"],
                              state["days"], state["report"], state.get("log", []), issues, state.get("check"))

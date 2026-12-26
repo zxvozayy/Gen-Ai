@@ -4,6 +4,7 @@ import pytest
 from backend.agents import activity, preference
 from backend.contracts import NeedsInfo, Offer, Source
 from backend.graph import _flight_times, build_graph
+from backend.tools import osm
 
 
 def test_agent_crash_is_logged_not_raised(monkeypatch):
@@ -154,3 +155,18 @@ def test_activity_gets_selected_flight_times():
     state = {"offers": [flight], "selected_ids": ["F1"]}
     assert _flight_times(state) == {"arrive": "2027-01-10 19:00", "depart": "2027-01-14 08:00"}
     assert _flight_times({}) == {"arrive": None, "depart": None}
+
+
+def test_missing_place_data_keeps_flight_hotel_and_budget(monkeypatch):
+    """Harita sunucuları cevap vermezse hata ekranı yerine program olmadan plan döner (mekan uydurulmaz)."""
+    def no_places(request, feedback, hotel=None, **flight_times):
+        raise osm.PlaceDataError("Place data for Bolu could not be downloaded right now: Overpass: HTTP Error 502")
+    monkeypatch.setattr(activity, "run", no_places)
+    result = build_graph().invoke({"text": "test", "log": []})
+    assert not result.get("errors")
+    assert result["places"] == [] and result["days"] == []
+    assert result["report"].total_try > 0 and result.get("recommendation")
+    said = [m for m in result["log"] if m.agent == "activity"]
+    assert any("map servers did not answer" in m.text and m.to == "budget" for m in said)
+    assert "Overpass" not in " ".join(m.text for m in said)           # teknik hata kullanıcıya gitmez
+    assert any("no day-by-day itinerary" in c for c in result["recommendation"].cautions)

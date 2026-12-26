@@ -1,4 +1,4 @@
-"""YİĞİTHAN — SerpApi istemcisi (Google Flights, Google Hotels) ve Offer dönüştürücüleri.
+"""YİĞİTHAN - SerpApi istemcisi (Google Flights, Google Hotels) ve Offer dönüştürücüleri.
 
 Doküman: https://serpapi.com/google-flights-api , https://serpapi.com/google-hotels-api
 Gerçek cevapla doğrulandı (ESB->Roma, 15-19 Ocak 2027, 12 Aralık 2026):
@@ -12,6 +12,7 @@ Gerçek cevapla doğrulandı (ESB->Roma, 15-19 Ocak 2027, 12 Aralık 2026):
 """
 import json
 import os
+import re
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -20,6 +21,7 @@ from datetime import datetime, timedelta
 from backend import cities
 from backend.contracts import Offer, Source, TripRequest
 from backend.tools import cache
+from backend.tools.route import distance_km
 
 ENDPOINT = "https://serpapi.com/search"
 CURRENCY = "EUR"
@@ -34,7 +36,7 @@ def flight_params(request: TripRequest) -> dict:
         "outbound_date": request.start_date.isoformat(),
         "return_date": return_date.isoformat(),
         "type": "1",            # gidiş-dönüş
-        "travel_class": "1",    # ekonomi
+        "travel_class": "3" if cities.lavish(request) else "1",   # 1 ekonomi, 3 business (büyük bütçe)
         "adults": str(request.travelers),
         "currency": CURRENCY,
         "hl": "en",
@@ -57,7 +59,7 @@ def hotel_params(request: TripRequest) -> dict:
 
 
 # Yedek hesaplar: ilk anahtarın kotası dolunca (ya da anahtar geçersizse) sıradakine geçilir.
-KEY_VARS = ["SERPAPI_KEY", "SERPAPI_KEY_2", "SERPAPI_KEY_3"]
+KEY_VARS = ["SERPAPI_KEY"] + [f"SERPAPI_KEY_{n}" for n in range(2, 11)]
 # Doküman (serpapi.com/api-status-and-error-codes): 401 geçersiz anahtar, 403 hesap yetkisiz,
 # 429 arama hakkı bitti ya da saatlik sınır. Bunlarda başka hesap işe yarar.
 SWITCH_KEY_STATUSES = {401, 403, 429}
@@ -121,6 +123,7 @@ def _source(raw: dict, url_key: str, fetched_at: datetime, mode: str) -> Source:
 def parse_flights(raw: dict, fetched_at: datetime, mode: str) -> list[Offer]:
     """best_flights + other_flights -> Offer listesi (id: F1, F2, ...)."""
     source = _source(raw, "google_flights_url", fetched_at, mode)
+    business = str((raw.get("search_parameters") or {}).get("travel_class")) == "3"
     offers = []
     for item in raw.get("best_flights", []) + raw.get("other_flights", []):
         legs = item.get("flights") or []
@@ -148,6 +151,7 @@ def parse_flights(raw: dict, fetched_at: datetime, mode: str) -> list[Offer]:
                 "rating": None,   # Google Flights uçuş puanı vermiyor
                 "duration_min": item.get("total_duration"),
                 **_route(legs, item),
+                **({"cabin": "business"} if business else {}),
             },
             source=source,
         ))
@@ -218,6 +222,15 @@ def flight_search(request: TripRequest) -> tuple[dict, datetime, str, dict]:
     hub = cities.hub_airports(request.origin)
     if hub != params["departure_id"]:          # küçük havalimanından uçuş yoksa en yakın büyüğü
         attempts.append({**params, "departure_id": hub})
+    other = cities.nearby_airports(request.destination)
+    if other:                                  # varışa uçuş yoksa (Pattaya/UTP) yakındaki büyük havalimanı (BKK)
+        for start in dict.fromkeys([params["departure_id"], hub]):
+            attempts += [{**params, "departure_id": start, "arrival_id": code}
+                         for code in dict.fromkeys([other, other.split(",")[0]])]
+    if params["travel_class"] != "1":          # business yoksa ekonomi
+        attempts += [{**attempt, "travel_class": "1"} for attempt in attempts]
+    # Daha önce sonuç veren sorgu önce denensin: dönüş ve satıcı aramaları boş sorguları tekrarlamasın.
+    attempts.sort(key=lambda a: (a["travel_class"] != params["travel_class"], cache.get("serpapi", a) is None))
     error = None
     for attempt in attempts:
         try:
@@ -286,6 +299,55 @@ def fetch_hotels(request: TripRequest) -> list[Offer]:
     """Yalnızca otel teklifleri (karayoluyla gidilen gezi)."""
     raw, fetched_at, mode = search(hotel_params(request))
     return parse_hotels(raw, request.nights, fetched_at, mode)
+
+
+def premium_hotels(request: TripRequest, known: list[Offer], night_eur: int) -> list[Offer]:
+    """Büyük bütçe: önce bütçeye yakışan gecelik fiyatın üstü (villalar da gelir), yoksa 5, sonra 4-5 yıldız."""
+    names = {o.title for o in known}
+    start = max((int(o.id[1:]) for o in known if o.kind == "hotel"), default=0)
+    new = []
+    for upscale in ({"min_price": str(night_eur)},                                          # gecelik EUR
+                    {"hotel_class": "5", "min_price": "300"}, {"hotel_class": "4,5"}):
+        try:
+            raw, fetched_at, mode = search({**hotel_params(request), **upscale})
+        except RuntimeError as error:
+            if "any results" not in str(error):
+                raise
+            continue
+        new = [o for o in parse_hotels(raw, request.nights, fetched_at, mode) if o.title not in names]
+        if new:
+            break
+    return [o.model_copy(update={"id": f"H{start + i}"}) for i, o in enumerate(new, 1)]
+
+
+# Google Maps mekan araması: yalnızca gece mekanı ve restoran; yetişkin eğlencesi türü yerler alınmaz.
+VENUE_TYPES = {"nightlife": (r"\b(?:night club|dance club|disco|bar|pub)\b", 4.0, 20),
+               "food": (r"restaurant|steak house", 4.4, 100)}
+NOT_VENUES = ("adult", "strip", "go-go", "go go", "a-go", "agogo", "gentlemen", "sex", "massage", "host")
+
+
+def venues(category: str, query: str, lat: float, lon: float) -> list[dict]:
+    """Haritadaki puanı yüksek mekanlar (1 arama), şehir rehberindeki mekan biçiminde."""
+    raw, fetched_at, mode = search({"engine": "google_maps", "type": "search", "q": query,
+                                    "ll": f"@{lat:.4f},{lon:.4f},13z", "hl": "en"})
+    types, min_rating, min_reviews = VENUE_TYPES[category]
+    found = []
+    for item in raw.get("local_results", []):
+        gps = item.get("gps_coordinates") or {}
+        kinds = " ".join([item.get("title", ""), item.get("type") or "", *(item.get("types") or [])]).lower()
+        if (not gps or not re.search(types, (item.get("type") or "").lower()) or any(w in kinds for w in NOT_VENUES)
+                or (item.get("rating") or 0) < min_rating or (item.get("reviews") or 0) < min_reviews):
+            continue
+        url = ("https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(item["title"])
+               + f"&query_place_id={item.get('place_id', '')}")
+        found.append({"id": f"gm-{item.get('data_id') or item.get('place_id')}", "name": item["title"],
+                      "category": category, "lat": gps["latitude"], "lon": gps["longitude"],
+                      "rating": item["rating"], "reviews": item["reviews"],
+                      "source": {"provider": "serpapi", "url": url, "fetched_at": fetched_at, "mode": mode}})
+    km = {p["id"]: distance_km(lat, lon, p["lat"], p["lon"]) for p in found}
+    near = [p for p in found if km[p["id"]] <= 5]          # önce yürünebilir çevre, azsa 12 km
+    pool = near if len(near) >= 3 else [p for p in found if km[p["id"]] <= 12]
+    return sorted(pool, key=lambda p: (p["rating"], p["reviews"]), reverse=True)[:8]
 
 
 def fetch_offers(request: TripRequest) -> list[Offer]:

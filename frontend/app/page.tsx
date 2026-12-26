@@ -91,6 +91,9 @@ export default function Home() {
 
   function showSample() {
     startRun();
+    setText(sample.text); // hangi gezinin kayıtlı planı olduğu arama çubuğunda görünsün
+    previous.current = sample.request as Result["request"]; // "make the budget 35,000" bu plana uygulansın
+    setRemembered(true);
     setMessages(sample.log as Message[]);
     setResult(sample as unknown as Result);
   }
@@ -238,7 +241,7 @@ export default function Home() {
 
           {ready && (
             <div className="flex min-h-0 min-w-0 flex-col gap-3">
-              <div className="shrink-0"><BudgetBar report={ready.report} budget={ready.request.budget_try} /></div>
+              <div className="shrink-0"><BudgetBar report={ready.report} budget={ready.request.budget_try} days={ready.request.nights + 1} travelers={ready.request.travelers} /></div>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div role="tablist" className="relative grid grid-cols-3 border-b border-navy/20">
                   <span className={`absolute -bottom-px left-0 h-0.5 w-1/3 bg-navy transition-transform duration-300 ${slide}`} />

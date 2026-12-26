@@ -4,7 +4,8 @@ import type { Report } from "@/lib/types";
 import Card from "./Card";
 import CountUp from "./CountUp";
 
-export default function BudgetBar({ report, budget }: { report: Report; budget: number }) {
+// days: gece sayısı + 1. Günlük harcamanın kaç günle çarpıldığı görünsün.
+export default function BudgetBar({ report, budget, days, travelers }: { report: Report; budget: number; days: number; travelers: number }) {
   const [ready, setReady] = useState(false);
   useEffect(() => {
     const timer = setTimeout(() => setReady(true), 150); // çubuklar 0'dan dolsun
@@ -14,7 +15,7 @@ export default function BudgetBar({ report, budget }: { report: Report; budget: 
   const parts = [
     { label: "Flight", value: report.flights_try, color: "bg-accent" },
     { label: "Hotel", value: report.hotel_try, color: "bg-navy" },
-    { label: "Daily spending (estimate)", value: report.daily_try, color: "bg-sage" },
+    { label: report.daily_luxury ? "Daily spending (luxury estimate)" : "Daily spending (estimate)", value: report.daily_try, color: "bg-sage" },
   ].filter((part) => part.value > 0); // karayoluyla gidişte uçuş yoktur
   return (
     <Card label="Budget">
@@ -40,9 +41,20 @@ export default function BudgetBar({ report, budget }: { report: Report; budget: 
           <li key={part.label} className="flex items-center gap-2">
             <span className={`h-3 w-3 rounded-sm ${part.color}`} />
             {part.label} <strong>{money(part.value)}</strong>
+            {part.value === report.daily_try && (
+              <span className="text-slate-500">
+                = {days} days × {travelers > 1 && `${travelers} travelers × `}{money(Math.round(part.value / days / travelers))}
+              </span>
+            )}
           </li>
         ))}
       </ul>
+      {report.daily_luxury && budget > report.total_try && (
+        <p className="mt-2 text-sm">
+          Still yours to spend: <strong>{money(Math.round(budget - report.total_try))}</strong>, about{" "}
+          <strong>{money(Math.round((budget - report.total_try) / days))}</strong> more a day.
+        </p>
+      )}
       <p className="mt-2 text-xs text-slate-500">{report.flights_try > 0 ? "Not included: museum tickets, airport transport, baggage fees." : "Not included: bus or car fare, museum tickets."}</p>
       {report.problems.length > 0 && (
         <ul className="mt-3 list-disc pl-5 text-sm text-rose-700">

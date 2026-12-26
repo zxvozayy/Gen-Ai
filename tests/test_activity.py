@@ -656,3 +656,37 @@ def test_lunch_does_not_split_two_places_next_to_each_other():
     meal = place("Trattoria", 41.8890, 12.4700, "food")
     assert [p["name"] for p in activity.insert_meals([group], [meal])[0]] == \
         ["St. Peter's", "Vatican Museums", "Trattoria"]
+
+
+def test_overpass_switches_to_next_server(monkeypatch):
+    """Ana Overpass sunucusu 502 verirse sıradaki sunucu denenir."""
+    asked = []
+
+    def fake(url, data=None, headers=None, timeout=120):
+        asked.append(url)
+        if len(asked) == 1:
+            raise urllib.error.HTTPError(url, 502, "Bad Gateway", {}, None)
+        return {"elements": []}
+    monkeypatch.setattr(osm, "request_json", fake)
+    monkeypatch.setattr(osm.time, "sleep", lambda s: None)
+    monkeypatch.setattr(osm, "_good_server", [0])
+    assert osm._overpass("q", attempts=3, wait=0) == {"elements": []}
+    assert asked[0] == osm.OVERPASS_URLS[0] and asked[1] == osm.OVERPASS_URLS[1]
+    assert osm._good_server[0] == 1                                  # sonraki sorgu çalışan sunucudan başlar
+
+
+def test_failed_download_is_not_retried_at_once(monkeypatch, tmp_path):
+    """Ajan döngüsü aktiviteyi birkaç kez çalıştırır: indirilemeyen şehir her turda yeniden beklenmesin."""
+    monkeypatch.setattr(osm, "CACHE_DIR", tmp_path)
+    monkeypatch.setattr(osm, "geocode", lambda city, *a, **k: {"lat": 1.0, "lon": 1.0, "wikidata": None})
+    monkeypatch.setattr(osm, "_failed_downloads", {})
+    calls = []
+
+    def down(city, **kwargs):
+        calls.append(city)
+        raise urllib.error.URLError("sunucu kapalı")
+    monkeypatch.setattr(osm, "fetch_raw", down)
+    for _ in range(2):
+        with pytest.raises(osm.PlaceDataError):
+            osm.load_catalog("Yokkoy")
+    assert calls == ["Yokkoy"]                                     # ikinci kez ağa gidilmedi

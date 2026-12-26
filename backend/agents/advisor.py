@@ -1,4 +1,4 @@
-"""HASAN — Öneri ajanı: diğer ajanların sonuçlarını ve konuşmalarını dinler, son öneriyi verir.
+"""HASAN - Öneri ajanı: diğer ajanların sonuçlarını ve konuşmalarını dinler, son öneriyi verir.
 
 Rakamlar ve uyarılar kodda üretilir; LLM yalnızca başlık ve gerekçeleri (rakamsız) yazar.
 """

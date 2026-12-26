@@ -1,4 +1,4 @@
-"""YİĞİTHAN — Ulaşım & Konaklama: teklif arar, birer uçuş ve otel seçer."""
+"""YİĞİTHAN - Ulaşım & Konaklama: teklif arar, birer uçuş ve otel seçer."""
 import json
 import os
 import re
@@ -44,6 +44,23 @@ You will be given trip information and flight/hotel offers. Choose exactly one f
 Your answer must be this JSON: {"flight_id": "...", "hotel_id": "...", "reason": "short English reason"}"""
 
 
+HOTEL_SHARE = 0.2     # büyük bütçede aranan en düşük gecelik fiyat: bütçenin bu payı / gece sayısı
+
+
+def more_hotels(request: TripRequest, offers: list[Offer], notes: list[str]) -> list[Offer]:
+    """Büyük bütçede üst sınıf otelleri listeye ekler; arama olmazsa eldekiyle devam eder."""
+    if os.environ.get("MODE", "live") != "live" or not cities.lavish(request):
+        return offers
+    try:
+        from backend.tools import serpapi
+        rate = json.loads(COSTS.read_text(encoding="utf-8"))["rates_to_try"]["EUR"]
+        night_eur = int(request.budget_try * HOTEL_SHARE / request.nights / rate)
+        return offers + serpapi.premium_hotels(request, offers, night_eur)
+    except Exception as error:
+        notes.append(f"Could not search upscale stays ({type(error).__name__}).")
+        return offers
+
+
 def run(request: TripRequest, feedback: Feedback | None) -> tuple[list[Offer], list[str]]:
     """(bulunan teklifler, seçilen id'ler) döner."""
     offers, selected, _ = plan(request, feedback)
@@ -53,7 +70,7 @@ def run(request: TripRequest, feedback: Feedback | None) -> tuple[list[Offer], l
 def plan(request: TripRequest, feedback: Feedback | None) -> tuple[list[Offer], list[str], list[str]]:
     """(teklifler, seçilen id'ler, ajan akışına yazılacak notlar) döner. Orkestratör bunu çağırır."""
     notes: list[str] = []
-    offers = load_offers(request, notes)
+    offers = more_hotels(request, load_offers(request, notes), notes)
     pool = offers
     if feedback and feedback.near_lat is not None:   # aktivite ajanı daha merkezi otel istiyor
         near = hotels_near(offers, feedback.near_lat, feedback.near_lon, feedback.max_total_try)
@@ -68,6 +85,8 @@ def plan(request: TripRequest, feedback: Feedback | None) -> tuple[list[Offer], 
     if wishes_direct and not road and not any(o.kind == "flight" and o.details.get("stops") == 0 for o in pool):
         notes.append("I could not find a direct flight for this date and route; I chose the shortest one with a stop.")
     selected = select(request, sensible(pool, notes), feedback, notes)
+    if any(o.id in selected and o.details.get("cabin") == "business" for o in offers):
+        notes.append("Your budget is large, so you fly business class.")
     offers = add_return(request, offers, selected, notes)
     if not road:
         for extra in transfers(request, next((o for o in offers if o.id in selected and o.kind == "flight"), None)):
@@ -117,6 +136,7 @@ def _transfer(offer_id: str, title: str, start: tuple, end: tuple, bus_url: str 
     url = directions.maps_url(start, end, "transit" if found.get("lines") else "driving")
     return Offer(id=offer_id, kind="transfer", title=title, price=0, currency="TRY",
                  details={"drive_minutes": found.get("drive_minutes"), "transit_minutes": found.get("transit_minutes"),
+                          "transit_walk_minutes": found.get("transit_walk_minutes"),
                           "lines": found.get("lines", []), "maps_url": url, "bus_url": bus_url, "why": why},
                  source=Source(provider="serpapi", url=url, fetched_at=datetime.now(), mode="live"))
 
@@ -139,16 +159,23 @@ def transfers(request: TripRequest, flight: Offer | None) -> list[Offer]:
     if landing and distance_km(*landing, city["lat"], city["lon"]) > FAR_AIRPORT_KM:
         name = cities.label(request.destination)
         bus = cities.bus_link(cities.nearest_province(landing), name) if city.get("country") == "TR" else None
-        result.append(_transfer("T2", f"{end_code} airport → {name}", landing, (city["lat"], city["lon"]), bus,
-                                f"the airport is outside {name}"))
+        why = (f"the airport is outside {name}" if end_code in cities.airports(request.destination)
+               else f"no flight was found to the airport nearest {name}")
+        result.append(_transfer("T2", f"{end_code} airport → {name}", landing, (city["lat"], city["lon"]), bus, why))
     return result
 
 
 def transfer_note(request: TripRequest, transfer: Offer) -> str:
-    drive = transfer.details.get("drive_minutes")
+    details = transfer.details
+    drive, lines, walk = (details.get(key) for key in ("drive_minutes", "lines", "transit_walk_minutes"))
     away = f", about {_hours(drive)} by car" if drive else ""
-    return (f"I added a transfer to the plan because {transfer.details['why']}: {transfer.title}{away}. "
-            "Its fare is not included.")
+    if lines:
+        walking = f" ({_hours(walk)} of it walking, a taxi for the last part is easier)" if (walk or 0) > 30 else ""
+        ride = f"By public transport it takes about {_hours(details['transit_minutes'])}{walking}: {lines[0]}."
+    else:
+        ride = "I found no public transport line for this stretch."
+    return (f"I added a transfer to the plan because {details['why']}: {transfer.title}{away}. {ride} "
+            "The fare is not included.")
 
 
 def flight_minutes(offer: Offer) -> float | None:
@@ -245,7 +272,8 @@ def load_offers(request: TripRequest, notes: list[str] | None = None) -> list[Of
     home_trip = cities.all_cities().get(request.destination, {}).get("country") == "TR"
     try:
         from backend.tools import serpapi
-        if cities.by_road(request.origin, request.destination, request.wishes):
+        road_km = cities.LAVISH_ROAD_KM if cities.lavish(request) else cities.ROAD_KM
+        if cities.by_road(request.origin, request.destination, request.wishes, road_km):
             return [road_offer(request), *serpapi.fetch_hotels(request)]
         offers = serpapi.fetch_offers(request)   # önce önbellek, yoksa canlı API
         if home_trip and "flight" not in {o.kind for o in offers}:   # yurt içinde uçuş yoksa karayolu
@@ -314,6 +342,19 @@ def select(request: TripRequest, offers: list[Offer], feedback: Feedback | None,
     if not flights or not hotels:
         raise RuntimeError("No flight or hotel offer")
 
+    if cities.lavish(request) and limit is None:
+        # büyük bütçe: puanı yüksek konaklamaların en pahalısı (kalan paraya sığan)
+        good = [o for o in offers if o.kind == "hotel" and (o.details.get("rating") or 0) >= 4.5
+                and (o.details.get("reviews") or 0) >= 20
+                and (money is None or to_try(flights[0], rates) + to_try(o, rates) <= money)]
+        if good:
+            stay = max(good, key=lambda o: o.price)
+            # ilk gün boş kalmasın: gece uçuşu değil, öğleden sonra ineni; sonra az aktarma ve kısa süre
+            flight = min(flights, key=lambda o: (len(odd_hours(o)), (o.details.get("arrive") or "")[11:] > "16:00",
+                                                 o.details.get("stops") or 0, flight_minutes(o) or 1e9))
+            notes.append(f"Your budget is large, so I picked the most expensive highly rated stay: {stay.title}.")
+            return [flight.id, stay.id]
+
     if os.environ.get("MODE", "live") == "live" and os.environ.get("LLM_MODEL"):
         guide = None if feedback else flight_hotel_budget(request, config)
         style = spending_style(request, flights, hotels, money, rates)
@@ -381,7 +422,7 @@ def flight_hotel_budget(request: TripRequest, config: dict) -> float | None:
     if not cost:
         return None
     daily = cost[0] * config["rates_to_try"][cost[1]]
-    left = request.budget_try - daily * (request.nights + 1) * request.travelers
+    left = request.budget_try - daily * cities.daily_factor(request) * (request.nights + 1) * request.travelers
     return round(left, 2) if left > 0 else None
 
 
